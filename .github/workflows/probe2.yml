@@ -1,21 +1,17 @@
-name: probe
+name: probe2
 on:
   push:
-    branches: [probe]
+    branches: [probe2]
 permissions:
   contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node china/scripts/fetch-china.mjs china/data
-        env: { ONLY: curves, CURVE_BUDGET_MIN: '12' }
-      - if: always()
-        run: |
-          ls -la china/data
+      - run: node .probe/y.mjs
+      - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add china/data; git commit -q -m "probe data [skip ci]" && git push
+          git add -f .probe/*.bin; git commit -q -m "bin [skip ci]" && git push
