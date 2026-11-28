@@ -2,7 +2,8 @@
 // are not reachable from everywhere). Every section is independent: if a source fails,
 // its previous file is kept and the rest still updates.
 // Writes china/data/{curves,bonds,futures,fxswap,rotation}.json
-import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync } from "node:fs";
+import { execSync } from "node:child_process";
 
 const OUT = process.argv[2] || "china/data";
 mkdirSync(OUT, { recursive: true });
@@ -59,54 +60,68 @@ const interp = (pts, t) => {
   return null;
 };
 
-async function cbBatch(id, dates) {
+async function cbBatch(id, dates) { // full curve for up to 5 dates (more returns nothing)
   const url = `https://yield.chinabond.com.cn/cbweb-mn/yc/searchYc?xyzSelect=txy&&workTimes=${dates.join(",")}&&dxbj=0&&qxll=0,&&yqqxN=N&&yqqxK=K&&ycDefIds=${id},&&wrjxCBFlag=0&&locale=zh_CN`;
   const j = await req(url, { post: 1, hdr: CB, timeout: 20000, tries: 2 });
   const out = {};
   for (const c of j || []) if (c.seriesData?.length) out[c.worktime] = c.seriesData.map(([t, y]) => [+t, +y]);
   return out;
 }
+// Whole-year file of standard tenors (one xlsx per curve per year): date -> {tenorYears: yield}
+const LBL = { "3m": 0.25, "6m": 0.5, "1y": 1, "2y": 2, "3y": 3, "5y": 5, "7y": 7, "10y": 10, "15y": 15, "20y": 20, "30y": 30, "50y": 50 };
+async function cbYear(id, year) {
+  const url = `https://yield.chinabond.com.cn/cbweb-mn/yc/downYearBzqx?year=${year}&&wrjxCBFlag=0&&zblx=txy&&ycDefId=${id}&&locale=zh_CN`;
+  let buf, err;
+  for (let i = 0; i < 3; i++) {
+    try { const r = await fetch(url, { headers: { "User-Agent": UA, Referer: CB.Referer }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error("HTTP " + r.status); buf = Buffer.from(await r.arrayBuffer()); break; }
+    catch (e) { err = e; await sleep(3000 * (i + 1)); }
+  }
+  if (!buf) throw new Error(`year ${year}: ${err.message}`);
+  const f = `/tmp/cb-${id}-${year}.xlsx`; writeFileSync(f, buf);
+  const xml = execSync(`unzip -p ${f} xl/worksheets/sheet1.xml`, { maxBuffer: 64e6 }).toString();
+  const out = {};
+  for (const row of xml.split("<row").slice(2)) {
+    const v = [...row.matchAll(/<(?:t|v)>([^<]*)<\/(?:t|v)>/g)].map((m) => m[1]);
+    if (v.length < 4) continue;
+    const d = v[0].replace(/\//g, "-"), t = LBL[v[1].toLowerCase()], y = parseFloat(v[3]);
+    if (t == null || !isFinite(y) || !/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+    (out[d] ||= {})[t] = y;
+  }
+  return out;
+}
 
 async function curves() {
   const prev = load("curves.json", null);
-  const today = iso(sgtNow()), target = addDays(today, -740); // ~2 years of history
-  const t0 = Date.now(), BUDGET = (+process.env.CURVE_BUDGET_MIN || 14) * 60e3; // backfill is resumable across runs
+  const today = iso(sgtNow()), year = +today.slice(0, 4), target = addDays(today, -740); // ~2 years of history
   const res = { updated: new Date().toISOString(), source: "ChinaBond (CCDC) yield curves, maturity yields", key: KEY, curves: {} };
-  const weekday = (d) => { const w = new Date(d + "T00:00:00Z").getUTCDay(); return w !== 0 && w !== 6; };
-  const fetchDates = async (id, dates, got) => {
-    for (let i = 0; i < dates.length; i += 5) { // the API returns nothing for more than 5 dates per call
-      try { Object.assign(got, await cbBatch(id, dates.slice(i, i + 5))); } catch (e) { log("batch failed", e.message); }
-      await sleep(150);
-    }
-  };
   for (const [k, c] of Object.entries(CURVES)) {
     const old = prev?.curves?.[k];
-    const hist = old?.hist?.d?.length ? old.hist : { d: [], v: [] };
-    const map = new Map(hist.d.map((d, i) => [d, hist.v[i]]));
-    const got = {};
-    // 1) recent days, weekends included (make-up working days), re-fetching the last few for revisions
-    const from = hist.d.length ? (hist.d.at(-1) > addDays(today, -12) ? addDays(hist.d.at(-1), -4) : addDays(today, -12)) : addDays(today, -12);
-    const recent = []; for (let d = from; d <= today; d = addDays(d, 1)) recent.push(d);
-    await fetchDates(c.id, recent, got);
-    // 2) back-fill older weekdays, newest first, while the time budget lasts
-    const first = hist.d.length ? hist.d[0] : addDays(today, -12);
-    const older = []; for (let d = addDays(first, -1); d >= target; d = addDays(d, -1)) if (weekday(d)) older.push(d);
-    const share = BUDGET / Object.keys(CURVES).length;
-    for (let i = 0; i < older.length && Date.now() - t0 < share * (Object.keys(res.curves).length + 1); i += 5) await fetchDates(c.id, older.slice(i, i + 5), got);
-    for (const [d, pts] of Object.entries(got)) map.set(d, KEY.map((t) => r4(interp(pts, t))));
+    const map = new Map((old?.hist?.d || []).map((d, i) => [d, old.hist.v[i]]));
+    // years to download: the current one every run; earlier ones until history reaches back ~2 years
+    const years = [year];
+    for (let y = year - 1; y >= +target.slice(0, 4); y--) if (!old?.hist?.d?.length || old.hist.d[0] > `${y}-12-31` || old.hist.d[0] > target) years.push(y);
+    let n = 0;
+    for (const y of years) {
+      try { const yr = await cbYear(c.id, y); for (const [d, o] of Object.entries(yr)) if (d >= target) { map.set(d, KEY.map((t) => (o[t] != null ? r4(o[t]) : null))); n++; } }
+      catch (e) { log(k, e.message); }
+      await sleep(500);
+    }
+    // full-resolution curve for the most recent day (for the curve charts)
+    let latest = old?.latest;
+    try {
+      const recent = []; for (let d = addDays(today, -4); d <= today; d = addDays(d, 1)) recent.push(d);
+      const got = await cbBatch(c.id, recent), ld = Object.keys(got).sort().at(-1);
+      if (ld && (!latest || ld >= latest.d)) {
+        latest = { d: ld, pts: got[ld].filter(([t]) => t <= 50).map(([t, y]) => [t, r4(y)]) };
+        map.set(ld, KEY.map((t) => r4(interp(got[ld], t)))); // in case the yearly file lags
+      }
+    } catch (e) { log(k, "latest curve:", e.message); }
     const ds = [...map.keys()].sort();
-    const latestDate = Object.keys(got).sort().at(-1);
-    const keepLatest = old?.latest && (!latestDate || old.latest.d > latestDate);
-    res.curves[k] = {
-      name: c.name, full: c.full,
-      latest: !keepLatest && latestDate ? { d: latestDate, pts: got[latestDate].filter(([t]) => t <= 50).map(([t, y]) => [t, r4(y)]) } : old?.latest,
-      hist: { d: ds, v: ds.map((d) => map.get(d)) },
-    };
-    log(`curve ${k}: ${ds.length} days (${ds[0]} to ${ds.at(-1)}), latest ${res.curves[k].latest?.d}, fetched ${Object.keys(got).length}, ${Math.round((Date.now() - t0) / 1000)}s`);
-    res.asOf = res.curves.cgb?.latest?.d;
-    save("curves.json", { ...prev, ...res, curves: { ...(prev?.curves || {}), ...res.curves } }); // save progress after every curve
+    res.curves[k] = { name: c.name, full: c.full, latest, hist: { d: ds, v: ds.map((d) => map.get(d)) } };
+    log(`curve ${k}: ${ds.length} days (${ds[0]} to ${ds.at(-1)}), latest ${latest?.d}, years ${years.join("/")}, rows ${n}`);
   }
   if (!res.curves.cgb?.latest) throw new Error("no CGB curve");
+  res.asOf = res.curves.cgb.latest.d;
   save("curves.json", res);
   summary(`### CCDC curves as of ${res.asOf}: ` + Object.entries(res.curves).map(([k, c]) => `${c.name} ${c.hist.d.length}d`).join(", "));
   return res;
