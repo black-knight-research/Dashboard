@@ -142,14 +142,15 @@ function histInit() {
 // ---------------------------------------------------------------- bonds by code / ISIN
 const SECT = { all: [0, 99], "<2Y": [0, 2], "2–5Y": [2, 5], "5–10Y": [5, 10], "10–20Y": [10, 20], "20–30Y": [20, 30], "30–50Y": [30, 51] };
 const CATS = ["All", "CGB", "CDB", "ADBC", "EXIM", "NCD", "Local gov", "Financial", "SOE & corporate"];
-let bCat = "All", bSort = { k: "amt", dir: -1 }, bRows = [];
+let bCat = "All", bSort = { k: "amt", dir: -1 }, bRows = [], bLim = 150;
 function bondsInit() {
   if (!BD) { $("#bonds-note").textContent = "Bond list not available yet."; return; }
   $("#bonds-when").innerHTML = `<b>Last updated: ${esc(BD.stamp ? BD.stamp + " (CFETS, Beijing time)" : fmtD(BD.asOf))}</b> · ${BD.traded.toLocaleString()} bonds traded on ${fmtD(BD.asOf)}`;
   $("#b-cats").innerHTML = CATS.map((c) => `<button type="button" aria-pressed="${c === bCat}">${c}</button>`).join("");
   $("#b-cats").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; bCat = b.textContent; $("#b-cats").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); bondsDraw(); };
   $("#b-sect").innerHTML = Object.keys(SECT).map((k) => `<option value="${k}">${k === "all" ? "All maturities" : k}</option>`).join("");
-  ["#b-sect", "#b-q", "#b-today"].forEach((s) => ($(s).oninput = bondsDraw));
+  ["#b-sect", "#b-q", "#b-today"].forEach((s) => ($(s).oninput = () => { bLim = 150; bondsDraw(); }));
+  $("#b-more").onclick = () => { bLim += 300; bondsDraw(); };
   document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.onclick = () => { const k = b.dataset.k; bSort = { k, dir: bSort.k === k ? -bSort.dir : ["name", "code", "isin", "cat"].includes(k) ? 1 : -1 }; bondsDraw(); }));
   $("#b-csv").onclick = () => {
     const H = ["code", "name", "isin", "cat", "mat", "ttm", "y", "w", "chg", "vs", "amt", "date"];
@@ -169,9 +170,10 @@ function bondsDraw() {
   const k = bSort.k, dir = bSort.dir;
   bRows.sort((a, b) => { const x = k === "rt" ? a.rt : a[k], y = k === "rt" ? b.rt : b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
   document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.dataset.k === k ? b.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending") : b.removeAttribute("aria-sort")));
-  const show = bRows.slice(0, 400);
+  const show = bRows.slice(0, bLim);
   $("#t-bonds tbody").innerHTML = show.map((b) => `<tr><td>${esc(b.code)}</td><td class="nm">${esc(b.name)}</td><td>${esc(b.isin || "–")}</td><td>${esc(b.cat)}</td><td>${b.mat ? fmtD(b.mat) : "–"}</td><td class="r">${f2(b.rt, 2)}</td><td class="r">${f2(b.y, 4)}</td><td class="r">${f2(b.w, 4)}</td><td class="r ${cls(b.chg)}">${sgn(b.chg)}</td><td class="r ${b.vs > 0 ? "pos" : b.vs < 0 ? "neg" : ""}">${sgn(b.vs)}</td><td class="r">${b.amt != null ? f2(b.amt, 1) : "–"}</td><td>${b.date === BD.asOf ? "Today" : fmtD(b.date)}</td></tr>`).join("");
-  $("#bonds-note").textContent = `${bRows.length.toLocaleString()} bonds match${bRows.length > 400 ? "; showing the first 400 (use the filters or download the CSV for all)" : ""}.`;
+  $("#bonds-note").textContent = `${bRows.length.toLocaleString()} bonds match${bRows.length > show.length ? `; showing ${show.length}. Filter, show more, or download the CSV for all.` : "."}`;
+  $("#b-more").hidden = bRows.length <= show.length;
 }
 
 // ---------------------------------------------------------------- futures

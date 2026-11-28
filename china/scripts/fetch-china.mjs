@@ -61,7 +61,7 @@ const interp = (pts, t) => {
 
 async function cbBatch(id, dates) {
   const url = `https://yield.chinabond.com.cn/cbweb-mn/yc/searchYc?xyzSelect=txy&&workTimes=${dates.join(",")}&&dxbj=0&&qxll=0,&&yqqxN=N&&yqqxK=K&&ycDefIds=${id},&&wrjxCBFlag=0&&locale=zh_CN`;
-  const j = await req(url, { post: 1, hdr: CB, timeout: 45000 });
+  const j = await req(url, { post: 1, hdr: CB, timeout: 20000, tries: 2 });
   const out = {};
   for (const c of j || []) if (c.seriesData?.length) out[c.worktime] = c.seriesData.map(([t, y]) => [+t, +y]);
   return out;
@@ -69,34 +69,44 @@ async function cbBatch(id, dates) {
 
 async function curves() {
   const prev = load("curves.json", null);
-  const today = iso(sgtNow());
+  const today = iso(sgtNow()), target = addDays(today, -740); // ~2 years of history
+  const t0 = Date.now(), BUDGET = (+process.env.CURVE_BUDGET_MIN || 14) * 60e3; // backfill is resumable across runs
   const res = { updated: new Date().toISOString(), source: "ChinaBond (CCDC) yield curves, maturity yields", key: KEY, curves: {} };
+  const weekday = (d) => { const w = new Date(d + "T00:00:00Z").getUTCDay(); return w !== 0 && w !== 6; };
+  const fetchDates = async (id, dates, got) => {
+    for (let i = 0; i < dates.length; i += 5) { // the API returns nothing for more than 5 dates per call
+      try { Object.assign(got, await cbBatch(id, dates.slice(i, i + 5))); } catch (e) { log("batch failed", e.message); }
+      await sleep(150);
+    }
+  };
   for (const [k, c] of Object.entries(CURVES)) {
     const old = prev?.curves?.[k];
     const hist = old?.hist?.d?.length ? old.hist : { d: [], v: [] };
-    // dates to fetch: from last stored date (re-fetch last 3 to pick up revisions) or a 2-year backfill
-    const start = hist.d.length ? addDays(hist.d.at(-1), -4) : addDays(today, -760);
-    const want = [];
-    for (let d = start; d <= today; d = addDays(d, 1)) { const wd = new Date(d + "T00:00:00Z").getUTCDay(); if (hist.d.length || (wd !== 0 && wd !== 6)) want.push(d); }
-    // weekends are kept in the incremental window only (China has make-up working days)
-    const got = {};
-    for (let i = 0; i < want.length; i += 5) { // the API returns nothing for more than 5 dates per call
-      try { Object.assign(got, await cbBatch(c.id, want.slice(i, i + 5))); } catch (e) { log(k, "batch failed", e.message); }
-      await sleep(200);
-    }
     const map = new Map(hist.d.map((d, i) => [d, hist.v[i]]));
+    const got = {};
+    // 1) recent days, weekends included (make-up working days), re-fetching the last few for revisions
+    const from = hist.d.length ? (hist.d.at(-1) > addDays(today, -12) ? addDays(hist.d.at(-1), -4) : addDays(today, -12)) : addDays(today, -12);
+    const recent = []; for (let d = from; d <= today; d = addDays(d, 1)) recent.push(d);
+    await fetchDates(c.id, recent, got);
+    // 2) back-fill older weekdays, newest first, while the time budget lasts
+    const first = hist.d.length ? hist.d[0] : addDays(today, -12);
+    const older = []; for (let d = addDays(first, -1); d >= target; d = addDays(d, -1)) if (weekday(d)) older.push(d);
+    const share = BUDGET / Object.keys(CURVES).length;
+    for (let i = 0; i < older.length && Date.now() - t0 < share * (Object.keys(res.curves).length + 1); i += 5) await fetchDates(c.id, older.slice(i, i + 5), got);
     for (const [d, pts] of Object.entries(got)) map.set(d, KEY.map((t) => r4(interp(pts, t))));
     const ds = [...map.keys()].sort();
     const latestDate = Object.keys(got).sort().at(-1);
+    const keepLatest = old?.latest && (!latestDate || old.latest.d > latestDate);
     res.curves[k] = {
       name: c.name, full: c.full,
-      latest: latestDate ? { d: latestDate, pts: got[latestDate].filter(([t]) => t <= 50).map(([t, y]) => [t, r4(y)]) } : old?.latest,
+      latest: !keepLatest && latestDate ? { d: latestDate, pts: got[latestDate].filter(([t]) => t <= 50).map(([t, y]) => [t, r4(y)]) } : old?.latest,
       hist: { d: ds, v: ds.map((d) => map.get(d)) },
     };
-    log(`curve ${k}: ${ds.length} days, latest ${res.curves[k].latest?.d}, new ${Object.keys(got).length}`);
+    log(`curve ${k}: ${ds.length} days (${ds[0]} to ${ds.at(-1)}), latest ${res.curves[k].latest?.d}, fetched ${Object.keys(got).length}, ${Math.round((Date.now() - t0) / 1000)}s`);
+    res.asOf = res.curves.cgb?.latest?.d;
+    save("curves.json", { ...prev, ...res, curves: { ...(prev?.curves || {}), ...res.curves } }); // save progress after every curve
   }
   if (!res.curves.cgb?.latest) throw new Error("no CGB curve");
-  res.asOf = res.curves.cgb.latest.d;
   save("curves.json", res);
   summary(`### CCDC curves as of ${res.asOf}: ` + Object.entries(res.curves).map(([k, c]) => `${c.name} ${c.hist.d.length}d`).join(", "));
   return res;
@@ -110,8 +120,8 @@ export function category(name) {
   if (/农发/.test(name)) return "ADBC";
   if (/进出/.test(name)) return "EXIM";
   if (/CD\d+/i.test(name)) return "NCD";
-  if (new RegExp(`^\\d{2}(${PROV})`).test(name) && /债/.test(name)) return "Local gov";
   if (/银行|农商|农信|二级|永续|TLAC|资本债|金融债|证券|保险|租赁|消费金融|汽车金融|信托|资产|财务/.test(name)) return "Financial";
+  if (new RegExp(`^\\d{2}(${PROV})(债|专项|再融资|政府)?\\d*[A-Za-z]?\\d*$`).test(name) || new RegExp(`^\\d{2}(${PROV})债`).test(name)) return "Local gov";
   return "SOE & corporate";
 }
 const CURVE_FOR = { CGB: "cgb", CDB: "cdb", ADBC: "adbc", EXIM: "exim", NCD: "ncd", Financial: "bank", "SOE & corporate": "mtn", "Local gov": "cgb" };
@@ -138,12 +148,12 @@ async function bonds(cv) {
   // new issues of CGB and policy bank bonds (CFETS bond information), with ISIN
   const issues = prev.issues || {};
   for (const [type, label] of [["100001", "CGB"], ["100003", "Policy bank"]]) {
-    for (let p = 1; p <= 6; p++) {
+    for (let p = 1; p <= 12; p++) { // the API serves at most 15 rows a page
       try {
-        const k = await req("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondMarketInfoListEN", { form: { pageNo: p, pageSize: 50, bondType: type }, hdr: CM });
+        const k = await req("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondMarketInfoListEN", { form: { pageNo: p, pageSize: 15, bondType: type }, hdr: CM });
         const list = k?.data?.resultList || [];
         for (const x of list) issues[x.bondCode] = { code: x.bondCode, isin: x.isin, issuer: x.entyFullName, type: label, issue: x.issueStartDate };
-        if (list.length < 50) break;
+        if (!list.length) break;
       } catch (e) { log("bond info", type, p, e.message); break; }
       await sleep(300);
     }
