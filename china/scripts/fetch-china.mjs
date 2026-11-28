@@ -153,9 +153,9 @@ async function bonds(cv) {
     const name = r.abdAssetEncdShrtDesc || r.abdAssetEncdFullDescByRmb || "";
     const y = parseFloat(r.dmiLatestContraRate), w = parseFloat(r.dmiWghtdContraRate), px = parseFloat(r.dmiLatestRate);
     if (!isFinite(y)) continue;
-    const code = r.bondcode, b = reg[code] || { code, name, isin: r.isinCode || null };
+    const code = r.bondcode, isin = r.isinCode && r.isinCode !== "---" ? r.isinCode : null, b = reg[code] || { code, name, isin };
     if (b.date && b.date !== showDate) { b.prevY = b.y; b.prevDate = b.date; }
-    Object.assign(b, { name, isin: r.isinCode || b.isin, cat: category(name), y, w: isFinite(w) ? w : null, px: isFinite(px) ? px : null,
+    Object.assign(b, { name, isin: isin || b.isin, cat: category(name), y, w: isFinite(w) ? w : null, px: isFinite(px) ? px : null,
       amt: parseFloat(r.dmiTtlTradedAmnt) || null, ttm: term(r.termToMaturity), date: showDate, t: r.showDate || null });
     b.chg = b.prevY != null ? Math.round((b.y - b.prevY) * 1e4) / 100 : null; // bp vs the bond's last traded day
     reg[code] = b;
@@ -165,7 +165,7 @@ async function bonds(cv) {
   for (const [type, label] of [["100001", "CGB"], ["100003", "Policy bank"]]) {
     for (let p = 1; p <= 12; p++) { // the API serves at most 15 rows a page
       try {
-        const k = await req("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondMarketInfoListEN", { form: { pageNo: p, pageSize: 15, bondType: type }, hdr: CM });
+        const k = await req("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondMarketInfoListEN", { form: { pageNo: p, pageSize: 15, bondType: type }, hdr: CM, timeout: 15000, tries: 1 });
         const list = k?.data?.resultList || [];
         for (const x of list) issues[x.bondCode] = { code: x.bondCode, isin: x.isin, issuer: x.entyFullName, type: label, issue: x.issueStartDate };
         if (!list.length) break;

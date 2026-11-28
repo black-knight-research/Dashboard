@@ -76,7 +76,8 @@ function curveCharts() {
   const keyRow = (k, back) => { const c = CV.curves[k], i = c.hist.d.length - 1 - back; return i >= 0 ? { d: c.hist.d[i], v: c.hist.v[i] } : null; };
   const pts = (k) => CV.curves[k].latest.pts.filter(([t]) => t >= 0.08);
   const mk = (k, back, color, dash, label) => { const r = keyRow(k, back); return r && { label: `${label} ${fmtD(r.d)}`, data: tens.map((t, i) => ({ x: t, y: r.v[i] })), borderColor: color, borderDash: dash, borderWidth: dash ? 1.4 : 2 }; };
-  const xs = { type: "linear", min: 0, max: 50, ticks: { callback: (v) => (v < 1 ? v * 12 + "M" : v + "Y"), stepSize: 5 } };
+  const TK = [0.25, 0.5, 1, 2, 3, 5, 7, 10, 20, 30, 50];
+  const xs = { type: "logarithmic", min: 0.08, max: 50, afterBuildTicks: (ax) => { ax.ticks = TK.map((v) => ({ value: v })); }, ticks: { callback: (v) => tenLab(v), autoSkip: false }, title: { display: true, text: "maturity (log scale)", color: C.mute } };
   const tip = { callbacks: { title: (it) => tenLab(+it[0].raw.x.toFixed(2)), label: (it) => `${it.dataset.label}: ${f2(it.raw.y, 4)}%` } };
   chart("c-cgb", { type: "line", data: { datasets: [
     { label: `CGB ${fmtD(cg.latest.d)}`, data: pts("cgb").map(([x, y]) => ({ x, y })), borderColor: C.red, borderWidth: 2.2 },
@@ -171,7 +172,7 @@ function bondsDraw() {
   bRows.sort((a, b) => { const x = k === "rt" ? a.rt : a[k], y = k === "rt" ? b.rt : b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
   document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.dataset.k === k ? b.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending") : b.removeAttribute("aria-sort")));
   const show = bRows.slice(0, bLim);
-  $("#t-bonds tbody").innerHTML = show.map((b) => `<tr><td>${esc(b.code)}</td><td class="nm">${esc(b.name)}</td><td>${esc(b.isin || "–")}</td><td>${esc(b.cat)}</td><td>${b.mat ? fmtD(b.mat) : "–"}</td><td class="r">${f2(b.rt, 2)}</td><td class="r">${f2(b.y, 4)}</td><td class="r">${f2(b.w, 4)}</td><td class="r ${cls(b.chg)}">${sgn(b.chg)}</td><td class="r ${b.vs > 0 ? "pos" : b.vs < 0 ? "neg" : ""}">${sgn(b.vs)}</td><td class="r">${b.amt != null ? f2(b.amt, 1) : "–"}</td><td>${b.date === BD.asOf ? "Today" : fmtD(b.date)}</td></tr>`).join("");
+  $("#t-bonds tbody").innerHTML = show.map((b) => `<tr><td>${esc(b.code)}</td><td class="nm">${esc(b.name)}</td><td>${esc(b.isin && b.isin !== "---" ? b.isin : "–")}</td><td>${esc(b.cat)}</td><td>${b.mat ? fmtD(b.mat) : "–"}</td><td class="r">${f2(b.rt, 2)}</td><td class="r">${f2(b.y, 4)}</td><td class="r">${f2(b.w, 4)}</td><td class="r ${cls(b.chg)}">${sgn(b.chg)}</td><td class="r ${b.vs > 0 ? "pos" : b.vs < 0 ? "neg" : ""}">${sgn(b.vs)}</td><td class="r">${b.amt != null ? f2(b.amt, 1) : "–"}</td><td>${b.date === BD.asOf ? "Today" : fmtD(b.date)}</td></tr>`).join("");
   $("#bonds-note").textContent = `${bRows.length.toLocaleString()} bonds match${bRows.length > show.length ? `; showing ${show.length}. Filter, show more, or download the CSV for all.` : "."}`;
   $("#b-more").hidden = bRows.length <= show.length;
 }
@@ -206,11 +207,11 @@ function futDraw() {
     { label: "High", data: c.h.slice(i0), borderColor: C.rule, borderWidth: 1, fill: "+1", backgroundColor: "rgba(127,127,127,.10)" },
     { label: "Low", data: c.l.slice(i0), borderColor: C.rule, borderWidth: 1 }] },
     options: { plugins: { legend: { labels: { filter: (l) => l.text.includes("close") } } }, scales: { y: { title: { display: true, text: "price", color: C.mute } } } } });
-  const t = FU.spec[futSel].tenor, ye = d.map((dd, j) => { const y = futYield(futSel, dd, c.c[i0 + j]); return y == null ? null : +y.toFixed(4); });
+  const t = FU.spec[futSel].ctd, ye = d.map((dd, j) => { const y = futYield(futSel, dd, c.c[i0 + j]); return y == null ? null : +y.toFixed(4); });
   const cash = d.map((dd) => { const y = curveAt(futCmp, dd, t); return y == null ? null : +y.toFixed(4); });
   chart("c-futy", { type: "line", data: { labels: d.map(fmtD), datasets: [
     { label: `${futSel} yield equivalent`, data: ye, borderColor: C.red, spanGaps: true },
-    { label: `${CV.curves[futCmp].name} ${t}Y cash (CCDC)`, data: cash, borderColor: C.blue, spanGaps: true },
+    { label: `${CV.curves[futCmp].name} ${t}Y cash (CCDC, CTD-proxy maturity)`, data: cash, borderColor: C.blue, spanGaps: true },
     { label: "Futures − cash (bp, right)", data: ye.map((y, j) => (y != null && cash[j] != null ? +((y - cash[j]) * 100).toFixed(1) : null)), borderColor: C.mute, borderDash: [3, 3], borderWidth: 1.2, yAxisID: "y2", spanGaps: true }] },
     options: { scales: { y: { title: { display: true, text: "yield %", color: C.mute } }, y2: { position: "right", grid: { display: false }, ticks: { color: C.mute }, title: { display: true, text: "bp", color: C.mute } } } } });
 }
