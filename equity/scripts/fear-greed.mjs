@@ -7,7 +7,7 @@
 //   volatility 20% Nasdaq: VXN vs its 50-day average; chips: SMH 20-day realised volatility (high = fear)
 //   haven     20%  20-day return of stocks minus long Treasuries (TLT): money hiding in bonds = fear;
 //                  the 10-year yield change is reported alongside to show whether rates or risk drove it
-//   options   20%  from the options market: put/call volume ratio, 30-day put IV minus call IV
+//   options   20%  from the options market (each reading a 5-day mean): put/call volume ratio, 30-day put IV minus call IV
 //                  (a skew read that put-call parity ties to the cost of downside protection), and the
 //                  parity residual C − P − (S − K·e^(−rT)) at the money (puts rich vs calls = fear)
 // Days without an options reading reweight the other four components.
@@ -155,7 +155,9 @@ function build(dates, px, volIdx, tlt, tnx, opt, useRealisedVol) {
     if (useRealisedVol) vol.push(rvol(px, 20, i));
     else { const v50 = sma(volIdx.map((x) => x ?? 0), 50, i); vol.push(volIdx[i] != null && v50 ? volIdx[i] / v50 - 1 : null); }
   }
-  const pcv = opt.map((o) => o?.pcVol ?? null), sk = opt.map((o) => o?.skew ?? null), par = opt.map((o) => o?.parity ?? null);
+  // single-day option readings are noisy, so each one is a trailing 5-day mean of the readings available
+  const smooth = (a) => a.map((_, i) => { const w = a.slice(Math.max(0, i - 4), i + 1).filter((x) => x != null); return a[i] == null || !w.length ? null : w.reduce((x, y) => x + y, 0) / w.length; });
+  const pcv = smooth(opt.map((o) => o?.pcVol ?? null)), sk = smooth(opt.map((o) => o?.skew ?? null)), par = smooth(opt.map((o) => o?.parity ?? null));
   const S = { momentum: [], strength: [], volatility: [], haven: [], options: [], score: [] };
   for (let i = 0; i < n; i++) {
     const c = {
