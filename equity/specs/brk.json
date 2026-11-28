@@ -1,0 +1,683 @@
+{
+ "dir": "brk",
+ "ticker": "BRK-B",
+ "exchange": "NYSE",
+ "name": "Berkshire Hathaway",
+ "shares": 2116828765,
+ "beta": "0.57",
+ "snapshot": {
+  "price": "$582.90",
+  "date": "Nov 27, 2026",
+  "mcap": "$1.23T",
+  "range": "$464.01–596.92"
+ },
+ "eyebrow": {
+  "en": "Berkshire Hathaway Inc. · Class B common stock · Omaha, Nebraska",
+  "zh": "伯克希尔·哈撒韦 · B 类普通股 · 内布拉斯加州奥马哈"
+ },
+ "title": {
+  "en": "The ballast in this list: <em>$377B of cash and a new CEO who buys back stock</em>.",
+  "zh": "这份名单里的压舱石：<em>3,770 亿美元现金与一位愿意回购的新 CEO</em>。"
+ },
+ "lede": {
+  "en": "Berkshire owns insurers including Geico, the BNSF railroad, utilities, manufacturers and a large stock portfolio. Under Greg Abel, CEO since January, it repurchased $9.6B of stock in Q3, more than double the prior quarter. Q3 operating earnings fell 6% to $12.71B on weaker insurance, but revenue rose 11% and BNSF earnings rose 19%.",
+  "zh": "伯克希尔旗下拥有 Geico 等保险公司、BNSF 铁路、公用事业、制造企业及大型股票组合。自 1 月起任 CEO 的 Greg Abel 在第三季回购 96 亿美元股票，为上季的两倍多。受保险业务走弱影响，第三季营运利润下降 6% 至 127.1 亿美元，但营收增长 11%，BNSF 利润增长 19%。"
+ },
+ "valuation": {
+  "k": {
+   "en": "P/E (trailing)",
+   "zh": "市盈率（历史）"
+  },
+  "v": "~16×",
+  "s": {
+   "en": "GAAP earnings swing with stock-market gains",
+   "zh": "GAAP 利润随股市损益波动"
+  }
+ },
+ "analysts": {
+  "k": {
+   "en": "Cash and equivalents",
+   "zh": "现金及等价物"
+  },
+  "v": "$377.4B",
+  "s": {
+   "en": "Sep 2026 · ~$357B after pending T-bill buys",
+   "zh": "2026年9月 · 扣除待交割国债约 3,570 亿"
+  }
+ },
+ "earnings": {
+  "v": "Late Feb",
+  "s": {
+   "en": "Q4 2026 and annual letter · date not yet announced",
+   "zh": "2026 第四季与年度股东信 · 日期未公布"
+  }
+ },
+ "sub_price": {
+  "en": "Daily closes of the class B shares with the 50-day average. Berkshire is within about 2% of its 52-week high, the strongest chart in this group.",
+  "zh": "B 类股每日收盘价与50日均线。伯克希尔距 52 周高点约 2%，是本组走势最强的个股。"
+ },
+ "sub_rev": {
+  "en": "Total revenue in US$ millions. The right axis shows pre-tax margin, which swings with gains and losses on the stock portfolio; operating earnings are the steadier measure. The last bar is Q3 carried forward as a placeholder, as Berkshire gives no guidance.",
+  "zh": "总营收单位为百万美元。右轴为税前利润率，随股票组合损益大幅波动；营运利润更为稳定。由于伯克希尔不提供指引，最后一根柱为沿用 Q3 的占位值。"
+ },
+ "rev_cells": [
+  {
+   "k": {
+    "en": "Q3 2026 revenue",
+    "zh": "2026 Q3 营收"
+   },
+   "v": "$105.6B",
+   "s": {
+    "en": "+11% YoY",
+    "zh": "同比 +11%"
+   }
+  },
+  {
+   "k": {
+    "en": "Operating earnings",
+    "zh": "营运利润"
+   },
+   "v": "$12.71B",
+   "s": {
+    "en": "−6% YoY",
+    "zh": "同比 −6%"
+   }
+  },
+  {
+   "k": {
+    "en": "Insurance underwriting",
+    "zh": "保险承保"
+   },
+   "v": "$1.35B",
+   "s": {
+    "en": "−43% · Geico weaker",
+    "zh": "−43% · Geico 走弱"
+   }
+  },
+  {
+   "k": {
+    "en": "BNSF",
+    "zh": "BNSF 铁路"
+   },
+   "v": "$1.73B",
+   "s": {
+    "en": "+19% YoY",
+    "zh": "同比 +19%"
+   }
+  },
+  {
+   "k": {
+    "en": "Q3 buybacks",
+    "zh": "Q3 回购"
+   },
+   "v": "$9.6B",
+   "s": {
+    "en": "+ ~$2B in October",
+    "zh": "10 月另约 20 亿"
+   }
+  },
+  {
+   "k": {
+    "en": "Net earnings",
+    "zh": "净利润"
+   },
+   "v": "$22.1B",
+   "s": {
+    "en": "−28% · smaller stock gains",
+    "zh": "−28% · 股票收益减少"
+   }
+  }
+ ],
+ "watch": [
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Capital deployment",
+    "zh": "资本运用"
+   },
+   "p": {
+    "en": "Abel has stepped up buybacks and deals, including Taylor Morrison ($6.8B) and OxyChem ($9.4B).",
+    "zh": "Abel 加大回购与并购，包括 Taylor Morrison（68 亿美元）与 OxyChem（94 亿美元）。"
+   }
+  },
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Railroad and industrials",
+    "zh": "铁路与工业"
+   },
+   "p": {
+    "en": "BNSF earnings rose 19% and the non-insurance businesses are holding up well.",
+    "zh": "BNSF 利润增长 19%，非保险业务表现稳健。"
+   }
+  },
+  {
+   "kind": "risk",
+   "h": {
+    "en": "Geico",
+    "zh": "Geico"
+   },
+   "p": {
+    "en": "Underwriting profit fell 43%, with Geico's pre-tax profit down 45% on higher losses and ad spending.",
+    "zh": "承保利润下降 43%，Geico 税前利润因损失与广告开支增加下降 45%。"
+   }
+  },
+  {
+   "kind": "watch",
+   "h": {
+    "en": "Buyback price discipline",
+    "zh": "回购价格纪律"
+   },
+   "p": {
+    "en": "Buybacks likely slowed as the shares rallied toward their highs.",
+    "zh": "随股价逼近高点，回购可能放缓。"
+   }
+  }
+ ],
+ "calendar": [
+  {
+   "date": "Late Feb 2027",
+   "h": {
+    "en": "Q4 2026 results and annual letter",
+    "zh": "2026 第四季业绩与年度股东信"
+   },
+   "p": {
+    "en": "Greg Abel's first full-year letter as CEO.",
+    "zh": "Greg Abel 出任 CEO 后的首封全年股东信。"
+   }
+  },
+  {
+   "date": "May 2027",
+   "h": {
+    "en": "Annual meeting",
+    "zh": "年度股东大会"
+   },
+   "p": {
+    "en": "Omaha, Nebraska.",
+    "zh": "内布拉斯加州奥马哈。"
+   }
+  }
+ ],
+ "sources": [
+  [
+   "Q3 2026 results (Reuters via BDNews24)",
+   "https://bdnews24.com/business/9qii1cvrv3"
+  ],
+  [
+   "Q3 operating detail (Stock Analysis)",
+   "https://stockanalysis.com/news/berkshire-q3-operating-earnings-fall-buybacks/"
+  ],
+  [
+   "Cash pile (AP via NY1)",
+   "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/07/berkshire-hathaway-buys-back-96-billion-of-its-own-stock-but-its-profits-declined"
+  ],
+  [
+   "Revenue and deals (Business Insurance)",
+   "https://www.businessinsurance.com/berkshire-hathaway-speeds-up-stock-buybacks-though-profit-falls/"
+  ],
+  [
+   "Quarterly income statement (Stock Analysis)",
+   "https://stockanalysis.com/stocks/brk.b/financials/?p=quarterly"
+  ],
+  [
+   "Price and market data: Stocklake, Nov 27, 2026",
+   "https://www.berkshirehathaway.com"
+  ]
+ ],
+ "foot": {
+  "en": "Fundamentals as of Nov 27, 2026. For research and education only, not investment advice. Not affiliated with Berkshire Hathaway Inc..",
+  "zh": "基本面数据截至 2026年11月27日。仅供研究与学习，不构成投资建议。与 Berkshire Hathaway Inc. 无关联。"
+ },
+ "quarters": [
+  [
+   "Q4 2021",
+   "Dec 2021",
+   71907,
+   69.3,
+   69.3,
+   17.8
+  ],
+  [
+   "Q1 2022",
+   "Mar 2022",
+   70843,
+   10.8,
+   10.8,
+   2.52
+  ],
+  [
+   "Q2 2022",
+   "Jun 2022",
+   76201,
+   -71.42,
+   -71.42,
+   -19.78
+  ],
+  [
+   "Q3 2022",
+   "Sep 2022",
+   76904,
+   -4.66,
+   -4.66,
+   -1.27
+  ],
+  [
+   "Q4 2022",
+   "Dec 2022",
+   78072,
+   28.62,
+   28.62,
+   8.24
+  ],
+  [
+   "Q1 2023",
+   "Mar 2023",
+   85393,
+   53.03,
+   53.03,
+   16.25
+  ],
+  [
+   "Q2 2023",
+   "Jun 2023",
+   92503,
+   49.91,
+   49.91,
+   16.52
+  ],
+  [
+   "Q3 2023",
+   "Sep 2023",
+   93210,
+   -17.12,
+   -17.12,
+   -5.88
+  ],
+  [
+   "Q4 2023",
+   "Dec 2023",
+   93376,
+   51.09,
+   51.09,
+   17.36
+  ],
+  [
+   "Q1 2024",
+   "Mar 2024",
+   89869,
+   18.39,
+   18.39,
+   5.88
+  ],
+  [
+   "Q2 2024",
+   "Jun 2024",
+   93653,
+   41.77,
+   41.77,
+   14.08
+  ],
+  [
+   "Q3 2024",
+   "Sep 2024",
+   92995,
+   36.02,
+   36.02,
+   12.18
+  ],
+  [
+   "Q4 2024",
+   "Dec 2024",
+   94916,
+   25.91,
+   25.91,
+   9.13
+  ],
+  [
+   "Q1 2025",
+   "Mar 2025",
+   89725,
+   7.0,
+   7.0,
+   2.13
+  ],
+  [
+   "Q2 2025",
+   "Jun 2025",
+   92515,
+   22.43,
+   22.43,
+   5.73
+  ],
+  [
+   "Q3 2025",
+   "Sep 2025",
+   94972,
+   41.1,
+   41.1,
+   14.28
+  ],
+  [
+   "Q4 2025",
+   "Dec 2025",
+   94232,
+   32.96,
+   32.96,
+   8.9
+  ],
+  [
+   "Q1 2026",
+   "Mar 2026",
+   93675,
+   14.35,
+   14.35,
+   4.68
+  ],
+  [
+   "Q2 2026",
+   "Jun 2026",
+   101808,
+   32.56,
+   32.56,
+   11.91
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   105647,
+   26.05,
+   26.05,
+   10.33
+  ]
+ ],
+ "guide": [
+  "Q4 2026e",
+  105600,
+  "Dec 2026 · Q3 carried forward, no guidance",
+  "2026年12月 · 沿用 Q3，无指引"
+ ],
+ "fcf": {
+  "sub": {
+   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q4 2021 to Q3 2026. Capex is mostly BNSF and the utilities. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 第四季至 2026 第三季共 20 个季度。资本开支主要来自 BNSF 与公用事业。浅色柱与斜体行为估算。"
+  },
+  "hist": [
+   [
+    "Q4 2021",
+    "Dec 2021",
+    7795,
+    4032,
+    3763
+   ],
+   [
+    "Q1 2022",
+    "Mar 2022",
+    6826,
+    3090,
+    3736
+   ],
+   [
+    "Q2 2022",
+    "Jun 2022",
+    8531,
+    3743,
+    4788
+   ],
+   [
+    "Q3 2022",
+    "Sep 2022",
+    11682,
+    4074,
+    7608
+   ],
+   [
+    "Q4 2022",
+    "Dec 2022",
+    10311,
+    4557,
+    5754
+   ],
+   [
+    "Q1 2023",
+    "Mar 2023",
+    8693,
+    3713,
+    4980
+   ],
+   [
+    "Q2 2023",
+    "Jun 2023",
+    12434,
+    4685,
+    7749
+   ],
+   [
+    "Q3 2023",
+    "Sep 2023",
+    13669,
+    5303,
+    8366
+   ],
+   [
+    "Q4 2023",
+    "Dec 2023",
+    14400,
+    5708,
+    8692
+   ],
+   [
+    "Q1 2024",
+    "Mar 2024",
+    10566,
+    4393,
+    6173
+   ],
+   [
+    "Q2 2024",
+    "Jun 2024",
+    13602,
+    4535,
+    9067
+   ],
+   [
+    "Q3 2024",
+    "Sep 2024",
+    1803,
+    4701,
+    -2898
+   ],
+   [
+    "Q4 2024",
+    "Dec 2024",
+    4621,
+    5347,
+    -726
+   ],
+   [
+    "Q1 2025",
+    "Mar 2025",
+    10903,
+    4281,
+    6622
+   ],
+   [
+    "Q2 2025",
+    "Jun 2025",
+    10085,
+    4858,
+    5227
+   ],
+   [
+    "Q3 2025",
+    "Sep 2025",
+    13789,
+    5586,
+    8203
+   ],
+   [
+    "Q4 2025",
+    "Dec 2025",
+    11192,
+    6202,
+    4990
+   ],
+   [
+    "Q1 2026",
+    "Mar 2026",
+    10438,
+    4986,
+    5452
+   ],
+   [
+    "Q2 2026",
+    "Jun 2026",
+    11215,
+    5645,
+    5570
+   ],
+   [
+    "Q3 2026",
+    "Sep 2026",
+    12261,
+    5506,
+    6755
+   ]
+  ],
+  "est": [
+   [
+    "Q4 2026",
+    "Dec 2026",
+    11500,
+    6000,
+    5500
+   ],
+   [
+    "Q1 2027",
+    "Mar 2027",
+    10800,
+    5200,
+    5600
+   ],
+   [
+    "Q2 2027",
+    "Jun 2027",
+    11500,
+    5600,
+    5900
+   ],
+   [
+    "Q3 2027",
+    "Sep 2027",
+    12500,
+    5700,
+    6800
+   ]
+  ],
+  "cash": {
+   "k": {
+    "en": "Cash and equivalents",
+    "zh": "现金及等价物"
+   },
+   "v": "$377.4B",
+   "s": {
+    "en": "Sep 2026",
+    "zh": "2026年9月"
+   }
+  },
+  "read": [
+   {
+    "en": "Berkshire generates about $5–8B of free cash flow a quarter after heavy railroad and utility investment, small next to its $377B cash pile.",
+    "zh": "在铁路与公用事业大量投资后，伯克希尔每季自由现金流约 50–80 亿美元，相较 3,770 亿美元现金储备只是小数目。"
+   },
+   {
+    "en": "My base case has about $24B of free cash flow over the next four quarters. The bigger swing factor is how much of the cash pile Abel deploys into buybacks and acquisitions.",
+    "zh": "我的基准情形假设未来四季自由现金流约 240 亿美元。更大的变数在于 Abel 将多少现金投入回购与收购。"
+   }
+  ],
+  "out": [
+   {
+    "h": {
+     "en": "Buybacks",
+     "zh": "回购"
+    },
+    "p": {
+     "en": "$9.6B in Q3 and about $2B in October.",
+     "zh": "Q3 回购 96 亿美元，10 月约 20 亿。"
+    }
+   },
+   {
+    "h": {
+     "en": "Acquisitions",
+     "zh": "收购"
+    },
+    "p": {
+     "en": "Taylor Morrison and OxyChem this year.",
+     "zh": "今年收购 Taylor Morrison 与 OxyChem。"
+    }
+   }
+  ],
+  "in": [
+   {
+    "h": {
+     "en": "Insurance float",
+     "zh": "保险浮存金"
+    },
+    "p": {
+     "en": "Underwriting profit was $1.35B in Q3.",
+     "zh": "Q3 承保利润 13.5 亿美元。"
+    }
+   },
+   {
+    "h": {
+     "en": "BNSF and energy",
+     "zh": "BNSF 与能源"
+    },
+    "p": {
+     "en": "BNSF earned $1.73B in Q3, up 19%.",
+     "zh": "Q3 BNSF 盈利 17.3 亿美元，增长 19%。"
+    }
+   }
+  ],
+  "bridge": [
+   [
+    {
+     "en": "Cash and equivalents, Sep 2026",
+     "zh": "2026年9月现金及等价物"
+    },
+    377400
+   ],
+   [
+    {
+     "en": "Free cash flow, 4 quarters (est.)",
+     "zh": "4季自由现金流（估）"
+    },
+    23800
+   ],
+   [
+    {
+     "en": "Buybacks at recent pace (est.)",
+     "zh": "按近期节奏回购（估）"
+    },
+    -20000
+   ]
+  ],
+  "bridgeEnd": {
+   "en": "Cash before new acquisitions, Sep 2027 (est.)",
+   "zh": "2027年9月未计新收购的现金（估）"
+  },
+  "bridgeNote": {
+   "en": "Buybacks depend on price; the estimate assumes about $5B a quarter.",
+   "zh": "回购取决于股价；估算假设每季约 50 亿美元。"
+  },
+  "src": [
+   [
+    "Quarterly cash flow statement (Stock Analysis)",
+    "https://stockanalysis.com/stocks/brk.b/financials/cash-flow-statement/?p=quarterly"
+   ],
+   [
+    "Q3 operating detail (Stock Analysis)",
+    "https://stockanalysis.com/news/berkshire-q3-operating-earnings-fall-buybacks/"
+   ]
+  ]
+ }
+}

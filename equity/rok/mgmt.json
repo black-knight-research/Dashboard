@@ -1,0 +1,52 @@
+{
+ "ticker": "ROK",
+ "asof": "2026-11-27",
+ "quarter": {
+  "en": "Q4 FY2026 (September quarter)",
+  "zh": "2026 财年第四季（9 月季度）"
+ },
+ "reported": "2026-11-05",
+ "timing": "bmo",
+ "review": {
+  "en": [
+   "Sales rose 1% to $2.33B (organic +3%, both cut about 4 points by a customer tariff refund program) and adjusted EPS rose 16% to $3.88, beating estimates. Software & Control grew 15% at a 34% margin, Logix controllers grew 25% and semiconductor demand about 50%. Management guided fiscal 2027 to 6–9% organic growth and adjusted EPS of $14.50–15.50, built on semiconductor and data center demand.",
+   "The headline revenue miss was largely an accounting artefact of the tariff refunds, but slowing recurring-revenue growth (organic ARR down to 5%) and a 9% drop in Lifecycle Services tempered the beat. The stock has since held up better than the AI chip names, trading about 20% below its high."
+  ],
+  "zh": [
+   "销售增长 1% 至 23.3 亿美元（内生 +3%，两者均因客户关税退款计划被拉低约 4 个百分点），调整后每股收益增长 16% 至 3.88 美元，高于预期。软件与控制增长 15%、利润率 34%，Logix 控制器增长 25%，半导体需求增长约 50%。管理层给出 2027 财年内生增长 6–9%、调整后每股收益 14.50–15.50 美元的指引，主要依托半导体与数据中心需求。",
+   "营收不及预期主要是关税退款的会计处理所致，但经常性收入增速放缓（内生 ARR 降至 5%）与生命周期服务下滑 9% 冲淡了业绩亮点。此后股价表现优于 AI 芯片股，较高点低约 20%。"
+  ]
+ },
+ "ceo": {
+  "name": {
+   "en": "Blake Moret",
+   "zh": "Blake Moret"
+  },
+  "since": "2016",
+  "bio": {
+   "en": "Chairman and CEO. A Rockwell veteran who joined in 1985 and ran its control products and solutions businesses before taking over; has pushed the company toward software, recurring revenue and lifecycle services.",
+   "zh": "董事长兼 CEO。1985 年加入罗克韦尔，曾执掌控制产品与解决方案业务；任内推动公司向软件、经常性收入与生命周期服务转型。"
+  }
+ },
+ "cfo": {
+  "name": {
+   "en": "Christian Rothe",
+   "zh": "Christian Rothe"
+  },
+  "since": "2024",
+  "bio": {
+   "en": "Senior VP and CFO. Previously CFO of Gentherm; leads Rockwell's margin-expansion and productivity programme.",
+   "zh": "高级副总裁兼 CFO。此前任 Gentherm CFO，负责罗克韦尔的利润率提升与生产力计划。"
+  }
+ },
+ "sources": [
+  {
+   "t": "Q4 FY26 results (Rockwell)",
+   "u": "https://www.rockwellautomation.com/en-au/company/news/press-releases/Rockwell-Automation-Reports-Fourth-Quarter-and-Full-Year-2026-Results-Introduces-Fiscal-2027-Guidance.html"
+  },
+  {
+   "t": "Q4 analysis (24/7 Wall St.)",
+   "u": "https://247wallst.com/cards/rockwell-automation-q4-2026-earnings-rok-01m6nv2j00rbdzmcdky88609ty"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "ticker": "BRK-B",
+ "asof": "2026-11-27",
+ "quarter": {
+  "en": "Q3 2026 (September quarter)",
+  "zh": "2026 年第三季（9 月季度）"
+ },
+ "reported": "2026-11-07",
+ "timing": "bmo",
+ "review": {
+  "en": [
+   "Operating earnings fell 6% to $12.71B as insurance profit dropped 26% and underwriting 43%, with Geico hit by higher losses and advertising. Revenue still rose 11% to $105.6B and BNSF earnings rose 19%. In his third quarter as CEO, Greg Abel bought back $9.6B of stock, more than double the prior quarter, plus about $2B in October, while cash reached $377.4B.",
+   "Investors welcomed the faster buybacks and the steadier non-insurance businesses. The class B shares have climbed close to their 52-week high, holding up far better than the AI hardware names in this list, although buybacks likely slowed as the price rose."
+  ],
+  "zh": [
+   "营运利润下降 6% 至 127.1 亿美元，保险利润下降 26%、承保利润下降 43%，Geico 受损失与广告开支增加拖累。营收仍增长 11% 至 1,056 亿美元，BNSF 利润增长 19%。在出任 CEO 的第三个季度，Greg Abel 回购 96 亿美元股票，为上季两倍多，10 月另回购约 20 亿，现金达 3,774 亿美元。",
+   "投资者欢迎回购提速与非保险业务的稳健表现。B 类股已升至接近 52 周高点，远比本列表中的 AI 硬件股抗跌，但随股价上涨回购可能已放缓。"
+  ]
+ },
+ "ceo": {
+  "name": {
+   "en": "Greg Abel",
+   "zh": "Greg Abel"
+  },
+  "since": "2026",
+  "bio": {
+   "en": "President and CEO since January 2026, succeeding Warren Buffett, who remains chairman emeritus. Previously ran Berkshire's non-insurance businesses, including BNSF and Berkshire Hathaway Energy.",
+   "zh": "2026 年 1 月起任总裁兼 CEO，接替转任荣誉董事长的沃伦·巴菲特。此前负责伯克希尔非保险业务，包括 BNSF 与伯克希尔能源。"
+  }
+ },
+ "cfo": {
+  "name": {
+   "en": "Charles Chang",
+   "zh": "Charles Chang"
+  },
+  "since": "",
+  "bio": {
+   "en": "Senior vice president and CFO, succeeding long-time CFO Marc Hamburg, who remains an executive officer.",
+   "zh": "高级副总裁兼 CFO，接替长期担任 CFO、现仍为执行官的 Marc Hamburg。"
+  }
+ },
+ "sources": [
+  {
+   "t": "Q3 2026 results (Reuters via BDNews24)",
+   "u": "https://bdnews24.com/business/9qii1cvrv3"
+  },
+  {
+   "t": "Q3 operating detail (Stock Analysis)",
+   "u": "https://stockanalysis.com/news/berkshire-q3-operating-earnings-fall-buybacks/"
+  }
+ ]
+}

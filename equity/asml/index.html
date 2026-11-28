@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ASML ASML Dashboard</title>
+<meta name="description" content="ASML (NASDAQ: ASML) investor dashboard: price, quarterly revenue and margins, free cash flow, watch list, news and calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/stock.css?v=2">
+<style>.chart.rev{height:320px} tr.guide td{color:var(--muted);font-style:italic}</style>
+<link rel="stylesheet" href="../assets/theme.css?v=1">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <span class="tick">NASDAQ: ASML</span>
+  <span class="bar-px" id="barPx">$1,322.18</span>
+  <span class="chg" id="barChg"></span>
+  <span class="live" id="barLive"><i class="dot"></i><span id="barTime">snapshot</span></span>
+  <nav class="sec" aria-label="Sections">
+    <a href="../" data-i="n_home">All stocks</a>
+    <a href="#overview" data-i="n_over">Overview</a>
+    <a href="#price" data-i="n_price">Price</a>
+    <a href="#revenue" data-i="n_rev">Revenue</a>
+    <a href="#cashflow" data-i="n_fcf">Cash flow</a>
+    <a href="#watch" data-i="n_watch">Watch list</a>
+    <a href="#news" data-i="n_news">News</a>
+    <a href="#sources" data-i="n_src">Sources</a>
+  </nav>
+  <div class="tools">
+    <button class="tg" id="langBtn" type="button" aria-label="Switch language">中文</button>
+    <button class="tg" id="themeBtn" type="button" aria-label="Switch theme">◐ Auto</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero" id="overview">
+    <div>
+      <div data-i="eyebrow" class="eyebrow">ASML Holding N.V. · New York registry shares · Veldhoven, Netherlands</div>
+      <h1 data-ih="title">The only maker of EUV machines, <em>sold out into 2028</em>.</h1>
+      <p data-i="lede" class="lede">ASML builds the lithography systems every leading-edge chip depends on. Q3 2026 sales were a record €11.7B at a 57.5% gross margin, Q4 is guided to €14.2–15.2B, and management says planned supply for 2027 and 2028 will fall short of customer demand. The risk is China, where demand is expected to drop significantly next year.</p>
+    </div>
+    <div class="pxbox">
+      <div class="eyebrow" id="pxLabel">Last close · Nov 27, 2026</div>
+      <div class="pxbig" id="pxBig">$1,322.18</div>
+      <div class="chg" id="pxChg"></div>
+      <div class="pxnote" id="pxNote"></div>
+      <div id="tv" style="margin-top:12px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>
+    </div>
+  </div>
+
+  <div class="cells" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px">
+    <div class="cell"><div class="k"><span data-i="k_mcap">Market cap</span></div><div class="v" id="mcap">$511B</div><div class="s"><span data-i="s_mcap">at current price</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_52">52-week range</span></div><div class="v" id="r52">$1,010–2,000</div><div class="s"><span data-i="s_52">closing low / high</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_val">P/E (forward)</span></div><div class="v">~21×</div><div class="s"><span data-i="s_val">consensus next-year EPS · trailing ~33×</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_ttm">Revenue TTM</span></div><div class="v" id="ttmV"></div><div class="s" id="ttmS"></div></div>
+    <div class="cell"><div class="k"><span data-i="k_an">Q4 2026 guide</span></div><div class="v">€14.2–15.2B</div><div class="s"><span data-i="s_an">gross margin ~57% · FY26 €44–45B</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_er">Next earnings</span></div><div class="v">Jan 27</div><div class="s"><span data-i="s_er">Q4 2026 · before the open</span></div></div>
+  </div>
+
+  <section id="price">
+    <h2><span data-i="h_price">Price, last 12 months</span></h2>
+    <p data-i="sub_price" class="sub">Daily closes of the US-listed shares (US$) with the 50-day average. The shares are 34% below their 52-week high, with RSI near oversold.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="range" role="group" aria-label="Range">
+          <button type="button" data-r="66" aria-pressed="false">3M</button>
+          <button type="button" data-r="128" aria-pressed="false">6M</button>
+          <button type="button" data-r="0" aria-pressed="true">1Y</button>
+        </div>
+        <div class="chart"><canvas id="cPrice" aria-label="ASML daily close price chart"></canvas></div>
+      </div>
+      <div class="cells">
+        <div class="cell"><div class="k"><span data-i="k_hi">1Y closing high</span></div><div class="v" id="hiV">—</div><div class="s" id="hiS"></div></div>
+        <div class="cell"><div class="k"><span data-i="k_lo">1Y closing low</span></div><div class="v" id="loV">—</div><div class="s" id="loS"></div></div>
+        <div class="cell"><div class="k">SMA 50</div><div class="v" id="s50V">—</div><div class="s" id="s50S"></div></div>
+        <div class="cell"><div class="k">SMA 200</div><div class="v" id="s200V">—</div><div class="s" id="s200S"></div></div>
+        <div class="cell"><div class="k">RSI 14</div><div class="v" id="rsiV">—</div><div class="s" id="rsiS"></div></div>
+        <div class="cell"><div class="k"><span data-i="k_move">Avg daily move</span></div><div class="v" id="mvV">—</div><div class="s"><span data-i="s_move">last 20 sessions</span></div></div>
+        <div class="cell"><div class="k">Beta</div><div class="v">1.33</div><div class="s"><span data-i="s_beta">vs. S&P 500</span></div></div>
+        <div class="cell"><div class="k"><span data-i="k_dd">From peak</span></div><div class="v" id="ddv">—</div><div class="s" id="ddS"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="technicals" aria-label="Technical analysis"></section>
+
+  <section id="options" aria-label="Options"></section>
+
+  <section id="revenue">
+    <h2><span data-i="h_rev">Revenue and margins, by quarter</span></h2>
+    <p data-i="sub_rev" class="sub">Revenue in € millions as reported, with gross margin on the right axis. ASML reports in euros on a calendar year; the share price above is in US$. The last bar is the Q4 guidance midpoint.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="legend"><span><i class="sw" style="background:var(--accent)"></i><span data-i="l_rev">Revenue</span></span><span><i class="sw" style="background:var(--copper);height:3px;vertical-align:3px"></i><span data-i="l_gm">Gross margin (right axis)</span></span><span><i class="sw" style="background:var(--line)"></i><span data-i="l_g">Guidance</span></span></div>
+        <div class="chart rev"><canvas id="cRev" aria-label="Quarterly revenue and gross margin"></canvas></div>
+      </div>
+      <div class="cells"><div class="cell"><div class="k"><span data-i="kc0">Q3 2026</span></div><div class="v">€11.7B</div><div class="s"><span data-i="sc0">+55% YoY · record</span></div></div><div class="cell"><div class="k"><span data-i="kc1">Gross margin</span></div><div class="v">57.5%</div><div class="s"><span data-i="sc1">above guidance</span></div></div><div class="cell"><div class="k"><span data-i="kc2">Installed Base</span></div><div class="v">€3.3B</div><div class="s"><span data-i="sc2">above guidance</span></div></div><div class="cell"><div class="k"><span data-i="kc3">Net income</span></div><div class="v">€5.0B</div><div class="s"><span data-i="sc3">EPS €12.95</span></div></div><div class="cell"><div class="k"><span data-i="kc4">FY26 sales guide</span></div><div class="v">€44–45B</div><div class="s"><span data-i="sc4">GM ~56%</span></div></div><div class="cell"><div class="k"><span data-i="kc5">Cash + short-term inv.</span></div><div class="v">€12.7B</div><div class="s"><span data-i="sc5">end of Q3</span></div></div></div>
+    </div>
+    <div class="panel tbl" style="margin-top:16px">
+      <table>
+        <thead><tr><th><span data-i="t_q">Quarter</span></th><th><span data-i="t_end">Ended</span></th><th><span data-i="t_rev">Revenue, US$M</span></th><th><span data-i="t_yoy">YoY</span></th><th><span data-i="t_gm">Gross margin</span></th><th><span data-i="t_om">Op. margin</span></th><th><span data-i="t_eps">EPS (GAAP)</span></th></tr></thead>
+        <tbody id="qBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cashflow" aria-label="Free cash flow"></section>
+
+  <section id="holders" aria-label="Top shareholders"></section>
+
+  <section id="analysts" aria-label="Analyst ratings"></section>
+
+  <section id="watch">
+    <h2><span data-i="h_watch">Watch list</span></h2>
+    <p data-i="sub_watch" class="sub">What moves the thesis, sorted by direction.</p>
+    <div class="wl"><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w0h">Demand above supply</h3><p data-i="w0p">Management expects planned supply for 2027 and 2028 to fall short of demand; some customers want to order for 2029–30.</p></div></div><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w1h">Installed base</h3><p data-i="w1p">Upgrades on systems in the field brought €3.3B in Q3 and lift margins.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w2h">China</h3><p data-i="w2p">ASML warned Chinese demand will drop significantly next year.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w3h">Lumpy cash</h3><p data-i="w3p">Customer down payments swing operating cash flow by billions from quarter to quarter.</p></div></div></div>
+  </section>
+
+  <section id="news" data-src="../data/news.json" data-tickers="ASML" aria-label="Latest news"></section>
+
+  <section id="calendar">
+    <h2><span data-i="h_cal">Calendar</span></h2>
+    <div class="cal"><div class="item"><div><div class="date">Jan 27, 2027</div><h3 data-i="c0h">Q4 2026 results and 2027 outlook</h3><p data-i="c0p">Guide: €14.2–15.2B sales at ~57% gross margin.</p></div></div></div>
+  </section>
+
+  <section id="sources">
+    <h2><span data-i="h_src">Sources</span></h2>
+    <ol class="src"><li><a href="https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm" target="_blank" rel="noopener">Q3 2026 results (ASML 6-K, SEC)</a></li><li><a href="https://investinglive.com/stocks/asml-says-2027-and-2028-supply-will-fall-short-of-demand-as-q3-sales-hit-a-record/" target="_blank" rel="noopener">Supply vs demand comments (investingLive)</a></li><li><a href="https://finance.yahoo.com/news/asmls-third-quarter-bookings-above-051227435.html" target="_blank" rel="noopener">China outlook (Reuters via Yahoo)</a></li><li><a href="https://stockanalysis.com/stocks/asml/financials/?p=quarterly" target="_blank" rel="noopener">Quarterly income statement (Stock Analysis)</a></li><li><a href="https://www.asml.com" target="_blank" rel="noopener">Price and market data: Stocklake, Nov 27, 2026</a></li></ol>
+  </section>
+
+  <footer><span id="footTime"></span> <span data-i="foot">Fundamentals as of Nov 27, 2026. For research and education only, not investment advice. Not affiliated with ASML Holding N.V..</span></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const KEY = "asml", SHARES = 386478780, TV = "NASDAQ:ASML";
+// [quarter, ended, revenue US$M, gross margin %, operating margin %, GAAP EPS]  oldest first
+const Q = [["Q4 2021", "Dec 2021", 4986, 54.17, 36.45, 4.38], ["Q1 2022", "Mar 2022", 3534, 48.98, 22.2, 1.73], ["Q2 2022", "Jun 2022", 5431, 49.06, 30.45, 3.51], ["Q3 2022", "Sep 2022", 5778, 51.81, 33.55, 4.29], ["Q4 2022", "Dec 2022", 6430, 51.49, 33.03, 4.6], ["Q1 2023", "Mar 2023", 6746, 50.59, 32.68, 4.95], ["Q2 2023", "Jun 2023", 6902, 51.34, 32.79, 4.93], ["Q3 2023", "Sep 2023", 6673, 51.88, 32.7, 4.81], ["Q4 2023", "Dec 2023", 7237, 51.37, 33.05, 5.2], ["Q1 2024", "Mar 2024", 5290, 50.98, 26.3, 3.11], ["Q2 2024", "Jun 2024", 6243, 51.45, 29.39, 4.01], ["Q3 2024", "Sep 2024", 7467, 50.8, 32.69, 5.28], ["Q4 2024", "Dec 2024", 9263, 51.71, 36.22, 6.85], ["Q1 2025", "Mar 2025", 7742, 53.99, 35.37, 6.0], ["Q2 2025", "Jun 2025", 7692, 53.69, 34.64, 5.9], ["Q3 2025", "Sep 2025", 7516, 51.63, 32.84, 5.48], ["Q4 2025", "Dec 2025", 9718, 52.15, 35.3, 7.34], ["Q1 2026", "Mar 2026", 8767, 52.98, 36.02, 7.15], ["Q2 2026", "Jun 2026", 9327, 53.99, 37.06, 7.58], ["Q3 2026", "Sep 2026", 11662, 57.45, 44.36, 12.93]];
+// guidance or consensus for the next quarter: [label, revenue US$M, note en, note zh] or null
+const G = ["Q4 2026e", 14700, "Dec 2026 \u00b7 company guidance", "2026\u5e7412\u6708 \u00b7 \u516c\u53f8\u6307\u5f15"];
+// optional fixed TTM revenue cell when quarters are not consecutive
+const TTM = null;
+window.CUR_SYM = "\u20ac";
+let P = {d:[],c:[]};
+const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "2026 Q3", "sc0": "同比 +55% · 创纪录", "kc1": "毛利率", "sc1": "高于指引", "kc2": "装机服务", "sc2": "高于指引", "kc3": "净利润", "sc3": "每股 €12.95", "kc4": "FY26 销售指引", "sc4": "毛利率约 56%", "kc5": "现金与短期投资", "sc5": "Q3 末", "w0h": "需求超过供应", "w0p": "管理层预计 2027 与 2028 年计划供应低于需求；部分客户希望为 2029–30 年下单。", "w1h": "装机服务", "w1p": "现有设备升级在 Q3 带来 33 亿欧元并推升毛利率。", "w2h": "中国", "w2p": "阿斯麦警告中国需求明年将大幅下降。", "w3h": "现金流波动", "w3p": "客户预付款使季度经营现金流波动数十亿欧元。", "c0h": "2026 第四季业绩与 2027 展望", "c0p": "指引：销售 142–152 亿欧元，毛利率约 57%。", "eyebrow": "阿斯麦控股 · 纽约注册股 · 荷兰费尔德霍芬", "title": "全球唯一 EUV 光刻机制造商，<em>产能已售罄至 2028 年</em>。", "lede": "阿斯麦生产所有先进芯片所依赖的光刻系统。2026 年第三季销售创纪录达 117 亿欧元、毛利率 57.5%，第四季指引 142–152 亿欧元，管理层表示 2027 与 2028 年的计划供应将低于客户需求。风险在中国，预计明年需求将大幅下降。", "k_val": "市盈率（预期）", "s_val": "一致预期下年每股收益 · 历史约 33 倍", "k_an": "2026 Q4 指引", "s_an": "毛利率约 57% · 全年 440–450 亿欧元", "s_er": "2026 第四季 · 盘前", "sub_price": "美股上市股份（美元）每日收盘价与50日均线。股价较 52 周高点低 34%，RSI 接近超卖。", "sub_rev": "营收为公司以欧元申报的百万欧元，右轴为毛利率。阿斯麦按日历年以欧元申报；上方股价为美元。最后一根柱为 Q4 指引中值。", "foot": "基本面数据截至 2026年11月27日。仅供研究与学习，不构成投资建议。与 ASML Holding N.V. 无关联。"}};
+</script>
+<script src="../assets/stock-page.js?v=1"></script>
+<script src="fcf-data.js?v=1"></script>
+<script src="../assets/fcf.js?v=4"></script>
+<script src="../assets/news.js?v=2"></script>
+<script src="../assets/technicals.js?v=1"></script>
+<script src="../assets/holders.js?v=3"></script>
+<script src="../assets/insiders.js?v=1"></script>
+<script src="../assets/options.js?v=1"></script>
+<script src="../assets/analysts.js?v=1"></script>
+<script src="../assets/mgmt.js?v=1"></script>
+</body>
+</html>

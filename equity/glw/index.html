@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Corning GLW Dashboard</title>
+<meta name="description" content="Corning (NYSE: GLW) investor dashboard: price, quarterly revenue and margins, free cash flow, watch list, news and calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/stock.css?v=2">
+<style>.chart.rev{height:320px} tr.guide td{color:var(--muted);font-style:italic}</style>
+<link rel="stylesheet" href="../assets/theme.css?v=1">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <span class="tick">NYSE: GLW</span>
+  <span class="bar-px" id="barPx">$104.84</span>
+  <span class="chg" id="barChg"></span>
+  <span class="live" id="barLive"><i class="dot"></i><span id="barTime">snapshot</span></span>
+  <nav class="sec" aria-label="Sections">
+    <a href="../" data-i="n_home">All stocks</a>
+    <a href="#overview" data-i="n_over">Overview</a>
+    <a href="#price" data-i="n_price">Price</a>
+    <a href="#revenue" data-i="n_rev">Revenue</a>
+    <a href="#cashflow" data-i="n_fcf">Cash flow</a>
+    <a href="#watch" data-i="n_watch">Watch list</a>
+    <a href="#news" data-i="n_news">News</a>
+    <a href="#sources" data-i="n_src">Sources</a>
+  </nav>
+  <div class="tools">
+    <button class="tg" id="langBtn" type="button" aria-label="Switch language">中文</button>
+    <button class="tg" id="themeBtn" type="button" aria-label="Switch theme">◐ Auto</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero" id="overview">
+    <div>
+      <div data-i="eyebrow" class="eyebrow">Corning Incorporated · Common stock · Corning, New York</div>
+      <h1 data-ih="title">Glass and fibre for AI data centers, <em>growing at its fastest pace in years</em>.</h1>
+      <p data-i="lede" class="lede">Corning makes optical fibre and connectivity, display and specialty glass, and solar materials. Q3 2026 core sales grew 19% to $5.08B, Optical Communications rose 44% to $2.38B with Gen AI products more than doubling, and four multibillion-dollar customer agreements were signed, including Verizon and AT&T. Q4 is guided to $5.2–5.3B of core sales.</p>
+    </div>
+    <div class="pxbox">
+      <div class="eyebrow" id="pxLabel">Last close · Nov 27, 2026</div>
+      <div class="pxbig" id="pxBig">$104.84</div>
+      <div class="chg" id="pxChg"></div>
+      <div class="pxnote" id="pxNote"></div>
+      <div id="tv" style="margin-top:12px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>
+    </div>
+  </div>
+
+  <div class="cells" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px">
+    <div class="cell"><div class="k"><span data-i="k_mcap">Market cap</span></div><div class="v" id="mcap">$91B</div><div class="s"><span data-i="s_mcap">at current price</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_52">52-week range</span></div><div class="v" id="r52">$81.67–271.78</div><div class="s"><span data-i="s_52">closing low / high</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_val">P/E (forward)</span></div><div class="v">~23×</div><div class="s"><span data-i="s_val">consensus next-year EPS · Q4 core EPS guide $0.96–1.00</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_ttm">Revenue TTM</span></div><div class="v" id="ttmV"></div><div class="s" id="ttmS"></div></div>
+    <div class="cell"><div class="k"><span data-i="k_an">Q4 2026 guide</span></div><div class="v">$5.2–5.3B</div><div class="s"><span data-i="s_an">core sales +19% · core EPS $0.96–1.00</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_er">Next earnings</span></div><div class="v">Jan 26</div><div class="s"><span data-i="s_er">Q4 2026 · before the open</span></div></div>
+  </div>
+
+  <section id="price">
+    <h2><span data-i="h_price">Price, last 12 months</span></h2>
+    <p data-i="sub_price" class="sub">Daily closes with the 50-day average. Despite accelerating sales, the shares are about 61% below their 52-week high.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="range" role="group" aria-label="Range">
+          <button type="button" data-r="66" aria-pressed="false">3M</button>
+          <button type="button" data-r="128" aria-pressed="false">6M</button>
+          <button type="button" data-r="0" aria-pressed="true">1Y</button>
+        </div>
+        <div class="chart"><canvas id="cPrice" aria-label="GLW daily close price chart"></canvas></div>
+      </div>
+      <div class="cells">
+        <div class="cell"><div class="k"><span data-i="k_hi">1Y closing high</span></div><div class="v" id="hiV">—</div><div class="s" id="hiS"></div></div>
+        <div class="cell"><div class="k"><span data-i="k_lo">1Y closing low</span></div><div class="v" id="loV">—</div><div class="s" id="loS"></div></div>
+        <div class="cell"><div class="k">SMA 50</div><div class="v" id="s50V">—</div><div class="s" id="s50S"></div></div>
+        <div class="cell"><div class="k">SMA 200</div><div class="v" id="s200V">—</div><div class="s" id="s200S"></div></div>
+        <div class="cell"><div class="k">RSI 14</div><div class="v" id="rsiV">—</div><div class="s" id="rsiS"></div></div>
+        <div class="cell"><div class="k"><span data-i="k_move">Avg daily move</span></div><div class="v" id="mvV">—</div><div class="s"><span data-i="s_move">last 20 sessions</span></div></div>
+        <div class="cell"><div class="k">Beta</div><div class="v">1.23</div><div class="s"><span data-i="s_beta">vs. S&P 500</span></div></div>
+        <div class="cell"><div class="k"><span data-i="k_dd">From peak</span></div><div class="v" id="ddv">—</div><div class="s" id="ddS"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="technicals" aria-label="Technical analysis"></section>
+
+  <section id="options" aria-label="Options"></section>
+
+  <section id="revenue">
+    <h2><span data-i="h_rev">Revenue and margins, by quarter</span></h2>
+    <p data-i="sub_rev" class="sub">GAAP revenue in US$ millions, with GAAP gross margin on the right axis. Corning also reports core sales at constant currency, which run slightly higher. The last bar is the core sales guide midpoint.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="legend"><span><i class="sw" style="background:var(--accent)"></i><span data-i="l_rev">Revenue</span></span><span><i class="sw" style="background:var(--copper);height:3px;vertical-align:3px"></i><span data-i="l_gm">Gross margin (right axis)</span></span><span><i class="sw" style="background:var(--line)"></i><span data-i="l_g">Guidance</span></span></div>
+        <div class="chart rev"><canvas id="cRev" aria-label="Quarterly revenue and gross margin"></canvas></div>
+      </div>
+      <div class="cells"><div class="cell"><div class="k"><span data-i="kc0">Q3 2026 core sales</span></div><div class="v">$5.08B</div><div class="s"><span data-i="sc0">+19% YoY · GAAP $4.86B</span></div></div><div class="cell"><div class="k"><span data-i="kc1">Optical Communications</span></div><div class="v">$2.38B</div><div class="s"><span data-i="sc1">+44% YoY</span></div></div><div class="cell"><div class="k"><span data-i="kc2">Enterprise Networks</span></div><div class="v">+84%</div><div class="s"><span data-i="sc2">Gen AI sales >2×</span></div></div><div class="cell"><div class="k"><span data-i="kc3">Core EPS</span></div><div class="v">$0.91</div><div class="s"><span data-i="sc3">+36% · GAAP $0.78</span></div></div><div class="cell"><div class="k"><span data-i="kc4">Core operating margin</span></div><div class="v">22.7%</div><div class="s"><span data-i="sc4">+310 bp YoY</span></div></div><div class="cell"><div class="k"><span data-i="kc5">Adj. free cash flow</span></div><div class="v">$661M</div><div class="s"><span data-i="sc5">Q3</span></div></div></div>
+    </div>
+    <div class="panel tbl" style="margin-top:16px">
+      <table>
+        <thead><tr><th><span data-i="t_q">Quarter</span></th><th><span data-i="t_end">Ended</span></th><th><span data-i="t_rev">Revenue, US$M</span></th><th><span data-i="t_yoy">YoY</span></th><th><span data-i="t_gm">Gross margin</span></th><th><span data-i="t_om">Op. margin</span></th><th><span data-i="t_eps">EPS (GAAP)</span></th></tr></thead>
+        <tbody id="qBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cashflow" aria-label="Free cash flow"></section>
+
+  <section id="holders" aria-label="Top shareholders"></section>
+
+  <section id="analysts" aria-label="Analyst ratings"></section>
+
+  <section id="watch">
+    <h2><span data-i="h_watch">Watch list</span></h2>
+    <p data-i="sub_watch" class="sub">What moves the thesis, sorted by direction.</p>
+    <div class="wl"><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w0h">AI fibre</h3><p data-i="w0p">Gen AI optical sales more than doubled year over year, outpacing GPU unit growth.</p></div></div><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w1h">Long-term deals</h3><p data-i="w1p">Four multibillion-dollar agreements in Q3, including Verizon and AT&T, underpin the Springboard plan.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w2h">Capex step-up</h3><p data-i="w2p">Capex rose to $545M in Q3 as Corning adds fibre capacity.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w3h">Display glass</h3><p data-i="w3p">Glass Innovations sales slipped to $1.51B from $1.56B a year ago.</p></div></div></div>
+  </section>
+
+  <section id="news" data-src="../data/news.json" data-tickers="GLW" aria-label="Latest news"></section>
+
+  <section id="calendar">
+    <h2><span data-i="h_cal">Calendar</span></h2>
+    <div class="cal"><div class="item"><div><div class="date">Jan 26, 2027</div><h3 data-i="c0h">Q4 2026 earnings</h3><p data-i="c0p">Guide: core sales $5.2–5.3B, core EPS $0.96–1.00.</p></div></div></div>
+  </section>
+
+  <section id="sources">
+    <h2><span data-i="h_src">Sources</span></h2>
+    <ol class="src"><li><a href="https://www.sec.gov/Archives/edgar/data/0000024741/000002474126000273/glw-20261027xex99xq32026.htm" target="_blank" rel="noopener">Q3 2026 results (Corning 8-K, SEC)</a></li><li><a href="https://fourweekmba.com/ai-corning-optical-sales-jump-44-as-its-gen-ai-sales-double/" target="_blank" rel="noopener">Segment sales (FourWeekMBA)</a></li><li><a href="https://www.earningswhispers.com/epsdetails/GLW/202609" target="_blank" rel="noopener">Q4 outlook (Earnings Whispers)</a></li><li><a href="https://stockanalysis.com/stocks/glw/financials/?p=quarterly" target="_blank" rel="noopener">Quarterly income statement (Stock Analysis)</a></li><li><a href="https://www.corning.com" target="_blank" rel="noopener">Price and market data: Stocklake, Nov 27, 2026</a></li></ol>
+  </section>
+
+  <footer><span id="footTime"></span> <span data-i="foot">Fundamentals as of Nov 27, 2026. For research and education only, not investment advice. Not affiliated with Corning Incorporated.</span></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const KEY = "glw", SHARES = 863373039, TV = "NYSE:GLW";
+// [quarter, ended, revenue US$M, gross margin %, operating margin %, GAAP EPS]  oldest first
+const Q = [["Q4 2021", "Dec 2021", 3676, 36.75, 16.0, 0.56], ["Q1 2022", "Mar 2022", 3680, 34.86, 16.14, 0.68], ["Q2 2022", "Jun 2022", 3615, 34.47, 13.58, 0.66], ["Q3 2022", "Sep 2022", 3488, 30.45, 9.15, 0.24], ["Q4 2022", "Dec 2022", 3406, 36.76, 14.71, -0.04], ["Q1 2023", "Mar 2023", 3178, 31.56, 9.31, 0.2], ["Q2 2023", "Jun 2023", 3243, 31.24, 8.57, 0.33], ["Q3 2023", "Sep 2023", 3173, 33.63, 9.08, 0.19], ["Q4 2023", "Dec 2023", 2994, 33.33, 5.31, -0.05], ["Q1 2024", "Mar 2024", 2975, 33.38, 8.64, 0.24], ["Q2 2024", "Jun 2024", 3251, 33.53, 10.18, 0.12], ["Q3 2024", "Sep 2024", 3391, 34.92, 11.32, -0.14], ["Q4 2024", "Dec 2024", 3501, 34.02, 10.68, 0.35], ["Q1 2025", "Mar 2025", 3452, 35.17, 13.06, 0.18], ["Q2 2025", "Jun 2025", 3862, 36.04, 14.97, 0.54], ["Q3 2025", "Sep 2025", 4100, 37.07, 14.56, 0.5], ["Q4 2025", "Dec 2025", 4215, 35.54, 16.56, 0.62], ["Q1 2026", "Mar 2026", 4144, 36.87, 15.66, 0.43], ["Q2 2026", "Jun 2026", 4505, 36.14, 15.65, 0.64], ["Q3 2026", "Sep 2026", 4855, 37.28, 18.95, 0.78]];
+// guidance or consensus for the next quarter: [label, revenue US$M, note en, note zh] or null
+const G = ["Q4 2026e", 5250, "Dec 2026 \u00b7 core sales guide midpoint", "2026\u5e7412\u6708 \u00b7 \u6838\u5fc3\u9500\u552e\u6307\u5f15\u4e2d\u503c"];
+// optional fixed TTM revenue cell when quarters are not consecutive
+const TTM = null;
+window.CUR_SYM = "$";
+let P = {d:[],c:[]};
+const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "2026 Q3 核心销售", "sc0": "同比 +19% · GAAP 48.6 亿", "kc1": "光通信", "sc1": "同比 +44%", "kc2": "企业网络", "sc2": "生成式 AI 销售翻倍以上", "kc3": "核心每股收益", "sc3": "+36% · GAAP $0.78", "kc4": "核心营业利润率", "sc4": "同比 +310 基点", "kc5": "调整后自由现金流", "sc5": "Q3", "w0h": "AI 光纤", "w0p": "生成式 AI 光通信销售同比翻倍以上，增速超过 GPU 出货。", "w1h": "长期协议", "w1p": "Q3 签下四份数十亿美元协议（含 Verizon 与 AT&T），支撑 Springboard 计划。", "w2h": "资本开支上升", "w2p": "随光纤扩产，Q3 资本开支升至 5.45 亿美元。", "w3h": "显示玻璃", "w3p": "玻璃创新销售由上年的 15.6 亿降至 15.1 亿美元。", "c0h": "2026 第四季财报", "c0p": "指引：核心销售 52–53 亿美元，核心每股 $0.96–1.00。", "eyebrow": "康宁 · 普通股 · 纽约州康宁", "title": "为 AI 数据中心提供玻璃与光纤，<em>增速创多年新高</em>。", "lede": "康宁生产光纤与连接产品、显示与特种玻璃以及太阳能材料。2026 年第三季核心销售增长 19% 至 50.8 亿美元，光通信增长 44% 至 23.8 亿，生成式 AI 产品翻倍以上，并签下包括 Verizon 与 AT&T 在内的四份数十亿美元长期协议。第四季核心销售指引 52–53 亿美元。", "k_val": "市盈率（预期）", "s_val": "一致预期下年每股收益 · Q4 核心每股指引 $0.96–1.00", "k_an": "2026 Q4 指引", "s_an": "核心销售 +19% · 核心每股 $0.96–1.00", "s_er": "2026 第四季 · 盘前", "sub_price": "每日收盘价与50日均线。尽管销售加速，股价仍较 52 周高点低约 61%。", "sub_rev": "GAAP 营收单位为百万美元，右轴为 GAAP 毛利率。康宁另报按固定汇率计的核心销售，数值略高。最后一根柱为核心销售指引中值。", "foot": "基本面数据截至 2026年11月27日。仅供研究与学习，不构成投资建议。与 Corning Incorporated 无关联。"}};
+</script>
+<script src="../assets/stock-page.js?v=1"></script>
+<script src="fcf-data.js?v=1"></script>
+<script src="../assets/fcf.js?v=4"></script>
+<script src="../assets/news.js?v=2"></script>
+<script src="../assets/technicals.js?v=1"></script>
+<script src="../assets/holders.js?v=3"></script>
+<script src="../assets/insiders.js?v=1"></script>
+<script src="../assets/options.js?v=1"></script>
+<script src="../assets/analysts.js?v=1"></script>
+<script src="../assets/mgmt.js?v=1"></script>
+</body>
+</html>

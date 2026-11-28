@@ -1,0 +1,68 @@
+{
+ "asof": "Oct 8, 2026",
+ "close": 1609.46,
+ "generated": "2026-11-28T02:34:39.086Z",
+ "score": 3,
+ "bias": {
+  "en": "Neutral · mixed signals",
+  "zh": "中性 · 信号分歧"
+ },
+ "read": [
+  {
+   "en": "Sandisk closed at $1,609 on Oct 8, 2026, 31% below its 52-week high of $2,335 (Jun 25). Price is above the 50-day average ($1,576) and above the 200-day average ($1,175), and the 50-day is above the 200-day. MACD has been below its signal line since Oct 2, RSI is 45 (neutral), and Parabolic SAR is above price at $1,887, bearish since Oct 8.",
+   "zh": "闪迪于 10月8日 收于 $1,609，较 52 周高点 $2,335（6月25日）低 31%。股价高于 50 日均线（$1,576），并高于 200 日均线（$1,175）；50 日均线位于 200 日均线上方。MACD 自 10月2日 起低于信号线，RSI 为 45（中性），抛物线 SAR 在股价上方的 $1,887，自 10月8日 起看空。"
+  },
+  {
+   "en": "Resistance is $1,780, then $1,832 and $1,906; support is $1,561, then $1,520 and $1,481. A close above $1,780 would tilt the picture positive; a break below $1,561 would put the lower levels in play.",
+   "zh": "阻力位为 $1,780，其次 $1,832 与 $1,906；支撑位为 $1,561，其次 $1,520 与 $1,481。收盘站上 $1,780 将使格局转正；跌破 $1,561 则可能下探更低支撑。"
+  }
+ ],
+ "levels": {
+  "r": [
+   [
+    1780,
+    {
+     "en": "Swing high Oct 1; traded through 6 sessions",
+     "zh": "10月1日波段高点；6 个交易日触及"
+    }
+   ],
+   [
+    1832,
+    {
+     "en": "Swing high Jun 3",
+     "zh": "6月3日波段高点"
+    }
+   ],
+   [
+    1906,
+    {
+     "en": "Swing high Sep 22; traded through 3 sessions",
+     "zh": "9月22日波段高点；3 个交易日触及"
+    }
+   ]
+  ],
+  "s": [
+   [
+    1561,
+    {
+     "en": "Swing low Jun 5; traded through 8 sessions; near the 50-day average",
+     "zh": "6月5日波段低点；8 个交易日触及；接近50 日均线"
+    }
+   ],
+   [
+    1520,
+    {
+     "en": "Swing low Sep 16; traded through 3 sessions",
+     "zh": "9月16日波段低点；3 个交易日触及"
+    }
+   ],
+   [
+    1481,
+    {
+     "en": "Swing low Aug 25; traded through 5 sessions",
+     "zh": "8月25日波段低点；5 个交易日触及"
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+name: Refresh prices and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Every 30 minutes across US market hours, Mon–Fri (UTC)
+    - cron: "*/30 13-20 * * 1-5"
+    # One run after the close to lock in the closing price and the technical read
+    - cron: "20 21 * * 1-5"
+    # Every 3 hours, every day, to refresh the news feed
+    - cron: "35 */3 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: equity
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch latest quotes and 2 years of daily prices
+        run: |
+          node scripts/fetch-quote.mjs ARM arm/data 2y
+          node scripts/fetch-quote.mjs TSLA tesla/data 2y
+          node scripts/fetch-quote.mjs SNDK sndk/data 2y
+          node scripts/fetch-quote.mjs SPCX spcx/data 2y
+          node scripts/fetch-quote.mjs MU mu/data 2y
+          node scripts/fetch-quote.mjs LITE lite/data 2y
+          node scripts/fetch-quote.mjs COHR cohr/data 2y
+          node scripts/fetch-quote.mjs GOOGL googl/data 2y
+          node scripts/fetch-quote.mjs META meta/data 2y
+          node scripts/fetch-quote.mjs SKHY skhy/data 2y
+          node scripts/fetch-quote.mjs TSM tsm/data 2y
+          node scripts/fetch-quote.mjs AVGO avgo/data 2y
+          node scripts/fetch-quote.mjs PLTR pltr/data 2y
+          node scripts/fetch-quote.mjs MRVL mrvl/data 2y
+          node scripts/fetch-quote.mjs ROK rok/data 2y
+          node scripts/fetch-quote.mjs AMAT amat/data 2y
+          node scripts/fetch-quote.mjs ASML asml/data 2y
+          node scripts/fetch-quote.mjs TER ter/data 2y
+          node scripts/fetch-quote.mjs GLW glw/data 2y
+          node scripts/fetch-quote.mjs BRK-B brk/data 2y
+
+      - name: Write the technical read and key levels
+        run: node scripts/make-ta.mjs
+
+      - name: Fetch option chains
+        run: node scripts/fetch-options.mjs chain
+
+      - name: Fetch latest news
+        run: node scripts/fetch-news.mjs
+
+      - name: Assemble site
+        working-directory: .
+        run: |
+          mkdir -p _site/equity/data _site/equity/assets
+          cp index.html .nojekyll _site/
+          cp equity/index.html _site/equity/
+          cp equity/data/news.json _site/equity/data/ 2>/dev/null || true
+          cp equity/assets/*.js equity/assets/*.css _site/equity/assets/
+          for d in arm tesla sndk spcx mu lite cohr googl meta skhy tsm avgo pltr mrvl rok amat asml ter glw brk; do
+            [ -d equity/$d ] || continue
+            mkdir -p _site/equity/$d
+            cp equity/$d/index.html _site/equity/$d/
+            cp -r equity/$d/data _site/equity/$d/
+            for f in fcf-data.js ta.json holders.json vol.json analysts.json insiders.json mgmt.json unlocks.json; do
+              [ -f equity/$d/$f ] && cp equity/$d/$f _site/equity/$d/ || true
+            done
+          done
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

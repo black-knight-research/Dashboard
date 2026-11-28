@@ -1,0 +1,52 @@
+{
+ "ticker": "AMAT",
+ "asof": "2026-11-27",
+ "quarter": {
+  "en": "Q4 FY2026 (October quarter)",
+  "zh": "2026 财年第四季（10 月季度）"
+ },
+ "reported": "2026-11-12",
+ "timing": "amc",
+ "review": {
+  "en": [
+   "Revenue rose 53% to a record $10.41B and non-GAAP EPS 92% to $4.16, both above estimates; Semiconductor Systems grew 64% to $8.0B and services hit a record $1.90B. CEO Gary Dickerson said Semiconductor Systems is on track to grow more than 40% in calendar 2026, and customers now share rolling eight-quarter forecasts. The Q1 FY27 guide of $11.1B ±$0.5B was above consensus.",
+   "Results and guidance beat, but the low end of both guidance ranges sat below consensus and the quarter includes a 14th week. With AI hardware selling off broadly, the shares stayed far below their highs, about 57% off the 52-week peak by late November."
+  ],
+  "zh": [
+   "营收增长 53% 至创纪录的 104.1 亿美元，非 GAAP 每股收益增长 92% 至 4.16 美元，均高于预期；半导体系统增长 64% 至 80 亿美元，服务收入创纪录达 19.0 亿。CEO Gary Dickerson 表示半导体系统 2026 日历年有望增长逾 40%，客户已提供滚动八季预测。FY27 第一季指引 111 亿 ±5 亿美元，高于市场共识。",
+   "业绩与指引均超预期，但两项指引区间下限低于共识，且该季含第 14 周。在 AI 硬件全面抛售下，股价仍远低于高点，至 11 月底较 52 周高点低约 57%。"
+  ]
+ },
+ "ceo": {
+  "name": {
+   "en": "Gary Dickerson",
+   "zh": "Gary Dickerson"
+  },
+  "since": "2013",
+  "bio": {
+   "en": "President and CEO. Former CEO of Varian Semiconductor, which Applied acquired in 2011; has steered Applied toward materials engineering for AI-era chips and advanced packaging.",
+   "zh": "总裁兼 CEO。曾任 Varian Semiconductor CEO（2011 年被应用材料收购）；带领公司聚焦 AI 时代芯片所需的材料工程与先进封装。"
+  }
+ },
+ "cfo": {
+  "name": {
+   "en": "Brice Hill",
+   "zh": "Brice Hill"
+  },
+  "since": "2022",
+  "bio": {
+   "en": "Senior VP and CFO, also overseeing global information services. Spent most of his career at Intel in senior finance roles.",
+   "zh": "高级副总裁兼 CFO，并负责全球信息服务。职业生涯大部分时间在英特尔担任财务高管。"
+  }
+ },
+ "sources": [
+  {
+   "t": "Q4 FY26 results (Applied Materials)",
+   "u": "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-fourth-quarter-and-fiscal-year-2026"
+  },
+  {
+   "t": "Guidance detail (investingLive)",
+   "u": "https://investinglive.com/stocks/applied-materials-beats-on-q4-and-guides-above-forecasts-as-chip-equipment-demand-holds/"
+  }
+ ]
+}

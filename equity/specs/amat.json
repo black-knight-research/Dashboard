@@ -1,0 +1,675 @@
+{
+ "dir": "amat",
+ "ticker": "AMAT",
+ "exchange": "NASDAQ",
+ "name": "Applied Materials",
+ "shares": 800532915,
+ "beta": "1.67",
+ "snapshot": {
+  "price": "$319.25",
+  "date": "Nov 27, 2026",
+  "mcap": "$256B",
+  "range": "$246.92–739.67"
+ },
+ "eyebrow": {
+  "en": "Applied Materials, Inc. · Common stock · Santa Clara, California",
+  "zh": "应用材料 · 普通股 · 加州圣克拉拉"
+ },
+ "title": {
+  "en": "The biggest toolmaker for chip fabs, <em>at record sales and half its peak price</em>.",
+  "zh": "全球最大的晶圆厂设备商，<em>营收创新高、股价却腰斩</em>。"
+ },
+ "lede": {
+  "en": "Applied supplies deposition, etch, inspection and packaging tools to every major chipmaker. Q4 FY26 revenue rose 53% to a record $10.41B, non-GAAP EPS 92% to $4.16, and the Q1 FY27 guide of $11.1B beat expectations. Customers now give rolling eight-quarter forecasts, yet the shares are 57% below their high as AI hardware sold off.",
+  "zh": "应用材料为所有主要芯片制造商提供沉积、刻蚀、检测与封装设备。FY26 第四季营收增长 53% 至创纪录的 104.1 亿美元，非 GAAP 每股收益增长 92% 至 4.16 美元，FY27 第一季指引 111 亿美元高于预期。客户已提供滚动八季预测，但随 AI 硬件抛售，股价较高点低 57%。"
+ },
+ "valuation": {
+  "k": {
+   "en": "P/E (forward)",
+   "zh": "市盈率（预期）"
+  },
+  "v": "~13×",
+  "s": {
+   "en": "consensus next-year EPS · trailing GAAP ~25×",
+   "zh": "一致预期下年每股收益 · GAAP 历史约 25 倍"
+  }
+ },
+ "analysts": {
+  "k": {
+   "en": "Q1 FY27 guide",
+   "zh": "FY27 Q1 指引"
+  },
+  "v": "$11.1B",
+  "s": {
+   "en": "±$0.5B · non-GAAP EPS $4.15–4.55 · 14-week quarter",
+   "zh": "±5 亿 · 非 GAAP 每股 $4.15–4.55 · 14 周季度"
+  }
+ },
+ "earnings": {
+  "v": "Feb 11",
+  "s": {
+   "en": "Q1 FY27 · after the close",
+   "zh": "FY27 第一季 · 盘后"
+  }
+ },
+ "sub_price": {
+  "en": "Daily closes with the 50-day average. The shares are 57% below their 52-week high and under both the 50- and 200-day averages.",
+  "zh": "每日收盘价与50日均线。股价较 52 周高点低 57%，且低于 50 日与 200 日均线。"
+ },
+ "sub_rev": {
+  "en": "Revenue in US$ millions, with GAAP gross margin on the right axis. Applied's fiscal year ends in late October. The last bar is company guidance at the midpoint.",
+  "zh": "营收单位为百万美元，右轴为 GAAP 毛利率。应用材料财年于10月底结束。最后一根柱为公司指引中值。"
+ },
+ "rev_cells": [
+  {
+   "k": {
+    "en": "Q4 FY26",
+    "zh": "FY26 Q4"
+   },
+   "v": "$10.41B",
+   "s": {
+    "en": "+53% YoY · record",
+    "zh": "同比 +53% · 创纪录"
+   }
+  },
+  {
+   "k": {
+    "en": "Semiconductor Systems",
+    "zh": "半导体系统"
+   },
+   "v": "$8.0B",
+   "s": {
+    "en": "+64% YoY",
+    "zh": "同比 +64%"
+   }
+  },
+  {
+   "k": {
+    "en": "Applied Global Services",
+    "zh": "应用全球服务"
+   },
+   "v": "$1.90B",
+   "s": {
+    "en": "+26% · record",
+    "zh": "+26% · 创纪录"
+   }
+  },
+  {
+   "k": {
+    "en": "Non-GAAP EPS",
+    "zh": "非 GAAP 每股收益"
+   },
+   "v": "$4.16",
+   "s": {
+    "en": "+92% YoY",
+    "zh": "同比 +92%"
+   }
+  },
+  {
+   "k": {
+    "en": "FY26 revenue",
+    "zh": "FY26 营收"
+   },
+   "v": "$34.4B",
+   "s": {
+    "en": "+21% YoY",
+    "zh": "同比 +21%"
+   }
+  },
+  {
+   "k": {
+    "en": "Q4 free cash flow",
+    "zh": "Q4 自由现金流"
+   },
+   "v": "$2.6B",
+   "s": {
+    "en": "record",
+    "zh": "创纪录"
+   }
+  }
+ ],
+ "watch": [
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Visibility",
+    "zh": "能见度"
+   },
+   "p": {
+    "en": "Major customers give rolling eight-quarter forecasts and order earlier, improving visibility into 2027.",
+    "zh": "主要客户提供滚动八季预测并提前下单，2027 年能见度提升。"
+   }
+  },
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Advanced packaging",
+    "zh": "先进封装"
+   },
+   "p": {
+    "en": "Packaging revenue is expected to grow about 90% in 2026, tied to AI chips and HBM.",
+    "zh": "受 AI 芯片与 HBM 带动，2026 年封装营收预计增长约 90%。"
+   }
+  },
+  {
+   "kind": "watch",
+   "h": {
+    "en": "Capacity build",
+    "zh": "扩产"
+   },
+   "p": {
+    "en": "Applied is investing to double capacity, lifting capex to about $700M a quarter.",
+    "zh": "公司正投资将产能翻倍，资本开支升至每季约 7 亿美元。"
+   }
+  },
+  {
+   "kind": "risk",
+   "h": {
+    "en": "China and export rules",
+    "zh": "中国与出口管制"
+   },
+   "p": {
+    "en": "China has been a large share of sales; tighter US export rules remain the main policy risk.",
+    "zh": "中国一直占较大销售比重，美国出口管制收紧仍是主要政策风险。"
+   }
+  }
+ ],
+ "calendar": [
+  {
+   "date": "Feb 11, 2027",
+   "h": {
+    "en": "Q1 FY27 earnings",
+    "zh": "FY27 第一季财报"
+   },
+   "p": {
+    "en": "Guide: $11.1B ±$0.5B revenue in a 14-week quarter.",
+    "zh": "指引：14 周季度营收 111 亿 ±5 亿美元。"
+   }
+  }
+ ],
+ "sources": [
+  [
+   "Q4 FY26 results (Applied Materials)",
+   "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-fourth-quarter-and-fiscal-year-2026"
+  ],
+  [
+   "Q1 FY27 outlook (Benzinga)",
+   "https://www.benzinga.com/node/63224703"
+  ],
+  [
+   "Segment detail (Zacks)",
+   "https://www.zacks.com/stock/news/3029568/{https:/www.zackstrade.com/2019-1-dollar}"
+  ],
+  [
+   "Quarterly income statement (Stock Analysis)",
+   "https://stockanalysis.com/stocks/amat/financials/?p=quarterly"
+  ],
+  [
+   "Price and market data: Stocklake, Nov 27, 2026",
+   "https://www.appliedmaterials.com"
+  ]
+ ],
+ "foot": {
+  "en": "Fundamentals as of Nov 27, 2026. For research and education only, not investment advice. Not affiliated with Applied Materials, Inc..",
+  "zh": "基本面数据截至 2026年11月27日。仅供研究与学习，不构成投资建议。与 Applied Materials, Inc. 无关联。"
+ },
+ "quarters": [
+  [
+   "Q1 FY22",
+   "Jan 2022",
+   6271,
+   47.19,
+   31.45,
+   2.0
+  ],
+  [
+   "Q2 FY22",
+   "Apr 2022",
+   6245,
+   46.87,
+   30.33,
+   1.74
+  ],
+  [
+   "Q3 FY22",
+   "Jul 2022",
+   6520,
+   46.1,
+   29.51,
+   1.85
+  ],
+  [
+   "Q4 FY22",
+   "Oct 2022",
+   6749,
+   45.95,
+   29.54,
+   1.85
+  ],
+  [
+   "Q1 FY23",
+   "Jan 2023",
+   6739,
+   46.67,
+   29.23,
+   2.02
+  ],
+  [
+   "Q2 FY23",
+   "Apr 2023",
+   6630,
+   46.67,
+   28.82,
+   1.86
+  ],
+  [
+   "Q3 FY23",
+   "Jul 2023",
+   6425,
+   46.32,
+   28.05,
+   1.85
+  ],
+  [
+   "Q4 FY23",
+   "Oct 2023",
+   6723,
+   47.14,
+   29.32,
+   2.38
+  ],
+  [
+   "Q1 FY24",
+   "Jan 2024",
+   6707,
+   47.77,
+   29.33,
+   2.41
+  ],
+  [
+   "Q2 FY24",
+   "Apr 2024",
+   6646,
+   47.44,
+   28.77,
+   2.06
+  ],
+  [
+   "Q3 FY24",
+   "Jul 2024",
+   6778,
+   47.28,
+   28.65,
+   2.05
+  ],
+  [
+   "Q4 FY24",
+   "Oct 2024",
+   7045,
+   47.34,
+   29.04,
+   2.1
+  ],
+  [
+   "Q1 FY25",
+   "Jan 2025",
+   7166,
+   48.79,
+   30.35,
+   1.45
+  ],
+  [
+   "Q2 FY25",
+   "Apr 2025",
+   7100,
+   49.09,
+   30.55,
+   2.63
+  ],
+  [
+   "Q3 FY25",
+   "Jul 2025",
+   7302,
+   48.78,
+   30.58,
+   2.22
+  ],
+  [
+   "Q4 FY25",
+   "Oct 2025",
+   6800,
+   48.02,
+   28.44,
+   2.38
+  ],
+  [
+   "Q1 FY26",
+   "Jan 2026",
+   7012,
+   48.99,
+   29.89,
+   2.54
+  ],
+  [
+   "Q2 FY26",
+   "Apr 2026",
+   7910,
+   49.9,
+   31.9,
+   3.51
+  ],
+  [
+   "Q3 FY26",
+   "Jul 2026",
+   9115,
+   50.31,
+   33.74,
+   3.17
+  ],
+  [
+   "Q4 FY26",
+   "Oct 2026",
+   10409,
+   50.45,
+   35.1,
+   3.4
+  ]
+ ],
+ "guide": [
+  "Q1 FY27e",
+  11100,
+  "Jan 2027 · company guidance",
+  "2027年1月 · 公司指引"
+ ],
+ "fcf": {
+  "sub": {
+   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q1 FY22 to Q4 FY26. Applied's fiscal year ends in late October. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第一季至 FY26 第四季共 20 个季度。应用材料财年于10月底结束。浅色柱与斜体行为估算。"
+  },
+  "hist": [
+   [
+    "Q1 FY22",
+    "Jan 2022",
+    2658,
+    144,
+    2514
+   ],
+   [
+    "Q2 FY22",
+    "Apr 2022",
+    415,
+    210,
+    205
+   ],
+   [
+    "Q3 FY22",
+    "Jul 2022",
+    1469,
+    210,
+    1259
+   ],
+   [
+    "Q4 FY22",
+    "Oct 2022",
+    857,
+    223,
+    634
+   ],
+   [
+    "Q1 FY23",
+    "Jan 2023",
+    2270,
+    287,
+    1983
+   ],
+   [
+    "Q2 FY23",
+    "Apr 2023",
+    2292,
+    255,
+    2037
+   ],
+   [
+    "Q3 FY23",
+    "Jul 2023",
+    2583,
+    255,
+    2328
+   ],
+   [
+    "Q4 FY23",
+    "Oct 2023",
+    1555,
+    309,
+    1246
+   ],
+   [
+    "Q1 FY24",
+    "Jan 2024",
+    2325,
+    229,
+    2096
+   ],
+   [
+    "Q2 FY24",
+    "Apr 2024",
+    1392,
+    257,
+    1135
+   ],
+   [
+    "Q3 FY24",
+    "Jul 2024",
+    2385,
+    297,
+    2088
+   ],
+   [
+    "Q4 FY24",
+    "Oct 2024",
+    2575,
+    407,
+    2168
+   ],
+   [
+    "Q1 FY25",
+    "Jan 2025",
+    925,
+    381,
+    544
+   ],
+   [
+    "Q2 FY25",
+    "Apr 2025",
+    1571,
+    510,
+    1061
+   ],
+   [
+    "Q3 FY25",
+    "Jul 2025",
+    2634,
+    584,
+    2050
+   ],
+   [
+    "Q4 FY25",
+    "Oct 2025",
+    2828,
+    785,
+    2043
+   ],
+   [
+    "Q1 FY26",
+    "Jan 2026",
+    1686,
+    646,
+    1040
+   ],
+   [
+    "Q2 FY26",
+    "Apr 2026",
+    845,
+    635,
+    210
+   ],
+   [
+    "Q3 FY26",
+    "Jul 2026",
+    3037,
+    707,
+    2330
+   ],
+   [
+    "Q4 FY26",
+    "Oct 2026",
+    3300,
+    684,
+    2616
+   ]
+  ],
+  "est": [
+   [
+    "Q1 FY27",
+    "Jan 2027",
+    2600,
+    700,
+    1900
+   ],
+   [
+    "Q2 FY27",
+    "Apr 2027",
+    2900,
+    750,
+    2150
+   ],
+   [
+    "Q3 FY27",
+    "Jul 2027",
+    3100,
+    750,
+    2350
+   ],
+   [
+    "Q4 FY27",
+    "Oct 2027",
+    3300,
+    800,
+    2500
+   ]
+  ],
+  "cash": {
+   "k": {
+    "en": "Cash and investments",
+    "zh": "现金与投资"
+   },
+   "v": "$14.1B",
+   "s": {
+    "en": "Oct 2026 · debt $6.53B",
+    "zh": "2026年10月 · 债务 65.3 亿"
+   }
+  },
+  "read": [
+   {
+    "en": "Free cash flow hit a record $2.6B in Q4 FY26 even as capex rose to about $700M a quarter, triple its FY22 level, to double capacity.",
+    "zh": "尽管为产能翻倍资本开支升至每季约 7 亿美元（为 FY22 的三倍），FY26 第四季自由现金流仍创下 26 亿美元新高。"
+   },
+   {
+    "en": "My base case has about $8.9B of free cash flow over the next four quarters, with revenue near the guided $11B a quarter and capex staying elevated.",
+    "zh": "我的基准情形假设未来四季自由现金流约 89 亿美元，季度营收在指引的约 110 亿附近，资本开支维持高位。"
+   }
+  ],
+  "out": [
+   {
+    "h": {
+     "en": "Buybacks",
+     "zh": "回购"
+    },
+    "p": {
+     "en": "$2.0B in Q4 FY26.",
+     "zh": "FY26 第四季回购 20 亿美元。"
+    }
+   },
+   {
+    "h": {
+     "en": "Dividends",
+     "zh": "股息"
+    },
+    "p": {
+     "en": "$421M in Q4 FY26.",
+     "zh": "FY26 第四季派息 4.21 亿美元。"
+    }
+   }
+  ],
+  "in": [
+   {
+    "h": {
+     "en": "Semiconductor Systems",
+     "zh": "半导体系统"
+    },
+    "p": {
+     "en": "$8.0B in Q4, up 64%.",
+     "zh": "Q4 为 80 亿美元，增长 64%。"
+    }
+   },
+   {
+    "h": {
+     "en": "Services",
+     "zh": "服务"
+    },
+    "p": {
+     "en": "About $2B a quarter of recurring services and parts.",
+     "zh": "每季约 20 亿美元的经常性服务与备件。"
+    }
+   }
+  ],
+  "bridge": [
+   [
+    {
+     "en": "Cash and investments, Oct 2026",
+     "zh": "2026年10月现金与投资"
+    },
+    14100
+   ],
+   [
+    {
+     "en": "Free cash flow, 4 quarters (est.)",
+     "zh": "4季自由现金流（估）"
+    },
+    8900
+   ],
+   [
+    {
+     "en": "Dividends (est.)",
+     "zh": "股息（估）"
+    },
+    -1700
+   ],
+   [
+    {
+     "en": "Buybacks at Q4 pace (est.)",
+     "zh": "按 Q4 节奏回购（估）"
+    },
+    -8000
+   ]
+  ],
+  "bridgeEnd": {
+   "en": "Cash and investments, Oct 2027 (est.)",
+   "zh": "2027年10月现金与投资（估）"
+  },
+  "bridgeNote": {
+   "en": "Buybacks are discretionary; the estimate assumes the Q4 pace holds.",
+   "zh": "回购属酌情行为；估算假设维持 Q4 节奏。"
+  },
+  "src": [
+   [
+    "Quarterly cash flow statement (Stock Analysis)",
+    "https://stockanalysis.com/stocks/amat/financials/cash-flow-statement/?p=quarterly"
+   ],
+   [
+    "Q4 FY26 results (Applied Materials)",
+    "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-fourth-quarter-and-fiscal-year-2026"
+   ]
+  ]
+ }
+}

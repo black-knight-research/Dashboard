@@ -1,0 +1,68 @@
+{
+ "asof": "Oct 8, 2026",
+ "close": 375,
+ "generated": "2026-11-28T02:34:39.054Z",
+ "score": 4,
+ "bias": {
+  "en": "Constructive · trend improving",
+  "zh": "偏多 · 趋势改善"
+ },
+ "read": [
+  {
+   "en": "Tesla closed at $375 on Oct 8, 2026, 23% below its 52-week high of $490 (Dec 16). Price is above the 50-day average ($353) and below the 200-day average ($391), and the 50-day is below the 200-day. MACD has been above its signal line since Oct 6, RSI is 56 (firm), and Parabolic SAR is below price at $355, bullish since Oct 5.",
+   "zh": "特斯拉于 10月8日 收于 $375，较 52 周高点 $490（12月16日）低 23%。股价高于 50 日均线（$353），并低于 200 日均线（$391）；50 日均线低于 200 日均线。MACD 自 10月6日 起位于信号线上方，RSI 为 56（偏强），抛物线 SAR 在股价下方的 $355，自 10月5日 起看多。"
+  },
+  {
+   "en": "Resistance is $378, then $396 and $409; support is $363, then $355 and $343. While price holds above $363, the trend favours buyers; a close above $378 would open the next leg.",
+   "zh": "阻力位为 $378，其次 $396 与 $409；支撑位为 $363，其次 $355 与 $343。只要股价守住 $363，趋势对多方有利；收盘站上 $378 将打开下一段升势。"
+  }
+ ],
+ "levels": {
+  "r": [
+   [
+    378,
+    {
+     "en": "Swing high Oct 6; traded through 21 sessions",
+     "zh": "10月6日波段高点；21 个交易日触及"
+    }
+   ],
+   [
+    396,
+    {
+     "en": "Swing high Apr 17; traded through 22 sessions; near the 200-day average",
+     "zh": "4月17日波段高点；22 个交易日触及；接近200 日均线"
+    }
+   ],
+   [
+    409,
+    {
+     "en": "Swing high Jun 15; traded through 20 sessions",
+     "zh": "6月15日波段高点；20 个交易日触及"
+    }
+   ]
+  ],
+  "s": [
+   [
+    363,
+    {
+     "en": "Swing high Aug 21; traded through 8 sessions",
+     "zh": "8月21日波段高点；8 个交易日触及"
+    }
+   ],
+   [
+    355,
+    {
+     "en": "Swing low Sep 29; traded through 13 sessions; near the 50-day average",
+     "zh": "9月29日波段低点；13 个交易日触及；接近50 日均线"
+    }
+   ],
+   [
+    343,
+    {
+     "en": "Swing low Apr 8; traded through 7 sessions",
+     "zh": "4月8日波段低点；7 个交易日触及"
+    }
+   ]
+  ]
+ }
+}

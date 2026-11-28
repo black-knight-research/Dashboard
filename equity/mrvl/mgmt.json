@@ -1,0 +1,52 @@
+{
+ "ticker": "MRVL",
+ "asof": "2026-11-27",
+ "quarter": {
+  "en": "Q2 FY2027 (July quarter)",
+  "zh": "2027 财年第二季（7 月季度）"
+ },
+ "reported": "2026-08-27",
+ "timing": "amc",
+ "review": {
+  "en": [
+   "Revenue rose 37% to a record $2.739B, $39M above the guidance midpoint, with data center up 46% to $2.17B (79% of sales). Non-GAAP EPS was $0.94. CEO Matt Murphy said AI bookings remain exceptionally robust and raised the FY27 outlook to about $12B and FY28 to about $18B. The Q3 guide of $3.15B implies 15% sequential growth, with non-GAAP gross margin guided down to 57.5–58.5% as custom products ramp.",
+   "The shares fell sharply after the report even though both revenue and earnings beat. Investors focused on timing: material revenue from the large Google custom program starts only in fiscal 2029, and the guided margin dip showed the cost of the custom mix. The stock then sold off further with the rest of AI hardware into November."
+  ],
+  "zh": [
+   "营收增长 37% 至创纪录的 27.39 亿美元，较指引中值高 3,900 万；数据中心增长 46% 至 21.7 亿（占营收 79%）。非 GAAP 每股收益 0.94 美元。CEO Matt Murphy 表示 AI 订单依然异常强劲，并将 FY27 展望上调至约 120 亿、FY28 至约 180 亿美元。Q3 指引 31.5 亿美元意味着环比增长 15%，但随着定制产品放量，非 GAAP 毛利率指引降至 57.5–58.5%。",
+   "尽管营收与盈利双双超预期，财报后股价大跌。投资者关注时点：谷歌大型定制项目要到 2029 财年才带来实质营收，而毛利率下调也显示定制业务的代价。其后股价随整个 AI 硬件板块在 11 月进一步下挫。"
+  ]
+ },
+ "ceo": {
+  "name": {
+   "en": "Matt Murphy",
+   "zh": "Matt Murphy"
+  },
+  "since": "2016",
+  "bio": {
+   "en": "Chairman and CEO. Joined from Maxim Integrated in 2016 and refocused Marvell on data infrastructure through acquisitions including Cavium, Inphi and Innovium, building today's custom silicon and optics business.",
+   "zh": "董事长兼 CEO。2016 年自 Maxim Integrated 加盟，通过收购 Cavium、Inphi、Innovium 等将迈威尔转型为数据基础设施公司，打造了如今的定制芯片与光通信业务。"
+  }
+ },
+ "cfo": {
+  "name": {
+   "en": "Dan Durn",
+   "zh": "Dan Durn"
+  },
+  "since": "",
+  "bio": {
+   "en": "Executive VP and CFO. Previously CFO of Adobe and of Applied Materials, bringing large-cap finance experience from both software and semiconductor equipment.",
+   "zh": "执行副总裁兼 CFO。曾任 Adobe 与应用材料 CFO，具备软件与半导体设备两大领域的大型公司财务经验。"
+  }
+ },
+ "sources": [
+  {
+   "t": "Q2 FY27 results (Marvell)",
+   "u": "https://investor.marvell.com/news-events/press-releases/detail/1031/mar"
+  },
+  {
+   "t": "Share reaction (Barchart)",
+   "u": "https://www.barchart.com/story/news/4359334/marvell-stock-set-several-new-records-in-q2-what-it-will-take-for-mrvl-to-hit-new-highs"
+  }
+ ]
+}

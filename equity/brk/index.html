@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Berkshire Hathaway BRK-B Dashboard</title>
+<meta name="description" content="Berkshire Hathaway (NYSE: BRK-B) investor dashboard: price, quarterly revenue and margins, free cash flow, watch list, news and calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/stock.css?v=2">
+<style>.chart.rev{height:320px} tr.guide td{color:var(--muted);font-style:italic}</style>
+<link rel="stylesheet" href="../assets/theme.css?v=1">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <span class="tick">NYSE: BRK-B</span>
+  <span class="bar-px" id="barPx">$582.90</span>
+  <span class="chg" id="barChg"></span>
+  <span class="live" id="barLive"><i class="dot"></i><span id="barTime">snapshot</span></span>
+  <nav class="sec" aria-label="Sections">
+    <a href="../" data-i="n_home">All stocks</a>
+    <a href="#overview" data-i="n_over">Overview</a>
+    <a href="#price" data-i="n_price">Price</a>
+    <a href="#revenue" data-i="n_rev">Revenue</a>
+    <a href="#cashflow" data-i="n_fcf">Cash flow</a>
+    <a href="#watch" data-i="n_watch">Watch list</a>
+    <a href="#news" data-i="n_news">News</a>
+    <a href="#sources" data-i="n_src">Sources</a>
+  </nav>
+  <div class="tools">
+    <button class="tg" id="langBtn" type="button" aria-label="Switch language">中文</button>
+    <button class="tg" id="themeBtn" type="button" aria-label="Switch theme">◐ Auto</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero" id="overview">
+    <div>
+      <div data-i="eyebrow" class="eyebrow">Berkshire Hathaway Inc. · Class B common stock · Omaha, Nebraska</div>
+      <h1 data-ih="title">The ballast in this list: <em>$377B of cash and a new CEO who buys back stock</em>.</h1>
+      <p data-i="lede" class="lede">Berkshire owns insurers including Geico, the BNSF railroad, utilities, manufacturers and a large stock portfolio. Under Greg Abel, CEO since January, it repurchased $9.6B of stock in Q3, more than double the prior quarter. Q3 operating earnings fell 6% to $12.71B on weaker insurance, but revenue rose 11% and BNSF earnings rose 19%.</p>
+    </div>
+    <div class="pxbox">
+      <div class="eyebrow" id="pxLabel">Last close · Nov 27, 2026</div>
+      <div class="pxbig" id="pxBig">$582.90</div>
+      <div class="chg" id="pxChg"></div>
+      <div class="pxnote" id="pxNote"></div>
+      <div id="tv" style="margin-top:12px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>
+    </div>
+  </div>
+
+  <div class="cells" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px">
+    <div class="cell"><div class="k"><span data-i="k_mcap">Market cap</span></div><div class="v" id="mcap">$1.23T</div><div class="s"><span data-i="s_mcap">at current price</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_52">52-week range</span></div><div class="v" id="r52">$464.01–596.92</div><div class="s"><span data-i="s_52">closing low / high</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_val">P/E (trailing)</span></div><div class="v">~16×</div><div class="s"><span data-i="s_val">GAAP earnings swing with stock-market gains</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_ttm">Revenue TTM</span></div><div class="v" id="ttmV"></div><div class="s" id="ttmS"></div></div>
+    <div class="cell"><div class="k"><span data-i="k_an">Cash and equivalents</span></div><div class="v">$377.4B</div><div class="s"><span data-i="s_an">Sep 2026 · ~$357B after pending T-bill buys</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_er">Next earnings</span></div><div class="v">Late Feb</div><div class="s"><span data-i="s_er">Q4 2026 and annual letter · date not yet announced</span></div></div>
+  </div>
+
+  <section id="price">
+    <h2><span data-i="h_price">Price, last 12 months</span></h2>
+    <p data-i="sub_price" class="sub">Daily closes of the class B shares with the 50-day average. Berkshire is within about 2% of its 52-week high, the strongest chart in this group.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="range" role="group" aria-label="Range">
+          <button type="button" data-r="66" aria-pressed="false">3M</button>
+          <button type="button" data-r="128" aria-pressed="false">6M</button>
+          <button type="button" data-r="0" aria-pressed="true">1Y</button>
+        </div>
+        <div class="chart"><canvas id="cPrice" aria-label="BRK-B daily close price chart"></canvas></div>
+      </div>
+      <div class="cells">
+        <div class="cell"><div class="k"><span data-i="k_hi">1Y closing high</span></div><div class="v" id="hiV">—</div><div class="s" id="hiS"></div></div>
+        <div class="cell"><div class="k"><span data-i="k_lo">1Y closing low</span></div><div class="v" id="loV">—</div><div class="s" id="loS"></div></div>
+        <div class="cell"><div class="k">SMA 50</div><div class="v" id="s50V">—</div><div class="s" id="s50S"></div></div>
+        <div class="cell"><div class="k">SMA 200</div><div class="v" id="s200V">—</div><div class="s" id="s200S"></div></div>
+        <div class="cell"><div class="k">RSI 14</div><div class="v" id="rsiV">—</div><div class="s" id="rsiS"></div></div>
+        <div class="cell"><div class="k"><span data-i="k_move">Avg daily move</span></div><div class="v" id="mvV">—</div><div class="s"><span data-i="s_move">last 20 sessions</span></div></div>
+        <div class="cell"><div class="k">Beta</div><div class="v">0.57</div><div class="s"><span data-i="s_beta">vs. S&P 500</span></div></div>
+        <div class="cell"><div class="k"><span data-i="k_dd">From peak</span></div><div class="v" id="ddv">—</div><div class="s" id="ddS"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="technicals" aria-label="Technical analysis"></section>
+
+  <section id="options" aria-label="Options"></section>
+
+  <section id="revenue">
+    <h2><span data-i="h_rev">Revenue and margins, by quarter</span></h2>
+    <p data-i="sub_rev" class="sub">Total revenue in US$ millions. The right axis shows pre-tax margin, which swings with gains and losses on the stock portfolio; operating earnings are the steadier measure. The last bar is Q3 carried forward as a placeholder, as Berkshire gives no guidance.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="legend"><span><i class="sw" style="background:var(--accent)"></i><span data-i="l_rev">Revenue</span></span><span><i class="sw" style="background:var(--copper);height:3px;vertical-align:3px"></i><span data-i="l_gm">Gross margin (right axis)</span></span><span><i class="sw" style="background:var(--line)"></i><span data-i="l_g">Guidance</span></span></div>
+        <div class="chart rev"><canvas id="cRev" aria-label="Quarterly revenue and gross margin"></canvas></div>
+      </div>
+      <div class="cells"><div class="cell"><div class="k"><span data-i="kc0">Q3 2026 revenue</span></div><div class="v">$105.6B</div><div class="s"><span data-i="sc0">+11% YoY</span></div></div><div class="cell"><div class="k"><span data-i="kc1">Operating earnings</span></div><div class="v">$12.71B</div><div class="s"><span data-i="sc1">−6% YoY</span></div></div><div class="cell"><div class="k"><span data-i="kc2">Insurance underwriting</span></div><div class="v">$1.35B</div><div class="s"><span data-i="sc2">−43% · Geico weaker</span></div></div><div class="cell"><div class="k"><span data-i="kc3">BNSF</span></div><div class="v">$1.73B</div><div class="s"><span data-i="sc3">+19% YoY</span></div></div><div class="cell"><div class="k"><span data-i="kc4">Q3 buybacks</span></div><div class="v">$9.6B</div><div class="s"><span data-i="sc4">+ ~$2B in October</span></div></div><div class="cell"><div class="k"><span data-i="kc5">Net earnings</span></div><div class="v">$22.1B</div><div class="s"><span data-i="sc5">−28% · smaller stock gains</span></div></div></div>
+    </div>
+    <div class="panel tbl" style="margin-top:16px">
+      <table>
+        <thead><tr><th><span data-i="t_q">Quarter</span></th><th><span data-i="t_end">Ended</span></th><th><span data-i="t_rev">Revenue, US$M</span></th><th><span data-i="t_yoy">YoY</span></th><th><span data-i="t_gm">Gross margin</span></th><th><span data-i="t_om">Op. margin</span></th><th><span data-i="t_eps">EPS (GAAP)</span></th></tr></thead>
+        <tbody id="qBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cashflow" aria-label="Free cash flow"></section>
+
+  <section id="holders" aria-label="Top shareholders"></section>
+
+  <section id="analysts" aria-label="Analyst ratings"></section>
+
+  <section id="watch">
+    <h2><span data-i="h_watch">Watch list</span></h2>
+    <p data-i="sub_watch" class="sub">What moves the thesis, sorted by direction.</p>
+    <div class="wl"><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w0h">Capital deployment</h3><p data-i="w0p">Abel has stepped up buybacks and deals, including Taylor Morrison ($6.8B) and OxyChem ($9.4B).</p></div></div><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w1h">Railroad and industrials</h3><p data-i="w1p">BNSF earnings rose 19% and the non-insurance businesses are holding up well.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w2h">Geico</h3><p data-i="w2p">Underwriting profit fell 43%, with Geico's pre-tax profit down 45% on higher losses and ad spending.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w3h">Buyback price discipline</h3><p data-i="w3p">Buybacks likely slowed as the shares rallied toward their highs.</p></div></div></div>
+  </section>
+
+  <section id="news" data-src="../data/news.json" data-tickers="BRK-B" aria-label="Latest news"></section>
+
+  <section id="calendar">
+    <h2><span data-i="h_cal">Calendar</span></h2>
+    <div class="cal"><div class="item"><div><div class="date">Late Feb 2027</div><h3 data-i="c0h">Q4 2026 results and annual letter</h3><p data-i="c0p">Greg Abel's first full-year letter as CEO.</p></div></div><div class="item"><div><div class="date">May 2027</div><h3 data-i="c1h">Annual meeting</h3><p data-i="c1p">Omaha, Nebraska.</p></div></div></div>
+  </section>
+
+  <section id="sources">
+    <h2><span data-i="h_src">Sources</span></h2>
+    <ol class="src"><li><a href="https://bdnews24.com/business/9qii1cvrv3" target="_blank" rel="noopener">Q3 2026 results (Reuters via BDNews24)</a></li><li><a href="https://stockanalysis.com/news/berkshire-q3-operating-earnings-fall-buybacks/" target="_blank" rel="noopener">Q3 operating detail (Stock Analysis)</a></li><li><a href="https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/07/berkshire-hathaway-buys-back-96-billion-of-its-own-stock-but-its-profits-declined" target="_blank" rel="noopener">Cash pile (AP via NY1)</a></li><li><a href="https://www.businessinsurance.com/berkshire-hathaway-speeds-up-stock-buybacks-though-profit-falls/" target="_blank" rel="noopener">Revenue and deals (Business Insurance)</a></li><li><a href="https://stockanalysis.com/stocks/brk.b/financials/?p=quarterly" target="_blank" rel="noopener">Quarterly income statement (Stock Analysis)</a></li><li><a href="https://www.berkshirehathaway.com" target="_blank" rel="noopener">Price and market data: Stocklake, Nov 27, 2026</a></li></ol>
+  </section>
+
+  <footer><span id="footTime"></span> <span data-i="foot">Fundamentals as of Nov 27, 2026. For research and education only, not investment advice. Not affiliated with Berkshire Hathaway Inc..</span></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const KEY = "brk", SHARES = 2116828765, TV = "NYSE:BRK-B";
+// [quarter, ended, revenue US$M, gross margin %, operating margin %, GAAP EPS]  oldest first
+const Q = [["Q4 2021", "Dec 2021", 71907, 69.3, 69.3, 17.8], ["Q1 2022", "Mar 2022", 70843, 10.8, 10.8, 2.52], ["Q2 2022", "Jun 2022", 76201, -71.42, -71.42, -19.78], ["Q3 2022", "Sep 2022", 76904, -4.66, -4.66, -1.27], ["Q4 2022", "Dec 2022", 78072, 28.62, 28.62, 8.24], ["Q1 2023", "Mar 2023", 85393, 53.03, 53.03, 16.25], ["Q2 2023", "Jun 2023", 92503, 49.91, 49.91, 16.52], ["Q3 2023", "Sep 2023", 93210, -17.12, -17.12, -5.88], ["Q4 2023", "Dec 2023", 93376, 51.09, 51.09, 17.36], ["Q1 2024", "Mar 2024", 89869, 18.39, 18.39, 5.88], ["Q2 2024", "Jun 2024", 93653, 41.77, 41.77, 14.08], ["Q3 2024", "Sep 2024", 92995, 36.02, 36.02, 12.18], ["Q4 2024", "Dec 2024", 94916, 25.91, 25.91, 9.13], ["Q1 2025", "Mar 2025", 89725, 7.0, 7.0, 2.13], ["Q2 2025", "Jun 2025", 92515, 22.43, 22.43, 5.73], ["Q3 2025", "Sep 2025", 94972, 41.1, 41.1, 14.28], ["Q4 2025", "Dec 2025", 94232, 32.96, 32.96, 8.9], ["Q1 2026", "Mar 2026", 93675, 14.35, 14.35, 4.68], ["Q2 2026", "Jun 2026", 101808, 32.56, 32.56, 11.91], ["Q3 2026", "Sep 2026", 105647, 26.05, 26.05, 10.33]];
+// guidance or consensus for the next quarter: [label, revenue US$M, note en, note zh] or null
+const G = ["Q4 2026e", 105600, "Dec 2026 \u00b7 Q3 carried forward, no guidance", "2026\u5e7412\u6708 \u00b7 \u6cbf\u7528 Q3\uff0c\u65e0\u6307\u5f15"];
+// optional fixed TTM revenue cell when quarters are not consecutive
+const TTM = null;
+window.CUR_SYM = "$";
+let P = {d:[],c:[]};
+const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "2026 Q3 营收", "sc0": "同比 +11%", "kc1": "营运利润", "sc1": "同比 −6%", "kc2": "保险承保", "sc2": "−43% · Geico 走弱", "kc3": "BNSF 铁路", "sc3": "同比 +19%", "kc4": "Q3 回购", "sc4": "10 月另约 20 亿", "kc5": "净利润", "sc5": "−28% · 股票收益减少", "w0h": "资本运用", "w0p": "Abel 加大回购与并购，包括 Taylor Morrison（68 亿美元）与 OxyChem（94 亿美元）。", "w1h": "铁路与工业", "w1p": "BNSF 利润增长 19%，非保险业务表现稳健。", "w2h": "Geico", "w2p": "承保利润下降 43%，Geico 税前利润因损失与广告开支增加下降 45%。", "w3h": "回购价格纪律", "w3p": "随股价逼近高点，回购可能放缓。", "c0h": "2026 第四季业绩与年度股东信", "c0p": "Greg Abel 出任 CEO 后的首封全年股东信。", "c1h": "年度股东大会", "c1p": "内布拉斯加州奥马哈。", "eyebrow": "伯克希尔·哈撒韦 · B 类普通股 · 内布拉斯加州奥马哈", "title": "这份名单里的压舱石：<em>3,770 亿美元现金与一位愿意回购的新 CEO</em>。", "lede": "伯克希尔旗下拥有 Geico 等保险公司、BNSF 铁路、公用事业、制造企业及大型股票组合。自 1 月起任 CEO 的 Greg Abel 在第三季回购 96 亿美元股票，为上季的两倍多。受保险业务走弱影响，第三季营运利润下降 6% 至 127.1 亿美元，但营收增长 11%，BNSF 利润增长 19%。", "k_val": "市盈率（历史）", "s_val": "GAAP 利润随股市损益波动", "k_an": "现金及等价物", "s_an": "2026年9月 · 扣除待交割国债约 3,570 亿", "s_er": "2026 第四季与年度股东信 · 日期未公布", "sub_price": "B 类股每日收盘价与50日均线。伯克希尔距 52 周高点约 2%，是本组走势最强的个股。", "sub_rev": "总营收单位为百万美元。右轴为税前利润率，随股票组合损益大幅波动；营运利润更为稳定。由于伯克希尔不提供指引，最后一根柱为沿用 Q3 的占位值。", "foot": "基本面数据截至 2026年11月27日。仅供研究与学习，不构成投资建议。与 Berkshire Hathaway Inc. 无关联。"}};
+</script>
+<script src="../assets/stock-page.js?v=1"></script>
+<script src="fcf-data.js?v=1"></script>
+<script src="../assets/fcf.js?v=4"></script>
+<script src="../assets/news.js?v=2"></script>
+<script src="../assets/technicals.js?v=1"></script>
+<script src="../assets/holders.js?v=3"></script>
+<script src="../assets/insiders.js?v=1"></script>
+<script src="../assets/options.js?v=1"></script>
+<script src="../assets/analysts.js?v=1"></script>
+<script src="../assets/mgmt.js?v=1"></script>
+</body>
+</html>

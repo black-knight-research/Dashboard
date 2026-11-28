@@ -1,0 +1,52 @@
+{
+ "ticker": "ASML",
+ "asof": "2026-11-27",
+ "quarter": {
+  "en": "Q3 2026 (September quarter)",
+  "zh": "2026 年第三季（9 月季度）"
+ },
+ "reported": "2026-10-14",
+ "timing": "bmo",
+ "review": {
+  "en": [
+   "Sales were a record €11.7B, toward the top of the €11–12B guide, with a 57.5% gross margin and €5.0B of net income; Installed Base Management beat at €3.3B. CEO Christophe Fouquet said customers' demand visibility is increasing, some want to order for 2029 and 2030, and planned supply for 2027 and 2028 will fall short of demand. Q4 is guided to €14.2–15.2B and full-year 2026 to €44–45B at about a 56% margin.",
+   "The US-listed shares slipped after the report: investors wanted a firm commitment on 2028 capacity, and ASML warned Chinese demand would drop significantly next year. The shares then fell with the wider semiconductor sell-off and sit about a third below their 52-week high."
+  ],
+  "zh": [
+   "销售创纪录达 117 亿欧元，接近 110–120 亿指引上限，毛利率 57.5%，净利润 50 亿欧元；装机服务以 33 亿欧元超预期。CEO Christophe Fouquet 表示客户需求能见度提升，部分客户希望为 2029 与 2030 年下单，2027 与 2028 年计划供应将低于需求。Q4 指引 142–152 亿欧元，2026 全年 440–450 亿欧元、毛利率约 56%。",
+   "财报后美股股价走低：投资者希望公司对 2028 年产能作出明确承诺，且阿斯麦警告明年中国需求将大幅下降。其后股价随半导体板块整体下跌，目前较 52 周高点低约三分之一。"
+  ]
+ },
+ "ceo": {
+  "name": {
+   "en": "Christophe Fouquet",
+   "zh": "Christophe Fouquet"
+  },
+  "since": "2024",
+  "bio": {
+   "en": "President and CEO. Joined ASML in 2008 and led its EUV business before succeeding Peter Wennink in April 2024.",
+   "zh": "总裁兼 CEO。2008 年加入阿斯麦，曾领导 EUV 业务，2024 年 4 月接替 Peter Wennink。"
+  }
+ },
+ "cfo": {
+  "name": {
+   "en": "Roger Dassen",
+   "zh": "Roger Dassen"
+  },
+  "since": "2018",
+  "bio": {
+   "en": "Executive VP and CFO, member of the Board of Management. Previously a senior partner at Deloitte.",
+   "zh": "执行副总裁兼 CFO，管理委员会成员。此前为德勤高级合伙人。"
+  }
+ },
+ "sources": [
+  {
+   "t": "Q3 2026 results (ASML 6-K, SEC)",
+   "u": "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm"
+  },
+  {
+   "t": "Market reaction (investingLive)",
+   "u": "https://investinglive.com/stocks/asml-says-2027-and-2028-supply-will-fall-short-of-demand-as-q3-sales-hit-a-record/"
+  }
+ ]
+}

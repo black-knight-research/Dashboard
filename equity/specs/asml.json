@@ -1,0 +1,669 @@
+{
+ "dir": "asml",
+ "ticker": "ASML",
+ "exchange": "NASDAQ",
+ "name": "ASML",
+ "shares": 386478780,
+ "beta": "1.33",
+ "cur_sym": "€",
+ "snapshot": {
+  "price": "$1,322.18",
+  "date": "Nov 27, 2026",
+  "mcap": "$511B",
+  "range": "$1,010–2,000"
+ },
+ "eyebrow": {
+  "en": "ASML Holding N.V. · New York registry shares · Veldhoven, Netherlands",
+  "zh": "阿斯麦控股 · 纽约注册股 · 荷兰费尔德霍芬"
+ },
+ "title": {
+  "en": "The only maker of EUV machines, <em>sold out into 2028</em>.",
+  "zh": "全球唯一 EUV 光刻机制造商，<em>产能已售罄至 2028 年</em>。"
+ },
+ "lede": {
+  "en": "ASML builds the lithography systems every leading-edge chip depends on. Q3 2026 sales were a record €11.7B at a 57.5% gross margin, Q4 is guided to €14.2–15.2B, and management says planned supply for 2027 and 2028 will fall short of customer demand. The risk is China, where demand is expected to drop significantly next year.",
+  "zh": "阿斯麦生产所有先进芯片所依赖的光刻系统。2026 年第三季销售创纪录达 117 亿欧元、毛利率 57.5%，第四季指引 142–152 亿欧元，管理层表示 2027 与 2028 年的计划供应将低于客户需求。风险在中国，预计明年需求将大幅下降。"
+ },
+ "valuation": {
+  "k": {
+   "en": "P/E (forward)",
+   "zh": "市盈率（预期）"
+  },
+  "v": "~21×",
+  "s": {
+   "en": "consensus next-year EPS · trailing ~33×",
+   "zh": "一致预期下年每股收益 · 历史约 33 倍"
+  }
+ },
+ "analysts": {
+  "k": {
+   "en": "Q4 2026 guide",
+   "zh": "2026 Q4 指引"
+  },
+  "v": "€14.2–15.2B",
+  "s": {
+   "en": "gross margin ~57% · FY26 €44–45B",
+   "zh": "毛利率约 57% · 全年 440–450 亿欧元"
+  }
+ },
+ "earnings": {
+  "v": "Jan 27",
+  "s": {
+   "en": "Q4 2026 · before the open",
+   "zh": "2026 第四季 · 盘前"
+  }
+ },
+ "sub_price": {
+  "en": "Daily closes of the US-listed shares (US$) with the 50-day average. The shares are 34% below their 52-week high, with RSI near oversold.",
+  "zh": "美股上市股份（美元）每日收盘价与50日均线。股价较 52 周高点低 34%，RSI 接近超卖。"
+ },
+ "sub_rev": {
+  "en": "Revenue in € millions as reported, with gross margin on the right axis. ASML reports in euros on a calendar year; the share price above is in US$. The last bar is the Q4 guidance midpoint.",
+  "zh": "营收为公司以欧元申报的百万欧元，右轴为毛利率。阿斯麦按日历年以欧元申报；上方股价为美元。最后一根柱为 Q4 指引中值。"
+ },
+ "rev_cells": [
+  {
+   "k": {
+    "en": "Q3 2026",
+    "zh": "2026 Q3"
+   },
+   "v": "€11.7B",
+   "s": {
+    "en": "+55% YoY · record",
+    "zh": "同比 +55% · 创纪录"
+   }
+  },
+  {
+   "k": {
+    "en": "Gross margin",
+    "zh": "毛利率"
+   },
+   "v": "57.5%",
+   "s": {
+    "en": "above guidance",
+    "zh": "高于指引"
+   }
+  },
+  {
+   "k": {
+    "en": "Installed Base",
+    "zh": "装机服务"
+   },
+   "v": "€3.3B",
+   "s": {
+    "en": "above guidance",
+    "zh": "高于指引"
+   }
+  },
+  {
+   "k": {
+    "en": "Net income",
+    "zh": "净利润"
+   },
+   "v": "€5.0B",
+   "s": {
+    "en": "EPS €12.95",
+    "zh": "每股 €12.95"
+   }
+  },
+  {
+   "k": {
+    "en": "FY26 sales guide",
+    "zh": "FY26 销售指引"
+   },
+   "v": "€44–45B",
+   "s": {
+    "en": "GM ~56%",
+    "zh": "毛利率约 56%"
+   }
+  },
+  {
+   "k": {
+    "en": "Cash + short-term inv.",
+    "zh": "现金与短期投资"
+   },
+   "v": "€12.7B",
+   "s": {
+    "en": "end of Q3",
+    "zh": "Q3 末"
+   }
+  }
+ ],
+ "watch": [
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Demand above supply",
+    "zh": "需求超过供应"
+   },
+   "p": {
+    "en": "Management expects planned supply for 2027 and 2028 to fall short of demand; some customers want to order for 2029–30.",
+    "zh": "管理层预计 2027 与 2028 年计划供应低于需求；部分客户希望为 2029–30 年下单。"
+   }
+  },
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Installed base",
+    "zh": "装机服务"
+   },
+   "p": {
+    "en": "Upgrades on systems in the field brought €3.3B in Q3 and lift margins.",
+    "zh": "现有设备升级在 Q3 带来 33 亿欧元并推升毛利率。"
+   }
+  },
+  {
+   "kind": "risk",
+   "h": {
+    "en": "China",
+    "zh": "中国"
+   },
+   "p": {
+    "en": "ASML warned Chinese demand will drop significantly next year.",
+    "zh": "阿斯麦警告中国需求明年将大幅下降。"
+   }
+  },
+  {
+   "kind": "watch",
+   "h": {
+    "en": "Lumpy cash",
+    "zh": "现金流波动"
+   },
+   "p": {
+    "en": "Customer down payments swing operating cash flow by billions from quarter to quarter.",
+    "zh": "客户预付款使季度经营现金流波动数十亿欧元。"
+   }
+  }
+ ],
+ "calendar": [
+  {
+   "date": "Jan 27, 2027",
+   "h": {
+    "en": "Q4 2026 results and 2027 outlook",
+    "zh": "2026 第四季业绩与 2027 展望"
+   },
+   "p": {
+    "en": "Guide: €14.2–15.2B sales at ~57% gross margin.",
+    "zh": "指引：销售 142–152 亿欧元，毛利率约 57%。"
+   }
+  }
+ ],
+ "sources": [
+  [
+   "Q3 2026 results (ASML 6-K, SEC)",
+   "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm"
+  ],
+  [
+   "Supply vs demand comments (investingLive)",
+   "https://investinglive.com/stocks/asml-says-2027-and-2028-supply-will-fall-short-of-demand-as-q3-sales-hit-a-record/"
+  ],
+  [
+   "China outlook (Reuters via Yahoo)",
+   "https://finance.yahoo.com/news/asmls-third-quarter-bookings-above-051227435.html"
+  ],
+  [
+   "Quarterly income statement (Stock Analysis)",
+   "https://stockanalysis.com/stocks/asml/financials/?p=quarterly"
+  ],
+  [
+   "Price and market data: Stocklake, Nov 27, 2026",
+   "https://www.asml.com"
+  ]
+ ],
+ "foot": {
+  "en": "Fundamentals as of Nov 27, 2026. For research and education only, not investment advice. Not affiliated with ASML Holding N.V..",
+  "zh": "基本面数据截至 2026年11月27日。仅供研究与学习，不构成投资建议。与 ASML Holding N.V. 无关联。"
+ },
+ "quarters": [
+  [
+   "Q4 2021",
+   "Dec 2021",
+   4986,
+   54.17,
+   36.45,
+   4.38
+  ],
+  [
+   "Q1 2022",
+   "Mar 2022",
+   3534,
+   48.98,
+   22.2,
+   1.73
+  ],
+  [
+   "Q2 2022",
+   "Jun 2022",
+   5431,
+   49.06,
+   30.45,
+   3.51
+  ],
+  [
+   "Q3 2022",
+   "Sep 2022",
+   5778,
+   51.81,
+   33.55,
+   4.29
+  ],
+  [
+   "Q4 2022",
+   "Dec 2022",
+   6430,
+   51.49,
+   33.03,
+   4.6
+  ],
+  [
+   "Q1 2023",
+   "Mar 2023",
+   6746,
+   50.59,
+   32.68,
+   4.95
+  ],
+  [
+   "Q2 2023",
+   "Jun 2023",
+   6902,
+   51.34,
+   32.79,
+   4.93
+  ],
+  [
+   "Q3 2023",
+   "Sep 2023",
+   6673,
+   51.88,
+   32.7,
+   4.81
+  ],
+  [
+   "Q4 2023",
+   "Dec 2023",
+   7237,
+   51.37,
+   33.05,
+   5.2
+  ],
+  [
+   "Q1 2024",
+   "Mar 2024",
+   5290,
+   50.98,
+   26.3,
+   3.11
+  ],
+  [
+   "Q2 2024",
+   "Jun 2024",
+   6243,
+   51.45,
+   29.39,
+   4.01
+  ],
+  [
+   "Q3 2024",
+   "Sep 2024",
+   7467,
+   50.8,
+   32.69,
+   5.28
+  ],
+  [
+   "Q4 2024",
+   "Dec 2024",
+   9263,
+   51.71,
+   36.22,
+   6.85
+  ],
+  [
+   "Q1 2025",
+   "Mar 2025",
+   7742,
+   53.99,
+   35.37,
+   6.0
+  ],
+  [
+   "Q2 2025",
+   "Jun 2025",
+   7692,
+   53.69,
+   34.64,
+   5.9
+  ],
+  [
+   "Q3 2025",
+   "Sep 2025",
+   7516,
+   51.63,
+   32.84,
+   5.48
+  ],
+  [
+   "Q4 2025",
+   "Dec 2025",
+   9718,
+   52.15,
+   35.3,
+   7.34
+  ],
+  [
+   "Q1 2026",
+   "Mar 2026",
+   8767,
+   52.98,
+   36.02,
+   7.15
+  ],
+  [
+   "Q2 2026",
+   "Jun 2026",
+   9327,
+   53.99,
+   37.06,
+   7.58
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   11662,
+   57.45,
+   44.36,
+   12.93
+  ]
+ ],
+ "guide": [
+  "Q4 2026e",
+  14700,
+  "Dec 2026 · company guidance",
+  "2026年12月 · 公司指引"
+ ],
+ "fcf": {
+  "sub": {
+   "en": "Free cash flow is operating cash flow minus capital spending, in € millions as reported, for the 20 quarters from Q4 2021 to Q3 2026. Customer down payments make individual quarters very lumpy, so the 4-quarter total is the better guide. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，单位为百万欧元，涵盖 2021 第四季至 2026 第三季共 20 个季度。客户预付款使单季波动很大，因此 4 季合计更具参考性。浅色柱与斜体行为估算。"
+  },
+  "hist": [
+   [
+    "Q4 2021",
+    "Dec 2021",
+    6417,
+    273,
+    6144
+   ],
+   [
+    "Q1 2022",
+    "Mar 2022",
+    -586,
+    240,
+    -826
+   ],
+   [
+    "Q2 2022",
+    "Jun 2022",
+    2553,
+    232,
+    2322
+   ],
+   [
+    "Q3 2022",
+    "Sep 2022",
+    1170,
+    357,
+    813
+   ],
+   [
+    "Q4 2022",
+    "Dec 2022",
+    5351,
+    454,
+    4897
+   ],
+   [
+    "Q1 2023",
+    "Mar 2023",
+    734,
+    532,
+    202
+   ],
+   [
+    "Q2 2023",
+    "Jun 2023",
+    385,
+    538,
+    -153
+   ],
+   [
+    "Q3 2023",
+    "Sep 2023",
+    1128,
+    502,
+    626
+   ],
+   [
+    "Q4 2023",
+    "Dec 2023",
+    3197,
+    584,
+    2613
+   ],
+   [
+    "Q1 2024",
+    "Mar 2024",
+    -252,
+    417,
+    -669
+   ],
+   [
+    "Q2 2024",
+    "Jun 2024",
+    923,
+    531,
+    392
+   ],
+   [
+    "Q3 2024",
+    "Sep 2024",
+    950,
+    415,
+    535
+   ],
+   [
+    "Q4 2024",
+    "Dec 2024",
+    9545,
+    704,
+    8841
+   ],
+   [
+    "Q1 2025",
+    "Mar 2025",
+    -59,
+    415,
+    -474
+   ],
+   [
+    "Q2 2025",
+    "Jun 2025",
+    748,
+    415,
+    333
+   ],
+   [
+    "Q3 2025",
+    "Sep 2025",
+    559,
+    296,
+    263
+   ],
+   [
+    "Q4 2025",
+    "Dec 2025",
+    11410,
+    448,
+    10962
+   ],
+   [
+    "Q1 2026",
+    "Mar 2026",
+    -2186,
+    402,
+    -2588
+   ],
+   [
+    "Q2 2026",
+    "Jun 2026",
+    1703,
+    299,
+    1404
+   ],
+   [
+    "Q3 2026",
+    "Sep 2026",
+    11798,
+    413,
+    11385
+   ]
+  ],
+  "est": [
+   [
+    "Q4 2026",
+    "Dec 2026",
+    8000,
+    450,
+    7550
+   ],
+   [
+    "Q1 2027",
+    "Mar 2027",
+    1500,
+    420,
+    1080
+   ],
+   [
+    "Q2 2027",
+    "Jun 2027",
+    2500,
+    420,
+    2080
+   ],
+   [
+    "Q3 2027",
+    "Sep 2027",
+    4000,
+    450,
+    3550
+   ]
+  ],
+  "cash": {
+   "k": {
+    "en": "Cash + short-term inv.",
+    "zh": "现金与短期投资"
+   },
+   "v": "€12.7B",
+   "s": {
+    "en": "Sep 2026",
+    "zh": "2026年9月"
+   }
+  },
+  "read": [
+   {
+    "en": "ASML's cash flow tracks orders more than sales: Q3 2026 brought €11.4B of free cash flow on large down payments, after a negative Q1. Over the last four quarters free cash flow totalled about €21B.",
+    "zh": "阿斯麦的现金流更多跟随订单而非销售：2026 第三季因大额预付款带来 114 亿欧元自由现金流，此前第一季为负。过去四季自由现金流合计约 210 亿欧元。"
+   },
+   {
+    "en": "My base case has about €14B over the next four quarters, with a strong Q4 as usual, but the timing of down payments can move billions between quarters.",
+    "zh": "我的基准情形假设未来四季约 140 亿欧元，第四季照例强劲，但预付款时点可能使数十亿欧元在季度间转移。"
+   }
+  ],
+  "out": [
+   {
+    "h": {
+     "en": "Dividends and buybacks",
+     "zh": "股息与回购"
+    },
+    "p": {
+     "en": "ASML returns cash through a rising dividend and a multi-year buyback programme.",
+     "zh": "通过逐年上调股息与多年期回购计划回馈股东。"
+    }
+   },
+   {
+    "h": {
+     "en": "Capex",
+     "zh": "资本开支"
+    },
+    "p": {
+     "en": "About €300–450M a quarter as capacity expands.",
+     "zh": "随扩产每季约 3–4.5 亿欧元。"
+    }
+   }
+  ],
+  "in": [
+   {
+    "h": {
+     "en": "System sales",
+     "zh": "系统销售"
+    },
+    "p": {
+     "en": "Low-NA EUV output up about 50% this year.",
+     "zh": "今年低 NA EUV 产量增长约 50%。"
+    }
+   },
+   {
+    "h": {
+     "en": "Down payments",
+     "zh": "预付款"
+    },
+    "p": {
+     "en": "Customers prepay for future systems, front-loading cash.",
+     "zh": "客户为未来设备预付款，现金提前流入。"
+    }
+   }
+  ],
+  "bridge": [
+   [
+    {
+     "en": "Cash + short-term inv., Sep 2026",
+     "zh": "2026年9月现金与短期投资"
+    },
+    12735
+   ],
+   [
+    {
+     "en": "Free cash flow, 4 quarters (est.)",
+     "zh": "4季自由现金流（估）"
+    },
+    14260
+   ],
+   [
+    {
+     "en": "Dividends and buybacks (est.)",
+     "zh": "股息与回购（估）"
+    },
+    -9000
+   ]
+  ],
+  "bridgeEnd": {
+   "en": "Cash + short-term investments, Sep 2027 (est.)",
+   "zh": "2027年9月现金与短期投资（估）"
+  },
+  "bridgeNote": {
+   "en": "Euro figures; shareholder returns are an estimate based on recent years.",
+   "zh": "以欧元计；股东回报为基于近年水平的估算。"
+  },
+  "src": [
+   [
+    "Quarterly cash flow statement (Stock Analysis)",
+    "https://stockanalysis.com/stocks/asml/financials/cash-flow-statement/?p=quarterly"
+   ],
+   [
+    "Q3 2026 results (ASML 6-K, SEC)",
+    "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm"
+   ]
+  ]
+ }
+}

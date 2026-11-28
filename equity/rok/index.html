@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rockwell Automation ROK Dashboard</title>
+<meta name="description" content="Rockwell Automation (NYSE: ROK) investor dashboard: price, quarterly revenue and margins, free cash flow, watch list, news and calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/stock.css?v=2">
+<style>.chart.rev{height:320px} tr.guide td{color:var(--muted);font-style:italic}</style>
+<link rel="stylesheet" href="../assets/theme.css?v=1">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <span class="tick">NYSE: ROK</span>
+  <span class="bar-px" id="barPx">$395.83</span>
+  <span class="chg" id="barChg"></span>
+  <span class="live" id="barLive"><i class="dot"></i><span id="barTime">snapshot</span></span>
+  <nav class="sec" aria-label="Sections">
+    <a href="../" data-i="n_home">All stocks</a>
+    <a href="#overview" data-i="n_over">Overview</a>
+    <a href="#price" data-i="n_price">Price</a>
+    <a href="#revenue" data-i="n_rev">Revenue</a>
+    <a href="#cashflow" data-i="n_fcf">Cash flow</a>
+    <a href="#watch" data-i="n_watch">Watch list</a>
+    <a href="#news" data-i="n_news">News</a>
+    <a href="#sources" data-i="n_src">Sources</a>
+  </nav>
+  <div class="tools">
+    <button class="tg" id="langBtn" type="button" aria-label="Switch language">中文</button>
+    <button class="tg" id="themeBtn" type="button" aria-label="Switch theme">◐ Auto</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero" id="overview">
+    <div>
+      <div data-i="eyebrow" class="eyebrow">Rockwell Automation, Inc. · Common stock · Milwaukee, Wisconsin</div>
+      <h1 data-ih="title">Factory automation with a <em>new AI and semiconductor tailwind</em>.</h1>
+      <p data-i="lede" class="lede">Rockwell sells the controllers, drives, software and services that run factories. Fiscal 2026 sales rose 8% to $8.99B and adjusted EPS 27% to $13.42, with semiconductor and data center projects among the fastest growers. Fiscal 2027 guidance calls for 6–9% organic growth and adjusted EPS of $14.50–15.50.</p>
+    </div>
+    <div class="pxbox">
+      <div class="eyebrow" id="pxLabel">Last close · Nov 27, 2026</div>
+      <div class="pxbig" id="pxBig">$395.83</div>
+      <div class="chg" id="pxChg"></div>
+      <div class="pxnote" id="pxNote"></div>
+      <div id="tv" style="margin-top:12px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>
+    </div>
+  </div>
+
+  <div class="cells" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px">
+    <div class="cell"><div class="k"><span data-i="k_mcap">Market cap</span></div><div class="v" id="mcap">$43B</div><div class="s"><span data-i="s_mcap">at current price</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_52">52-week range</span></div><div class="v" id="r52">$347.53–497.36</div><div class="s"><span data-i="s_52">closing low / high</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_val">P/E (forward)</span></div><div class="v">~24×</div><div class="s"><span data-i="s_val">FY27 adj. EPS guide $14.50–15.50 midpoint ~26×</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_ttm">Revenue TTM</span></div><div class="v" id="ttmV"></div><div class="s" id="ttmS"></div></div>
+    <div class="cell"><div class="k"><span data-i="k_an">FY27 guide</span></div><div class="v">~$9.5B</div><div class="s"><span data-i="s_an">organic +6–9% · adj. EPS $14.50–15.50</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_er">Next earnings</span></div><div class="v">Feb 4</div><div class="s"><span data-i="s_er">Q1 FY27 · before the open</span></div></div>
+  </div>
+
+  <section id="price">
+    <h2><span data-i="h_price">Price, last 12 months</span></h2>
+    <p data-i="sub_price" class="sub">Daily closes with the 50-day average. The stock has held up better than most of this list, about 20% below its 52-week high.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="range" role="group" aria-label="Range">
+          <button type="button" data-r="66" aria-pressed="false">3M</button>
+          <button type="button" data-r="128" aria-pressed="false">6M</button>
+          <button type="button" data-r="0" aria-pressed="true">1Y</button>
+        </div>
+        <div class="chart"><canvas id="cPrice" aria-label="ROK daily close price chart"></canvas></div>
+      </div>
+      <div class="cells">
+        <div class="cell"><div class="k"><span data-i="k_hi">1Y closing high</span></div><div class="v" id="hiV">—</div><div class="s" id="hiS"></div></div>
+        <div class="cell"><div class="k"><span data-i="k_lo">1Y closing low</span></div><div class="v" id="loV">—</div><div class="s" id="loS"></div></div>
+        <div class="cell"><div class="k">SMA 50</div><div class="v" id="s50V">—</div><div class="s" id="s50S"></div></div>
+        <div class="cell"><div class="k">SMA 200</div><div class="v" id="s200V">—</div><div class="s" id="s200S"></div></div>
+        <div class="cell"><div class="k">RSI 14</div><div class="v" id="rsiV">—</div><div class="s" id="rsiS"></div></div>
+        <div class="cell"><div class="k"><span data-i="k_move">Avg daily move</span></div><div class="v" id="mvV">—</div><div class="s"><span data-i="s_move">last 20 sessions</span></div></div>
+        <div class="cell"><div class="k">Beta</div><div class="v">1.52</div><div class="s"><span data-i="s_beta">vs. S&P 500</span></div></div>
+        <div class="cell"><div class="k"><span data-i="k_dd">From peak</span></div><div class="v" id="ddv">—</div><div class="s" id="ddS"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="technicals" aria-label="Technical analysis"></section>
+
+  <section id="options" aria-label="Options"></section>
+
+  <section id="revenue">
+    <h2><span data-i="h_rev">Revenue and margins, by quarter</span></h2>
+    <p data-i="sub_rev" class="sub">Revenue in US$ millions, with GAAP gross margin on the right axis. Rockwell's fiscal year ends September 30. Margins are as reported by the data source. The last bar is the FY27 guide spread over four quarters.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="legend"><span><i class="sw" style="background:var(--accent)"></i><span data-i="l_rev">Revenue</span></span><span><i class="sw" style="background:var(--copper);height:3px;vertical-align:3px"></i><span data-i="l_gm">Gross margin (right axis)</span></span><span><i class="sw" style="background:var(--line)"></i><span data-i="l_g">Guidance</span></span></div>
+        <div class="chart rev"><canvas id="cRev" aria-label="Quarterly revenue and gross margin"></canvas></div>
+      </div>
+      <div class="cells"><div class="cell"><div class="k"><span data-i="kc0">Q4 FY26</span></div><div class="v">$2.33B</div><div class="s"><span data-i="sc0">+1% · organic +3%</span></div></div><div class="cell"><div class="k"><span data-i="kc1">Software & Control</span></div><div class="v">$754M</div><div class="s"><span data-i="sc1">+15% · 34.0% margin</span></div></div><div class="cell"><div class="k"><span data-i="kc2">Adj. EPS</span></div><div class="v">$3.88</div><div class="s"><span data-i="sc2">+16% YoY</span></div></div><div class="cell"><div class="k"><span data-i="kc3">FY26 sales</span></div><div class="v">$8.99B</div><div class="s"><span data-i="sc3">+8% · core +9%</span></div></div><div class="cell"><div class="k"><span data-i="kc4">FY26 free cash flow</span></div><div class="v">$1.70B</div><div class="s"><span data-i="sc4">+25% YoY</span></div></div><div class="cell"><div class="k"><span data-i="kc5">FY27 adj. EPS guide</span></div><div class="v">$14.50–15.50</div><div class="s"><span data-i="sc5">diluted $13.78–14.78</span></div></div></div>
+    </div>
+    <div class="panel tbl" style="margin-top:16px">
+      <table>
+        <thead><tr><th><span data-i="t_q">Quarter</span></th><th><span data-i="t_end">Ended</span></th><th><span data-i="t_rev">Revenue, US$M</span></th><th><span data-i="t_yoy">YoY</span></th><th><span data-i="t_gm">Gross margin</span></th><th><span data-i="t_om">Op. margin</span></th><th><span data-i="t_eps">EPS (GAAP)</span></th></tr></thead>
+        <tbody id="qBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cashflow" aria-label="Free cash flow"></section>
+
+  <section id="holders" aria-label="Top shareholders"></section>
+
+  <section id="analysts" aria-label="Analyst ratings"></section>
+
+  <section id="watch">
+    <h2><span data-i="h_watch">Watch list</span></h2>
+    <p data-i="sub_watch" class="sub">What moves the thesis, sorted by direction.</p>
+    <div class="wl"><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w0h">Semis and data centers</h3><p data-i="w0p">Semiconductor sales rose about 50% in Q4 and data centers anchor the FY27 guide.</p></div></div><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w1h">Logix and discrete</h3><p data-i="w1p">Logix controllers grew 25% and discrete 20% in Q4; automotive had its best quarter in two years.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w2h">Recurring revenue</h3><p data-i="w2p">Organic ARR growth slowed every quarter in FY26, to 5%, short of the high-single-digit goal.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w3h">Lifecycle Services</h3><p data-i="w3p">The services segment shrank 9% in Q4, as longer-cycle projects stay uneven.</p></div></div></div>
+  </section>
+
+  <section id="news" data-src="../data/news.json" data-tickers="ROK" aria-label="Latest news"></section>
+
+  <section id="calendar">
+    <h2><span data-i="h_cal">Calendar</span></h2>
+    <div class="cal"><div class="item"><div><div class="date">Feb 4, 2027</div><h3 data-i="c0h">Q1 FY27 earnings</h3><p data-i="c0p">First quarter of the FY27 plan: 6–9% organic growth.</p></div></div></div>
+  </section>
+
+  <section id="sources">
+    <h2><span data-i="h_src">Sources</span></h2>
+    <ol class="src"><li><a href="https://www.rockwellautomation.com/en-au/company/news/press-releases/Rockwell-Automation-Reports-Fourth-Quarter-and-Full-Year-2026-Results-Introduces-Fiscal-2027-Guidance.html" target="_blank" rel="noopener">Q4 FY26 results and FY27 guidance (Rockwell)</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/0001024478/000102447826000045/fy2026ex99.htm" target="_blank" rel="noopener">FY26 8-K exhibit (SEC)</a></li><li><a href="https://finviz.com/news/417287/rockwell-automation-beats-on-eps-and-sets-a-steady-fy27-guide-but-slowing-arr-and-a-tariff-distorted-revenue-miss-complicate-the-picture" target="_blank" rel="noopener">Segment detail (Earnings Whispers via Finviz)</a></li><li><a href="https://stockanalysis.com/stocks/rok/financials/?p=quarterly" target="_blank" rel="noopener">Quarterly income statement (Stock Analysis)</a></li><li><a href="https://www.rockwellautomation.com" target="_blank" rel="noopener">Price and market data: Stocklake, Nov 27, 2026</a></li></ol>
+  </section>
+
+  <footer><span id="footTime"></span> <span data-i="foot">Fundamentals as of Nov 27, 2026. For research and education only, not investment advice. Not affiliated with Rockwell Automation, Inc..</span></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const KEY = "rok", SHARES = 109320556, TV = "NYSE:ROK";
+// [quarter, ended, revenue US$M, gross margin %, operating margin %, GAAP EPS]  oldest first
+const Q = [["Q1 FY22", "Dec 2021", 1857, 40.33, 16.48, 2.05], ["Q2 FY22", "Mar 2022", 1808, 36.73, 11.85, 0.46], ["Q3 FY22", "Jun 2022", 1969, 40.76, 18.93, 2.55], ["Q4 FY22", "Sep 2022", 2126, 41.69, 20.62, 2.92], ["Q1 FY23", "Dec 2022", 1981, 41.07, 18.01, 3.31], ["Q2 FY23", "Mar 2023", 2275, 40.98, 14.31, 2.59], ["Q3 FY23", "Jun 2023", 2239, 40.89, 18.74, 3.45], ["Q4 FY23", "Sep 2023", 2563, 41.18, 19.85, 2.61], ["Q1 FY24", "Dec 2023", 2052, 38.74, 13.94, 1.86], ["Q2 FY24", "Mar 2024", 2126, 39.18, 15.85, 2.31], ["Q3 FY24", "Jun 2024", 2051, 39.88, 17.94, 2.02], ["Q4 FY24", "Sep 2024", 2035, null, 15.63, 2.09], ["Q1 FY25", "Dec 2024", 1881, 46.68, 13.08, 1.61], ["Q2 FY25", "Mar 2025", 2001, 48.58, 17.04, 2.22], ["Q3 FY25", "Jun 2025", 2144, 48.79, 17.63, 2.6], ["Q4 FY25", "Sep 2025", 2316, 48.36, 19.73, 1.23], ["Q1 FY26", "Dec 2025", 2105, 48.27, 17.53, 2.69], ["Q2 FY26", "Mar 2026", 2239, 50.25, 20.72, 3.1], ["Q3 FY26", "Jun 2026", 2313, 49.46, 20.97, 3.65], ["Q4 FY26", "Sep 2026", 2332, 47.64, 15.82, 3.1]];
+// guidance or consensus for the next quarter: [label, revenue US$M, note en, note zh] or null
+const G = ["Q1 FY27e", 2250, "Dec 2026 \u00b7 FY27 guide \u00f7 4, seasonally light", "2026\u5e7412\u6708 \u00b7 FY27 \u6307\u5f15\u5e73\u5747\uff0c\u5b63\u8282\u6027\u504f\u6de1"];
+// optional fixed TTM revenue cell when quarters are not consecutive
+const TTM = null;
+window.CUR_SYM = "$";
+let P = {d:[],c:[]};
+const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "FY26 Q4", "sc0": "+1% · 内生 +3%", "kc1": "软件与控制", "sc1": "+15% · 利润率 34.0%", "kc2": "调整后每股收益", "sc2": "同比 +16%", "kc3": "FY26 销售", "sc3": "+8% · 核心 +9%", "kc4": "FY26 自由现金流", "sc4": "同比 +25%", "kc5": "FY27 调整后每股指引", "sc5": "摊薄 $13.78–14.78", "w0h": "半导体与数据中心", "w0p": "Q4 半导体相关销售增长约 50%，数据中心是 FY27 指引的支柱。", "w1h": "Logix 与离散制造", "w1p": "Q4 Logix 控制器增长 25%、离散制造 20%，汽车业务为两年来最佳。", "w2h": "经常性收入", "w2p": "FY26 内生 ARR 增速逐季放缓至 5%，未达高个位数目标。", "w3h": "生命周期服务", "w3p": "Q4 服务板块下滑 9%，长周期项目仍不平稳。", "c0h": "FY27 第一季财报", "c0p": "FY27 计划首季：内生增长 6–9%。", "eyebrow": "罗克韦尔自动化 · 普通股 · 威斯康星州密尔沃基", "title": "工厂自动化，迎来 <em>AI 与半导体的新顺风</em>。", "lede": "罗克韦尔销售驱动工厂运转的控制器、驱动器、软件与服务。2026 财年销售增长 8% 至 89.9 亿美元，调整后每股收益增长 27% 至 13.42 美元，半导体与数据中心项目增长最快。2027 财年指引为内生增长 6–9%、调整后每股收益 14.50–15.50 美元。", "k_val": "市盈率（预期）", "s_val": "FY27 调整后每股指引中值约 26 倍", "k_an": "FY27 指引", "s_an": "内生 +6–9% · 调整后每股 $14.50–15.50", "s_er": "FY27 第一季 · 盘前", "sub_price": "每日收盘价与50日均线。股价表现优于本列表大多数个股，较 52 周高点低约 20%。", "sub_rev": "营收单位为百万美元，右轴为 GAAP 毛利率。罗克韦尔财年于9月30日结束。利润率依数据源所报。最后一根柱为 FY27 指引平均至每季。", "foot": "基本面数据截至 2026年11月27日。仅供研究与学习，不构成投资建议。与 Rockwell Automation, Inc. 无关联。"}};
+</script>
+<script src="../assets/stock-page.js?v=1"></script>
+<script src="fcf-data.js?v=1"></script>
+<script src="../assets/fcf.js?v=4"></script>
+<script src="../assets/news.js?v=2"></script>
+<script src="../assets/technicals.js?v=1"></script>
+<script src="../assets/holders.js?v=3"></script>
+<script src="../assets/insiders.js?v=1"></script>
+<script src="../assets/options.js?v=1"></script>
+<script src="../assets/analysts.js?v=1"></script>
+<script src="../assets/mgmt.js?v=1"></script>
+</body>
+</html>

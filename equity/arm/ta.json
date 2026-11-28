@@ -1,0 +1,68 @@
+{
+ "asof": "Oct 8, 2026",
+ "close": 275.29,
+ "generated": "2026-11-28T02:34:39.043Z",
+ "score": 3,
+ "bias": {
+  "en": "Neutral · mixed signals",
+  "zh": "中性 · 信号分歧"
+ },
+ "read": [
+  {
+   "en": "Arm closed at $275 on Oct 8, 2026, 37% below its 52-week high of $440 (Jun 18). Price is above the 50-day average ($269) and above the 200-day average ($219), and the 50-day is above the 200-day. MACD has been below its signal line since Oct 7, RSI is 47 (neutral), and Parabolic SAR is above price at $332, bearish since Oct 7.",
+   "zh": "Arm于 10月8日 收于 $275，较 52 周高点 $440（6月18日）低 37%。股价高于 50 日均线（$269），并高于 200 日均线（$219）；50 日均线位于 200 日均线上方。MACD 自 10月7日 起低于信号线，RSI 为 47（中性），抛物线 SAR 在股价上方的 $332，自 10月7日 起看空。"
+  },
+  {
+   "en": "Resistance is $287, then $307 and $333; support is $262, then $255 and $237. A close above $287 would tilt the picture positive; a break below $262 would put the lower levels in play.",
+   "zh": "阻力位为 $287，其次 $307 与 $333；支撑位为 $262，其次 $255 与 $237。收盘站上 $287 将使格局转正；跌破 $262 则可能下探更低支撑。"
+  }
+ ],
+ "levels": {
+  "r": [
+   [
+    287,
+    {
+     "en": "Swing low Sep 28",
+     "zh": "9月28日波段低点"
+    }
+   ],
+   [
+    307,
+    {
+     "en": "Swing low Jun 10; traded through 5 sessions",
+     "zh": "6月10日波段低点；5 个交易日触及"
+    }
+   ],
+   [
+    333,
+    {
+     "en": "Swing high Sep 22; traded through 4 sessions",
+     "zh": "9月22日波段高点；4 个交易日触及"
+    }
+   ]
+  ],
+  "s": [
+   [
+    262,
+    {
+     "en": "Swing low Jul 16; traded through 4 sessions",
+     "zh": "7月16日波段低点；4 个交易日触及"
+    }
+   ],
+   [
+    255,
+    {
+     "en": "Swing high Aug 27; traded through 4 sessions",
+     "zh": "8月27日波段高点；4 个交易日触及"
+    }
+   ],
+   [
+    237,
+    {
+     "en": "Swing low Sep 14; traded through 8 sessions",
+     "zh": "9月14日波段低点；8 个交易日触及"
+    }
+   ]
+  ]
+ }
+}

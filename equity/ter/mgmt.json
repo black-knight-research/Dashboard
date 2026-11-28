@@ -1,0 +1,52 @@
+{
+ "ticker": "TER",
+ "asof": "2026-11-27",
+ "quarter": {
+  "en": "Q3 2026 (September quarter)",
+  "zh": "2026 年第三季（9 月季度）"
+ },
+ "reported": "2026-10-27",
+ "timing": "amc",
+ "review": {
+  "en": [
+   "Revenue rose 70% to $1.31B, above the top of guidance, and non-GAAP EPS 169% to $2.29, a sixth straight beat. Memory and Integrated Systems Test set records on AI demand, Semiconductor Test brought $1.07B, and Robotics turned profitable. CEO Greg Smith said demand extended across the AI value chain; Q4 is guided to $1.25–1.35B and management expects each 2027 quarter to beat its 2026 equivalent.",
+   "Traders focused on the Q4 range, which brackets Q3's level and read as a plateau after a year of rapid growth. The shares then fell with the broader AI hardware sell-off and are about 55% below their 52-week high, although MACD has just turned positive."
+  ],
+  "zh": [
+   "营收增长 70% 至 13.1 亿美元，超过指引上限；非 GAAP 每股收益增长 169% 至 2.29 美元，连续第六季超预期。受 AI 需求带动，存储与集成系统测试创纪录，半导体测试贡献 10.7 亿美元，机器人业务实现盈利。CEO Greg Smith 表示需求遍及 AI 价值链；Q4 指引 12.5–13.5 亿美元，管理层预计 2027 年每季均高于 2026 年同期。",
+   "交易员关注 Q4 指引区间与 Q3 持平，在一年高速增长后被解读为见顶。其后股价随 AI 硬件抛售下跌，较 52 周高点低约 55%，但 MACD 刚刚转正。"
+  ]
+ },
+ "ceo": {
+  "name": {
+   "en": "Greg Smith",
+   "zh": "Greg Smith"
+  },
+  "since": "2023",
+  "bio": {
+   "en": "President and CEO since February 2023. Previously ran Teradyne's semiconductor test business, its largest division.",
+   "zh": "2023 年 2 月起任总裁兼 CEO。此前执掌公司最大的半导体测试业务。"
+  }
+ },
+ "cfo": {
+  "name": {
+   "en": "Michelle Turner",
+   "zh": "Michelle Turner"
+  },
+  "since": "",
+  "bio": {
+   "en": "Vice president, CFO and treasurer, also principal accounting officer; succeeded Sanjay Mehta, who remains an executive adviser.",
+   "zh": "副总裁、CFO 兼司库，并任首席会计官；接替转任执行顾问的 Sanjay Mehta。"
+  }
+ },
+ "sources": [
+  {
+   "t": "Q3 2026 results (Teradyne 8-K, SEC)",
+   "u": "https://www.sec.gov/Archives/edgar/data/0000097210/000119312526434981/ter-ex99_1.htm"
+  },
+  {
+   "t": "Market reaction (24/7 Wall St.)",
+   "u": "https://247wallst.com/cards/teradyne-q3-2026-earnings-ter-01m60ztabhwe15pys2j1erv5ns"
+  }
+ ]
+}
