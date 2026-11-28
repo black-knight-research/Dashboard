@@ -1,0 +1,52 @@
+{
+ "ticker": "ANT",
+ "asof": "2026-11-27",
+ "quarter": {
+  "en": "Q3 2026 (September quarter, from the prospectus)",
+  "zh": "2026 年第三季（9 月季度，来自招股书）"
+ },
+ "reported": "2026-11-19",
+ "timing": "bmo",
+ "review": {
+  "en": [
+   "Anthropic's first public numbers came in its final prospectus rather than an earnings release. Q3 2026 revenue was $16.96B, up from $11.56B in Q2 and $1.38B a year earlier, and run-rate revenue reached about $81B by Oct 31. The quarter swung to a $567M GAAP operating loss from $974M of operating income in Q2, as compute and infrastructure costs ran at 58% of revenue; a $21.9B non-cash charge on convertible notes and SAFEs drove a large net loss.",
+   "The IPO priced at $83, above the $70–78 range, raising about $81.3B, the largest on record. The shares opened at $111.50 on Nov 19, then gave back much of the jump as AI stocks sold off, before rebounding 10.4% on Friday to $91.41. The stock is reported to join the Nasdaq 100 on Dec 21."
+  ],
+  "zh": [
+   "Anthropic 首次公开的数据来自最终招股书而非财报。2026 年第三季营收 169.6 亿美元，第二季为 115.6 亿、上年同期为 13.8 亿；截至10月31日年化营收约 810 亿美元。由于算力与基础设施成本占营收 58%，该季由第二季的 9.74 亿美元营业利润转为 5.67 亿 GAAP 营业亏损；可转换票据与 SAFE 的 219 亿美元非现金费用导致大额净亏损。",
+   "IPO 以 83 美元定价，高于 70–78 美元区间，募资约 813 亿美元，为史上最大。股价于11月19日以 111.50 美元开盘，随后在 AI 股抛售中回吐大部分涨幅，周五反弹 10.4% 至 91.41 美元。据报道将于12月21日纳入纳斯达克 100 指数。"
+  ]
+ },
+ "ceo": {
+  "name": {
+   "en": "Dario Amodei",
+   "zh": "Dario Amodei"
+  },
+  "since": "2021",
+  "bio": {
+   "en": "Co-founder, CEO and director. Previously led research at OpenAI before co-founding Anthropic in 2021.",
+   "zh": "联合创始人、CEO 兼董事。2021 年联合创办 Anthropic 前曾在 OpenAI 领导研究。"
+  }
+ },
+ "cfo": {
+  "name": {
+   "en": "Krishna Rao",
+   "zh": "Krishna Rao"
+  },
+  "since": "",
+  "bio": {
+   "en": "Chief Financial Officer, responsible for finance and investor relations.",
+   "zh": "首席财务官，负责财务与投资者关系。"
+  }
+ },
+ "sources": [
+  {
+   "t": "Q3 2026 figures from the prospectus",
+   "u": "https://guptadeepak.com/earnings/anthropic-q3-2026/"
+  },
+  {
+   "t": "IPO pricing and debut (Stock Analysis)",
+   "u": "https://stockanalysis.com/news/anthropic-opens-34-percent-above-ipo-price/"
+  }
+ ]
+}

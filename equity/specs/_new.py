@@ -322,67 +322,6 @@ MGMT.append(("asml", {
  "cfo": {"name": E("Roger Dassen", "Roger Dassen"), "since": "2018", "bio": E("Executive VP and CFO, member of the Board of Management. Previously a senior partner at Deloitte.", "执行副总裁兼 CFO，管理委员会成员。此前为德勤高级合伙人。")},
  "sources": [{"t": "Q3 2026 results (ASML 6-K, SEC)", "u": "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm"}, {"t": "Market reaction (investingLive)", "u": "https://investinglive.com/stocks/asml-says-2027-and-2028-supply-will-fall-short-of-demand-as-q3-sales-hit-a-record/"}]}))
 
-# ---------------------------------------------------------------- Teradyne
-lab = cy_labels(4, 2021); mo = months(2021, 12)
-inc = [(1306,59.06,30.87,2.17),(1329,59.79,33.16,2.38),(1282,60.89,37.61,2.53),(1083,57.20,30.20,1.63),(769.21,58.41,19.51,0.75),(651.8,57.23,14.27,0.49),(685.68,60.57,19.73,0.61),(752.88,59.41,21.25,0.90),
-       (737.3,59.20,20.80,0.89),(729.88,58.34,21.22,1.14),(599.82,56.56,13.67,0.40),(670.6,56.60,19.43,0.72),(703.73,56.60,21.02,0.78),(684.44,58.81,21.19,0.73),(617.53,57.72,15.37,0.50),(731.84,57.45,29.44,1.05),
-       (827.07,58.69,28.14,1.10),(840.77,60.23,29.50,1.16),(755.37,60.23,26.55,0.92),(885.05,59.55,30.60,1.27)]
-cf = [(313.61,86.32),(469.14,90.71),(265.12,64.73),(281.64,62.89),(49.05,46.69),(182.09,50.41),(161.64,64.02),(282.56,57.39),(166.27,51.84),(216.07,44.85),(7.28,44.02),(248.78,44.34),(174.35,34.6),(142.77,39.26),(19.34,41.44),(183.4,34.58),(271.6,38.93),(115.46,45.74),(7.46,44),(331.28,29.31)]
-SPECS.append({
- "dir": "ter", "ticker": "TER", "exchange": "NASDAQ", "name": "Teradyne", "shares": 157359873, "beta": "1.75",
- "snapshot": {"price": "$221.21", "date": "Nov 27, 2026", "mcap": "$35B", "range": "$178.04–487.91"},
- "eyebrow": E("Teradyne, Inc. · Common stock · North Reading, Massachusetts", "泰瑞达 · 普通股 · 马萨诸塞州北雷丁"),
- "title": E("Every AI chip has to be tested, <em>and Teradyne's sales have doubled</em>.", "每颗 AI 芯片都要测试，<em>泰瑞达的销售因此翻倍</em>。"),
- "lede": E("Teradyne makes the automated test equipment that checks chips and memory before they ship, plus collaborative robots. Q3 2026 revenue rose 70% to $1.31B, with AI-related demand above 60% of sales, and the Q4 guide is $1.25–1.35B. Management expects every quarter of 2027 to beat its 2026 equivalent.",
-           "泰瑞达生产芯片与存储器出货前所需的自动化测试设备，并经营协作机器人。2026 年第三季营收增长 70% 至 13.1 亿美元，AI 相关需求占销售六成以上，第四季指引 12.5–13.5 亿美元。管理层预计 2027 年每季都将高于 2026 年同期。"),
- "valuation": cell(E("P/E (forward)", "市盈率（预期）"), "~18×", E("consensus next-year EPS · trailing GAAP ~26×", "一致预期下年每股收益 · GAAP 历史约 26 倍")),
- "analysts": cell(E("Q4 2026 guide", "2026 Q4 指引"), "$1.25–1.35B", E("non-GAAP EPS $1.95–2.25 · GM 57.5–58.5%", "非 GAAP 每股 $1.95–2.25 · 毛利率 57.5–58.5%")),
- "earnings": {"v": "Jan 27", "s": E("Q4 2026 · after the close", "2026 第四季 · 盘后")},
- "sub_price": E("Daily closes with the 50-day average. The shares are 55% below their 52-week high; MACD has just turned up.", "每日收盘价与50日均线。股价较 52 周高点低 55%；MACD 刚刚转正。"),
- "sub_rev": E("Revenue in US$ millions, with GAAP gross margin on the right axis. Teradyne reports on a calendar year. The last bar is company guidance at the midpoint.", "营收单位为百万美元，右轴为 GAAP 毛利率。泰瑞达按日历年申报。最后一根柱为公司指引中值。"),
- "rev_cells": [
-   cell(E("Q3 2026", "2026 Q3"), "$1.31B", E("+70% YoY", "同比 +70%")),
-   cell(E("Semiconductor Test", "半导体测试"), "$1.07B", E("82% of sales", "占营收 82%")),
-   cell(E("Product Test", "产品测试"), "$138M", E("", "")),
-   cell(E("Robotics", "机器人"), "$96M", E("profitable", "已盈利")),
-   cell(E("Non-GAAP EPS", "非 GAAP 每股收益"), "$2.29", E("+169% YoY", "同比 +169%")),
-   cell(E("FY26 guide midpoint", "FY26 指引中值"), "$5.2B", E("+60%+ YoY", "同比增逾 60%"))],
- "watch": [
-   item("plus", E("AI test intensity", "AI 测试强度"), E("AI-related revenue is above 60% of sales, from memory and HDD test to high-speed interconnect.", "AI 相关营收占销售六成以上，覆盖存储与硬盘测试至高速互连。")),
-   item("plus", E("2027 outlook", "2027 展望"), E("Management expects each quarter of 2027 to exceed the same quarter of 2026.", "管理层预计 2027 年每季均高于 2026 年同期。")),
-   item("watch", E("Flat guide", "指引持平"), E("The Q4 range brackets Q3's level, which the market read as a plateau.", "Q4 指引区间与 Q3 持平，市场解读为增长见顶。")),
-   item("risk", E("Customer concentration", "客户集中"), E("A few memory and compute customers drive most of the growth.", "少数存储与计算客户贡献大部分增长。"))],
- "calendar": [cal("Jan 27, 2027", E("Q4 2026 earnings", "2026 第四季财报"), E("Guide: $1.25–1.35B revenue, non-GAAP EPS $1.95–2.25.", "指引：营收 12.5–13.5 亿美元，非 GAAP 每股 $1.95–2.25。"))],
- "sources": [["Q3 2026 results (Teradyne 8-K, SEC)", "https://www.sec.gov/Archives/edgar/data/0000097210/000119312526434981/ter-ex99_1.htm"],
-             ["Q3 2026 earnings summary (Quartr)", "https://quartr.com/events/teradyne-ter-q3-2026_3sxG0RzK"], ["Market reaction (24/7 Wall St.)", "https://247wallst.com/cards/teradyne-q3-2026-earnings-ter-01m60ztabhwe15pys2j1erv5ns"],
-             SA("ter", "Quarterly income statement"), ["Price and market data: Stocklake, Nov 27, 2026", "https://www.teradyne.com"]],
- "foot": FOOT("Teradyne, Inc."),
- "quarters": quarters(relabel(inc, lab), mo),
- "guide": ["Q4 2026e", 1300, "Dec 2026 · company guidance", "2026年12月 · 公司指引"],
- "fcf": fcf_block(
-   E("Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q4 2021 to Q3 2026. Shaded bars and italic rows are estimates.", "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 第四季至 2026 第三季共 20 个季度。浅色柱与斜体行为估算。"),
-   fcfrows(relabel(cf, lab), mo),
-   [["Q4 2026", "Dec 2026", 340, 90, 250], ["Q1 2027", "Mar 2027", 300, 90, 210], ["Q2 2027", "Jun 2027", 380, 90, 290], ["Q3 2027", "Sep 2027", 400, 95, 305]],
-   cell(E("9M operating cash", "前三季经营现金流"), "$1.05B", E("vs $393M a year earlier", "上年同期 3.93 亿")),
-   [E("Operating cash flow reached $1.05B in the first nine months of 2026, versus $393M a year earlier, as revenue doubled. Working capital swings make single quarters uneven.", "2026 年前九个月经营现金流达 10.5 亿美元，上年同期为 3.93 亿，营收翻倍。营运资金波动使单季不均。"),
-    E("My base case has about $1.05B of free cash flow over the next four quarters, consistent with revenue holding near $1.3B a quarter and modest growth in 2027.", "我的基准情形假设未来四季自由现金流约 10.5 亿美元，对应季度营收维持约 13 亿美元及 2027 年温和增长。")],
-   [{"h": E("Buybacks", "回购"), "p": E("$99M in Q3.", "Q3 回购 9,900 万美元。")}, {"h": E("Dividends", "股息"), "p": E("About $20M a quarter.", "每季约 2,000 万美元。")}],
-   [{"h": E("Semiconductor Test", "半导体测试"), "p": E("$1.07B in Q3, led by memory and compute.", "Q3 为 10.7 亿美元，由存储与计算带动。")}, {"h": E("Robotics", "机器人"), "p": E("Turned profitable in Q3.", "Q3 实现盈利。")}],
-   [[E("Free cash flow, 4 quarters (est.)", "4季自由现金流（估）"), 1055], [E("Dividends (est.)", "股息（估）"), -80], [E("Buybacks at Q3 pace (est.)", "按 Q3 节奏回购（估）"), -400]],
-   E("Cash added after shareholder returns, Sep 2027 (est.)", "扣除股东回报后新增现金，2027年9月（估）"),
-   E("Starts from zero to show the next year's cash generation only.", "由零起算，仅显示未来一年的现金创造。"),
-   [SA("ter", "Quarterly cash flow statement"), ["Q3 2026 earnings summary (Quartr)", "https://quartr.com/events/teradyne-ter-q3-2026_3sxG0RzK"]])
-})
-MGMT.append(("ter", {
- "ticker": "TER", "asof": "2026-11-27", "quarter": E("Q3 2026 (September quarter)", "2026 年第三季（9 月季度）"), "reported": "2026-10-27", "timing": "amc",
- "review": {"en": ["Revenue rose 70% to $1.31B, above the top of guidance, and non-GAAP EPS 169% to $2.29, a sixth straight beat. Memory and Integrated Systems Test set records on AI demand, Semiconductor Test brought $1.07B, and Robotics turned profitable. CEO Greg Smith said demand extended across the AI value chain; Q4 is guided to $1.25–1.35B and management expects each 2027 quarter to beat its 2026 equivalent.",
-                   "Traders focused on the Q4 range, which brackets Q3's level and read as a plateau after a year of rapid growth. The shares then fell with the broader AI hardware sell-off and are about 55% below their 52-week high, although MACD has just turned positive."],
-            "zh": ["营收增长 70% 至 13.1 亿美元，超过指引上限；非 GAAP 每股收益增长 169% 至 2.29 美元，连续第六季超预期。受 AI 需求带动，存储与集成系统测试创纪录，半导体测试贡献 10.7 亿美元，机器人业务实现盈利。CEO Greg Smith 表示需求遍及 AI 价值链；Q4 指引 12.5–13.5 亿美元，管理层预计 2027 年每季均高于 2026 年同期。",
-                   "交易员关注 Q4 指引区间与 Q3 持平，在一年高速增长后被解读为见顶。其后股价随 AI 硬件抛售下跌，较 52 周高点低约 55%，但 MACD 刚刚转正。"]},
- "ceo": {"name": E("Greg Smith", "Greg Smith"), "since": "2023", "bio": E("President and CEO since February 2023. Previously ran Teradyne's semiconductor test business, its largest division.", "2023 年 2 月起任总裁兼 CEO。此前执掌公司最大的半导体测试业务。")},
- "cfo": {"name": E("Michelle Turner", "Michelle Turner"), "since": "", "bio": E("Vice president, CFO and treasurer, also principal accounting officer; succeeded Sanjay Mehta, who remains an executive adviser.", "副总裁、CFO 兼司库，并任首席会计官；接替转任执行顾问的 Sanjay Mehta。")},
- "sources": [{"t": "Q3 2026 results (Teradyne 8-K, SEC)", "u": "https://www.sec.gov/Archives/edgar/data/0000097210/000119312526434981/ter-ex99_1.htm"}, {"t": "Market reaction (24/7 Wall St.)", "u": "https://247wallst.com/cards/teradyne-q3-2026-earnings-ter-01m60ztabhwe15pys2j1erv5ns"}]}))
-
 # ---------------------------------------------------------------- Corning
 lab = cy_labels(4, 2021); mo = months(2021, 12)
 inc = [(4855,37.28,18.95,0.78),(4505,36.14,15.65,0.64),(4144,36.87,15.66,0.43),(4215,35.54,16.56,0.62),(4100,37.07,14.56,0.50),(3862,36.04,14.97,0.54),(3452,35.17,13.06,0.18),(3501,34.02,10.68,0.35),

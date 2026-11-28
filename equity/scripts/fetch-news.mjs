@@ -24,7 +24,7 @@ const STOCKS = [
   { t: "ROK", q: '"Rockwell Automation" OR "NYSE:ROK"', m: /Rockwell Automation|\bROK\b/ },
   { t: "AMAT", q: '"Applied Materials" OR "NASDAQ:AMAT"', m: /Applied Materials|AMAT/ },
   { t: "ASML", q: 'ASML (stock OR shares OR earnings OR EUV OR lithography OR orders)', m: /ASML|\bEUV\b/ },
-  { t: "TER", q: 'Teradyne (stock OR shares OR earnings OR test OR robotics)', m: /Teradyne|\bTER\b/ },
+  { t: "ANT", q: 'Anthropic (stock OR shares OR ANT OR IPO OR Claude OR earnings)', m: /Anthropic|\bANT\b|Claude/ },
   { t: "GLW", q: '"Corning Inc" OR "Corning stock" OR "Corning shares" OR (Corning (earnings OR "optical fiber" OR glass))', m: /Corning|\bGLW\b/ },
   { t: "BRK-B", q: '"Berkshire Hathaway" (stock OR shares OR earnings OR Buffett OR Abel OR buyback OR cash)', m: /Berkshire|Buffett|Greg Abel|BRK/ },
 ];

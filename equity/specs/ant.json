@@ -1,0 +1,478 @@
+{
+ "dir": "ant",
+ "ticker": "ANT",
+ "exchange": "NASDAQ",
+ "name": "Anthropic",
+ "shares": 13435000000,
+ "beta": "n/a",
+ "snapshot": {
+  "price": "$91.41",
+  "date": "Nov 27, 2026",
+  "mcap": "$1.23T",
+  "range": "$73.85–115.10"
+ },
+ "eyebrow": {
+  "en": "Anthropic, PBC · Class A common stock · San Francisco, California · listed Nov 19, 2026",
+  "zh": "Anthropic（公益公司）· A 类普通股 · 加州旧金山 · 2026年11月19日上市"
+ },
+ "title": {
+  "en": "The maker of Claude, <em>eight days into public life</em>.",
+  "zh": "Claude 的开发商，<em>上市刚满八天</em>。"
+ },
+ "lede": {
+  "en": "Anthropic builds the Claude models and sells them through its API, subscriptions and agent products such as Claude Code. It priced the largest IPO on record at $83 on Nov 18 and opened at $111.50. Q3 2026 revenue was $16.96B, against $1.38B a year earlier, with a GAAP operating loss of $567M as compute costs ran at 58% of revenue.",
+  "zh": "Anthropic 开发 Claude 模型，并通过 API、订阅及 Claude Code 等智能体产品销售。11月18日以 83 美元定价完成史上最大规模 IPO，开盘价 111.50 美元。2026 年第三季营收 169.6 亿美元（上年同期 13.8 亿），因算力成本占营收 58%，GAAP 营业亏损 5.67 亿美元。"
+ },
+ "valuation": {
+  "k": {
+   "en": "P/E (forward)",
+   "zh": "市盈率（预期）"
+  },
+  "v": "~179×",
+  "s": {
+   "en": "consensus next-year EPS · no trailing profit",
+   "zh": "一致预期下年每股收益 · 无历史盈利"
+  }
+ },
+ "analysts": {
+  "k": {
+   "en": "Run-rate revenue",
+   "zh": "年化营收"
+  },
+  "v": "~$81B",
+  "s": {
+   "en": "Oct 31, 2026 · company definition",
+   "zh": "2026年10月31日 · 公司口径"
+  }
+ },
+ "earnings": {
+  "v": "TBA",
+  "s": {
+   "en": "first report as a public company · date not yet announced",
+   "zh": "上市后首份财报 · 日期未公布"
+  }
+ },
+ "sub_price": {
+  "en": "Daily closes since the Nov 19 listing with the 50-day average once it exists. The IPO was priced at $83.",
+  "zh": "11月19日上市以来的每日收盘价；满 50 日后显示 50 日均线。IPO 定价为 83 美元。"
+ },
+ "sub_rev": {
+  "en": "Revenue in US$ millions from the prospectus. Gross margin is shown only where the filing gives it (Q3 2026, from compute and infrastructure costs at 58% of revenue). Anthropic has not issued guidance.",
+  "zh": "营收单位为百万美元，来自招股书。毛利率仅在招股书有披露时显示（2026 年第三季，算力与基础设施成本占营收 58%）。公司未提供指引。"
+ },
+ "rev_cells": [
+  {
+   "k": {
+    "en": "Q3 2026",
+    "zh": "2026 Q3"
+   },
+   "v": "$16.96B",
+   "s": {
+    "en": "vs $1.38B a year earlier",
+    "zh": "上年同期 13.8 亿"
+   }
+  },
+  {
+   "k": {
+    "en": "Q2 2026",
+    "zh": "2026 Q2"
+   },
+   "v": "$11.56B",
+   "s": {
+    "en": "operating income $974M",
+    "zh": "营业利润 9.74 亿"
+   }
+  },
+  {
+   "k": {
+    "en": "Q3 operating result",
+    "zh": "Q3 营业利润"
+   },
+   "v": "−$567M",
+   "s": {
+    "en": "GAAP · compute 58% of revenue",
+    "zh": "GAAP · 算力占营收 58%"
+   }
+  },
+  {
+   "k": {
+    "en": "Run-rate revenue",
+    "zh": "年化营收"
+   },
+   "v": "~$81B",
+   "s": {
+    "en": "Oct 31, 2026",
+    "zh": "2026年10月31日"
+   }
+  },
+  {
+   "k": {
+    "en": "2025 revenue",
+    "zh": "2025 营收"
+   },
+   "v": "$4.59B",
+   "s": {
+    "en": "12× 2024",
+    "zh": "为 2024 年的 12 倍"
+   }
+  },
+  {
+   "k": {
+    "en": "Cash + short-term inv.",
+    "zh": "现金与短期投资"
+   },
+   "v": "$131.9B",
+   "s": {
+    "en": "Sep 30, before IPO proceeds",
+    "zh": "9月30日，未计 IPO 募资"
+   }
+  }
+ ],
+ "watch": [
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Growth",
+    "zh": "增长"
+   },
+   "p": {
+    "en": "Quarterly revenue went from $1.38B to $16.96B in a year, led by enterprise and coding use.",
+    "zh": "季度营收一年内由 13.8 亿增至 169.6 亿美元，主要由企业与编程需求带动。"
+   }
+  },
+  {
+   "kind": "watch",
+   "h": {
+    "en": "Index inclusion",
+    "zh": "纳入指数"
+   },
+   "p": {
+    "en": "Reported to join the Nasdaq 100 on Dec 21, which brings index-fund buying.",
+    "zh": "据报道将于12月21日纳入纳斯达克 100 指数，带来指数基金买盘。"
+   }
+  },
+  {
+   "kind": "risk",
+   "h": {
+    "en": "Compute commitments",
+    "zh": "算力承诺"
+   },
+   "p": {
+    "en": "About $901B of purchase commitments and leases, $70.7B due within 12 months, mostly compute.",
+    "zh": "约 9,010 亿美元采购承诺与租约，其中 707 亿在 12 个月内到期，主要为算力。"
+   }
+  },
+  {
+   "kind": "risk",
+   "h": {
+    "en": "Customer concentration",
+    "zh": "客户集中"
+   },
+   "p": {
+    "en": "Two customers made up nearly a quarter of 2025 revenue, and many large clients are not on long-term contracts.",
+    "zh": "2025 年两名客户贡献近四分之一营收，许多大客户未签长期合约。"
+   }
+  },
+  {
+   "kind": "risk",
+   "h": {
+    "en": "Lock-up and valuation",
+    "zh": "禁售期与估值"
+   },
+   "p": {
+    "en": "Insider lock-ups end after the first-quarter report or 180 days; at ~179× forward earnings, expectations are high.",
+    "zh": "内部人禁售期于首季财报后或 180 天后结束；约 179 倍预期市盈率意味着预期很高。"
+   }
+  },
+  {
+   "kind": "watch",
+   "h": {
+    "en": "Disclosure",
+    "zh": "披露"
+   },
+   "p": {
+    "en": "Disclosure: this page was written with Claude, an AI model made by Anthropic. It sticks to reported figures and sourced facts.",
+    "zh": "披露：本页由 Anthropic 开发的 AI 模型 Claude 协助撰写，仅采用已披露数据与有出处的事实。"
+   }
+  }
+ ],
+ "calendar": [
+  {
+   "date": "Dec 21, 2026",
+   "h": {
+    "en": "Nasdaq 100 inclusion (reported)",
+    "zh": "纳入纳斯达克 100（据报道）"
+   },
+   "p": {
+    "en": "Index funds buy shares at the close on the effective date.",
+    "zh": "指数基金在生效日收盘买入。"
+   }
+  },
+  {
+   "date": "Early 2027",
+   "h": {
+    "en": "First earnings report as a public company",
+    "zh": "上市后首份财报"
+   },
+   "p": {
+    "en": "Q4 2026 results; date not yet announced.",
+    "zh": "2026 年第四季业绩；日期未公布。"
+   }
+  },
+  {
+   "date": "By May 2027",
+   "h": {
+    "en": "Insider lock-up expiry",
+    "zh": "内部人禁售期届满"
+   },
+   "p": {
+    "en": "Earlier of the second trading day after the first-quarter report or 180 days after the prospectus.",
+    "zh": "首季财报后第二个交易日与招股书日后 180 天两者较早者。"
+   }
+  }
+ ],
+ "sources": [
+  [
+   "IPO pricing and debut (Stock Analysis)",
+   "https://stockanalysis.com/news/anthropic-opens-34-percent-above-ipo-price/"
+  ],
+  [
+   "Q3 2026 figures from the prospectus",
+   "https://guptadeepak.com/earnings/anthropic-q3-2026/"
+  ],
+  [
+   "Quarterly revenue from the S-1 (PPC Land)",
+   "https://ppc.land/anthropic-files-for-nasdaq-ipo-with-16-3bn-in-first-half-revenue/"
+  ],
+  [
+   "Customer concentration and commitments (Reuters via The Star)",
+   "https://www.thestar.com.my/tech/tech-news/2026/09/29/exclusive-anthropic039s-ipo-prospectus-shows-sweeping-ai-vision-surging-costs"
+  ],
+  [
+   "Debut coverage (Fox Business)",
+   "https://www.foxbusiness.com/markets/anthropic-begins-trading-nasdaq-record-breaking-ipo?rand=203790"
+  ],
+  [
+   "Price and market data: Stocklake, Nov 27, 2026",
+   "https://www.anthropic.com"
+  ]
+ ],
+ "foot": {
+  "en": "Fundamentals as of Nov 27, 2026, from the IPO prospectus. For research and education only, not investment advice. Written with Claude, an AI model made by Anthropic.",
+  "zh": "基本面数据截至 2026年11月27日，来自招股书。仅供研究与学习，不构成投资建议。由 Anthropic 开发的 AI 模型 Claude 协助撰写。"
+ },
+ "quarters": [
+  [
+   "Q4 2024",
+   "Dec 2024",
+   197,
+   null,
+   null,
+   null
+  ],
+  [
+   "Q1 2025",
+   "Mar 2025",
+   376,
+   null,
+   null,
+   null
+  ],
+  [
+   "Q2 2025",
+   "Jun 2025",
+   787,
+   null,
+   null,
+   null
+  ],
+  [
+   "Q3 2025",
+   "Sep 2025",
+   1382,
+   null,
+   null,
+   null
+  ],
+  [
+   "Q4 2025",
+   "Dec 2025",
+   2040,
+   null,
+   null,
+   null
+  ],
+  [
+   "Q1 2026",
+   "Mar 2026",
+   4730,
+   null,
+   null,
+   null
+  ],
+  [
+   "Q2 2026",
+   "Jun 2026",
+   11555,
+   null,
+   8.4,
+   null
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   16956,
+   42.0,
+   -3.3,
+   null
+  ]
+ ],
+ "guide": null,
+ "fcf": {
+  "sub": {
+   "en": "Anthropic has only reported cash flow for the first nine months of 2026, shown as one bar. Shaded bars and italic rows are rough estimates that assume the nine-month pace continues; the company gives no cash flow guidance.",
+   "zh": "Anthropic 仅披露 2026 年前九个月现金流，以一根柱显示。浅色柱与斜体行为粗略估算，假设维持前九个月节奏；公司未提供现金流指引。"
+  },
+  "hist": [
+   [
+    "Jan–Sep 2026",
+    "Sep 2026",
+    6600,
+    925,
+    5675
+   ]
+  ],
+  "est": [
+   [
+    "Q4 2026",
+    "Dec 2026",
+    2600,
+    400,
+    2200
+   ],
+   [
+    "Q1 2027",
+    "Mar 2027",
+    2600,
+    400,
+    2200
+   ],
+   [
+    "Q2 2027",
+    "Jun 2027",
+    2600,
+    400,
+    2200
+   ],
+   [
+    "Q3 2027",
+    "Sep 2027",
+    2600,
+    400,
+    2200
+   ]
+  ],
+  "cash": {
+   "k": {
+    "en": "Cash + short-term inv.",
+    "zh": "现金与短期投资"
+   },
+   "v": "$131.9B",
+   "s": {
+    "en": "Sep 30, 2026 · plus ~$81B IPO and $26B placement",
+    "zh": "2026年9月30日 · 另有约 810 亿 IPO 与 260 亿定向增发"
+   }
+  },
+  "read": [
+   {
+    "en": "Operating cash flow was $6.6B in the first nine months of 2026 against $925M of capital spending, because most compute is rented from cloud partners rather than owned.",
+    "zh": "2026 年前九个月经营现金流 66 亿美元，资本开支 9.25 亿，因为大部分算力向云伙伴租用而非自建。"
+   },
+   {
+    "en": "The bigger cash question is the $70.7B of commitments due within 12 months, which the IPO and private placement proceeds are largely there to fund. The estimates simply hold the nine-month pace and are not a forecast.",
+    "zh": "更大的现金问题是 12 个月内到期的 707 亿美元承诺，IPO 与定向增发募资主要用于支付这部分。估算仅维持前九个月节奏，并非预测。"
+   }
+  ],
+  "out": [
+   {
+    "h": {
+     "en": "Compute",
+     "zh": "算力"
+    },
+    "p": {
+     "en": "Compute and infrastructure ran at 58% of Q3 revenue.",
+     "zh": "Q3 算力与基础设施成本占营收 58%。"
+    }
+   },
+   {
+    "h": {
+     "en": "Commitments",
+     "zh": "承诺"
+    },
+    "p": {
+     "en": "$70.7B due in the next 12 months.",
+     "zh": "未来 12 个月到期 707 亿美元。"
+    }
+   }
+  ],
+  "in": [
+   {
+    "h": {
+     "en": "Revenue",
+     "zh": "营收"
+    },
+    "p": {
+     "en": "$16.96B in Q3 2026.",
+     "zh": "2026 年第三季 169.6 亿美元。"
+    }
+   },
+   {
+    "h": {
+     "en": "Equity raised",
+     "zh": "股权融资"
+    },
+    "p": {
+     "en": "About $81B IPO plus a $26B private placement.",
+     "zh": "约 810 亿美元 IPO 加 260 亿定向增发。"
+    }
+   }
+  ],
+  "bridge": [
+   [
+    {
+     "en": "Cash + short-term inv., Sep 2026",
+     "zh": "2026年9月现金与短期投资"
+    },
+    131900
+   ],
+   [
+    {
+     "en": "IPO and private placement (approx.)",
+     "zh": "IPO 与定向增发（约）"
+    },
+    107000
+   ],
+   [
+    {
+     "en": "Free cash flow, 4 quarters (est.)",
+     "zh": "4季自由现金流（估）"
+    },
+    8800
+   ]
+  ],
+  "bridgeEnd": {
+   "en": "Cash before commitments, Sep 2027 (est.)",
+   "zh": "2027年9月未计承诺支出的现金（估）"
+  },
+  "bridgeNote": {
+   "en": "Commitments of $70.7B due within 12 months are not deducted; gross proceeds before fees.",
+   "zh": "未扣除 12 个月内到期的 707 亿美元承诺；募资为扣费前总额。"
+  },
+  "src": [
+   [
+    "Q3 2026 figures from the prospectus",
+    "https://guptadeepak.com/earnings/anthropic-q3-2026/"
+   ]
+  ]
+ }
+}

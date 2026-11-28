@@ -16,7 +16,7 @@
 import { writeFileSync, readFileSync, existsSync, appendFileSync } from "node:fs";
 
 const STOCKS = [
-  ["arm", "ARM"], ["tesla", "TSLA"], ["sndk", "SNDK"], ["spcx", "SPCX"], ["mu", "MU"], ["lite", "LITE"], ["cohr", "COHR"], ["googl", "GOOGL"], ["meta", "META"], ["skhy", "SKHY"], ["tsm", "TSM"], ["avgo", "AVGO"], ["pltr", "PLTR"], ["mrvl", "MRVL"], ["rok", "ROK"], ["amat", "AMAT"], ["asml", "ASML"], ["ter", "TER"], ["glw", "GLW"], ["brk", "BRK-B"],
+  ["arm", "ARM"], ["tesla", "TSLA"], ["sndk", "SNDK"], ["spcx", "SPCX"], ["mu", "MU"], ["lite", "LITE"], ["cohr", "COHR"], ["googl", "GOOGL"], ["meta", "META"], ["skhy", "SKHY"], ["tsm", "TSM"], ["avgo", "AVGO"], ["pltr", "PLTR"], ["mrvl", "MRVL"], ["rok", "ROK"], ["amat", "AMAT"], ["asml", "ASML"], ["ant", "ANT"], ["glw", "GLW"], ["brk", "BRK-B"],
 ];
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
 const MAX_EXP = 18, MAX_DAYS = 400, LO = 0.6, HI = 1.6;

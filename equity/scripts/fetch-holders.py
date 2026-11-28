@@ -44,7 +44,7 @@ STOCKS = [
     ("rok", "ROK", "773903109", r"^ROCKWELL AUTOMATION"),
     ("amat", "AMAT", "038222105", r"^APPLIED MATL|^APPLIED MATERIALS"),
     ("asml", "ASML", "N07059210", r"^ASML HOLDING"),
-    ("ter", "TER", "880770102", r"^TERADYNE"),
+    ("ant", "ANT", None, r"^ANTHROPIC"),
     ("glw", "GLW", "219350105", r"^CORNING INC"),
     ("brk", "BRK-B", "084670702", r"^BERKSHIRE HATHAWAY INC DEL.*CL B|^BERKSHIRE HATHAWAY"),
 ]
