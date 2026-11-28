@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equity Research · Markets Research Dashboard</title>
+<meta name="description" content="Quantitative ranking and market research notes on 20 AI, semiconductor and large-cap stocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: research-desk note; finding first, every figure sourced, calm and exact
+   IDEA: an institutional equity note, a scatter plate of fundamentals against trend, then the ranked sheet
+   PICTURE: quadrant scatter, 20 tickers placed by fundamentals score (x) and trend score (y)
+   COLOUR and TYPE: white paper, ink #10131a, carmine accent, prussian secondary; Literata throughout
+   LAYOUT: masthead, finding + key figures + plate, ranked sortable table, per-stock notes grid, method, disclosure */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#f7f6f3,#151920);--ink:light-dark(#10131a,#e9e7e2);
+--mute:light-dark(#5c6170,#9aa0ad);--rule:light-dark(#dcdad4,#2a2f38);--hair:light-dark(#ebe9e4,#1e232b);
+--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fa8e0);--pos:light-dark(#0b4f8a,#6fa8e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.8vw,50px);letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0 0 16px;max-width:66ch}
+.mute{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+header.mast{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;padding:16px max(5vw,18px)}
+.brand{font-size:19px;font-weight:600;text-decoration:none;margin-right:auto}
+.brand i{color:var(--red);font-style:normal}
+header.mast nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+header.mast nav a{text-decoration:none;font-size:15.5px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+header.mast nav a:hover,header.mast nav a[aria-current]{color:var(--ink)}
+header.mast nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--red)}
+/* hero */
+.dateline{font-size:15px;color:var(--mute);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.lede{font-size:18px;margin-top:22px;color:light-dark(#2b2f3a,#c9ccd3)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:28px}
+.figs div{padding:14px 0 14px;border-bottom:1px solid var(--rule)}
+.figs div:nth-child(odd){padding-right:16px;border-right:1px solid var(--rule)}
+.figs div:nth-child(even){padding-left:16px}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.plate{background:var(--paper);border:1px solid var(--rule);padding:clamp(14px,2vw,24px);margin:0}
+.plate figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:10px}
+.fig{position:relative;min-height:470px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.plate .foot{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+/* table */
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,5vw,72px);margin-bottom:clamp(22px,3vw,40px);align-items:end}
+.head p{margin:0;color:var(--mute)}
+.paper{background:var(--paper);border-block:1px solid var(--rule)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+thead th{border-bottom:2px solid var(--ink);border-top:1px solid var(--ink);padding:0;font-weight:500;color:var(--mute);font-size:14px;vertical-align:bottom}
+thead th button{all:unset;cursor:pointer;display:block;width:100%;padding:12px 10px;min-height:44px;box-sizing:border-box;text-align:inherit;white-space:nowrap}
+thead th button:hover{color:var(--ink)}
+thead th button[aria-sort]::after{content:" ↓";color:var(--red)}
+thead th button[aria-sort=ascending]::after{content:" ↑"}
+td{padding:11px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td.r,th.r{text-align:right}
+tbody tr:hover{background:color-mix(in srgb,var(--red) 4%,transparent)}
+td.t a{font-weight:600;text-decoration:none}
+td.n{white-space:normal;min-width:170px;color:var(--mute)}
+.neg{color:var(--red)}.pos{color:var(--pos)}
+.sc{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.sc i{display:block;height:6px;background:var(--ink);border-radius:1px}
+.sc b{font-weight:600;min-width:2ch;text-align:right}
+/* notes */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);border-top:1px solid var(--ink)}
+.note{padding:26px 0 24px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:3em minmax(0,1fr);gap:0 4px}
+.note .rk{font-size:21px;font-weight:600;color:var(--red);line-height:1.1}
+.note h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.note h3 small{font-size:15px;font-weight:400;color:var(--mute)}
+.note .line{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--mute);margin:8px 0 12px}
+.note .line b{color:var(--ink);font-weight:500}
+.note p{font-size:16px;margin:0 0 14px}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:13px;color:var(--mute)}
+.bars div span{display:block;height:5px;background:var(--hair);margin-top:4px;position:relative}
+.bars div span i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bars b{color:var(--ink);font-weight:500}
+/* method */
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,5vw,72px)}
+.wt{border-top:1px solid var(--ink)}
+.wt div{display:grid;grid-template-columns:minmax(0,9em) 3.2em minmax(0,1fr);gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.wt b{font-weight:600}.wt em{font-style:normal;color:var(--red);font-weight:600;text-align:right}
+.wt span{color:var(--mute)}
+.disc{border-top:3px double var(--ink)}
+.disc .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,72px)}
+.disc h2{font-size:clamp(22px,2.4vw,28px)}
+.disc p{color:var(--mute);font-size:16px}
+footer{padding:22px max(5vw,18px) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.hero .wrap,.head,.two,.disc .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ body{font-size:16.5px}
+ .fig{min-height:380px}
+ table{font-size:14px}
+ .bars{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wt div{grid-template-columns:minmax(0,1fr) 3em}.wt span{grid-column:1/-1}
+ .note{grid-template-columns:2.2em minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="wrap">
+  <a class="brand" href="../">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Sections">
+    <a href="../">Overview</a>
+    <a href="./" aria-current="page">Equity research</a>
+    <a href="#ranking">Ranking</a>
+    <a href="#notes">Stock notes</a>
+    <a href="#method">Method</a>
+  </nav>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <div class="dateline"><span>Equity research</span><span>20 stocks</span><span id="asof"></span></div>
+    <h1>Memory stocks lead the quant ranking, but their charts have not turned up yet.</h1>
+    <p class="lede">Micron and SK hynix score highest on fundamentals: the best margins, the fastest growth and forward P/Es near 3. They also sit deep below their 50-day averages, so the market is pricing in a peak in the memory cycle. Across the 20 names, AI hardware has had a broad sell-off, with the typical stock about 41% below its 52-week high. In a market this fearful, the stocks to favour are those that combine solid fundamentals with an intact trend, Broadcom, TSMC and Meta first among them.</p>
+    <div class="figs">
+      <div><b id="k1"></b><span>Stocks below their 50-day average</span></div>
+      <div><b id="k2"></b><span>Median drop from 52-week high</span></div>
+      <div><b>23.8</b><span>VIX volatility index</span></div>
+      <div><b>24.9</b><span>Fear &amp; greed index (extreme fear)</span></div>
+    </div>
+  </div>
+  <figure class="plate">
+    <figcaption><span>Fundamentals vs trend, 20 stocks</span><span>Scores 0–100, ranked within this group</span></figcaption>
+    <div class="fig"><svg id="sc" role="img" aria-label="Scatter of each stock's fundamentals score against its trend score"></svg></div>
+    <p class="foot">Fundamentals is the average of quality, value and growth scores. Top right is where fundamentals and price trend agree. Bottom right is cheap and profitable but still falling.</p>
+  </figure>
+</div></section>
+
+<section class="band paper" id="ranking"><div class="wrap">
+  <div class="head">
+    <h2>Quant ranking</h2>
+    <p>A composite of five factors, each scored by rank within the group. Click a column heading to sort. Prices are US closes on Friday, delayed about 15 minutes.</p>
+  </div>
+  <div class="scroll">
+    <table id="tbl">
+      <thead><tr id="hdr"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+  <div class="head">
+    <h2>Stock notes</h2>
+    <p>Each stock gets a quant read (the five factor scores) and a market researcher's view, in ranking order.</p>
+  </div>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band paper" id="method"><div class="wrap two">
+  <div>
+    <h2>Method</h2>
+    <p style="margin-top:22px">Each factor is scored 0–100 by where the stock ranks among these 20 names, then the factors are combined with the weights shown. Because the scores are relative, a stock can rank first and still be in a downtrend. This ranking is a starting point for research, not a buy list.</p>
+    <p class="mute" style="font-size:15.5px">Data: Stocklake market data, prices as of the US close on 27 Nov 2026, delayed about 15 minutes. SK hynix uses its US-listed shares (SKHY) so that all figures are in USD. Fundamentals are trailing twelve months unless marked forward. Some figures come straight from the data feed and can contain errors, which the notes point out where they matter.</p>
+  </div>
+  <div class="wt">
+    <div><b>Trend</b><em>30%</em><span>Price vs 50- and 200-day averages, MACD direction and distance from the 52-week high</span></div>
+    <div><b>Quality</b><em>25%</em><span>Operating margin, return on equity and free-cash-flow yield</span></div>
+    <div><b>Value</b><em>20%</em><span>Forward P/E, and forward P/E relative to revenue growth</span></div>
+    <div><b>Growth</b><em>15%</em><span>Year-on-year revenue and earnings growth</span></div>
+    <div><b>Analyst</b><em>10%</em><span>Upside to the mean analyst target and the consensus rating</span></div>
+  </div>
+</div></section>
+
+<section class="band disc"><div class="wrap">
+  <h2>For research and education only</h2>
+  <div><p>Nothing on this page is investment advice or a recommendation to buy or sell any security. Scores are mechanical and relative to this group. Data may be delayed or contain errors, and past performance does not predict future results.</p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Markets Research Dashboard</span><a href="../">Back to overview</a></div></footer>
+
+<script>
+{
+const D=[{"rank": 1, "sym": "MU", "name": "Micron Technology, Inc.", "score": 74, "price": 645.66, "chg": 7.39, "dd": -0.48552988047808765, "vs50": -0.27360889228899943, "vs200": -0.16966524775267178, "rsi": 40.33, "fpe": 3.156012, "revg": 3.793, "om": 0.74586, "up": 1.369186259021776, "mcap": 734245748736, "s50": 888.86, "s200": 777.59, "earn": "2026-12-17", "f": {"trend": 32, "quality": 91, "value": 92, "growth": 95, "analyst": 92}, "fund": 93, "note": "Micron sits at the top because it is the most profitable stock in the group: revenue up 379% from a year earlier, a 75% operating margin and a forward P/E of 3. That very low multiple is the market pricing in a memory-cycle peak, not overlooking a bargain. Trend is the weak spot: the stock is 49% below its 52-week high and 27% under its 50-day average. Earnings on 17 Dec are the next test of whether pricing is holding."}, {"rank": 2, "sym": "SKHY", "name": "SK hynix Inc.", "score": 73, "price": 118.5, "chg": 6.62, "dd": -0.40711462450592883, "vs50": -0.22131686161124986, "vs200": null, "rsi": 43.51, "fpe": 2.9547424, "revg": 3.279, "om": 0.745, "up": 1.13562388185654, "mcap": 842682073088, "s50": 152.18, "s200": null, "earn": "2027-01-27", "f": {"trend": 35, "quality": 95, "value": 92, "growth": 86, "analyst": 79}, "fund": 91, "note": "SK hynix (tracked through its US-listed shares, in USD) has almost the same profile as Micron: revenue up 328%, a 75% operating margin and a forward P/E of 3. It is the market leader in high-bandwidth memory (HBM), the memory used in AI accelerators. The shares are 41% below their high and 22% under the 50-day average. The quant case is strong, but the price trend still needs to confirm it."}, {"rank": 3, "sym": "AVGO", "name": "Broadcom Inc.", "score": 69, "price": 311.67, "chg": 3.59, "dd": -0.37036363636363634, "vs50": -0.08291893482418711, "vs200": -0.1503230555328371, "rsi": 44.73, "fpe": 16.156197, "revg": 0.855, "om": 0.48815, "up": 0.6789573587448261, "mcap": 1490995511296, "s50": 339.85, "s200": 366.81, "earn": "2026-12-09", "f": {"trend": 58, "quality": 73, "value": 71, "growth": 73, "analyst": 79}, "fund": 72, "note": "Broadcom is the strongest choice in the group that does not depend on the memory cycle. It generates $30.6B of free cash flow, earns a 49% operating margin and trades on 16x forward earnings, with revenue up 86% on its custom AI chip business. At 8% below its 50-day average, it is holding up better than most chip stocks. Results on 9 Dec are the near-term catalyst."}, {"rank": 4, "sym": "SNDK", "name": "Sandisk Corporation", "score": 65, "price": 85.4, "chg": 16.02, "dd": -0.7098186692882205, "vs50": -0.4633655900464999, "vs200": -0.4692355500310752, "rsi": 34.75, "fpe": 2.3848605, "revg": 3.779, "om": 0.7268, "up": 1.868364519906323, "mcap": 97166557184, "s50": 159.14, "s200": 160.9, "earn": "2027-02-15", "f": {"trend": 0, "quality": 96, "value": 100, "growth": 89, "analyst": 79}, "fund": 95, "note": "SanDisk shows the widest gap between fundamentals and trend. Its value score is the best in the group (2.4x forward earnings, an 11.6% free-cash-flow yield), while its trend score is the worst (71% off the high, RSI 35). That combination usually means the market expects peak earnings. It only becomes a real opportunity if NAND pricing holds, so this stays a watch-list name until the stock reclaims its 50-day average."}, {"rank": 5, "sym": "TSM", "name": "Taiwan Semiconductor Manufacturing Company Limited", "score": 59, "price": 353.0, "chg": 3.11, "dd": -0.27585287299731265, "vs50": -0.1526644263082093, "vs200": -0.12385207247455943, "rsi": 40.27, "fpe": 15.090139, "revg": 0.509, "om": 0.57961, "up": 0.6620198300283286, "mcap": 1832588279808, "s50": 416.6, "s200": 402.9, "earn": "2027-01-14", "f": {"trend": 56, "quality": 64, "value": 61, "growth": 46, "analyst": 68}, "fund": 57, "note": "TSMC is the most balanced stock in the group: a 58% operating margin, revenue up 51% and 15x forward earnings, and no factor scores badly. It is 28% below its high and 15% under the 50-day average. As the main manufacturer for AI chips, it is the cleanest way to own AI demand without a bet on the memory cycle. Earnings are on 14 Jan."}, {"rank": 6, "sym": "META", "name": "Meta Platforms, Inc.", "score": 59, "price": 629.5, "chg": 3.22, "dd": -0.19276243235618484, "vs50": -0.06233708199895738, "vs200": 0.003475100427213995, "rsi": 50.34, "fpe": 17.688295, "revg": 0.261, "om": 0.37777, "up": 0.3384218586179508, "mcap": 1607773454336, "s50": 671.35, "s200": 627.32, "earn": "2027-01-27", "f": {"trend": 84, "quality": 50, "value": 47, "growth": 55, "analyst": 42}, "fund": 51, "note": "Meta has one of the best trends among the megacaps in the group. It is back at its 200-day average and only 19% below its high, with an RSI of 50. At 17.7x forward earnings and an 81% gross margin the valuation is reasonable. The cost is cash: heavy AI spending leaves a free-cash-flow yield of only 1%."}, {"rank": 7, "sym": "ASML", "name": "ASML Holding N.V.", "score": 56, "price": 1322.18, "chg": 1.47, "dd": -0.3388967779355587, "vs50": -0.17528178194724264, "vs200": -0.1734825279739951, "rsi": 35.92, "fpe": 20.72466, "revg": 0.552, "om": 0.38551998, "up": 0.6101672994599827, "mcap": 510994513920, "s50": 1603.19, "s200": 1599.7, "earn": "2027-01-27", "f": {"trend": 46, "quality": 75, "value": 42, "growth": 54, "analyst": 66}, "fund": 57, "note": "ASML has an RSI of 36, close to oversold, and is 34% below its high and 18% under its 50-day average. Its quality is clear (66% return on equity, a 39% operating margin), and revenue is up 55%. At 20.7x forward earnings it is not cheap for an equipment maker. Its sole supply of the most advanced lithography machines (EUV) supports a premium multiple."}, {"rank": 8, "sym": "PLTR", "name": "Palantir Technologies Inc.", "score": 56, "price": 172.27, "chg": 5.31, "dd": -0.19099276791584474, "vs50": -0.05584785706456208, "vs200": 0.11516053858104613, "rsi": 51.54, "fpe": 67.652954, "revg": 0.959, "om": 0.45638, "up": 0.2882483311081441, "mcap": 414843207680, "s50": 182.46, "s200": 154.48, "earn": "2027-02-01", "f": {"trend": 93, "quality": 52, "value": 18, "growth": 65, "analyst": 18}, "fund": 45, "note": "Palantir has one of the strongest trends in the group: 12% above its 200-day average and only 19% off its high. Revenue is up 96% with a 46% operating margin. Valuation is the obstacle at 68x forward earnings, the second-highest here. The price assumes years of fast growth, so a slowdown would hit the stock hard."}, {"rank": 9, "sym": "TER", "name": "Teradyne, Inc.", "score": 49, "price": 221.21, "chg": 4.27, "dd": -0.5466172039925397, "vs50": -0.3055285216463126, "vs200": -0.36342446043165466, "rsi": 39.27, "fpe": 18.335014, "revg": 0.698, "om": 0.32512, "up": 0.8319696216265087, "mcap": 34809577472, "s50": 318.53, "s200": 347.5, "earn": "2027-01-27", "f": {"trend": 29, "quality": 55, "value": 58, "growth": 65, "analyst": 53}, "fund": 59, "note": "Teradyne, which makes chip-testing equipment, is 55% below its high and 31% under its 50-day average, and is one of the weaker trends in the group. Its fundamentals are stronger than the price suggests: revenue is up 70% and it trades on 18x forward earnings. It benefits as AI chips become more complex and need more testing. The MACD indicator has just turned positive, an early sign of stabilising."}, {"rank": 10, "sym": "AMAT", "name": "Applied Materials, Inc.", "score": 47, "price": 319.25, "chg": 2.59, "dd": -0.5683886057295822, "vs50": -0.23611609599693728, "vs200": -0.28581016084651345, "rsi": 37.17, "fpe": 12.998955, "revg": 0.531, "om": 0.32944, "up": 0.7458777133907595, "mcap": 255570132992, "s50": 417.93, "s200": 447.01, "earn": "2027-02-11", "f": {"trend": 22, "quality": 54, "value": 76, "growth": 37, "analyst": 58}, "fund": 56, "note": "Applied Materials has fallen 57% from its high and is 29% below its 200-day average, so this is a sell-off in the whole sector rather than one company's problem. Revenue is up 53% and the stock trades on 13x forward earnings, the cheapest of the equipment makers here. With an RSI of 37, it is approaching levels where selling has run its course before. Earnings are on 11 Feb."}, {"rank": 11, "sym": "LITE", "name": "Lumentum Holdings Inc.", "score": 47, "price": 512.25, "chg": 7.48, "dd": -0.5518372703412073, "vs50": -0.3570917579728152, "vs200": -0.37134126136740186, "rsi": 39.33, "fpe": 12.866195, "revg": 1.365, "om": 0.23354, "up": 0.995859150805271, "mcap": 46669176832, "s50": 796.77, "s200": 814.83, "earn": "2027-02-02", "f": {"trend": 21, "quality": 18, "value": 84, "growth": 89, "analyst": 55}, "fund": 64, "note": "Lumentum shows the biggest gap between trailing and forward earnings in the group: 141x trailing against 13x forward, as revenue grows 137% on optical parts for AI data centres. The stock is 55% off its high and 36% under its 50-day average. Part of its weak quality score comes from an unusual return-on-equity reading in the data source."}, {"rank": 12, "sym": "ROK", "name": "Rockwell Automation, Inc.", "score": 47, "price": 395.83, "chg": 2.84, "dd": -0.20413784783657718, "vs50": -0.0577046682695741, "vs200": -0.06878867010139511, "rsi": 46.63, "fpe": 23.558382, "revg": 0.007, "om": 0.18834, "up": 0.1269484374605261, "mcap": 43272355840, "s50": 420.07, "s200": 425.07, "earn": "2027-02-04", "f": {"trend": 82, "quality": 52, "value": 16, "growth": 33, "analyst": 8}, "fund": 34, "note": "Rockwell Automation is a defensive industrial stock. Its trend is good relative to the group (6% under its 50-day average, 20% off its high), but growth has stalled at roughly 1% revenue growth. At 23.6x forward earnings with analyst targets only 13% above the price, the potential upside looks limited."}, {"rank": 13, "sym": "GOOGL", "name": "Alphabet Inc.", "score": 46, "price": 275.95, "chg": 1.04, "dd": -0.3246616578155209, "vs50": -0.12891821080210875, "vs200": -0.17903787225180734, "rsi": 38.34, "fpe": 17.977129, "revg": 0.247, "om": 0.33321, "up": 0.43180938575828964, "mcap": 3380358152192, "s50": 316.79, "s200": 336.13, "earn": "2027-02-03", "f": {"trend": 62, "quality": 47, "value": 39, "growth": 19, "analyst": 53}, "fund": 35, "note": "Alphabet trades on 18x forward earnings with a 33% operating margin, which is reasonable for its quality. It is 32% below its high and under its 200-day average. AI-related capital spending has pushed trailing free cash flow to about zero, and this data source shows earnings growth as negative, which drags the score down. With an RSI of 38, the stock is approaching a point where it could find support."}, {"rank": 14, "sym": "BRK-B", "name": "Berkshire Hathaway Inc.", "score": 43, "price": 582.9, "chg": 0.62, "dd": -0.023487234470280782, "vs50": 0.07577882769821342, "vs200": 0.15636406919536583, "rsi": 63.64, "fpe": 25.454689, "revg": 0.112, "om": 0.26602, "up": -0.03128032252530444, "mcap": 1233899487232, "s50": 541.84, "s200": 504.08, "earn": "", "f": {"trend": 86, "quality": 49, "value": 16, "growth": 11, "analyst": 0}, "fund": 25, "note": "Berkshire works as the group's safe haven. It is within 2% of its 52-week high, 16% above its 200-day average and has an RSI of 64, one of the strongest trends in the group. Few analysts cover it, and their average target is just below the current price. It belongs in this list as a stabiliser in a falling market, not as a source of growth."}, {"rank": 15, "sym": "COHR", "name": "Coherent Corp.", "score": 42, "price": 225.25, "chg": 14.81, "dd": -0.4880681818181818, "vs50": -0.10011585633814069, "vs200": -0.23925157891181725, "rsi": 50.81, "fpe": 14.207634, "revg": 0.499, "om": 0.14109999, "up": 0.629826859045505, "mcap": 44077379584, "s50": 250.31, "s200": 296.09, "earn": "2027-02-03", "f": {"trend": 55, "quality": 7, "value": 66, "growth": 40, "analyst": 42}, "fund": 38, "note": "Coherent gained 14.8% on Friday, among the biggest moves here, which brought its RSI back to 51. It is still 49% below its high and 24% under its 200-day average. Revenue is up 50%, but free cash flow is negative (−$1.7B), which explains the low quality score. Its outlook depends on demand for optical transceivers in data centres."}, {"rank": 16, "sym": "SPCX", "name": "Space Exploration Technologies Corp.", "score": 42, "price": 132.63, "chg": 4.07, "dd": -0.4122052827512852, "vs50": -0.09263186700417314, "vs200": null, "rsi": 45.95, "fpe": 45.83728, "revg": 1.614, "om": 0.01794, "up": 0.9320309884641484, "mcap": 1814294298624, "s50": 146.17, "s200": null, "earn": "2027-02-09", "f": {"trend": 49, "quality": 5, "value": 39, "growth": 84, "analyst": 50}, "fund": 43, "note": "SpaceX is the largest company on the list at $1.8T market value. Revenue is growing 161%, but its operating margin is only 1.8% and it trades on 46x forward earnings. Because it listed recently, it has no 200-day history yet. As earlier share lock-ups expire and more stock becomes free to trade, the extra supply can weigh on the price."}, {"rank": 17, "sym": "MRVL", "name": "Marvell Technology, Inc.", "score": 39, "price": 139.92, "chg": 6.87, "dd": -0.5758457620953075, "vs50": -0.343129430543167, "vs200": -0.26229767490905254, "rsi": 39.48, "fpe": 19.047516, "revg": 0.365, "om": 0.16812, "up": 1.0910721841052036, "mcap": 126453088256, "s50": 213.01, "s200": 189.67, "earn": "2026-12-01", "f": {"trend": 29, "quality": 37, "value": 42, "growth": 32, "analyst": 79}, "fund": 37, "note": "Marvell reports earnings on 1 Dec, the first catalyst in the group. The stock is 58% off its high and 34% under its 50-day average. Analyst targets sit 109% above the price, which suggests the Street has not cut its estimates to match the sell-off. The results will show who is right, and this is the stock most likely to make a big move after earnings this week."}, {"rank": 18, "sym": "GLW", "name": "Corning Incorporated", "score": 31, "price": 104.84, "chg": 4.59, "dd": -0.6142468172786812, "vs50": -0.20749867714868842, "vs200": -0.32643752007709603, "rsi": 42.35, "fpe": 23.091105, "revg": 0.184, "om": 0.16767, "up": 0.6395353872567722, "mcap": 90516029440, "s50": 132.29, "s200": 155.65, "earn": "2027-01-26", "f": {"trend": 35, "quality": 29, "value": 26, "growth": 25, "analyst": 47}, "fund": 27, "note": "Corning is 61% below its 52-week high, one of the deepest falls here, even though revenue is growing 18%. At 23x forward earnings it is not cheap for that rate of growth. Fibre for data centres is the bull case, but the trend and valuation scores both sit below the group median."}, {"rank": 19, "sym": "TSLA", "name": "Tesla, Inc.", "score": 31, "price": 398.92, "chg": 4.94, "dd": -0.20028867550067153, "vs50": 0.05579081092525939, "vs200": 0.04703412073490809, "rsi": 56.37, "fpe": 184.86168, "revg": -0.002, "om": 0.03403, "up": 0.050461245362478646, "mcap": 1581103185920, "s50": 377.84, "s200": 381.0, "earn": "2027-01-27", "f": {"trend": 92, "quality": 11, "value": 0, "growth": 3, "analyst": 8}, "fund": 5, "note": "Tesla shows how different trend and fundamentals can be. Its trend score is near the top (above both its 50-day and 200-day averages, RSI 56), while valuation and growth are at the bottom: 185x forward earnings, flat revenue and a 3.4% operating margin. The share price is pricing in success in self-driving and robotics, which current earnings do not support."}, {"rank": 20, "sym": "ARM", "name": "Arm Holdings plc", "score": 23, "price": 170.61, "chg": 5.63, "dd": -0.6231278992710404, "vs50": -0.26855305466237933, "vs200": -0.27511046906866077, "rsi": 42.21, "fpe": 55.573555, "revg": 0.271, "om": 0.1702, "up": 0.5717202977551139, "mcap": 183558504448, "s50": 233.25, "s200": 235.36, "earn": "2027-02-03", "f": {"trend": 31, "quality": 25, "value": 13, "growth": 16, "analyst": 24}, "fund": 18, "note": "Arm has the lowest score in the group. It trades on 56x forward earnings while earnings fell 45% year on year, and the stock is 62% below its high. Its 97% gross margin shows how good the licensing business is, but the valuation already assumes a lot of growth. The MACD indicator has just turned positive, though the stock is still 27% under its 50-day average."}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pc=(x,d=0)=>{if(x==null)return'–';const a=Math.abs(x*100).toFixed(d);if(+a===0)return(0).toFixed(d)+'%';return(x>0?'+':'−')+a+'%'};
+const cls=x=>x==null?'':x<0?'neg':'pos';
+const money=x=>x==null?'–':'$'+(x>=1000?x.toLocaleString('en-US',{maximumFractionDigits:0}):x.toFixed(2));
+const mc=x=>x>=1e12?'$'+(x/1e12).toFixed(2)+'T':'$'+(x/1e9).toFixed(0)+'B';
+const fx=x=>x==null?'–':x.toFixed(1)+'x';
+const fdate=s=>{if(!s)return'–';const d=new Date(s+'T00:00:00Z');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})};
+document.getElementById('asof').textContent='US close, 27 Nov 2026';
+const below=D.filter(r=>r.vs50!=null&&r.vs50<0).length;
+document.getElementById('k1').textContent=below+' of '+D.length;
+const dds=D.map(r=>r.dd).sort((a,b)=>a-b),m=dds.length/2;
+document.getElementById('k2').textContent=pc((dds[Math.floor(m)-1]+dds[Math.floor(m)])/2);
+
+/* table */
+const cols=[
+ {k:'rank',t:'Rank',r:1,f:r=>r.rank},
+ {k:'sym',t:'Stock',f:r=>`<a href="#n-${esc(r.sym)}">${esc(r.sym)}</a>`,c:'t'},
+ {k:'name',t:'Company',f:r=>esc(r.name),c:'n'},
+ {k:'score',t:'Score',r:1,f:r=>`<span class="sc"><i style="width:${r.score*0.6}px"></i><b>${r.score}</b></span>`},
+ {k:'price',t:'Price',r:1,f:r=>money(r.price)},
+ {k:'chg',t:'Day',r:1,f:r=>`<span class="${cls(r.chg)}">${pc(r.chg/100,1)}</span>`},
+ {k:'dd',t:'vs 52w high',r:1,f:r=>`<span class="${cls(r.dd)}">${pc(r.dd)}</span>`},
+ {k:'vs50',t:'vs 50-day',r:1,f:r=>`<span class="${cls(r.vs50)}">${pc(r.vs50)}</span>`},
+ {k:'rsi',t:'RSI',r:1,f:r=>r.rsi==null?'–':r.rsi.toFixed(0)},
+ {k:'fpe',t:'Fwd P/E',r:1,f:r=>fx(r.fpe)},
+ {k:'revg',t:'Rev growth',r:1,f:r=>pc(r.revg)},
+ {k:'om',t:'Op margin',r:1,f:r=>pc(r.om)},
+ {k:'up',t:'To target',r:1,f:r=>`<span class="${cls(r.up)}">${pc(r.up)}</span>`},
+ {k:'mcap',t:'Mkt cap',r:1,f:r=>mc(r.mcap)}
+];
+let sk='rank',asc=true;
+const hdr=document.getElementById('hdr'),body=document.getElementById('rows');
+const drawT=()=>{
+  hdr.innerHTML=cols.map(c=>`<th class="${c.r?'r':''}" scope="col"><button type="button" data-k="${c.k}"${c.k===sk?` aria-sort="${asc?'ascending':'descending'}"`:''}>${c.t}</button></th>`).join('');
+  const rows=[...D].sort((a,b)=>{let x=a[sk],y=b[sk];if(x==null)return 1;if(y==null)return -1;if(typeof x==='string')return asc?x.localeCompare(y):y.localeCompare(x);return asc?x-y:y-x});
+  body.innerHTML=rows.map(r=>`<tr>${cols.map(c=>`<td class="${c.r?'r num':''} ${c.c||''}">${c.f(r)}</td>`).join('')}</tr>`).join('');
+};
+hdr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k===sk)asc=!asc;else{sk=k;asc=(k==='rank'||k==='sym'||k==='name'||k==='fpe')}drawT()});
+drawT();
+
+/* cards */
+const F=[['trend','Trend'],['quality','Quality'],['value','Value'],['growth','Growth'],['analyst','Analyst']];
+document.getElementById('cards').innerHTML=D.map(r=>`<article class="note" id="n-${esc(r.sym)}"><div class="rk">${r.rank}</div><div>
+  <h3>${esc(r.sym)} <small>${esc(r.name)} · score ${r.score}</small></h3>
+  <div class="line"><span>Price <b>${money(r.price)}</b></span><span>50-day <b>${money(r.s50)}</b></span><span>200-day <b>${r.s200?money(r.s200):'n/a'}</b></span><span>Next earnings <b>${fdate(r.earn)}</b></span></div>
+  <p>${esc(r.note)}</p>
+  <div class="bars">${F.map(([k,t])=>`<div>${t} <b>${r.f[k]}</b><span><i style="width:${r.f[k]}%"></i></span></div>`).join('')}</div>
+</div></article>`).join('');
+
+/* scatter */
+const s=document.getElementById('sc');
+const drawS=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const n=W<520,pl=n?30:44,pr=n?12:20,pt=16,pb=n?40:46;
+  const X=v=>pl+v/100*(W-pl-pr),Y=v=>H-pb-v/100*(H-pt-pb);
+  let o='';
+  o+=`<rect x="${X(50)}" y="${Y(100)}" width="${X(100)-X(50)}" height="${Y(50)-Y(100)}" fill="var(--blue)" opacity=".06"/>`;
+  [0,25,50,75,100].forEach(t=>{o+=`<line x1="${X(0)}" x2="${X(100)}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--hair)"/><line y1="${Y(0)}" y2="${Y(100)}" x1="${X(t)}" x2="${X(t)}" stroke="var(--hair)"/>`;
+    if(!n||t%50===0){o+=`<text x="${pl-8}" y="${Y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${t}</text><text x="${X(t)}" y="${H-pb+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${t}</text>`}});
+  o+=`<line x1="${X(50)}" x2="${X(50)}" y1="${Y(0)}" y2="${Y(100)}" stroke="var(--mute)" stroke-dasharray="3 4"/><line x1="${X(0)}" x2="${X(100)}" y1="${Y(50)}" y2="${Y(50)}" stroke="var(--mute)" stroke-dasharray="3 4"/>`;
+  o+=`<text x="${X(100)-6}" y="${Y(100)+16}" text-anchor="end" font-size="${n?11.5:13}" font-style="italic" fill="var(--blue)">Strong and trending</text>`;
+  o+=`<text x="${X(100)-6}" y="${Y(50)+18}" text-anchor="end" font-size="${n?11.5:13}" font-style="italic" fill="var(--mute)">Cheap but falling</text>`;
+  o+=`<text x="${X(0)+6}" y="${Y(100)+16}" font-size="${n?11.5:13}" font-style="italic" fill="var(--mute)">Momentum, rich</text>`;
+  o+=`<text x="${(X(0)+X(100))/2}" y="${H-6}" text-anchor="middle" font-size="13" fill="var(--ink)">Fundamentals score →</text>`;
+  o+=`<text transform="translate(12 ${(Y(0)+Y(100))/2}) rotate(-90)" text-anchor="middle" font-size="13" fill="var(--ink)">Trend score →</text>`;
+  const fs=n?11:12.5,cw=fs*0.62,placed=[];
+  const pts=D.map(r=>({r,x:X(r.fund),y:Y(r.f.trend)}));
+  pts.forEach(p=>placed.push({x0:p.x-5,x1:p.x+5,y0:p.y-5,y1:p.y+5}));
+  const ql=n?11.5:13,qw=t=>t.length*ql*0.5;
+  placed.push({x0:X(100)-6-qw('Strong and trending'),x1:X(100),y0:Y(100),y1:Y(100)+20});
+  placed.push({x0:X(100)-6-qw('Cheap but falling'),x1:X(100),y0:Y(50)+4,y1:Y(50)+22});
+  placed.push({x0:X(0),x1:X(0)+6+qw('Momentum, rich'),y0:Y(100),y1:Y(100)+20});
+  const hit=b=>placed.some(q=>b.x0<q.x1&&b.x1>q.x0&&b.y0<q.y1&&b.y1>q.y0)||b.x0<pl||b.x1>W-2||b.y0<pt-4||b.y1>H-pb;
+  let dots='',labs='';
+  pts.sort((a,b)=>a.r.rank-b.r.rank).forEach(p=>{
+    const top=p.r.rank<=5;
+    dots+=`<circle cx="${p.x}" cy="${p.y}" r="${top?5.5:4}" fill="${top?'var(--red)':'var(--bg)'}" stroke="${top?'var(--red)':'var(--ink)'}" stroke-width="1.4"><title>${esc(p.r.sym)}: fundamentals ${p.r.fund}, trend ${p.r.f.trend}</title></circle>`;
+    const w=p.r.sym.length*cw+2,h=fs;
+    const opts=[[8,4],[-8-w,4],[-w/2,-9],[-w/2,h+7],[8,-8],[-8-w,-8],[8,h+2],[-8-w,h+2]];
+    for(const [dx,dy] of opts){const b={x0:p.x+dx,x1:p.x+dx+w,y0:p.y+dy-h,y1:p.y+dy+2};if(!hit(b)){placed.push(b);labs+=`<text x="${b.x0}" y="${p.y+dy}" font-size="${fs}" font-weight="${top?600:400}" fill="${top?'var(--red)':'var(--ink)'}">${esc(p.r.sym)}</text>`;break}}
+  });
+  s.innerHTML=o+dots+labs;
+};
+const ro=new ResizeObserver(drawS);ro.observe(s);
+}
+</script>
+</body>
+</html>
