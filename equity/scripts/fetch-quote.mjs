@@ -124,6 +124,7 @@ if (!hist) for (const [name, fn] of [["Nasdaq", nasdaqHist], ["Stooq", stooqHist
   try { hist = await fn(); hSrc = name; break; } catch (e) { log(name, "history failed:", e.message); }
 }
 if (!hist) { try { hist = JSON.parse(readFileSync(`${OUT}/history.json`, "utf8")); hSrc = "previous file"; } catch {} }
+if (!Array.isArray(hist?.d) || !hist.d.length) hist = null; // e.g. a private company with no price history
 
 if (quote && hist) {
   // fold the live price into history and derive the previous close from it
