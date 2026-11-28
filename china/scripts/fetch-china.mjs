@@ -1,0 +1,310 @@
+// China tab data build. Runs in GitHub Actions (ChinaBond, CFETS, Sina and Eastmoney
+// are not reachable from everywhere). Every section is independent: if a source fails,
+// its previous file is kept and the rest still updates.
+// Writes china/data/{curves,bonds,futures,fxswap,rotation}.json
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync } from "node:fs";
+
+const OUT = process.argv[2] || "china/data";
+mkdirSync(OUT, { recursive: true });
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
+const CB = { Referer: "https://yield.chinabond.com.cn/" };
+const CM = { Referer: "https://www.chinamoney.com.cn/", "X-Requested-With": "XMLHttpRequest" };
+const SINA = { Referer: "https://finance.sina.com.cn/" };
+const log = (...a) => console.log(...a);
+const summary = (s) => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const load = (f, d) => { try { return JSON.parse(readFileSync(`${OUT}/${f}`, "utf8")); } catch { return d; } };
+const save = (f, o) => writeFileSync(`${OUT}/${f}`, JSON.stringify(o));
+const r4 = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 1e4) / 1e4);
+const sgtNow = () => new Date(Date.now() + 8 * 3600e3);
+const iso = (d) => d.toISOString().slice(0, 10);
+const addDays = (s, n) => iso(new Date(Date.parse(s + "T00:00:00Z") + n * 864e5));
+
+async function req(url, { form, post, hdr = {}, timeout = 30000, tries = 3, text = false } = {}) {
+  let err;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const isPost = !!(form || post);
+      const r = await fetch(url, {
+        method: isPost ? "POST" : "GET", body: form ? new URLSearchParams(form).toString() : undefined,
+        headers: { "User-Agent": UA, Accept: "*/*", ...(isPost ? { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" } : {}), ...hdr },
+        signal: AbortSignal.timeout(timeout),
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const t = await r.text();
+      return text ? t : JSON.parse(t);
+    } catch (e) { err = e; await sleep(1500 * (i + 1)); }
+  }
+  throw new Error(`${url.split("?")[0]}: ${err.message}`);
+}
+
+// ---------------------------------------------------------------- curves (ChinaBond / CCDC)
+export const CURVES = {
+  cgb: { id: "2c9081e50a2f9606010a3068cae70001", name: "CGB", full: "ChinaBond government bond curve" },
+  cdb: { id: "8a8b2ca037a7ca910137bfaa94fa5057", name: "CDB", full: "ChinaBond China Development Bank curve" },
+  adbc: { id: "2c9081e50a2f9606010a306abdde0003", name: "ADBC", full: "ChinaBond Agricultural Development Bank curve" },
+  exim: { id: "8a8b2ca0567e033b01567ea9c1d96af8", name: "EXIM", full: "ChinaBond Export-Import Bank curve" },
+  ncd: { id: "8308218D1D030E0DE0540010E03EE6DA", name: "NCD AAA", full: "ChinaBond commercial bank NCD curve (AAA)" },
+  bank: { id: "2c9081e9259b766a0125be8b5115149f", name: "Bank AAA", full: "ChinaBond commercial bank senior bond curve (AAA)" },
+  mtn: { id: "2c9081880fa9d507010fb8505b393fe7", name: "MTN AAA", full: "ChinaBond MTN curve (AAA), SOE and corporate" },
+};
+const KEY = [0.25, 0.5, 1, 2, 3, 5, 7, 10, 15, 20, 30, 50];
+const interp = (pts, t) => {
+  if (!pts?.length) return null;
+  if (t <= pts[0][0]) return pts[0][0] === t ? pts[0][1] : null;
+  for (let i = 1; i < pts.length; i++) if (pts[i][0] >= t) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    return y0 + ((y1 - y0) * (t - x0)) / (x1 - x0);
+  }
+  return null;
+};
+
+async function cbBatch(id, dates) {
+  const url = `https://yield.chinabond.com.cn/cbweb-mn/yc/searchYc?xyzSelect=txy&&workTimes=${dates.join(",")}&&dxbj=0&&qxll=0,&&yqqxN=N&&yqqxK=K&&ycDefIds=${dates.map(() => id).join(",")},&&wrjxCBFlag=0&&locale=zh_CN`;
+  const j = await req(url, { post: 1, hdr: CB, timeout: 45000 });
+  const out = {};
+  for (const c of j || []) if (c.seriesData?.length) out[c.worktime] = c.seriesData.map(([t, y]) => [+t, +y]);
+  return out;
+}
+
+async function curves() {
+  const prev = load("curves.json", null);
+  const today = iso(sgtNow());
+  const res = { updated: new Date().toISOString(), source: "ChinaBond (CCDC) yield curves, maturity yields", key: KEY, curves: {} };
+  for (const [k, c] of Object.entries(CURVES)) {
+    const old = prev?.curves?.[k];
+    const hist = old?.hist?.d?.length ? old.hist : { d: [], v: [] };
+    // dates to fetch: from last stored date (re-fetch last 3 to pick up revisions) or a 2-year backfill
+    const start = hist.d.length ? addDays(hist.d.at(-1), -4) : addDays(today, -760);
+    const want = [];
+    for (let d = start; d <= today; d = addDays(d, 1)) { const wd = new Date(d + "T00:00:00Z").getUTCDay(); if (hist.d.length || (wd !== 0 && wd !== 6)) want.push(d); }
+    // weekends are kept in the incremental window only (China has make-up working days)
+    const got = {};
+    for (let i = 0; i < want.length; i += 25) {
+      try { Object.assign(got, await cbBatch(c.id, want.slice(i, i + 25))); } catch (e) { log(k, "batch failed", e.message); }
+      await sleep(400);
+    }
+    const map = new Map(hist.d.map((d, i) => [d, hist.v[i]]));
+    for (const [d, pts] of Object.entries(got)) map.set(d, KEY.map((t) => r4(interp(pts, t))));
+    const ds = [...map.keys()].sort();
+    const latestDate = Object.keys(got).sort().at(-1);
+    res.curves[k] = {
+      name: c.name, full: c.full,
+      latest: latestDate ? { d: latestDate, pts: got[latestDate].filter(([t]) => t <= 50).map(([t, y]) => [t, r4(y)]) } : old?.latest,
+      hist: { d: ds, v: ds.map((d) => map.get(d)) },
+    };
+    log(`curve ${k}: ${ds.length} days, latest ${res.curves[k].latest?.d}, new ${Object.keys(got).length}`);
+  }
+  if (!res.curves.cgb?.latest) throw new Error("no CGB curve");
+  res.asOf = res.curves.cgb.latest.d;
+  save("curves.json", res);
+  summary(`### CCDC curves as of ${res.asOf}: ` + Object.entries(res.curves).map(([k, c]) => `${c.name} ${c.hist.d.length}d`).join(", "));
+  return res;
+}
+
+// ---------------------------------------------------------------- bonds by code / ISIN (CFETS)
+const PROV = "北京|天津|河北|山西|内蒙古|辽宁|吉林|黑龙江|上海|江苏|浙江|安徽|福建|江西|山东|河南|湖北|湖南|广东|广西|海南|重庆|四川|贵州|云南|西藏|陕西|甘肃|青海|宁夏|新疆|深圳|大连|青岛|宁波|厦门";
+export function category(name) {
+  if (/国债/.test(name)) return "CGB";
+  if (/国开/.test(name)) return "CDB";
+  if (/农发/.test(name)) return "ADBC";
+  if (/进出/.test(name)) return "EXIM";
+  if (/CD\d+/i.test(name)) return "NCD";
+  if (new RegExp(`^\\d{2}(${PROV})`).test(name) && /债/.test(name)) return "Local gov";
+  if (/银行|农商|农信|二级|永续|TLAC|资本债|金融债|证券|保险|租赁|消费金融|汽车金融|信托|资产|财务/.test(name)) return "Financial";
+  return "SOE & corporate";
+}
+const CURVE_FOR = { CGB: "cgb", CDB: "cdb", ADBC: "adbc", EXIM: "exim", NCD: "ncd", Financial: "bank", "SOE & corporate": "mtn", "Local gov": "cgb" };
+const term = (s) => { const m = /([\d.]+)\s*([YD])/i.exec(s || ""); if (!m) return null; return m[2].toUpperCase() === "Y" ? +m[1] : +m[1] / 365; };
+
+async function bonds(cv) {
+  const prev = load("bonds.json", { reg: {} });
+  const j = await req("https://www.chinamoney.com.cn/ags/ms/cm-u-md-bond/CbtPri?flag=1&lang=cn&bondName=", { post: 1, hdr: CM, timeout: 60000 });
+  const recs = j?.records || [];
+  if (recs.length < 50) throw new Error(`CbtPri only ${recs.length} records`);
+  const showDate = (recs.map((r) => r.showDate).filter(Boolean).sort().at(-1) || "").slice(0, 10) || iso(sgtNow());
+  const reg = prev.reg || {}; // code -> bond, accumulates every bond ever seen trading
+  for (const r of recs) {
+    const name = r.abdAssetEncdShrtDesc || r.abdAssetEncdFullDescByRmb || "";
+    const y = parseFloat(r.dmiLatestContraRate), w = parseFloat(r.dmiWghtdContraRate), px = parseFloat(r.dmiLatestRate);
+    if (!isFinite(y)) continue;
+    const code = r.bondcode, b = reg[code] || { code, name, isin: r.isinCode || null };
+    if (b.date && b.date !== showDate) { b.prevY = b.y; b.prevDate = b.date; }
+    Object.assign(b, { name, isin: r.isinCode || b.isin, cat: category(name), y, w: isFinite(w) ? w : null, px: isFinite(px) ? px : null,
+      amt: parseFloat(r.dmiTtlTradedAmnt) || null, ttm: term(r.termToMaturity), date: showDate, t: r.showDate || null });
+    b.chg = b.prevY != null ? Math.round((b.y - b.prevY) * 1e4) / 100 : null; // bp vs the bond's last traded day
+    reg[code] = b;
+  }
+  // new issues of CGB and policy bank bonds (CFETS bond information), with ISIN
+  const issues = prev.issues || {};
+  for (const [type, label] of [["100001", "CGB"], ["100003", "Policy bank"]]) {
+    for (let p = 1; p <= 6; p++) {
+      try {
+        const k = await req("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondMarketInfoListEN", { form: { pageNo: p, pageSize: 50, bondType: type }, hdr: CM });
+        const list = k?.data?.resultList || [];
+        for (const x of list) issues[x.bondCode] = { code: x.bondCode, isin: x.isin, issuer: x.entyFullName, type: label, issue: x.issueStartDate };
+        if (list.length < 50) break;
+      } catch (e) { log("bond info", type, p, e.message); break; }
+      await sleep(300);
+    }
+  }
+  // fill ISINs for registry bonds from the issue list, and drop matured bonds
+  const asOfMs = Date.parse(showDate);
+  for (const b of Object.values(reg)) {
+    if (!b.isin && issues[b.code]?.isin) b.isin = issues[b.code].isin;
+    if (b.ttm != null) b.mat = iso(new Date(Date.parse(b.date) + b.ttm * 365.25 * 864e5));
+    if (b.mat && Date.parse(b.mat) < asOfMs) delete reg[b.code];
+  }
+  // rich / cheap against the matching CCDC curve at the bond's remaining maturity (on its own trade date)
+  for (const b of Object.values(reg)) {
+    const c = cv?.curves?.[CURVE_FOR[b.cat]], days = b.ttm != null && b.date ? (Date.parse(showDate) - Date.parse(b.date)) / 864e5 : 0;
+    const t = b.ttm != null ? b.ttm - days / 365 : null;
+    const pts = c?.latest?.d === showDate ? c.latest.pts : null;
+    const fair = pts && t != null && t > 0 ? interp(pts, t) : null;
+    b.vs = fair != null && b.date === showDate ? Math.round((b.y - fair) * 1e4) / 100 : null; // bp, + = cheap
+    b.curve = CURVE_FOR[b.cat];
+  }
+  const iss = Object.values(issues).sort((a, b) => (b.issue || "").localeCompare(a.issue || "")).slice(0, 400);
+  const out = { updated: new Date().toISOString(), asOf: showDate, stamp: j?.data?.showDateEN || null, source: "CFETS cash bond trading (现券市场成交行情), ChinaBond curves for rich/cheap",
+    traded: recs.length, reg, issues: Object.fromEntries(iss.map((x) => [x.code, x])) };
+  save("bonds.json", out);
+  summary(`### CFETS bonds ${showDate}: ${recs.length} traded, registry ${Object.keys(reg).length}, issues ${iss.length}`);
+}
+
+// ---------------------------------------------------------------- CGB futures (CFFEX via Sina)
+const FUT = { TS: { tenor: 2, ctd: 2, name: "2Y" }, TF: { tenor: 5, ctd: 4.5, name: "5Y" }, T: { tenor: 10, ctd: 7.5, name: "10Y" }, TL: { tenor: 30, ctd: 27, name: "30Y" } };
+async function futures() {
+  const out = { updated: new Date().toISOString(), source: "CFFEX via Sina Finance (main continuous contract, delayed)", spec: FUT, c: {} };
+  const hq = await req("https://hq.sinajs.cn/list=" + Object.keys(FUT).map((s) => `nf_${s}0`).join(","), { hdr: SINA, text: true });
+  for (const s of Object.keys(FUT)) {
+    const t = await req(`https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20x=/InnerFuturesNewService.getDailyKLine?symbol=${s}0`, { hdr: SINA, text: true, timeout: 45000 });
+    const arr = JSON.parse(t.slice(t.indexOf("(") + 1, t.lastIndexOf(")")));
+    const rows = arr.filter((r) => r.d >= "2023-01-01");
+    const line = new RegExp(`hq_str_nf_${s}0="([^"]*)"`).exec(hq)?.[1]?.split(",") || [];
+    const dt = /(\d{4}-\d{2}-\d{2}),(\d{2}:\d{2}:\d{2})/.exec(line.join(","));
+    out.c[s] = {
+      d: rows.map((r) => r.d), o: rows.map((r) => +r.o), h: rows.map((r) => +r.h), l: rows.map((r) => +r.l), c: rows.map((r) => +r.c), v: rows.map((r) => +r.v),
+      last: { px: +line[3] || rows.at(-1)?.c, open: +line[0] || null, high: +line[1] || null, low: +line[2] || null, vol: +line[4] || null, oi: +line[6] || null, date: dt?.[1] || rows.at(-1)?.d, time: dt?.[2] || null },
+    };
+    log(`futures ${s}: ${rows.length} days, last ${out.c[s].last.px} ${out.c[s].last.date} ${out.c[s].last.time}`);
+    await sleep(300);
+  }
+  save("futures.json", out);
+}
+
+// ---------------------------------------------------------------- CNY implied yields from USD.CNY FX swaps (CFETS)
+async function usdBills() {
+  const y = sgtNow().getUTCFullYear();
+  let rows = [];
+  for (const yr of [y - 1, y]) {
+    try {
+      const t = await req(`https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/${yr}/all?type=daily_treasury_yield_curve&field_tdr_date_value=${yr}&page&_format=csv`, { text: true });
+      const [h, ...ls] = t.trim().split(/\r?\n/), H = h.split(",").map((x) => x.replace(/"/g, ""));
+      rows = rows.concat(ls.map((l) => { const f = l.split(","), o = {}; H.forEach((k, i) => (o[k] = f[i])); const [m, d, yy] = o.Date.split("/"); o.d = `${yy}-${m}-${d}`; return o; }));
+    } catch (e) { log("treasury", yr, e.message); }
+  }
+  const col = { "1M": "1 Mo", "2M": "2 Mo", "3M": "3 Mo", "6M": "6 Mo", "9M": null, "1Y": "1 Yr" };
+  const m = new Map();
+  for (const o of rows) {
+    const v = {};
+    for (const [k, c] of Object.entries(col)) v[k] = c ? parseFloat(o[c]) : (parseFloat(o["6 Mo"]) + parseFloat(o["1 Yr"])) / 2;
+    m.set(o.d, v);
+  }
+  return m;
+}
+const TEN = ["1M", "2M", "3M", "6M", "9M", "1Y"];
+async function fxswap() {
+  const prev = load("fxswap.json", { hist: { d: [], spot: [], pts: [], usd: [], cny: [] } });
+  const j = await req("https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/fx/fx-sw-curv-USD.CNY.json", { hdr: CM });
+  const va = j?.data?.voArray || [];
+  const by = Object.fromEntries(va.map((x) => [x.tenor, x]));
+  const tn = by.TN || by.ON;
+  const spot = parseFloat(tn.swapAllPrc) - parseFloat(tn.points) / 1e4; // TN value date = spot date
+  const spotDate = tn.valueDate;
+  const tradeDate = (j?.data?.showDateCN || j?.data?.time || "").slice(0, 10) || addDays(spotDate, -2);
+  const bills = await usdBills();
+  const bd = [...bills.keys()].filter((d) => d <= tradeDate).sort().at(-1);
+  const usd = bills.get(bd) || {};
+  const row = { pts: [], usd: [], cny: [], fwd: [], days: [] };
+  for (const k of TEN) {
+    const x = by[k];
+    if (!x) { row.pts.push(null); row.usd.push(null); row.cny.push(null); row.fwd.push(null); row.days.push(null); continue; }
+    const F = parseFloat(x.swapAllPrc), d = (Date.parse(x.valueDate) - Date.parse(spotDate)) / 864e5, ru = usd[k] / 100;
+    const rc = ((F / spot) * (1 + (ru * d) / 360) - 1) * (365 / d);
+    row.pts.push(parseFloat(x.points)); row.usd.push(r4(usd[k])); row.cny.push(r4(rc * 100)); row.fwd.push(F); row.days.push(d);
+  }
+  const h = prev.hist;
+  const i = h.d.indexOf(tradeDate);
+  const vals = [r4(spot), row.pts, row.usd, row.cny];
+  if (i >= 0) [h.spot[i], h.pts[i], h.usd[i], h.cny[i]] = vals;
+  else if (row.cny.some((v) => v != null)) { h.d.push(tradeDate); h.spot.push(vals[0]); h.pts.push(vals[1]); h.usd.push(vals[2]); h.cny.push(vals[3]); }
+  const out = { updated: new Date().toISOString(), asOf: tradeDate, spot: r4(spot), spotDate, usdDate: bd, tenors: TEN, latest: row,
+    source: "CFETS USD.CNY FX swap curve; USD leg: US Treasury constant-maturity bill yields (9M interpolated)", hist: h };
+  save("fxswap.json", out);
+  log("fxswap", tradeDate, "spot", spot, "cny", row.cny.join(" "));
+}
+
+// ---------------------------------------------------------------- bond <-> equity rotation (Eastmoney)
+async function emKline(secid, beg = "20221001") {
+  const j = await req(`https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${secid}&fields1=f1,f2&fields2=f51,f53,f57&klt=101&fqt=1&beg=${beg}&end=20500101&lmt=2000`, { hdr: { Referer: "https://quote.eastmoney.com/" } });
+  return new Map((j?.data?.klines || []).map((s) => { const [d, c, a] = s.split(","); return [d, { c: +c, a: +a }]; }));
+}
+async function emPages(report, sort, pages, extra = "") {
+  let all = [];
+  for (let p = 1; p <= pages; p++) {
+    const j = await req(`https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=${report}&columns=ALL&sortColumns=${sort}&sortTypes=-1&pageNumber=${p}&pageSize=500${extra}`);
+    const d = j?.result?.data || [];
+    all = all.concat(d);
+    if (d.length < 500) break;
+    await sleep(300);
+  }
+  return all;
+}
+const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+const sd = (a) => { const m = mean(a); return Math.sqrt(mean(a.map((x) => (x - m) ** 2))) || 1; };
+function zs(arr, win = 250) {
+  return arr.map((x, i) => { if (x == null || i < 60) return null; const w = arr.slice(Math.max(0, i - win), i + 1).filter((v) => v != null); return w.length < 60 ? null : (x - mean(w)) / sd(w); });
+}
+async function rotation() {
+  const [csi, etfB, etfE] = [await emKline("1.000300"), await emKline("1.511090"), await emKline("1.510300")];
+  const ty = await emPages("RPTA_WEB_TREASURYYIELD", "SOLAR_DATE", 2);
+  const y10 = new Map(ty.map((r) => [r.SOLAR_DATE.slice(0, 10), r.EMM00166466]).filter(([, v]) => v != null));
+  let mg = new Map();
+  try { mg = new Map((await emPages("RPTA_RZRQ_LSHJ", "DIM_DATE", 2)).map((r) => [String(r.DIM_DATE).slice(0, 10), r.RZYE])); } catch (e) { log("margin", e.message); }
+  const d = [...csi.keys()].filter((k) => y10.has(k) && etfB.has(k) && etfE.has(k) && k >= "2023-01-01").sort();
+  const px = d.map((k) => csi.get(k).c), yy = d.map((k) => y10.get(k));
+  let lastMg = null; const mgs = d.map((k) => (mg.has(k) ? (lastMg = mg.get(k)) : lastMg));
+  const share = d.map((k) => { const b = etfB.get(k).a, e = etfE.get(k).a; return b + e > 0 ? b / (b + e) : null; });
+  const N = 20, ch = (a, i) => (i >= N && a[i] != null && a[i - N] != null ? a[i] - a[i - N] : null);
+  const eqMom = zs(px.map((x, i) => (i >= N ? -(x / px[i - N] - 1) : null)));
+  const mgFlow = zs(mgs.map((x, i) => (i >= N && x && mgs[i - N] ? -(x / mgs[i - N] - 1) : null)));
+  const sh20 = share.map((_, i) => (i >= N ? mean(share.slice(i - N + 1, i + 1).filter((v) => v != null)) : null));
+  const etf = zs(sh20);
+  const yTr = zs(yy.map((_, i) => { const c = ch(yy, i); return c == null ? null : -c; }));
+  const sig = d.map((_, i) => { const p = [eqMom[i], mgFlow[i], etf[i], yTr[i]].filter((v) => v != null); return p.length >= 3 ? r4(mean(p)) : null; });
+  // walk-forward back-test: signal known at close t, position from t+1; P&L in bp of 10Y yield
+  const H = 10, start = sig.findIndex((v) => v != null);
+  let cum = 0, bh = 0; const cumLS = [], cumBH = []; let rc = 0, rh = 0, sc = 0, sh = 0;
+  for (let i = 0; i < d.length; i++) {
+    if (i <= start || sig[i - 1] == null) { cumLS.push(null); cumBH.push(null); continue; }
+    const dy = (yy[i] - yy[i - 1]) * 100, pos = sig[i - 1] > 0.5 ? 1 : sig[i - 1] < -0.5 ? -1 : 0;
+    cum += -pos * dy; bh += -dy; cumLS.push(Math.round(cum * 10) / 10); cumBH.push(Math.round(bh * 10) / 10);
+    if (i - 1 + H < d.length) { const fwd = yy[i - 1 + H] - yy[i - 1]; if (pos === 1) { rc++; if (fwd < 0) rh++; } if (pos === -1) { sc++; if (fwd > 0) sh++; } }
+  }
+  const comp = { eqMom, mgFlow, etf, yTr };
+  const out = { updated: new Date().toISOString(), asOf: d.at(-1), source: "Eastmoney: CSI 300, CGB 10Y (ChinaBond), margin financing balance, ETF turnover 511090 (30Y CGB) vs 510300 (CSI 300)",
+    d, csi: px, y10: yy, margin: mgs, share: share.map(r4), sig, cumLS, cumBH,
+    comp: Object.fromEntries(Object.entries(comp).map(([k, a]) => [k, a.map(r4)])),
+    stats: { horizon: H, rallyCalls: rc, rallyHit: rc ? rh / rc : null, selloffCalls: sc, selloffHit: sc ? sh / sc : null, lsBp: Math.round(cum), bhBp: Math.round(bh), from: d[start + 1] } };
+  save("rotation.json", out);
+  log("rotation", out.asOf, "signal", sig.at(-1), JSON.stringify(out.stats));
+}
+
+// ---------------------------------------------------------------- run
+const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
+const run = async (name, fn, ...a) => { if (only && !only.includes(name)) return; try { return await fn(...a); } catch (e) { log(`⚠️ ${name} failed: ${e.message}`); summary(`### ⚠️ ${name} failed: ${e.message} (kept previous data)`); } };
+const cv = (await run("curves", curves)) || load("curves.json", null);
+await run("bonds", bonds, cv);
+await run("futures", futures);
+await run("fxswap", fxswap);
+await run("rotation", rotation);
