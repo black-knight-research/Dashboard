@@ -4,213 +4,252 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markets Research Dashboard</title>
-<meta name="description" content="A multi-tab research dashboard covering equities, macro, FX, Asian bond markets and AI data-centre themes, refreshed on a schedule.">
+<meta name="description" content="Independent research across equities, rates, FX, Asian bond markets and AI infrastructure, refreshed on a daily schedule.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain, factual research-desk tone; no hype, no promises of returns
-   IDEA: the dashboard's own tab bar, laid out as a wall of research panels
-   PICTURE: large grid of the dashboard's sections as tiles, one highlighted, in the hero
-   COLOUR and TYPE: stone ground, black ink, brick accent, white panels; Schibsted Grotesk throughout
-   LAYOUT: full-width bands; hero composition, coverage cards two-up, ruled update-schedule table, method notes */
+/* VOICE: quiet, assured private-research house; facts stated plainly, generous air, fine rules
+   IDEA: the cover plate of an institutional research note, an engraved figure with lettered callouts
+   PICTURE: a large drawn curve across the hero, markers A to F keyed to each research desk
+   COLOUR and TYPE: white paper, ink #10131a, carmine for the one accent, prussian for secondary marks; Literata throughout
+   LAYOUT: masthead rule, figure-led hero with key, desk index in two ruled columns, hanging-time schedule, method, disclosure */
 :root{color-scheme:light dark;
---bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#111111,#ece8e2);
---mute:light-dark(#5b5750,#a39d94);--rule:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ea5a3d)}
+--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#f7f6f3,#151920);--ink:light-dark(#10131a,#e9e7e2);
+--mute:light-dark(#5c6170,#9aa0ad);--rule:light-dark(#dcdad4,#2a2f38);--hair:light-dark(#ebe9e4,#1e232b);
+--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fa8e0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
+.band{padding:clamp(40px,6vw,96px) max(5vw,18px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0;font-weight:800}
-h1{font-size:clamp(38px,6.4vw,68px);letter-spacing:-.02em}
-h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.01em;margin-bottom:28px}
-h3{font-size:22px;font-weight:700}
-p{margin:0 0 14px;max-width:68ch}
-.small{font-size:14px;color:var(--mute)}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
-nav .logo{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
-nav .logo span{color:var(--brick)}
-nav a.l{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
-nav a.l:hover{color:var(--brick)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:4px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p.lede{font-size:19px;margin-top:20px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn:hover{border-color:var(--brick)}.btn.solid:hover{background:var(--brick);color:#fff;border-color:var(--brick)}
-/* hero picture: tab wall */
-.wall{background:var(--panel);border-radius:18px;padding:18px;box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(0,0,0,.35)}
-.wall .bar{display:flex;gap:6px;margin-bottom:14px}.wall .bar i{width:11px;height:11px;border-radius:50%;background:var(--rule)}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.tile{background:var(--bg);border-radius:12px;padding:14px 12px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;cursor:default;transition:transform .2s}
-.tile b{font-size:15px;line-height:1.2}
-.tile span{font-size:13px;color:var(--mute);line-height:1.3}
-.tile.on{background:var(--ink);color:var(--bg)}.tile.on span{color:inherit;opacity:.75}
-.tile.big{grid-column:span 2}
-@media (prefers-reduced-motion:no-preference){.tile:hover{transform:translateY(-3px)}}
-.alt{background:var(--panel)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{background:var(--bg);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
-.card .meta{font-size:14px;color:var(--mute);font-weight:500}
-.card ul{margin:0;padding-left:18px}.card li{margin-bottom:6px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-thead th{border-bottom:2px solid var(--ink);font-size:14px;color:var(--mute);font-weight:500}
-td:first-child{font-weight:700;width:30%}
-td.t{white-space:nowrap}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.fact{border-left:3px solid var(--brick);padding:4px 0 4px 16px;margin-bottom:18px}
-.fact b{display:block;font-size:18px}
-.note{background:var(--ink);color:var(--bg)}
-.note h2{color:var(--bg)}
-footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute)}
-@media(max-width:900px){.hero .wrap,.two,.grid{grid-template-columns:minmax(0,1fr)}}
+h1,h2,h3{font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.2vw,52px);letter-spacing:-.015em;font-variation-settings:"opsz" 72}
+h2{font-size:clamp(30px,3.6vw,40px);letter-spacing:-.01em;font-variation-settings:"opsz" 60}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 16px;max-width:64ch}
+.sub{color:var(--mute);font-size:15px}
+.it{font-style:italic;color:var(--blue)}
+/* masthead */
+header.mast{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;padding:16px max(5vw,18px)}
+.brand{font-size:19px;font-weight:600;text-decoration:none;margin-right:auto;letter-spacing:-.005em}
+.brand i{color:var(--red);font-style:normal}
+header.mast nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+header.mast nav a{text-decoration:none;font-size:15.5px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+header.mast nav a:hover{color:var(--ink)}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:end}
+.hero .lede{font-size:19px;margin-top:24px;color:light-dark(#2b2f3a,#c9ccd3)}
+.dateline{font-size:15px;color:var(--mute);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.links{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px}
+.links a{font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;min-height:44px;display:inline-flex;align-items:flex-end}
+.links a:hover{border-color:var(--red)}
+.plate{background:var(--paper);border:1px solid var(--rule);padding:clamp(16px,2vw,26px)}
+.plate figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:6px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);list-style:none;font-size:14.5px}
+.key li{display:flex;gap:10px;align-items:baseline}
+.key b{font-weight:600;color:var(--red);width:1.1em;flex:none}
+.curve{fill:none;stroke:var(--ink);stroke-width:1.6}
+@media (prefers-reduced-motion:no-preference){.curve{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s cubic-bezier(.3,.7,.2,1) .25s forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* desks */
+.paper{background:var(--paper);border-block:1px solid var(--rule)}
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);margin-bottom:clamp(28px,4vw,52px);align-items:end}
+.head p{margin:0;color:var(--mute)}
+.desks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,80px);border-top:1px solid var(--ink)}
+.desk{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:26px 0 22px;border-bottom:1px solid var(--rule)}
+.desk>b{font-weight:600;color:var(--red);font-size:21px;line-height:1.05}
+.desk .it{font-size:15px;margin:4px 0 12px;display:block}
+.desk ul{margin:0;padding:0;list-style:none}
+.desk li{padding:6px 0 6px 18px;position:relative;font-size:16px;border-top:1px solid var(--hair)}
+.desk li:first-child{border-top:0}
+.desk li::before{content:"";position:absolute;left:0;top:.95em;width:8px;height:1px;background:var(--mute)}
+/* schedule */
+.sched{border-top:1px solid var(--ink);list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,5fr);gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.sched time{font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.1}
+.sched time small{display:block;font-size:14px;color:var(--mute);font-weight:400;letter-spacing:0;margin-top:4px}
+.sched .s{font-weight:600}
+.sched .w{color:var(--mute)}
+/* method */
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,5vw,80px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--ink)}
+.facts div{padding:18px 0;border-bottom:1px solid var(--rule)}
+.facts b{display:block;font-weight:600;font-size:18px;margin-bottom:4px}
+.facts span{color:var(--mute);font-size:15.5px}
+/* disclosure */
+.disc{border-top:3px double var(--ink)}
+.disc .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,80px)}
+.disc h2{font-size:clamp(24px,2.6vw,30px)}
+.disc p{color:var(--mute);font-size:16px}
+footer{padding:22px max(5vw,18px) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.hero .wrap,.head,.two,.disc .wrap{grid-template-columns:minmax(0,1fr);align-items:start}.desks{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
- .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:80px}
- table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
- .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto;white-space:normal}
- .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:500}
- .stack td:empty{display:none}}
+ body{font-size:16.5px}
+ header.mast nav{gap:4px 18px}
+ .fig{min-height:260px}
+ .key{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sched li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .facts{grid-template-columns:minmax(0,1fr)}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <a class="logo" href="#top">Markets Research Dashboard<span>.</span></a>
-  <a class="l" href="#coverage">Coverage</a>
-  <a class="l" href="#schedule">Updates</a>
-  <a class="l" href="#method">Method</a>
-</div></nav>
-
-<header class="band hero" id="top"><div class="wrap">
-  <div>
-    <h1>Equities, rates, FX and AI infrastructure in one research dashboard.</h1>
-    <p class="lede">A multi-tab research site that brings stock analysis, macro and Asian bond markets, and AI data-centre research into one place. It refreshes on a schedule, so each day's view is ready before the market opens.</p>
-    <div class="cta">
-      <a class="btn solid" href="#coverage">See what's covered</a>
-      <a class="btn" href="#schedule">Update schedule</a>
-    </div>
-  </div>
-  <div class="wall" aria-label="The dashboard's main sections">
-    <div class="bar"><i></i><i></i><i></i></div>
-    <div class="tiles" id="tiles"></div>
-  </div>
+<header class="mast"><div class="wrap">
+  <a class="brand" href="#top">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Sections">
+    <a href="#coverage">Coverage</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#method">Method</a>
+    <a href="#disclosure">Disclosure</a>
+  </nav>
 </div></header>
 
-<section class="band alt" id="coverage"><div class="wrap">
-  <h2>What's covered</h2>
-  <div class="grid">
-    <article class="card">
-      <p class="meta">Stocks tab and per-stock pages</p>
-      <h3>Equity research</h3>
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <div class="dateline"><span>Independent research</span><span>Singapore time</span><span>Refreshed daily</span></div>
+    <h1>Equities, rates, FX and AI infrastructure in one research dashboard.</h1>
+    <p class="lede">A multi-tab research site that brings stock analysis, macro and Asian bond markets, and AI data-centre research into one place. It refreshes on a schedule, so each day's view is ready before the market opens.</p>
+    <div class="links">
+      <a href="#coverage">Read the coverage</a>
+      <a href="#schedule">See the update schedule</a>
+    </div>
+  </div>
+  <figure class="plate" style="margin:0">
+    <figcaption><span>Plate 1. Six research desks across one market day</span><span>Illustrative</span></figcaption>
+    <div class="fig" id="fig"><svg id="s" role="img" aria-label="An engraved curve with six lettered markers, one for each research desk"></svg></div>
+    <ul class="key" id="key"></ul>
+  </figure>
+</div></section>
+
+<section class="band paper" id="coverage"><div class="wrap">
+  <div class="head">
+    <h2>What's covered</h2>
+    <p>Six desks, each a tab on the dashboard. Every one carries its own charts, data tables and written commentary.</p>
+  </div>
+  <div class="desks">
+    <article class="desk"><b>A</b><div>
+      <h3>Equity research</h3><span class="it">Stocks tab and per-stock pages</span>
       <ul>
         <li>Financials, ratios and quarterly free cash flow, updated after each earnings report</li>
         <li>Technical analysis: candlesticks, 5/10/30/100-day moving averages, MACD, RSI, Parabolic SAR, support and resistance</li>
         <li>Option chains and realised vs implied volatility</li>
         <li>Analyst ratings, top shareholders and management's review of the quarter</li>
         <li>Quantitative ranking from most to least bullish, plus daily top gainers and losers</li>
-      </ul>
-    </article>
-    <article class="card">
-      <p class="meta">Macro, US and FX tabs</p>
-      <h3>Rates and currencies</h3>
+      </ul></div></article>
+    <article class="desk"><b>B</b><div>
+      <h3>Rates and currencies</h3><span class="it">Macro, US and FX tabs</span>
       <ul>
         <li>Interactive macro charts with 1W to 1Y time frames and reversal indicators</li>
         <li>Fed funds implied probabilities and SOFR futures with calendar-spread commentary</li>
         <li>US, German and French government bond yields</li>
         <li>Asian FX with forward rates and equity-flow signals, plus a daily FX summary</li>
-      </ul>
-    </article>
-    <article class="card">
-      <p class="meta">China, Korea, Indonesia and Malaysia tabs</p>
-      <h3>Asian bond markets</h3>
+      </ul></div></article>
+    <article class="desk"><b>C</b><div>
+      <h3>Asian bond markets</h3><span class="it">China, Korea, Indonesia and Malaysia tabs</span>
       <ul>
         <li>Government and policy-bank yield curves, with bonds listed by code and ISIN</li>
         <li>Bond futures, lending rates and FX-swap implied yields</li>
         <li>Daily stock vs bond rotation signals with back-tests</li>
         <li>Daily market recap with views on relative value</li>
-      </ul>
-    </article>
-    <article class="card">
-      <p class="meta">Datacenter tab</p>
-      <h3>AI infrastructure</h3>
+      </ul></div></article>
+    <article class="desk"><b>D</b><div>
+      <h3>AI infrastructure</h3><span class="it">Datacenter tab</span>
       <ul>
         <li>Hyperscalers and data-centre operators: chips, capacity in GW, capex, backlog and clients</li>
         <li>AI debt: bond maturities, yields and 5Y CDS for major borrowers</li>
         <li>An interactive US data-centre map with project risk by state</li>
         <li>Second-order impact on suppliers across GPUs, CPUs, memory, optics and power</li>
-      </ul>
-    </article>
-    <article class="card">
-      <p class="meta">S&amp;P sectors tab</p>
-      <h3>Sector rotation</h3>
+      </ul></div></article>
+    <article class="desk"><b>E</b><div>
+      <h3>Sector rotation</h3><span class="it">S&amp;P sectors tab</span>
       <ul>
         <li>Performance, charts and money flows for each S&amp;P 500 sector</li>
         <li>Commentary on what is driving each sector</li>
-      </ul>
-    </article>
-    <article class="card">
-      <p class="meta">Portfolio and Options tabs</p>
-      <h3>Model portfolios</h3>
+      </ul></div></article>
+    <article class="desk"><b>F</b><div>
+      <h3>Model portfolios</h3><span class="it">Portfolio and Options tabs</span>
       <ul>
         <li>A model portfolio of a semiconductor stock and defensive sector winners, with daily commentary</li>
         <li>An options strategy study with a two-year back-test, drawdown and premium analysis</li>
         <li>Shown for research only, not as recommendations</li>
-      </ul>
-    </article>
+      </ul></div></article>
   </div>
 </div></section>
 
 <section class="band" id="schedule"><div class="wrap">
-  <h2>Update schedule</h2>
-  <table class="stack">
-    <thead><tr><th>Section</th><th>What refreshes</th><th>When (Singapore time)</th></tr></thead>
-    <tbody>
-      <tr><td>US tab</td><td>SOFR futures commentary</td><td class="t">Daily, 05:00</td></tr>
-      <tr><td>Macro tab</td><td>Fed funds implied probabilities</td><td class="t">Daily, 06:00</td></tr>
-      <tr><td>Stocks, Portfolio, Options</td><td>Prices, bullish ranking, technical reads, commentary</td><td class="t">Daily, ~07:00</td></tr>
-      <tr><td>China tab</td><td>CCDC curves, bonds and market recap</td><td class="t">Daily, 18:45</td></tr>
-      <tr><td>Malaysia tab</td><td>Market recap</td><td class="t">Mon–Fri, 19:30</td></tr>
-      <tr><td>Stock pages</td><td>Financials and management review</td><td class="t">After each earnings report</td></tr>
-    </tbody>
-  </table>
+  <div class="head">
+    <h2>Update schedule</h2>
+    <p>All times are Singapore time. Each section refreshes on its own clock, timed to the US and Asian sessions.</p>
+  </div>
+  <ol class="sched">
+    <li><time>05:00<small>Daily</small></time><span class="s">US tab</span><span class="w">SOFR futures commentary</span></li>
+    <li><time>06:00<small>Daily</small></time><span class="s">Macro tab</span><span class="w">Fed funds implied probabilities</span></li>
+    <li><time>~07:00<small>Daily</small></time><span class="s">Stocks, Portfolio, Options</span><span class="w">Prices, bullish ranking, technical reads, commentary</span></li>
+    <li><time>18:45<small>Daily</small></time><span class="s">China tab</span><span class="w">CCDC curves, bonds and market recap</span></li>
+    <li><time>19:30<small>Mon–Fri</small></time><span class="s">Malaysia tab</span><span class="w">Market recap</span></li>
+    <li><time>Earnings<small>After each report</small></time><span class="s">Stock pages</span><span class="w">Financials and management review</span></li>
+  </ol>
 </div></section>
 
-<section class="band alt" id="method"><div class="wrap two">
+<section class="band paper" id="method"><div class="wrap two">
   <div>
     <h2>How it's built</h2>
-    <p>The dashboard is a static website. Data is collected and charts are rebuilt by scheduled jobs, then published as plain HTML, CSS and JavaScript, so it loads fast and needs no server.</p>
+    <p style="margin-top:22px">The dashboard is a static website. Data is collected and charts are rebuilt by scheduled jobs, then published as plain HTML, CSS and JavaScript, so it loads fast and needs no server.</p>
     <p>Numbers are cross-checked against a second source, and anything flagged is verified and corrected before the next update.</p>
   </div>
-  <div>
-    <div class="fact"><b>Static site</b>HTML, CSS and JavaScript with interactive charts</div>
-    <div class="fact"><b>Scheduled refreshes</b>Daily updates in time for the US and Asian sessions</div>
-    <div class="fact"><b>Quantitative signals</b>Rankings and rotation signals tested on historical data</div>
-    <div class="fact"><b>Independent checks</b>Figures cross-checked against a second source</div>
+  <div class="facts">
+    <div><b>Static site</b><span>HTML, CSS and JavaScript with interactive charts</span></div>
+    <div><b>Scheduled refreshes</b><span>Daily updates in time for the US and Asian sessions</span></div>
+    <div><b>Quantitative signals</b><span>Rankings and rotation signals tested on historical data</span></div>
+    <div><b>Independent checks</b><span>Figures cross-checked against a second source</span></div>
   </div>
 </div></section>
 
-<section class="band note"><div class="wrap">
+<section class="band disc" id="disclosure"><div class="wrap">
   <h2>For research and education only</h2>
-  <p>Nothing on this dashboard is investment advice or a recommendation to buy or sell any security. Data may be delayed or contain errors, and past or back-tested performance does not predict future results.</p>
+  <div>
+    <p>Nothing on this dashboard is investment advice or a recommendation to buy or sell any security. Data may be delayed or contain errors, and past or back-tested performance does not predict future results.</p>
+  </div>
 </div></section>
 
-<footer><div class="wrap">© 2026 Markets Research Dashboard</div></footer>
+<footer><div class="wrap"><span>© 2026 Markets Research Dashboard</span><span>Research and education only</span></div></footer>
 
 <script>
 {
-  const tabs=[
-    ["Stocks","Ranking, gainers and losers",1,1],["Macro","Rates and yields",0,1],["FX","Asian currencies"],
-    ["US","SOFR and Fed pricing"],["China","CGB and policy banks",0,1],["Korea","KTB curve"],["Indonesia","Bond flows"],
-    ["Malaysia","Daily recap"],["Datacenter","AI capex and debt",0,1],["S&P sectors","Money flows"],["Portfolio","Model portfolio"],["Options","Strategy back-test"]
-  ];
-  document.getElementById('tiles').innerHTML=tabs.map(([n,d,on,big])=>`<div class="tile${on?' on':''}${big?' big':''}"><b>${n}</b><span>${d}</span></div>`).join('');
+  const desks=[["A","Equity research"],["B","Rates and currencies"],["C","Asian bond markets"],["D","AI infrastructure"],["E","Sector rotation"],["F","Model portfolios"]];
+  document.getElementById('key').innerHTML=desks.map(([k,n])=>`<li><b>${k}</b><span>${n}</span></li>`).join('');
+  const s=document.getElementById('s');
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+    const n=W<520,pl=n?14:24,pr=n?14:24,top=40,bot=34;
+    const x=t=>pl+t*(W-pl-pr),y=v=>H-bot-v*(H-top-bot);
+    const N=60,pts=[];
+    for(let i=0;i<=N;i++){const t=i/N,base=.18+.62*(1-Math.exp(-2.4*t))/(1-Math.exp(-2.4)),wob=.05*Math.sin(t*9.5)+.025*Math.sin(t*23+1);pts.push([x(t),y(base+wob)])}
+    const d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+    let g='';for(let k=0;k<=4;k++){const gy=top+k*(H-top-bot)/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${gy}" y2="${gy}" stroke="var(--hair)" stroke-width="1"/>`}
+    let hatch='';const every=n?3:2;pts.forEach(([px,py],i)=>{if(i%every===0)hatch+=`<line x1="${px}" x2="${px}" y1="${py+6}" y2="${H-bot}" stroke="var(--rule)" stroke-width=".8"/>`});
+    const marks=desks.map(([k],i)=>{
+      const idx=Math.round((i+.5)/desks.length*N),[px,py]=pts[idx];
+      const up=i%2===0,ly=up?Math.max(14,py-(n?34:46)):Math.min(H-bot-6,py+(n?36:48));
+      return `<line x1="${px}" x2="${px}" y1="${py}" y2="${ly+(up?8:-16)}" stroke="var(--blue)" stroke-width="1"/>
+      <circle cx="${px}" cy="${py}" r="${n?4:5}" fill="var(--bg)" stroke="var(--red)" stroke-width="1.6"/>
+      <text x="${px}" y="${ly+(up?2:0)}" text-anchor="middle" font-size="${n?13:15}" font-weight="600" fill="var(--red)">${k}</text>`}).join('');
+    const axis=`<line x1="${pl}" x2="${W-pr}" y1="${H-bot}" y2="${H-bot}" stroke="var(--ink)" stroke-width="1"/>
+      <text x="${pl}" y="${H-10}" font-size="13" fill="var(--mute)">Pre-open</text>
+      <text x="${W-pr}" y="${H-10}" text-anchor="end" font-size="13" fill="var(--mute)">Close</text>`;
+    s.innerHTML=g+hatch+`<path class="curve" id="cv" d="${d}"/>`+marks+axis;
+    const cv=document.getElementById('cv');cv.style.setProperty('--len',Math.ceil(cv.getTotalLength()));
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);
 }
 </script>
 </body>
