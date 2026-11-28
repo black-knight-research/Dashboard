@@ -24,6 +24,7 @@ const addDays = (s, n) => iso(new Date(Date.parse(s + "T00:00:00Z") + n * 864e5)
 async function req(url, { form, post, hdr = {}, timeout = 30000, tries = 3, text = false } = {}) {
   let err;
   for (let i = 0; i < tries; i++) {
+    const t0 = Date.now();
     try {
       const isPost = !!(form || post);
       const r = await fetch(url, {
@@ -33,8 +34,9 @@ async function req(url, { form, post, hdr = {}, timeout = 30000, tries = 3, text
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const t = await r.text();
+      if (Date.now() - t0 > 8000) log(`  slow ${Math.round((Date.now() - t0) / 1000)}s ${url.split("?")[0]}`);
       return text ? t : JSON.parse(t);
-    } catch (e) { err = e; await sleep(1500 * (i + 1)); }
+    } catch (e) { err = e; log(`  retry ${i + 1}/${tries} ${url.split("?")[0]}: ${e.message}`); await sleep(1500 * (i + 1)); }
   }
   throw new Error(`${url.split("?")[0]}: ${err.message}`);
 }
@@ -327,9 +329,21 @@ async function rotation() {
 
 // ---------------------------------------------------------------- run
 const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
-const run = async (name, fn, ...a) => { if (only && !only.includes(name)) return; try { return await fn(...a); } catch (e) { log(`⚠️ ${name} failed: ${e.message}`); summary(`### ⚠️ ${name} failed: ${e.message} (kept previous data)`); } };
+const CAP = { curves: 8, bonds: 6, futures: 3, fxswap: 3, rotation: 4 }; // minutes per section
+const run = async (name, fn, ...a) => {
+  if (only && !only.includes(name)) return;
+  const t0 = Date.now(); log(`▶ ${name}`);
+  try {
+    const cap = new Promise((_, rej) => setTimeout(() => rej(new Error(`timed out after ${CAP[name]} min`)), CAP[name] * 60e3).unref());
+    const r = await Promise.race([fn(...a), cap]);
+    log(`✓ ${name} in ${Math.round((Date.now() - t0) / 1000)}s`);
+    return r;
+  } catch (e) { log(`⚠️ ${name} failed: ${e.message}`); summary(`### ⚠️ ${name} failed: ${e.message} (kept previous data)`); }
+};
 const cv = (await run("curves", curves)) || load("curves.json", null);
 await run("bonds", bonds, cv);
 await run("futures", futures);
 await run("fxswap", fxswap);
 await run("rotation", rotation);
+
+process.exit(0); // do not wait on any lingering sockets

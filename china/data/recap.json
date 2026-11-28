@@ -1,0 +1,33 @@
+{
+  "updated": "2026-11-28",
+  "updatedLabel": "Sat 28 Nov 2026, covering the Fri 27 Nov CCDC close",
+  "headline": "Rates hold near record lows while credit cracks: front end rich, policy banks and AAA credit cheapening",
+  "paras": [
+    "<b>Government curve: anchored, not rallying.</b> CGB 10Y closed at 1.597% on the CCDC curve (+0.6bp on the day, +1.7bp on the week), still within 2bp of its one-year low and near the record 1.58% intraday low set on 6 Nov. The anchor is the PBOC's new framework: since early November it steers liquidity with daily overnight reverse repos at 1.25%, below the old 7-day rate of 1.40%. That pins the front end. CGB 2Y (1.209%) and 3Y (1.218%) both closed at one-year lows, and 2Y now sits below the overnight policy rate.",
+    "<b>The long end leaked.</b> CGB 30Y rose 3.2bp on the week to 2.073% and TL futures lost 0.26% on Friday. 30s10s widened to 47.6bp, near the middle of its one-year range. Duration buyers have been demanding more term premium as supply continues: the MOF sold CNY 120bn of 5Y CGBs on 24 Nov, and Cailian Press custody data show funds selling more than CNY 500bn of bonds over the past two weeks while banks and insurers bought.",
+    "<b>Policy banks and credit took the hit.</b> CDB 10Y rose 4.3bp on the week, twice the move in CGB 10Y, and the CDB−CGB 10Y spread has widened 8.9bp in a month to 12.7bp. ADBC and EXIM moved with CDB (ADBC−CDB 10Y 2.1bp, EXIM−CDB 1.5bp). Credit was weaker still: AAA bank senior 5Y rose 13bp on the week and AAA MTN 5Y rose 12bp, taking both spreads over CGB to their widest in a year (37bp and 52bp). This is the fund-redemption channel at work. Zhuhai Huafa's distress in early November reopened questions about implicit state support, and fund outflows force selling of the most liquid non-government paper first.",
+    "<b>Macro backdrop favours duration.</b> October activity missed across the board: industrial output +4.8% y/y (consensus 5.3%), retail sales +0.4% (consensus 0.8%) and fixed-asset investment −8.1% year to date. CPI eased to 0.7% and the October manufacturing PMI fell back to 49.3. Equities pulled the other way on Friday: the CSI 300 rose 4.2% to 4,063, and our Bond Rotation Signal slipped from 0.57 to 0.29, and back into neutral for the first time since 16 Nov. The November PMI on Monday (09:30) is the next test."
+  ],
+  "data": [
+    { "date": "30 Nov", "name": "Official PMI, November (manufacturing / non-manufacturing)", "actual": "Due 09:30", "prior": "49.3 / –", "impact": "A sub-50 print keeps the PBOC easing bias and supports the 5–10Y; a rebound above 50 would hurt the rich front end most." },
+    { "date": "24 Nov", "name": "MOF 5Y CGB auction (2026 issue 24)", "actual": "CNY 120bn", "prior": "–", "impact": "Steady supply into year-end; the 5Y held up (+0.6bp on the week) as banks absorbed it." },
+    { "date": "16 Nov", "name": "Industrial output, October y/y", "actual": "4.8%", "prior": "5.5% / 5.3%", "impact": "Weak domestic demand: bond-positive." },
+    { "date": "16 Nov", "name": "Retail sales, October y/y", "actual": "0.4%", "prior": "1.1% / 0.8%", "impact": "Consumption stalling despite stimulus: bond-positive." },
+    { "date": "16 Nov", "name": "Fixed-asset investment, Jan–Oct y/y", "actual": "−8.1%", "prior": "−7.2% / −7.0%", "impact": "Steepest slide since the pandemic: points to more policy support, including fiscal supply." },
+    { "date": "Early Nov", "name": "PBOC policy rate shift", "actual": "ON repo 1.25%", "prior": "7-day 1.40%", "impact": "Lower and tighter anchor for funding: the reason 1–3Y trades at one-year lows." },
+    { "date": "15 Nov", "name": "FX deposit reserve requirement", "actual": "6%", "prior": "4%", "impact": "Tightens onshore USD liquidity and leans against CNY strength; neutral for CNY rates." }
+  ],
+  "buckets": [
+    { "bucket": "1–3Y CGB", "view": "Rich", "text": "2Y at 1.209% and 3Y at 1.218% are at one-year lows, and 2Y trades below the 1.25% overnight policy rate. Only a further rate cut justifies this level." },
+    { "bucket": "5–7Y CGB", "view": "Rich", "text": "The belly is rich against the wings: 2s5s10s at −14.2bp and 5s7s10s at −7.0bp are both in the bottom fifth of their one-year ranges." },
+    { "bucket": "10Y CGB", "view": "Fair", "text": "1.597% is near the record low, but with weak data and a 1.25% policy rate it is not stretched. 2s10s at 38.8bp (7th percentile) is the flat end of the range." },
+    { "bucket": "20–30Y CGB", "view": "Fair", "text": "30s10s at 47.6bp sits mid-range after a 5bp widening in a month. Supply and fund selling keep it heavy short term." },
+    { "bucket": "Policy banks 5–10Y", "view": "Cheap", "text": "CDB−CGB 10Y at 12.7bp has widened 8.9bp in a month and sits above the year's median. ADBC and EXIM trade within 2bp of CDB, so the cheapening is sector-wide." },
+    { "bucket": "AAA bank and MTN 3–5Y", "view": "Cheap", "text": "Spreads over CGB are at one-year wides (bank 5Y 37bp, MTN 5Y 52bp). Value is building, but momentum is still negative while funds face redemptions." }
+  ],
+  "trades": [
+    { "name": "CGB 2s10s steepener.", "text": "Pay the rich front end against 10Y. 2Y below the policy rate leaves little room to rally without a cut, while weak data cap 10Y.", "entry": "38.8bp", "target": "46bp", "stop": "34bp" },
+    { "name": "Switch CGB 10Y into CDB 10Y.", "text": "Buy CDB, sell CGB. The spread widened on forced fund selling, not on any change in policy bank credit, and banks are the natural buyers at these levels.", "entry": "12.7bp", "target": "8bp", "stop": "16bp" },
+    { "name": "Watch AAA MTN 3Y.", "text": "At 51bp over CGB it is near the one-year wide. Start scaling in once weekly fund-redemption data stabilise and the spread stops widening for a week; until then, stay underweight.", "entry": "wait", "target": "40bp", "stop": "58bp" }
+  ]
+}
