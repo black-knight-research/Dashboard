@@ -77,7 +77,7 @@ jobs:
           mkdir -p _site/equity/data _site/equity/assets
           cp index.html .nojekyll _site/
           cp equity/index.html _site/equity/
-          cp equity/data/news.json _site/equity/data/ 2>/dev/null || true
+          cp equity/data/*.json _site/equity/data/ 2>/dev/null || true
           cp equity/assets/*.js equity/assets/*.css _site/equity/assets/
           for d in arm tesla sndk spcx mu lite cohr googl meta skhy tsm avgo pltr mrvl rok amat asml ter glw brk; do
             [ -d equity/$d ] || continue
