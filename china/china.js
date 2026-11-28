@@ -1,0 +1,281 @@
+/* China tab: CCDC curves, tenor history, bonds by code/ISIN, CGB futures, CNY FX-swap implied yields, bond <-> equity rotation */
+(() => {
+const V = "?v=" + Math.floor(Date.now() / 6e5);
+const get = (f) => fetch("data/" + f + V).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const f2 = (x, d = 2) => (x == null || !isFinite(x) ? "–" : (+x).toFixed(d));
+const sgn = (x, d = 1) => (x == null || !isFinite(x) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
+const cls = (x) => (x > 0 ? "neg" : x < 0 ? "pos" : ""); // yields up = red
+const fmtD = (s) => { if (!s) return "–"; const d = new Date(s + "T00:00:00Z"); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
+const tenLab = (t) => (t < 1 ? Math.round(t * 12) + "M" : t + "Y");
+const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+let C = {};
+const palette = () => { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#b7791f", green: "#2f855a" }; return [C.red, C.blue, C.ink, C.gold, C.green, C.mute]; };
+let PAL = [];
+const charts = {};
+function chart(id, cfg) {
+  if (charts[id]) charts[id].destroy();
+  const el = document.getElementById(id); if (!el) return;
+  const base = {
+    responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Literata", size: 13 } } },
+      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Literata", weight: "600" }, bodyFont: { family: "Literata" } } },
+    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Literata", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
+      y: { ticks: { color: C.mute, font: { family: "Literata", size: 12 } }, grid: { color: C.rule } } },
+    elements: { point: { radius: 0, hoverRadius: 3 }, line: { borderWidth: 1.8, tension: 0 } },
+  };
+  const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
+  charts[id] = new Chart(el, { ...cfg, options: merge(base, cfg.options || {}) });
+}
+const RANGES = { "1M": 22, "3M": 66, "6M": 130, "1Y": 260, "2Y": 520, All: 1e9 };
+function rangeBar(el, def, cb) {
+  el.innerHTML = Object.keys(RANGES).map((k) => `<button type="button" aria-pressed="${k === def}">${k}</button>`).join("");
+  el.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); cb(RANGES[b.textContent]); };
+  return RANGES[def];
+}
+
+// ---------------------------------------------------------------- data helpers
+let CV, BD, FU, FX, RO, RC;
+const ser = (k, t) => { const c = CV?.curves?.[k]; if (!c) return null; const i = CV.key.indexOf(+t); return i < 0 ? null : { d: c.hist.d, v: c.hist.v.map((r) => r?.[i] ?? null) }; };
+const at = (k, t, back = 0) => { const s = ser(k, t); if (!s) return null; let n = 0; for (let i = s.d.length - 1; i >= 0; i--) if (s.v[i] != null) { if (n === back) return { d: s.d[i], v: s.v[i] }; n++; } return null; };
+const backN = { "1D": 1, "1W": 5, "1M": 21, "3M": 63 };
+const chg = (k, t, n) => { const a = at(k, t), b = at(k, t, n); return a && b ? (a.v - b.v) * 100 : null; };
+const curveAt = (k, d, t) => { // yield on curve k at date d (or earlier), maturity t (interpolated on key tenors)
+  const c = CV?.curves?.[k]; if (!c) return null;
+  let i = c.hist.d.length - 1; while (i >= 0 && c.hist.d[i] > d) i--; if (i < 0) return null;
+  const row = c.hist.v[i], K = CV.key;
+  for (let j = 1; j < K.length; j++) if (K[j] >= t) { const a = row[j - 1], b = row[j]; if (a == null || b == null) return b ?? a; return a + ((b - a) * (t - K[j - 1])) / (K[j] - K[j - 1]); }
+  return row.at(-1);
+};
+
+// ---------------------------------------------------------------- recap
+function recap() {
+  const el = $("#recap-body"); if (!el) return;
+  const t10 = at("cgb", 10), t30 = at("cgb", 30), t2 = at("cgb", 2), c10 = at("cdb", 10);
+  $("#recap-figs").innerHTML = [
+    ["CGB 10Y", t10 && f2(t10.v, 3) + "%", chg("cgb", 10, 1)],
+    ["CGB 30Y", t30 && f2(t30.v, 3) + "%", chg("cgb", 30, 1)],
+    ["CGB 2s10s", t10 && t2 && f2((t10.v - t2.v) * 100, 1) + "bp", t10 && t2 && at("cgb", 10, 1) && at("cgb", 2, 1) ? (t10.v - t2.v - (at("cgb", 10, 1).v - at("cgb", 2, 1).v)) * 100 : null],
+    ["CDB − CGB 10Y", c10 && t10 && f2((c10.v - t10.v) * 100, 1) + "bp", c10 && t10 && at("cdb", 10, 1) && at("cgb", 10, 1) ? (c10.v - t10.v - (at("cdb", 10, 1).v - at("cgb", 10, 1).v)) * 100 : null],
+  ].map(([l, v, c]) => `<div><b>${v || "–"}</b><span>${l} · <em class="${cls(c)}">${sgn(c)}bp 1D</em></span></div>`).join("");
+  if (!RC) { el.innerHTML = "<p class='mute'>Commentary not available yet.</p>"; return; }
+  $("#recap-when").innerHTML = `<b>Last updated: ${esc(RC.updatedLabel || RC.updated)}</b>`;
+  $("#recap-head").textContent = RC.headline || "China bond market recap";
+  el.innerHTML = (RC.paras || []).map((p) => `<p>${p}</p>`).join("") +
+    (RC.data?.length ? `<h3 class="sub">Data releases and policy</h3><div class="scroll"><table class="mini"><thead><tr><th>Date</th><th>Release</th><th class="r">Actual</th><th class="r">Prior / consensus</th><th>Read-across for bonds</th></tr></thead><tbody>${RC.data.map((r) => `<tr><td>${esc(r.date)}</td><td class="w">${esc(r.name)}</td><td class="r">${esc(r.actual)}</td><td class="r">${esc(r.prior)}</td><td class="n">${esc(r.impact)}</td></tr>`).join("")}</tbody></table></div>` : "") +
+    (RC.buckets?.length ? `<h3 class="sub">Curve buckets: rich or cheap</h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b><span class="tag ${b.view === "Rich" ? "neg" : b.view === "Cheap" ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p></div>`).join("")}</div>` : "") +
+    (RC.trades?.length ? `<h3 class="sub">Trade ideas</h3><ul class="trades">${RC.trades.map((t) => `<li><b>${esc(t.name)}</b> ${t.text} <span class="mute">Entry ${esc(t.entry)} · target ${esc(t.target)} · stop ${esc(t.stop)}</span></li>`).join("")}</ul>` : "");
+}
+
+// ---------------------------------------------------------------- curves
+let pbIssuer = "cdb";
+function curveCharts() {
+  const cg = CV.curves.cgb;
+  const tens = CV.key, lab = tens.map(tenLab);
+  const keyRow = (k, back) => { const c = CV.curves[k], i = c.hist.d.length - 1 - back; return i >= 0 ? { d: c.hist.d[i], v: c.hist.v[i] } : null; };
+  const mk = (k, back, color, dash, label, w) => { const r = keyRow(k, back); return r && { label: `${label} ${fmtD(r.d)}`, data: r.v, borderColor: color, borderDash: dash || [], borderWidth: w || (dash ? 1.4 : 2.2), pointRadius: dash ? 0 : 2.5, tension: 0.25, spanGaps: true }; };
+  const opt = { scales: { x: { title: { display: true, text: "maturity", color: C.mute } }, y: { title: { display: true, text: "yield %", color: C.mute } } },
+    plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${f2(it.raw, 4)}%` } } } };
+  chart("c-cgb", { type: "line", data: { labels: lab, datasets: [mk("cgb", 0, C.red, null, "CGB"), mk("cgb", 5, C.blue, [5, 4], "1W ago"), mk("cgb", 21, C.mute, [2, 3], "1M ago")].filter(Boolean) }, options: opt });
+  const pb = CV.curves[pbIssuer];
+  chart("c-pb", { type: "line", data: { labels: lab, datasets: [mk(pbIssuer, 0, C.red, null, pb.name), mk(pbIssuer, 5, C.blue, [5, 4], pb.name + " 1W ago"), mk("cgb", 0, C.mute, [2, 3], "CGB")].filter(Boolean) }, options: opt });
+  // key-tenor table
+  const show = [0.25, 1, 2, 3, 5, 7, 10, 20, 30, 50];
+  const ks = ["cgb", "cdb", "adbc", "exim"];
+  $("#t-curves tbody").innerHTML = show.map((t) => {
+    const v = (k) => at(k, t)?.v;
+    const sp = v("cdb") != null && v("cgb") != null ? (v("cdb") - v("cgb")) * 100 : null;
+    return `<tr><td>${tenLab(t)}</td>${ks.map((k) => `<td class="r">${f2(v(k), 4)}</td>`).join("")}<td class="r">${f2(sp, 1)}</td>${["1D", "1W", "1M"].map((p) => { const c = chg("cgb", t, backN[p]); return `<td class="r ${cls(c)}">${sgn(c)}</td>`; }).join("")}</tr>`;
+  }).join("");
+  $("#curve-date").innerHTML = `<b>Curve date ${fmtD(cg.latest.d)}</b> · ChinaBond maturity-yield curves, published ~17:30 Beijing time`;
+}
+
+// ---------------------------------------------------------------- tenor history (Line A–D)
+const SERIES = [];
+function buildSeries() {
+  SERIES.length = 0;
+  for (const [k, c] of Object.entries(CV.curves)) for (const t of CV.key) SERIES.push({ id: `${k}:${t}`, label: `${c.name} ${tenLab(t)}`, grp: c.name });
+  for (const pb of ["cdb", "adbc", "exim"]) for (const t of [1, 3, 5, 7, 10, 30]) SERIES.push({ id: `sp:${pb}:cgb:${t}`, label: `${CV.curves[pb].name} ${tenLab(t)} − CGB ${tenLab(t)} (bp)`, grp: "Spreads" });
+  for (const [a, b] of [[2, 10], [5, 10], [10, 30], [1, 10]]) SERIES.push({ id: `cs:cgb:${a}:${b}`, label: `CGB ${a}s${b}s (bp)`, grp: "Spreads" });
+  for (const k of ["ncd", "bank", "mtn"]) SERIES.push({ id: `sp:${k}:cgb:${k === "ncd" ? 1 : 5}`, label: `${CV.curves[k].name} ${k === "ncd" ? "1Y" : "5Y"} − CGB (bp)`, grp: "Spreads" });
+}
+function series(id) {
+  const p = id.split(":");
+  if (p[0] === "sp") { const a = ser(p[1], p[3]), b = ser(p[2], p[3]); return a && b && { d: a.d, v: a.d.map((d, i) => { const j = b.d.indexOf(d); return a.v[i] != null && j >= 0 && b.v[j] != null ? +((a.v[i] - b.v[j]) * 100).toFixed(2) : null; }), bp: 1 }; }
+  if (p[0] === "cs") { const a = ser(p[1], p[3]), b = ser(p[1], p[2]); return { d: a.d, v: a.v.map((x, i) => (x != null && b.v[i] != null ? +((x - b.v[i]) * 100).toFixed(2) : null)), bp: 1 }; }
+  return ser(p[0], p[1]);
+}
+let histN = 260;
+function histDraw() {
+  const ids = ["A", "B", "C", "D"].map((x) => $("#h" + x).value).filter(Boolean);
+  const S = ids.map((id) => ({ id, s: series(id), lab: SERIES.find((x) => x.id === id)?.label }));
+  const dates = [...new Set(S.flatMap((x) => x.s?.d || []))].sort().slice(-histN);
+  const anyBp = S.some((x) => x.s?.bp), anyYld = S.some((x) => !x.s?.bp);
+  chart("c-hist", { type: "line", data: { labels: dates.map(fmtD), datasets: S.map((x, i) => {
+    const m = new Map(x.s.d.map((d, j) => [d, x.s.v[j]]));
+    return { label: x.lab, data: dates.map((d) => m.get(d) ?? null), borderColor: PAL[i], spanGaps: true, yAxisID: x.s.bp && anyYld ? "y2" : "y" };
+  }) }, options: { scales: { y: { title: { display: true, text: anyYld ? "yield %" : "bp", color: C.mute } }, ...(anyBp && anyYld ? { y2: { position: "right", grid: { display: false }, ticks: { color: C.mute }, title: { display: true, text: "bp", color: C.mute } } } : {}) } } });
+  // change table
+  $("#t-hist tbody").innerHTML = S.map((x) => { const v = x.s.v.filter((z) => z != null), last = v.at(-1), m = x.s.bp ? 1 : 100;
+    const c = (n) => (v.length > n ? (last - v.at(-1 - n)) * m : null); const win = v.slice(-260), lo = Math.min(...win), hi = Math.max(...win);
+    return `<tr><td>${esc(x.lab)}</td><td class="r">${f2(last, x.s.bp ? 1 : 4)}</td>${[1, 5, 21, 63].map((n) => `<td class="r ${cls(c(n))}">${sgn(c(n))}</td>`).join("")}<td class="r">${win.length ? Math.round(((last - lo) / (hi - lo || 1)) * 100) + "%" : "–"}</td></tr>`; }).join("");
+}
+function histInit() {
+  buildSeries();
+  const groups = [...new Set(SERIES.map((s) => s.grp))];
+  const opts = (sel) => `<option value="">None</option>` + groups.map((g) => `<optgroup label="${esc(g)}">${SERIES.filter((s) => s.grp === g).map((s) => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.label)}</option>`).join("")}</optgroup>`).join("");
+  const def = { A: "cgb:10", B: "cdb:10", C: "cgb:30", D: "sp:cdb:cgb:10" };
+  for (const k of "ABCD") { const s = $("#h" + k); s.innerHTML = opts(def[k]); s.onchange = histDraw; }
+  histN = rangeBar($("#r-hist"), "1Y", (n) => { histN = n; histDraw(); });
+  histDraw();
+}
+
+// ---------------------------------------------------------------- bonds by code / ISIN
+const SECT = { all: [0, 99], "<2Y": [0, 2], "2–5Y": [2, 5], "5–10Y": [5, 10], "10–20Y": [10, 20], "20–30Y": [20, 30], "30–50Y": [30, 51] };
+const CATS = ["All", "CGB", "CDB", "ADBC", "EXIM", "NCD", "Local gov", "Financial", "SOE & corporate"];
+let bCat = "All", bSort = { k: "amt", dir: -1 }, bRows = [], bLim = 150;
+function bondsInit() {
+  if (!BD) { $("#bonds-note").textContent = "Bond list not available yet."; return; }
+  $("#bonds-when").innerHTML = `<b>Last updated: ${esc(BD.stamp ? BD.stamp + " (CFETS, Beijing time)" : fmtD(BD.asOf))}</b> · ${BD.traded.toLocaleString()} bonds traded on ${fmtD(BD.asOf)}`;
+  $("#b-cats").innerHTML = CATS.map((c) => `<button type="button" aria-pressed="${c === bCat}">${c}</button>`).join("");
+  $("#b-cats").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; bCat = b.textContent; $("#b-cats").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); bondsDraw(); };
+  $("#b-sect").innerHTML = Object.keys(SECT).map((k) => `<option value="${k}">${k === "all" ? "All maturities" : k}</option>`).join("");
+  ["#b-sect", "#b-q", "#b-today"].forEach((s) => ($(s).oninput = () => { bLim = 150; bondsDraw(); }));
+  $("#b-more").onclick = () => { bLim += 300; bondsDraw(); };
+  document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.onclick = () => { const k = b.dataset.k; bSort = { k, dir: bSort.k === k ? -bSort.dir : ["name", "code", "isin", "cat"].includes(k) ? 1 : -1 }; bondsDraw(); }));
+  $("#b-csv").onclick = () => {
+    const H = ["code", "name", "isin", "cat", "mat", "ttm", "y", "w", "chg", "vs", "amt", "date"];
+    const csv = [H.join(",")].concat(bRows.map((r) => H.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })); a.download = `china-bonds-${BD.asOf}.csv`; a.click();
+  };
+  const iss = Object.values(BD.issues || {}).sort((a, b) => (b.issue || "").localeCompare(a.issue || "")).slice(0, 40);
+  $("#t-issues tbody").innerHTML = iss.map((x) => `<tr><td>${esc(x.code)}</td><td>${esc(x.isin || "–")}</td><td class="n">${esc(x.issuer)}</td><td>${esc(x.type)}</td><td>${fmtD(x.issue)}</td></tr>`).join("");
+  bondsDraw();
+}
+function bondsDraw() {
+  const [lo, hi] = SECT[$("#b-sect").value || "all"], q = $("#b-q").value.trim().toLowerCase(), today = $("#b-today").checked;
+  const now = Date.parse(BD.asOf);
+  bRows = Object.values(BD.reg).map((b) => ({ ...b, rt: b.mat ? (Date.parse(b.mat) - now) / 864e5 / 365.25 : b.ttm }))
+    .filter((b) => (bCat === "All" || b.cat === bCat) && (b.rt == null || (b.rt >= lo && b.rt < hi)) && (!today || b.date === BD.asOf)
+      && (!q || [b.code, b.name, b.isin].some((s) => String(s || "").toLowerCase().includes(q))));
+  const k = bSort.k, dir = bSort.dir;
+  bRows.sort((a, b) => { const x = k === "rt" ? a.rt : a[k], y = k === "rt" ? b.rt : b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
+  document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.dataset.k === k ? b.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending") : b.removeAttribute("aria-sort")));
+  const show = bRows.slice(0, bLim);
+  $("#t-bonds tbody").innerHTML = show.map((b) => `<tr><td>${esc(b.code)}</td><td class="nm">${esc(b.name)}</td><td>${esc(b.isin && b.isin !== "---" ? b.isin : "–")}</td><td>${esc(b.cat)}</td><td>${b.mat ? fmtD(b.mat) : "–"}</td><td class="r">${f2(b.rt, 2)}</td><td class="r">${f2(b.y, 4)}</td><td class="r">${f2(b.w, 4)}</td><td class="r ${cls(b.chg)}">${sgn(b.chg)}</td><td class="r ${b.vs > 0 ? "pos" : b.vs < 0 ? "neg" : ""}">${sgn(b.vs)}</td><td class="r">${b.amt != null ? f2(b.amt, 1) : "–"}</td><td>${b.date === BD.asOf ? "Today" : fmtD(b.date)}</td></tr>`).join("");
+  $("#bonds-note").textContent = `${bRows.length.toLocaleString()} bonds match${bRows.length > show.length ? `; showing ${show.length}. Filter, show more, or download the CSV for all.` : "."}`;
+  $("#b-more").hidden = bRows.length <= show.length;
+}
+
+// ---------------------------------------------------------------- futures
+const FUT = ["TS", "TF", "T", "TL"];
+// price of a bond with annual coupon c (%), maturity m years, at yield y (%), clean, at a coupon date
+const price = (c, m, y) => { const r = y / 100; let p = 0; const n = Math.ceil(m - 1e-9), first = m - (n - 1); for (let k = 0; k < n; k++) p += c / Math.pow(1 + r, first + k); return p + 100 / Math.pow(1 + r, m) - c * (1 - first); };
+const solveY = (c, m, target) => { let lo = -1, hi = 15; for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; price(c, m, mid) > target ? (lo = mid) : (hi = mid); } return (lo + hi) / 2; };
+function futYield(s, d, px) { // CTD-proxy implied yield: par bond at the CTD-proxy maturity, coupon = CGB curve yield
+  const m = FU.spec[s].ctd, c = curveAt("cgb", d, m); if (c == null) return null;
+  const cf = price(c, m, 3) / 100; return solveY(c, m, px * cf);
+}
+let futSel = "T", futN = 260, futCmp = "cgb";
+function futuresInit() {
+  if (!FU) return;
+  const L = FU.c.T?.last;
+  $("#fut-when").innerHTML = `<b>Last update: ${fmtD(L?.date)} ${esc(L?.time || "")} Beijing time</b> · delayed snapshot of the main continuous contracts`;
+  $("#fut-tiles").innerHTML = FUT.map((s) => { const c = FU.c[s]; if (!c) return ""; const n = c.c.length, last = c.last.px, prev = c.d.at(-1) === c.last.date ? c.c[n - 2] : c.c[n - 1], ch = last - prev;
+    const y = futYield(s, c.last.date, last);
+    return `<button type="button" class="tile" data-s="${s}" aria-pressed="${s === futSel}"><b>${s}</b><span>${FU.spec[s].name} CGB future</span><strong>${f2(last, 3)}</strong><em class="${ch > 0 ? "pos" : ch < 0 ? "neg" : ""}">${sgn(ch, 3)} (${sgn((ch / prev) * 100, 2)}%)</em><small>Yield eq. ${f2(y, 3)}% · OI ${c.last.oi ? Math.round(c.last.oi).toLocaleString() : "–"}</small></button>`; }).join("");
+  $("#fut-tiles").onclick = (e) => { const b = e.target.closest(".tile"); if (!b) return; futSel = b.dataset.s; $("#fut-tiles").querySelectorAll(".tile").forEach((x) => x.setAttribute("aria-pressed", x === b)); futDraw(); };
+  $("#fut-cmp").innerHTML = ["cgb", "cdb", "adbc", "exim"].map((k) => `<option value="${k}">${CV.curves[k].name} cash</option>`).join("");
+  $("#fut-cmp").onchange = (e) => { futCmp = e.target.value; futDraw(); };
+  futN = rangeBar($("#r-fut"), "1Y", (n) => { futN = n; futDraw(); });
+  futDraw();
+}
+function futDraw() {
+  const c = FU.c[futSel], n = c.d.length, i0 = Math.max(0, n - futN), d = c.d.slice(i0);
+  chart("c-fut", { type: "line", data: { labels: d.map(fmtD), datasets: [
+    { label: `${futSel} close`, data: c.c.slice(i0), borderColor: C.ink, borderWidth: 1.8 },
+    { label: "High", data: c.h.slice(i0), borderColor: C.rule, borderWidth: 1, fill: "+1", backgroundColor: "rgba(127,127,127,.10)" },
+    { label: "Low", data: c.l.slice(i0), borderColor: C.rule, borderWidth: 1 }] },
+    options: { plugins: { legend: { labels: { filter: (l) => l.text.includes("close") } } }, scales: { y: { title: { display: true, text: "price", color: C.mute } } } } });
+  const t = FU.spec[futSel].ctd, ye = d.map((dd, j) => { const y = futYield(futSel, dd, c.c[i0 + j]); return y == null ? null : +y.toFixed(4); });
+  const cash = d.map((dd) => { const y = curveAt(futCmp, dd, t); return y == null ? null : +y.toFixed(4); });
+  chart("c-futy", { type: "line", data: { labels: d.map(fmtD), datasets: [
+    { label: `${futSel} yield equivalent`, data: ye, borderColor: C.red, spanGaps: true },
+    { label: `${CV.curves[futCmp].name} ${t}Y cash (CCDC, CTD-proxy maturity)`, data: cash, borderColor: C.blue, spanGaps: true },
+    { label: "Futures − cash (bp, right)", data: ye.map((y, j) => (y != null && cash[j] != null ? +((y - cash[j]) * 100).toFixed(1) : null)), borderColor: C.mute, borderDash: [3, 3], borderWidth: 1.2, yAxisID: "y2", spanGaps: true }] },
+    options: { scales: { y: { title: { display: true, text: "yield %", color: C.mute } }, y2: { position: "right", grid: { display: false }, ticks: { color: C.mute }, title: { display: true, text: "bp", color: C.mute } } } } });
+}
+
+// ---------------------------------------------------------------- FX swap implied CNY
+function fxInit() {
+  if (!FX) return;
+  $("#fx-when").innerHTML = `<b>Last updated: ${fmtD(FX.asOf)}</b> · spot ${f2(FX.spot, 4)} (value ${fmtD(FX.spotDate)}) · USD leg as of ${fmtD(FX.usdDate)}`;
+  const L = FX.latest, h = FX.hist;
+  const ch = (j, n) => (h.d.length > n && h.cny.at(-1 - n)?.[j] != null ? (L.cny[j] - h.cny.at(-1 - n)[j]) * 100 : null);
+  $("#t-fx tbody").innerHTML = FX.tenors.map((t, j) => `<tr><td>${t}</td><td class="r">${f2(L.pts[j], 2)}</td><td class="r">${f2(L.fwd[j], 4)}</td><td class="r">${f2(L.usd[j], 3)}</td><td class="r"><b>${f2(L.cny[j], 3)}</b></td><td class="r">${sgn(L.cny[j] != null && L.usd[j] != null ? (L.cny[j] - L.usd[j]) * 100 : null, 0)}</td><td class="r ${cls(ch(j, 1))}">${sgn(ch(j, 1))}</td><td class="r ${cls(ch(j, 5))}">${sgn(ch(j, 5))}</td></tr>`).join("");
+  const ncd = FX.tenors.map((t) => { const m = { "1M": 1 / 12, "2M": 2 / 12, "3M": 0.25, "6M": 0.5, "9M": 0.75, "1Y": 1 }[t]; return curveAt("ncd", FX.asOf, m < 0.25 ? 0.25 : m); });
+  chart("c-fxc", { type: "line", data: { labels: FX.tenors, datasets: [
+    { label: "CNY implied (FX swap)", data: L.cny, borderColor: C.red, borderWidth: 2.2, pointRadius: 3 },
+    { label: "USD leg (T-bill CMT)", data: L.usd, borderColor: C.blue, pointRadius: 3 },
+    { label: "NCD AAA (CCDC)", data: ncd, borderColor: C.mute, borderDash: [3, 3], pointRadius: 2 }] }, options: { scales: { y: { title: { display: true, text: "%", color: C.mute } } } } });
+  const sel = $("#fx-ten"); sel.innerHTML = FX.tenors.map((t, j) => `<option value="${j}"${t === "3M" ? " selected" : ""}>${t}</option>`).join("");
+  const draw = () => { const j = +sel.value; chart("c-fxh", { type: "line", data: { labels: h.d.map(fmtD), datasets: [
+    { label: `CNY implied ${FX.tenors[j]}`, data: h.cny.map((r) => r?.[j]), borderColor: C.red, pointRadius: h.d.length < 30 ? 3 : 0 },
+    { label: `USD ${FX.tenors[j]}`, data: h.usd.map((r) => r?.[j]), borderColor: C.blue, pointRadius: h.d.length < 30 ? 3 : 0 }] }, options: { scales: { y: { title: { display: true, text: "%", color: C.mute } } } } }); };
+  sel.onchange = draw; draw();
+  $("#fx-hist-note").textContent = h.d.length < 20 ? `History starts ${fmtD(h.d[0])}: CFETS publishes only the current swap curve, so the series builds by one point each trading day.` : "";
+}
+
+// ---------------------------------------------------------------- rotation
+let roN = 260;
+function rotInit() {
+  if (!RO) return;
+  const s = RO.sig.at(-1), reg = s > 0.5 ? "Bond rally" : s < -0.5 ? "Bond sell-off" : "Neutral";
+  let streak = 0; for (let i = RO.sig.length - 1; i >= 0; i--) { const r = RO.sig[i] > 0.5 ? 1 : RO.sig[i] < -0.5 ? -1 : 0; if (r === (s > 0.5 ? 1 : s < -0.5 ? -1 : 0)) streak++; else break; }
+  const st = RO.stats;
+  $("#ro-when").innerHTML = `<b>Last updated: ${fmtD(RO.asOf)}</b> · daily, recalculated after each China close`;
+  $("#ro-figs").innerHTML = [
+    [sgn(s, 2), `Signal · <em>${reg}</em> for ${streak} sessions`],
+    [st.rallyHit != null ? Math.round(st.rallyHit * 100) + "%" : "–", `Rally calls right (10-day, n=${st.rallyCalls})`],
+    [st.selloffHit != null ? Math.round(st.selloffHit * 100) + "%" : "–", `Sell-off calls right (n=${st.selloffCalls})`],
+    [`${sgn(st.lsBp, 0)}bp`, `Signal long/short vs ${sgn(st.bhBp, 0)}bp buy-and-hold 10Y`],
+  ].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("");
+  roN = rangeBar($("#r-ro"), "1Y", (n) => { roN = n; rotDraw(); });
+  rotDraw();
+}
+function rotDraw() {
+  const n = RO.d.length, i0 = Math.max(0, n - roN), sl = (a) => a.slice(i0), L = sl(RO.d).map(fmtD);
+  chart("c-ro1", { type: "line", data: { labels: L, datasets: [
+    { label: "CSI 300", data: sl(RO.csi), borderColor: C.ink },
+    { label: "CGB 10Y % (right, inverted)", data: sl(RO.y10), borderColor: C.red, yAxisID: "y2" }] },
+    options: { scales: { y2: { position: "right", reverse: true, grid: { display: false }, ticks: { color: C.mute } } } } });
+  chart("c-ro2", { type: "line", data: { labels: L, datasets: [
+    { label: "Margin financing balance (CNY bn)", data: sl(RO.margin).map((v) => (v ? +(v / 1e9).toFixed(1) : null)), borderColor: C.blue, spanGaps: true },
+    { label: "30Y CGB ETF share of ETF turnover % (right)", data: sl(RO.share).map((v) => (v != null ? +(v * 100).toFixed(2) : null)), borderColor: C.gold, borderWidth: 1.2, yAxisID: "y2" }] },
+    options: { scales: { y2: { position: "right", grid: { display: false }, ticks: { color: C.mute } } } } });
+  chart("c-ro3", { type: "line", data: { labels: L, datasets: [
+    { label: "Bond Rotation Signal", data: sl(RO.sig), borderColor: C.red, borderWidth: 2,
+      segment: { borderColor: (x) => (x.p1.parsed.y > 0.5 ? C.blue : x.p1.parsed.y < -0.5 ? C.red : C.mute) } },
+    { label: "+0.5 rally", data: L.map(() => 0.5), borderColor: C.blue, borderDash: [4, 4], borderWidth: 1 },
+    { label: "−0.5 sell-off", data: L.map(() => -0.5), borderColor: C.red, borderDash: [4, 4], borderWidth: 1 }] },
+    options: { plugins: { legend: { labels: { filter: (l) => !l.text.startsWith("+") && !l.text.startsWith("−") } } } } });
+  chart("c-ro4", { type: "line", data: { labels: L, datasets: [
+    { label: "Signal long/short (bp)", data: sl(RO.cumLS), borderColor: C.red, spanGaps: true },
+    { label: "Buy-and-hold 10Y (bp)", data: sl(RO.cumBH), borderColor: C.mute, spanGaps: true }] },
+    options: { scales: { y: { title: { display: true, text: "cumulative bp", color: C.mute } } } } });
+}
+
+// ---------------------------------------------------------------- boot
+async function boot() {
+  [CV, BD, FU, FX, RO, RC] = await Promise.all(["curves.json", "bonds.json", "futures.json", "fxswap.json", "rotation.json", "recap.json"].map(get));
+  PAL = palette();
+  if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
+  const run = (f) => { try { f(); } catch (e) { console.error(f.name, e); } };
+  if (CV) { run(recap); run(curveCharts); run(histInit); }
+  run(bondsInit); if (CV) run(futuresInit); if (CV) run(fxInit); run(rotInit);
+  $("#pb-sw").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pbIssuer = b.dataset.k; $("#pb-sw").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); curveCharts(); };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { PAL = palette(); if (CV) { curveCharts(); histDraw(); futDraw(); fxInit(); } rotDraw(); });
+}
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
+})();

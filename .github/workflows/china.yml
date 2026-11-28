@@ -1,0 +1,52 @@
+name: China bonds
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 18:45 Singapore / Beijing time, every day (China has weekend make-up working days),
+    # after ChinaBond publishes its curves (~17:30) and CFETS its closing data
+    - cron: "45 10 * * *"
+    # late-evening refresh for bonds that trade after the curve close
+    - cron: "15 13 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: china
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch CCDC curves, CFETS bonds, CGB futures, FX swaps and rotation inputs
+        run: node china/scripts/fetch-china.mjs china/data
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git add china/data
+          if git diff --cached --quiet; then
+            echo "No changes."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "China: refresh curves, bonds, futures, FX swaps and rotation"
+          git pull -q --rebase origin main
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Redeploy the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

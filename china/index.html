@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China · Markets Research Dashboard</title>
+<meta name="description" content="China rates: CCDC government and policy bank curves, bonds by code and ISIN, CGB futures, CNY FX-swap implied rates and a bond vs equity rotation signal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: research-desk rates note; numbers first, sourced, calm
+   LAYOUT: masthead, recap with key figures, curve plates, tenor history, bond sheet, futures, FX swap, rotation, sources */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#f7f6f3,#151920);--ink:light-dark(#10131a,#e9e7e2);
+--mute:light-dark(#5c6170,#9aa0ad);--rule:light-dark(#dcdad4,#2a2f38);--hair:light-dark(#ebe9e4,#1e232b);
+--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fa8e0);--pos:light-dark(#0b4f8a,#6fa8e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.8vw,50px);letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0 0 16px;max-width:66ch}
+.mute{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+header.mast{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;padding:16px max(5vw,18px)}
+.brand{font-size:19px;font-weight:600;text-decoration:none;margin-right:auto}
+.brand i{color:var(--red);font-style:normal}
+header.mast nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+header.mast nav a{text-decoration:none;font-size:15.5px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+header.mast nav a:hover,header.mast nav a[aria-current]{color:var(--ink)}
+header.mast nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--red)}
+/* hero */
+.dateline{font-size:15px;color:var(--mute);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.lede{font-size:18px;margin-top:22px;color:light-dark(#2b2f3a,#c9ccd3)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:28px}
+.figs div{padding:14px 0 14px;border-bottom:1px solid var(--rule)}
+.figs div:nth-child(odd){padding-right:16px;border-right:1px solid var(--rule)}
+.figs div:nth-child(even){padding-left:16px}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.plate{background:var(--paper);border:1px solid var(--rule);padding:clamp(14px,2vw,24px);margin:0}
+.plate figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:10px}
+.fig{position:relative;min-height:470px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.plate .foot{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+/* table */
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,5vw,72px);margin-bottom:clamp(22px,3vw,40px);align-items:end}
+.head p{margin:0;color:var(--mute)}
+.paper{background:var(--paper);border-block:1px solid var(--rule)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+thead th{border-bottom:2px solid var(--ink);border-top:1px solid var(--ink);padding:0;font-weight:500;color:var(--mute);font-size:14px;vertical-align:bottom}
+thead th button{all:unset;cursor:pointer;display:block;width:100%;padding:12px 10px;min-height:44px;box-sizing:border-box;text-align:inherit;white-space:nowrap}
+thead th button:hover{color:var(--ink)}
+thead th button[aria-sort]::after{content:" ↓";color:var(--red)}
+thead th button[aria-sort=ascending]::after{content:" ↑"}
+td{padding:11px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td.r,th.r{text-align:right}
+tbody tr:hover{background:color-mix(in srgb,var(--red) 4%,transparent)}
+td.t a{font-weight:600;text-decoration:none}
+td.n{white-space:normal;min-width:170px;color:var(--mute)}
+.neg{color:var(--red)}.pos{color:var(--pos)}
+.sc{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.sc i{display:block;height:6px;background:var(--ink);border-radius:1px}
+.sc b{font-weight:600;min-width:2ch;text-align:right}
+/* notes */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);border-top:1px solid var(--ink)}
+.note{padding:26px 0 24px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:3em minmax(0,1fr);gap:0 4px}
+.note .rk{font-size:21px;font-weight:600;color:var(--red);line-height:1.1}
+.note h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.note h3 small{font-size:15px;font-weight:400;color:var(--mute)}
+.note .line{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--mute);margin:8px 0 12px}
+.note .line b{color:var(--ink);font-weight:500}
+.note p{font-size:16px;margin:0 0 14px}
+.note p.open{font-size:15px;margin:-4px 0 14px}.note p.open a{color:var(--blue);text-decoration:none}.note p.open a:hover{color:var(--red)}
+.note h3 a{text-decoration:none}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:13px;color:var(--mute)}
+.bars div span{display:block;height:5px;background:var(--hair);margin-top:4px;position:relative}
+.bars div span i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bars b{color:var(--ink);font-weight:500}
+/* method */
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,5vw,72px)}
+.wt{border-top:1px solid var(--ink)}
+.wt div{display:grid;grid-template-columns:minmax(0,9em) 3.2em minmax(0,1fr);gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.wt b{font-weight:600}.wt em{font-style:normal;color:var(--red);font-weight:600;text-align:right}
+.wt span{color:var(--mute)}
+.disc{border-top:3px double var(--ink)}
+.disc .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,72px)}
+.disc h2{font-size:clamp(22px,2.4vw,28px)}
+.disc p{color:var(--mute);font-size:16px}
+footer{padding:22px max(5vw,18px) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--mute)}
+
+/* commentary */
+.brief{border-bottom:1px solid var(--rule)}
+.brief .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.brief h2{font-size:clamp(24px,2.6vw,30px)}
+.brief .when{font-size:14px;color:var(--mute);margin-top:10px}
+.brief ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.brief li{padding:10px 0;border-bottom:1px solid var(--rule);position:relative;font-size:16.5px;line-height:1.5}
+.brief li b{font-weight:600}
+
+@media(max-width:900px){.hero .wrap,.head,.two,.disc .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ body{font-size:16.5px}
+ .fig{min-height:380px}
+ table{font-size:14px}
+ .bars{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wt div{grid-template-columns:minmax(0,1fr) 3em}.wt span{grid-column:1/-1}
+ .note{grid-template-columns:2.2em minmax(0,1fr)}}
+
+/* China tab additions */
+.figs4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin:0 0 26px}
+.figs4 div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.figs4 div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.figs4 b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs4 span{font-size:14px;color:var(--mute)}.figs4 em{font-style:normal}
+.recap .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.recap h2{font-size:clamp(24px,2.6vw,30px)}
+.when{font-size:14.5px;color:var(--mute);margin-top:10px}.when b{color:var(--ink);font-weight:600}
+#recap-body p{max-width:74ch;font-size:16.5px}
+h3.sub{font-size:18px;margin:26px 0 10px;padding-top:12px;border-top:1px solid var(--ink)}
+table.mini{font-size:14.5px}table.mini td,table.mini th{padding:8px 10px;text-align:left}table.mini th{padding:10px;color:var(--mute);font-weight:500}
+table.mini td.r,table.mini th.r{text-align:right}
+table.mini td.n{white-space:normal;min-width:240px;max-width:420px}table.mini td.w{white-space:normal;min-width:180px}
+.buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+.buckets div{padding:10px 0;border-bottom:1px solid var(--rule)}.buckets b{font-weight:600;margin-right:8px}.buckets p{font-size:15px;margin:4px 0 0}
+.tag{font-size:13px;border:1px solid currentColor;padding:1px 7px;border-radius:2px}
+.trades{list-style:none;margin:0;padding:0}.trades li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px}.trades li span{display:block;font-size:14px;margin-top:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:10px;font-size:14.5px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button,.btn{font:inherit;font-size:14px;min-height:36px;min-width:44px;padding:0 10px;background:transparent;border:1px solid var(--rule);color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover,.seg button:hover{border-color:var(--ink);color:var(--ink)}
+.cv{position:relative;height:360px}.cv.tall{height:420px}.cv.short{height:300px}
+select,input[type=search]{font:inherit;font-size:14.5px;min-height:38px;padding:4px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);max-width:100%}
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.lines label{font-size:13.5px;color:var(--mute);display:grid;gap:4px}
+.lines label b{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.filters label{font-size:14.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
+#t-bonds td{padding:8px 10px;font-size:14.5px}#t-bonds td.nm{font-weight:500}
+.tbl-cap{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);padding:14px 16px;display:grid;gap:2px;background:var(--bg)}
+.tile[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
+.tile:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tile b{font-size:18px}.tile span,.tile small{font-size:13.5px;color:var(--mute)}.tile strong{font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}.tile em{font-style:normal;font-size:14.5px;font-variant-numeric:tabular-nums}
+.gap{margin-top:22px}
+@media(max-width:900px){.recap .wrap,.pair{grid-template-columns:minmax(0,1fr)}.buckets{grid-template-columns:minmax(0,1fr)}.figs4,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.figs4 div:nth-child(3){border-left:0;padding-left:0}.lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cv{height:300px}.cv.tall{height:340px}}
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="wrap">
+  <a class="brand" href="../">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Sections">
+    <a href="../">Overview</a>
+    <a href="../equity/">Equity research</a>
+    <a href="./" aria-current="page">China</a>
+    <a href="#recap">Recap</a>
+    <a href="#curves">Curves</a>
+    <a href="#history">Tenor history</a>
+    <a href="#bonds">Bonds by ISIN</a>
+    <a href="#futures">Futures</a>
+    <a href="#fxswap">FX swap</a>
+    <a href="#rotation">Rotation</a>
+  </nav>
+</div></header>
+
+<section class="band recap" id="recap"><div class="wrap">
+  <div>
+    <h2>China bond market recap</h2>
+    <p class="when" id="recap-when">Loading…</p>
+    <p class="when">CGB, CDB, ADBC and EXIM moves, China data and policy, and where the curve looks rich or cheap. Written after the CCDC close, every China trading day.</p>
+  </div>
+  <div>
+    <div class="figs4" id="recap-figs"></div>
+    <h1 id="recap-head" style="font-size:clamp(26px,3.2vw,36px);margin-bottom:18px"></h1>
+    <div id="recap-body"></div>
+  </div>
+</div></section>
+
+<section class="band paper" id="curves"><div class="wrap">
+  <div class="head">
+    <h2>CCDC yield curves</h2>
+    <p id="curve-date">ChinaBond (CCDC) maturity-yield curves.</p>
+  </div>
+  <div class="pair">
+    <figure class="plate">
+      <figcaption><span><b>CCDC CGB yield curve</b></span><span>Today, 1 week and 1 month ago</span></figcaption>
+      <div class="cv"><canvas id="c-cgb" aria-label="CCDC government bond yield curve"></canvas></div>
+    </figure>
+    <figure class="plate">
+      <figcaption><span><b>CCDC policy bank yield curve</b></span><span class="seg" id="pb-sw" role="group" aria-label="Issuer"><button type="button" data-k="cdb" aria-pressed="true">CDB</button><button type="button" data-k="adbc" aria-pressed="false">ADBC</button><button type="button" data-k="exim" aria-pressed="false">EXIM</button></span></figcaption>
+      <div class="cv"><canvas id="c-pb" aria-label="CCDC policy bank yield curve"></canvas></div>
+    </figure>
+  </div>
+  <div class="scroll gap">
+    <table id="t-curves" class="mini">
+      <thead><tr><th>Tenor</th><th class="r">CGB %</th><th class="r">CDB %</th><th class="r">ADBC %</th><th class="r">EXIM %</th><th class="r">CDB − CGB bp</th><th class="r">CGB 1D bp</th><th class="r">CGB 1W bp</th><th class="r">CGB 1M bp</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band" id="history"><div class="wrap">
+  <div class="head">
+    <h2>Tenor history</h2>
+    <p>Pick up to four lines: any CCDC curve and tenor (CGB, CDB, ADBC, EXIM, NCD, financial and SOE credit), or a spread. Spreads plot on the right axis in basis points.</p>
+  </div>
+  <div class="lines">
+    <label><b>Line A</b><select id="hA"></select></label>
+    <label><b>Line B</b><select id="hB"></select></label>
+    <label><b>Line C</b><select id="hC"></select></label>
+    <label><b>Line D</b><select id="hD"></select></label>
+  </div>
+  <figure class="plate">
+    <div class="bar"><span>Daily CCDC closes</span><span class="seg" id="r-hist" role="group" aria-label="Chart range"></span></div>
+    <div class="cv tall"><canvas id="c-hist" aria-label="Tenor history chart"></canvas></div>
+  </figure>
+  <div class="scroll gap">
+    <table id="t-hist" class="mini"><thead><tr><th>Line</th><th class="r">Latest</th><th class="r">1D bp</th><th class="r">1W bp</th><th class="r">1M bp</th><th class="r">3M bp</th><th class="r">1Y range</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="tbl-cap">1Y range shows where the latest reading sits between its 1-year low (0%) and high (100%).</p>
+</div></section>
+
+<section class="band paper" id="bonds"><div class="wrap">
+  <div class="head">
+    <h2>Bonds by code and ISIN</h2>
+    <p id="bonds-when">Loading…</p>
+  </div>
+  <div class="filters">
+    <span class="seg" id="b-cats" role="group" aria-label="Category"></span>
+  </div>
+  <div class="filters">
+    <label>Maturity sector <select id="b-sect"></select></label>
+    <label><input type="search" id="b-q" placeholder="Search code, name or ISIN" aria-label="Search bonds"></label>
+    <label><input type="checkbox" id="b-today"> Traded on the latest day only</label>
+    <button type="button" class="btn" id="b-csv">Download CSV</button>
+  </div>
+  <div class="scroll">
+    <table id="t-bonds">
+      <thead><tr>
+        <th><button data-k="code">Code</button></th><th><button data-k="name">Name</button></th><th><button data-k="isin">ISIN</button></th><th><button data-k="cat">Category</button></th><th><button data-k="mat">Maturity</button></th>
+        <th class="r"><button data-k="rt">Years</button></th><th class="r"><button data-k="y">Last yield %</button></th><th class="r"><button data-k="w">Wtd yield %</button></th><th class="r"><button data-k="chg">Chg bp</button></th><th class="r"><button data-k="vs">vs CCDC bp</button></th><th class="r"><button data-k="amt" aria-sort="descending">Volume CNY 100m</button></th><th><button data-k="date">Last traded</button></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="tbl-cap" id="bonds-note"></p>
+  <p><button type="button" class="btn" id="b-more" hidden>Show 300 more</button></p>
+  <p class="tbl-cap">Source: CFETS cash bond trading (latest and volume-weighted yields). The list keeps every bond seen trading and drops it at maturity, so untraded bonds show their last traded day. <b>vs CCDC</b> is the bond's yield minus the matching CCDC curve at its remaining maturity (CGB, CDB, ADBC, EXIM, NCD AAA, bank AAA for financials, MTN AAA for SOE and corporate, CGB for local government): positive is cheap to the curve, negative is rich. Chg is against the bond's previous traded yield.</p>
+  <h3 class="sub">Newly issued CGB and policy bank bonds</h3>
+  <div class="scroll"><table id="t-issues" class="mini"><thead><tr><th>Code</th><th>ISIN</th><th>Issuer</th><th>Type</th><th>Issue date</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="futures"><div class="wrap">
+  <div class="head">
+    <h2>CGB bond futures</h2>
+    <p id="fut-when">Loading…</p>
+  </div>
+  <div class="tiles" id="fut-tiles"></div>
+  <div class="pair">
+    <figure class="plate">
+      <div class="bar"><span>Price, daily close with high–low range</span><span class="seg" id="r-fut" role="group" aria-label="Chart range"></span></div>
+      <div class="cv"><canvas id="c-fut" aria-label="CGB futures price chart"></canvas></div>
+    </figure>
+    <figure class="plate">
+      <div class="bar"><span>Yield equivalent</span><label>vs <select id="fut-cmp" aria-label="Compare with CCDC cash curve"></select></label></div>
+      <div class="cv"><canvas id="c-futy" aria-label="CGB futures yield equivalent chart"></canvas></div>
+    </figure>
+  </div>
+  <p class="tbl-cap">CFFEX TS (2Y), TF (5Y), T (10Y) and TL (30Y), main continuous contracts, so the series steps at each quarterly roll. The yield equivalent treats the cheapest-to-deliver as a par bond at a fixed proxy maturity inside each delivery basket (TS 2Y, TF 4.5Y, T 7.5Y, TL 27Y), takes its conversion factor at the 3% notional coupon, and solves the yield at futures price × conversion factor. It ignores carry and the delivery option, so read the futures − cash line for changes rather than its level.</p>
+</div></section>
+
+<section class="band paper" id="fxswap"><div class="wrap">
+  <div class="head">
+    <h2>CNY FX-swap implied rates</h2>
+    <p id="fx-when">Loading…</p>
+  </div>
+  <div class="pair">
+    <figure class="plate">
+      <figcaption><span><b>Implied curve, 1M to 1Y</b></span><span>vs USD leg and CCDC NCD AAA</span></figcaption>
+      <div class="cv"><canvas id="c-fxc" aria-label="CNY implied yield curve from FX swaps"></canvas></div>
+    </figure>
+    <figure class="plate">
+      <div class="bar"><span>History</span><label>Tenor <select id="fx-ten"></select></label></div>
+      <div class="cv"><canvas id="c-fxh" aria-label="CNY implied yield history"></canvas></div>
+      <p class="foot" id="fx-hist-note"></p>
+    </figure>
+  </div>
+  <div class="scroll gap">
+    <table id="t-fx" class="mini"><thead><tr><th>Tenor</th><th class="r">Swap points (pips)</th><th class="r">Outright</th><th class="r">USD rate %</th><th class="r">CNY implied %</th><th class="r">CNY − USD bp</th><th class="r">1D bp</th><th class="r">1W bp</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="tbl-cap">Covered interest parity: CNY implied = ((forward ÷ spot) × (1 + USD rate × days/360) − 1) × 365/days, with spot taken from the CFETS TN value date. The USD leg uses US Treasury constant-maturity bill yields (9M interpolated between 6M and 1Y), so the implied rate is close to an onshore funding rate but not identical to Shibor or repo.</p>
+</div></section>
+
+<section class="band" id="rotation"><div class="wrap">
+  <div class="head">
+    <h2>Bond ↔ equity rotation</h2>
+    <p id="ro-when">Loading…</p>
+  </div>
+  <div class="figs4" id="ro-figs"></div>
+  <p style="max-width:80ch">When Chinese equities slide, policy support tends to follow and money rotates from bonds into stocks once it lands; when equities rally on leverage, bonds sell off. The Bond Rotation Signal averages four daily z-scores: equity momentum (CSI 300 20-day return, inverted), margin financing flow (20-day change, inverted), the 30Y CGB ETF's share of ETF turnover against the CSI 300 ETF, and the 10Y yield trend. Above +0.5 calls a bond rally, below −0.5 a sell-off.</p>
+  <div class="bar" style="border:0"><span></span><span class="seg" id="r-ro" role="group" aria-label="Chart range"></span></div>
+  <div class="pair">
+    <figure class="plate"><figcaption><span><b>Stocks vs 10Y yield</b></span><span>yield axis inverted</span></figcaption><div class="cv short"><canvas id="c-ro1" aria-label="CSI 300 against CGB 10Y yield"></canvas></div></figure>
+    <figure class="plate"><figcaption><span><b>Flows</b></span><span>margin balance and bond-ETF turnover share</span></figcaption><div class="cv short"><canvas id="c-ro2" aria-label="Margin financing and ETF turnover share"></canvas></div></figure>
+    <figure class="plate"><figcaption><span><b>Bond Rotation Signal</b></span><span>blue: rally regime · red: sell-off regime</span></figcaption><div class="cv short"><canvas id="c-ro3" aria-label="Bond rotation signal"></canvas></div></figure>
+    <figure class="plate"><figcaption><span><b>Back-test</b></span><span>walk-forward, position from the next day</span></figcaption><div class="cv short"><canvas id="c-ro4" aria-label="Signal back-test"></canvas></div></figure>
+  </div>
+  <p class="tbl-cap">Back-test: long 10Y duration in the rally regime, short in the sell-off regime, flat otherwise, entered the day after the signal; P&amp;L in basis points of 10Y yield, no costs. Hit rates check the 10-day yield move after each signal day. Z-scores use only data available on each day (trailing 250 days).</p>
+</div></section>
+
+<section class="band paper" id="method"><div class="wrap two">
+  <div><h2>Sources and timing</h2></div>
+  <div class="wt">
+    <div><b>Curves</b><em>18:45</em><span>ChinaBond (CCDC) maturity-yield curves: CGB, CDB, ADBC, EXIM, commercial-bank NCD (AAA), commercial-bank senior bonds (AAA) and MTN (AAA). Two years of daily history.</span></div>
+    <div><b>Bonds</b><em>18:45</em><span>CFETS cash bond trading quotes with ISIN, plus CFETS bond information for new CGB and policy bank issues.</span></div>
+    <div><b>Futures</b><em>18:45</em><span>CFFEX CGB futures via Sina Finance, delayed; timestamp shown above the tiles.</span></div>
+    <div><b>FX swap</b><em>18:45</em><span>CFETS USD.CNY FX swap curve; US Treasury bill yields for the USD leg.</span></div>
+    <div><b>Rotation</b><em>18:45</em><span>Eastmoney: CSI 300, CGB 10Y, margin financing balance, ETF turnover.</span></div>
+  </div>
+</div></section>
+
+<section class="band disc"><div class="wrap">
+  <h2>For research and education only</h2>
+  <div><p>Nothing on this page is investment advice. Times are Singapore time (same as Beijing). Data come from public pages and may be delayed, revised or contain errors.</p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Markets Research Dashboard</span><a href="../">Back to overview</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="china.js?v=1"></script>
+</body>
+</html>
