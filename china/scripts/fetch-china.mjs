@@ -60,7 +60,7 @@ const interp = (pts, t) => {
 };
 
 async function cbBatch(id, dates) {
-  const url = `https://yield.chinabond.com.cn/cbweb-mn/yc/searchYc?xyzSelect=txy&&workTimes=${dates.join(",")}&&dxbj=0&&qxll=0,&&yqqxN=N&&yqqxK=K&&ycDefIds=${dates.map(() => id).join(",")},&&wrjxCBFlag=0&&locale=zh_CN`;
+  const url = `https://yield.chinabond.com.cn/cbweb-mn/yc/searchYc?xyzSelect=txy&&workTimes=${dates.join(",")}&&dxbj=0&&qxll=0,&&yqqxN=N&&yqqxK=K&&ycDefIds=${id},&&wrjxCBFlag=0&&locale=zh_CN`;
   const j = await req(url, { post: 1, hdr: CB, timeout: 45000 });
   const out = {};
   for (const c of j || []) if (c.seriesData?.length) out[c.worktime] = c.seriesData.map(([t, y]) => [+t, +y]);
@@ -80,9 +80,9 @@ async function curves() {
     for (let d = start; d <= today; d = addDays(d, 1)) { const wd = new Date(d + "T00:00:00Z").getUTCDay(); if (hist.d.length || (wd !== 0 && wd !== 6)) want.push(d); }
     // weekends are kept in the incremental window only (China has make-up working days)
     const got = {};
-    for (let i = 0; i < want.length; i += 25) {
-      try { Object.assign(got, await cbBatch(c.id, want.slice(i, i + 25))); } catch (e) { log(k, "batch failed", e.message); }
-      await sleep(400);
+    for (let i = 0; i < want.length; i += 5) { // the API returns nothing for more than 5 dates per call
+      try { Object.assign(got, await cbBatch(c.id, want.slice(i, i + 5))); } catch (e) { log(k, "batch failed", e.message); }
+      await sleep(200);
     }
     const map = new Map(hist.d.map((d, i) => [d, hist.v[i]]));
     for (const [d, pts] of Object.entries(got)) map.set(d, KEY.map((t) => r4(interp(pts, t))));

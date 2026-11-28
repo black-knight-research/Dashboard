@@ -2,11 +2,19 @@ name: probe
 on:
   push:
     branches: [probe]
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node .probe/t.mjs
+      - run: node china/scripts/fetch-china.mjs china/data
+        env: { ONLY: curves,bonds }
+      - run: |
+          ls -la china/data
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add china/data; git commit -q -m "probe data [skip ci]" && git push
