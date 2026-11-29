@@ -10,10 +10,23 @@ jobs:
           const r=await fetch("https://fc.yahoo.com",{headers:{"User-Agent":UA},redirect:"manual"});
           const cookie=(r.headers.getSetCookie?.()||[]).map(c=>c.split(";")[0]).join("; ");
           const crumb=await (await fetch("https://query2.finance.yahoo.com/v1/test/getcrumb",{headers:{"User-Agent":UA,Cookie:cookie}})).text();
-          for (const s of ["SR3Z26.CME","SR3Z27.CME","SR3=F","SR1F27.CME","ZQF27.CBT"]) for (const q of ["range=1y&interval=1d","period1=1735689600&period2=1764460800&interval=1d"]) {
-            const j=await (await fetch(`https://query2.finance.yahoo.com/v8/finance/chart/${s}?${q}&crumb=${encodeURIComponent(crumb)}`,{headers:{"User-Agent":UA,Cookie:cookie}})).json();
+          for (const s of ["SR3Z26.CME","SR3Z27.CME","SR1F27.CME"]) for (const q of ["range=5d&interval=1d","range=1mo&interval=60m","range=3mo&interval=1d","range=1y&interval=1wk","range=1mo&interval=1d"]) {
+            try{const j=await (await fetch(`https://query2.finance.yahoo.com/v8/finance/chart/${s}?${q}&crumb=${encodeURIComponent(crumb)}`,{headers:{"User-Agent":UA,Cookie:cookie}})).json();
             const res=j?.chart?.result?.[0]; const c=res?.indicators?.quote?.[0]?.close||[];
-            console.log(s,q,"n",res?.timestamp?.length,"nonnull",c.filter(x=>x!=null).length,"first",res?.timestamp?.[0]&&new Date(res.timestamp[0]*1000).toISOString(),"range",res?.meta?.validRanges?.join(","), JSON.stringify(c.slice(-5)), j?.chart?.error?.description||"");
+            console.log("PROBE",s,q,"n",res?.timestamp?.length,"nonnull",c.filter(x=>x!=null).length,"first",res?.timestamp?.[0]&&new Date(res.timestamp[0]*1000).toISOString());}catch(e){console.log("PROBE",s,q,e.message)}
           }
+          const tests={
+            barchart:"https://www.barchart.com/futures/quotes/SQZ26/overview",
+            cmeq:"https://www.cmegroup.com/CmeWS/mvc/Quotes/Future/8462/G",
+            cmeset:"https://www.cmegroup.com/CmeWS/mvc/Settlements/Futures/Settlements/8462/FUT?strategy=DEFAULT&tradeDate=11/27/2026",
+            wsj:"https://www.wsj.com/market-data/quotes/futures/SR3Z26/historical-prices",
+            mw:"https://www.marketwatch.com/investing/future/sr3z26/download-data?countrycode=us",
+            investing:"https://www.investing.com/rates-bonds/three-month-sofr-futures-historical-data",
+            nasdaq:"https://api.nasdaq.com/api/quote/SR3Z26/historical?assetclass=commodities",
+            tv:"https://scanner.tradingview.com/futures/scan",
+          };
+          for (const [k,u] of Object.entries(tests)){try{const x=await fetch(u,{headers:{"User-Agent":UA,Accept:"*/*","Accept-Language":"en-US"}});const t=await x.text();console.log("PROBE",k,x.status,t.length,t.slice(0,160).replace(/\s+/g," "))}catch(e){console.log("PROBE",k,e.message)}}
+          // tradingview scanner POST
+          try{const x=await fetch("https://scanner.tradingview.com/futures/scan",{method:"POST",headers:{"User-Agent":UA,"Content-Type":"application/json"},body:JSON.stringify({symbols:{tickers:["CME:SR3Z2026","CME:SR3Z2027","CME:SR1F2027"]},columns:["close","change","change_abs","Perf.W","Perf.1M","volume"]})});console.log("PROBE tvpost",x.status,(await x.text()).slice(0,400))}catch(e){console.log("PROBE tvpost",e.message)}
           JS
           node p.mjs
