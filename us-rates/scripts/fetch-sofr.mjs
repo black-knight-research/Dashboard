@@ -52,6 +52,12 @@ function contracts(today) {
     if (end <= today) continue;
     out.push({ s: `SR3${MC[mm]}${String(yy).slice(2)}`, type: "SR3", y: yy, m: mm + 1, start, end });
   }
+  // 30-day Fed funds (ZQ), current month + 12, for the meeting-path cross-check
+  for (let k = 0; k < 13; k++) {
+    const y = Y + Math.floor((M - 1 + k) / 12), m = (M - 1 + k) % 12;
+    if (lastBiz(y, m) < today) continue;
+    out.push({ s: `ZQ${MC[m]}${String(y).slice(2)}`, type: "ZQ", y, m: m + 1, start: iso(new Date(Date.UTC(y, m, 1))), end: iso(new Date(Date.UTC(y, m + 1, 1))) });
+  }
   return out;
 }
 
@@ -67,22 +73,44 @@ async function yahooAuth() {
   } catch (e) { log("yahoo crumb:", e.message); }
   return YC;
 }
-async function yahoo(sym, range = "1y") {
+// Yahoo keeps only one daily bar for SOFR futures, but up to two years of hourly bars.
+// Daily close = last hourly bar of each CME trade date (the session opens 18:00 ET the day before).
+const tradeDate = (ms) => nyDate(ms + 6 * 3600e3);
+async function yahoo(sym, range = "2y") {
   const { cookie, crumb } = await yahooAuth();
   const q = crumb ? `&crumb=${encodeURIComponent(crumb)}` : "";
   for (const host of ["query2.finance.yahoo.com", "query1.finance.yahoo.com"]) {
     try {
-      const j = await get(`https://${host}/v8/finance/chart/${sym}?range=${range}&interval=1d&includePrePost=false${q}`, { Accept: "application/json", ...(cookie ? { Cookie: cookie } : {}) }, { tries: 1 });
+      const j = await get(`https://${host}/v8/finance/chart/${sym}?range=${range}&interval=60m&includePrePost=false${q}`, { Accept: "application/json", ...(cookie ? { Cookie: cookie } : {}) }, { tries: 1, timeout: 25000 });
       const res = j?.chart?.result?.[0];
       if (!res?.timestamp?.length) throw new Error("empty");
       const cl = res.indicators?.quote?.[0]?.close || [], vo = res.indicators?.quote?.[0]?.volume || [];
       const rows = new Map();
-      res.timestamp.forEach((t, i) => { if (cl[i] != null && cl[i] > 50) rows.set(nyDate(t * 1000), [r5(cl[i]), vo[i] ?? null]); });
+      res.timestamp.forEach((t, i) => {
+        if (cl[i] == null || !(cl[i] > 50)) return;
+        const d = tradeDate(t * 1000), wd = new Date(d + "T12:00:00Z").getUTCDay(); if (wd === 0 || wd === 6) return;
+        const r = rows.get(d) || [null, 0]; rows.set(d, [r5(cl[i]), r[1] + (vo[i] || 0)]);
+      });
       const m = res.meta || {};
-      return { rows, last: m.regularMarketPrice ?? null, time: m.regularMarketTime ?? null, prev: m.chartPreviousClose ?? null };
+      return { rows, last: m.regularMarketPrice ?? null, time: m.regularMarketTime ?? null };
     } catch (e) { /* next host */ }
   }
   return null;
+}
+
+// ---------------------------------------------------------------- TradingView scanner (whole strip, last + daily/weekly/monthly change)
+const code = (c) => c.s.slice(c.type.length); // e.g. Z26
+const tvSym = (c) => `${c.type === "ZQ" ? "CBOT" : "CME"}:${c.type}${code(c)[0]}20${code(c).slice(1)}`;
+const yhSym = (c) => `${c.type}${code(c)}.${c.type === "ZQ" ? "CBT" : "CME"}`;
+async function tradingview(list) {
+  const r = await fetch("https://scanner.tradingview.com/futures/scan", {
+    method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/json", Origin: "https://www.tradingview.com", Referer: "https://www.tradingview.com/" },
+    body: JSON.stringify({ symbols: { tickers: list.map(tvSym) }, columns: ["close", "change_abs", "volume", "Perf.W", "Perf.1M", "high", "low"] }), signal: AbortSignal.timeout(20000),
+  });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const j = await r.json(), out = {};
+  for (const x of j.data || []) { const c = list.find((k) => tvSym(k) === x.s); if (c && x.d?.[0] > 50) out[c.s] = { px: x.d[0], chg: x.d[1], vol: x.d[2], pw: x.d[3], pm: x.d[4], hi: x.d[5], lo: x.d[6] }; }
+  return out;
 }
 
 // ---------------------------------------------------------------- CME settlements (whole strip per trade date)
@@ -136,19 +164,31 @@ const putRow = (sym, d, p, v) => {
 const live = {}; // sym -> {px, time, src}
 let yOk = 0, cOk = 0;
 
-// 1) Yahoo per contract (history + live)
+// 1) Yahoo hourly bars per contract (history)
 for (const c of list) {
-  let r = null;
-  for (const s of [`${c.s}.CME`, `${c.s}`]) { r = await yahoo(s, hist[c.s]?.d?.length > 200 ? "3mo" : "1y"); if (r) break; }
+  const r = await yahoo(yhSym(c), hist[c.s]?.d?.length > 60 ? "1mo" : "2y");
   if (r) { yOk++; for (const [d, [p, v]] of r.rows) putRow(c.s, d, p, v); if (r.last > 50) live[c.s] = { px: r5(r.last), time: r.time ? new Date(r.time * 1000).toISOString() : null, src: "Yahoo" }; }
   await sleep(150);
 }
 log(`yahoo: ${yOk}/${list.length} contracts`);
 
+// 1b) TradingView: last price and official daily change for the whole strip (incl. thin back months)
+let tv = {};
+try { tv = await tradingview(list); log(`tradingview: ${Object.keys(tv).length}/${list.length}`); } catch (e) { log("tradingview:", e.message); }
+const lastTD = (() => { let t = Date.now(); for (;;) { const d = tradeDate(t), wd = new Date(d + "T12:00:00Z").getUTCDay(); if (wd && wd < 6) return d; t -= 864e5; } })();
+for (const [sym, x] of Object.entries(tv)) {
+  live[sym] = { px: r5(x.px), chg: r5(x.chg), pw: x.pw, pm: x.pm, hi: x.hi, lo: x.lo, vol: x.vol, time: new Date().toISOString(), src: "TradingView" };
+  const h = hist[sym], d = h?.d?.length ? h.d.at(-1) : lastTD;
+  putRow(sym, d > lastTD ? d : lastTD, r5(x.px), x.vol);
+  // keep the prior day consistent with the exchange's daily change
+  const hh = hist[sym]; if (hh.d.length >= 2 && x.chg != null) hh.p[hh.d.length - 2] = r5(x.px - x.chg);
+  else if (hh.d.length === 1 && x.chg != null) { const pd = new Date(Date.parse(hh.d[0] + "T12:00:00Z") - 864e5 * (new Date(hh.d[0] + "T12:00:00Z").getUTCDay() === 1 ? 3 : 1)); putRow(sym, iso(pd), r5(x.px - x.chg), null); }
+}
+
 // 2) CME settlements: fill or confirm the last ~30 trade days for the whole strip
 const days = [];
 for (let t = Date.now(), n = 0; n < 32; t -= 864e5) { const d = nyDate(t); const wd = new Date(d + "T12:00:00Z").getUTCDay(); if (wd === 0 || wd === 6) continue; if (!days.includes(d)) { days.push(d); n++; } }
-const needCME = yOk < list.length * 0.8;
+const needCME = yOk < list.length * 0.6;
 for (const type of ["SR3", "SR1"]) {
   for (const [i, d] of days.entries()) {
     if (!needCME && i > 2) break; // Yahoo fine: only confirm the latest settles
@@ -176,7 +216,7 @@ const got = list.filter((c) => hist[c.s]?.d?.length);
 const out = {
   updated: new Date().toISOString(),
   asOf: got.length ? got.map((c) => hist[c.s].d.at(-1)).sort().at(-1) : prev.asOf || null,
-  source: { futures: yOk ? "Yahoo Finance delayed CME quotes" + (cOk ? ", CME Group settlements" : "") : cOk ? "CME Group settlements" : prev.source?.futures || "previous file", fix: "Federal Reserve Bank of New York", ust: "US Treasury par yield curve" },
+  source: { futures: [Object.keys(tv).length && "TradingView (delayed CME quotes)", yOk && "Yahoo Finance hourly bars", cOk && "CME Group settlements"].filter(Boolean).join(", ") || prev.source?.futures || "previous file", fix: "Federal Reserve Bank of New York", ust: "US Treasury par yield curve" },
   contracts: list.map((c) => ({ ...c, live: live[c.s] || prev.contracts?.find((x) => x.s === c.s)?.live || null })),
   hist, fix, ust,
 };
