@@ -1,0 +1,33 @@
+{
+  "session": "Fri 27 Nov 2026 session (half day)",
+  "written": "Sun 29 Nov 2026, SGT",
+  "headline": "The strip has put the hikes back in: about 71bp priced to a 4.58% peak next September, but only 33bp of easing after it. We think the market is too slow on both ends.",
+  "sections": [
+    { "h": "What moved",
+      "p": [
+        "Friday's thin post-Thanksgiving session took the risk-on rally out of the reds. SR3 Z27 to Z28 fell 8.5 to 9.5bp in price-yield terms (Z27 4.57%, Z28 4.34%), while the whites barely moved (Z26 +0.5bp to 4.27%, H27 +3bp). The 2-year Treasury rose 8bp to 4.69%. Stocks bounced, duration longs bought into the 20 Nov equity scare were unwound, and the second year of the strip took the hit.",
+        "Over the week the move was led from the front. M27 and U27 rose 14bp, H27 10.5bp and Z28 only 2bp. Over November the strip flattened hard: whites are up 14 to 20bp in yield, the reds are mixed and the greens are down 7.5 to 8.5bp. The market has pulled hikes forward and the cuts with them. That is the pattern of a Fed expected to move sooner and harder, then reverse sooner."
+      ] },
+    { "h": "What is priced",
+      "p": [
+        "<b>December is done.</b> The bootstrap gives +24.4bp for 9 Dec, about 98% of a 25bp hike to 4.00–4.25%. Fed funds futures say the same (+24.4bp). Waller's 50bp idea is not priced at all.",
+        "<b>January is the swing meeting.</b> The strip prices 40bp cumulative by 27 Jan, so a second hike is about 62% priced. That is up 4.5bp on the week and 16bp on the month. March takes cumulative pricing to 55bp and the peak is 4.58% after September 2027 (+71bp, about 2.8 hikes). The peak is up 13bp this week but still well below the 4.79% priced after the hot October CPI on 12 Nov, and far below the ~4.97% priced in late September.",
+        "<b>The cut leg is thin.</b> From the September 2027 peak to the end of 2028 the market prices only about 33bp of easing, to 4.25%. Z26/Z27 trades at +30bp (Z27 at higher rates) and Z27/Z28 at −23bp. The Z26/Z27/Z28 butterfly widened 16.5bp to +53bp this week. The hump is real but shallow on the far side."
+      ] },
+    { "h": "Our read",
+      "p": [
+        "We expect the Fed to front-load. Core PCE is at 3.3%, Q3 GDP was revised to 4.3%, and Waller and Musalem are openly talking about faster or more hikes. Our base case (50%) is 25bp in December, January and March, which takes the midpoint to 4.625% by March, earlier than the market's September peak. Then a long hold.",
+        "The other half of the view is the exit. Once oil's base effects and a cooler labour market pull core PCE toward 2.5%, policy at 4.50–4.75% is roughly 200bp above neutral. Our inertial Taylor-rule benchmark in the Forecast lab puts the unsmoothed rule rate near 5.1% today but around 3.4% two years out. The market's 4.25% for end-2028 assumes the Fed stays restrictive for an unusually long time. Some of that is term premium, worth perhaps 10 to 15bp at the Z28 point, but not all of it. Weighting our scenarios 50/25/25, Z28 is about 25bp cheap and H27 about 5bp rich."
+      ] },
+    { "h": "Trades",
+      "list": [
+        "<b>Sell H27 / buy Z28 (SR3), equal lots, at −18.5bp.</b> Positions for a quicker peak and a quicker exit. Fair value is about −48bp on our weighted path (+30bp, $750 per spread) and −74bp in the base case. Stop at −5bp. It loses in the hawkish hike-and-hold scenario (about −70bp), so size it to that.<span class=\"mute\">Risk: a hot payrolls report on 4 Dec and hawkish dots on 9 Dec flatten the hump, with the whites selling off less than the greens.</span>",
+        "<b>Sell SR1 G27 (February 1M SOFR) at 95.68 (4.32%).</b> February is the first clean month after the January decision, and the cheapest way to own a January hike priced at only 62%. Fair value is about 95.58 in our base case (−10bp). Take profit at 95.60, stop at 95.74.<span class=\"mute\">Risk: payrolls below 50k or softer ISM prices paid. January pricing could halve in one session.</span>",
+        "<b>Lower conviction: buy the Z26/Z27/Z28 fly (+1/−2/+1) at +53bp.</b> It pays if the hump sharpens, which is the same view as the first trade with less exposure to a parallel move. It is the trade to drop first if the dovish scenario starts to play out, because a cut in mid-2027 would take the body down."
+      ] },
+    { "h": "Watch this week",
+      "p": [
+        "Month-end funding on Mon 30 Nov. SOFR printed 3.95% on 25 Nov, about 5bp over IORB and 7.5bp over the midpoint. The November 1M contract (SR1X26, 3.925%) prices little of a month-end spike, so a rise toward 4.0% would cheapen the front SR1s. After that: ISM manufacturing (1 Dec), JOLTS, ISM services, and payrolls on Fri 4 Dec. With the December hike fully priced, the data move January and the peak, not December."
+      ] }
+  ]
+}

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Rates · Markets Research Dashboard</title>
+<meta name="description" content="US rates: every listed SOFR future with DTD, WTD and MTD changes, the market-implied Fed path, scenario repricing, calendar spreads and commentary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: US front-end rates desk note; numbers first, sourced, calm
+   LAYOUT: masthead, commentary with key figures, SOFR strip sheet, strip curve, Fed path, forecast lab, spreads, history, method */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#f7f6f3,#151920);--ink:light-dark(#10131a,#e9e7e2);
+--mute:light-dark(#5c6170,#9aa0ad);--rule:light-dark(#dcdad4,#2a2f38);--hair:light-dark(#ebe9e4,#1e232b);
+--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fa8e0);--pos:light-dark(#0b4f8a,#6fa8e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.8vw,50px);letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0 0 16px;max-width:66ch}
+.mute{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+header.mast{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;padding:16px max(5vw,18px)}
+.brand{font-size:19px;font-weight:600;text-decoration:none;margin-right:auto}
+.brand i{color:var(--red);font-style:normal}
+header.mast nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+header.mast nav a{text-decoration:none;font-size:15.5px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+header.mast nav a:hover,header.mast nav a[aria-current]{color:var(--ink)}
+header.mast nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--red)}
+/* hero */
+.dateline{font-size:15px;color:var(--mute);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.lede{font-size:18px;margin-top:22px;color:light-dark(#2b2f3a,#c9ccd3)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:28px}
+.figs div{padding:14px 0 14px;border-bottom:1px solid var(--rule)}
+.figs div:nth-child(odd){padding-right:16px;border-right:1px solid var(--rule)}
+.figs div:nth-child(even){padding-left:16px}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.plate{background:var(--paper);border:1px solid var(--rule);padding:clamp(14px,2vw,24px);margin:0}
+.plate figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:10px}
+.fig{position:relative;min-height:470px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.plate .foot{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+/* table */
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,5vw,72px);margin-bottom:clamp(22px,3vw,40px);align-items:end}
+.head p{margin:0;color:var(--mute)}
+.paper{background:var(--paper);border-block:1px solid var(--rule)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+thead th{border-bottom:2px solid var(--ink);border-top:1px solid var(--ink);padding:0;font-weight:500;color:var(--mute);font-size:14px;vertical-align:bottom}
+thead th button{all:unset;cursor:pointer;display:block;width:100%;padding:12px 10px;min-height:44px;box-sizing:border-box;text-align:inherit;white-space:nowrap}
+thead th button:hover{color:var(--ink)}
+thead th button[aria-sort]::after{content:" ↓";color:var(--red)}
+thead th button[aria-sort=ascending]::after{content:" ↑"}
+td{padding:11px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td.r,th.r{text-align:right}
+tbody tr:hover{background:color-mix(in srgb,var(--red) 4%,transparent)}
+td.t a{font-weight:600;text-decoration:none}
+td.n{white-space:normal;min-width:170px;color:var(--mute)}
+.neg{color:var(--red)}.pos{color:var(--pos)}
+.sc{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.sc i{display:block;height:6px;background:var(--ink);border-radius:1px}
+.sc b{font-weight:600;min-width:2ch;text-align:right}
+/* notes */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);border-top:1px solid var(--ink)}
+.note{padding:26px 0 24px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:3em minmax(0,1fr);gap:0 4px}
+.note .rk{font-size:21px;font-weight:600;color:var(--red);line-height:1.1}
+.note h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.note h3 small{font-size:15px;font-weight:400;color:var(--mute)}
+.note .line{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--mute);margin:8px 0 12px}
+.note .line b{color:var(--ink);font-weight:500}
+.note p{font-size:16px;margin:0 0 14px}
+.note p.open{font-size:15px;margin:-4px 0 14px}.note p.open a{color:var(--blue);text-decoration:none}.note p.open a:hover{color:var(--red)}
+.note h3 a{text-decoration:none}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:13px;color:var(--mute)}
+.bars div span{display:block;height:5px;background:var(--hair);margin-top:4px;position:relative}
+.bars div span i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bars b{color:var(--ink);font-weight:500}
+/* method */
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,5vw,72px)}
+.wt{border-top:1px solid var(--ink)}
+.wt div{display:grid;grid-template-columns:minmax(0,9em) 3.2em minmax(0,1fr);gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.wt b{font-weight:600}.wt em{font-style:normal;color:var(--red);font-weight:600;text-align:right}
+.wt span{color:var(--mute)}
+.disc{border-top:3px double var(--ink)}
+.disc .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,72px)}
+.disc h2{font-size:clamp(22px,2.4vw,28px)}
+.disc p{color:var(--mute);font-size:16px}
+footer{padding:22px max(5vw,18px) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--mute)}
+
+/* commentary */
+.brief{border-bottom:1px solid var(--rule)}
+.brief .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.brief h2{font-size:clamp(24px,2.6vw,30px)}
+.brief .when{font-size:14px;color:var(--mute);margin-top:10px}
+.brief ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.brief li{padding:10px 0;border-bottom:1px solid var(--rule);position:relative;font-size:16.5px;line-height:1.5}
+.brief li b{font-weight:600}
+
+@media(max-width:900px){.hero .wrap,.head,.two,.disc .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ body{font-size:16.5px}
+ .fig{min-height:380px}
+ table{font-size:14px}
+ .bars{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wt div{grid-template-columns:minmax(0,1fr) 3em}.wt span{grid-column:1/-1}
+ .note{grid-template-columns:2.2em minmax(0,1fr)}}
+
+/* China tab additions */
+.figs4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin:0 0 26px}
+.figs4 div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.figs4 div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.figs4 b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs4 span{font-size:14px;color:var(--mute)}.figs4 em{font-style:normal}
+.recap .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.recap h2{font-size:clamp(24px,2.6vw,30px)}
+.when{font-size:14.5px;color:var(--mute);margin-top:10px}.when b{color:var(--ink);font-weight:600}
+#recap-body p{max-width:74ch;font-size:16.5px}
+h3.sub{font-size:18px;margin:26px 0 10px;padding-top:12px;border-top:1px solid var(--ink)}
+table.mini{font-size:14.5px}table.mini td,table.mini th{padding:8px 10px;text-align:left}table.mini th{padding:10px;color:var(--mute);font-weight:500}
+table.mini td.r,table.mini th.r{text-align:right}
+table.mini td.n{white-space:normal;min-width:240px;max-width:420px}table.mini td.w{white-space:normal;min-width:180px}table.mini td.w2{white-space:normal;min-width:110px;max-width:200px}
+.buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+.buckets div{padding:10px 0;border-bottom:1px solid var(--rule)}.buckets b{font-weight:600;margin-right:8px}.buckets p{font-size:15px;margin:4px 0 0}
+.tag{font-size:13px;border:1px solid currentColor;padding:1px 7px;border-radius:2px}
+.trades{list-style:none;margin:0;padding:0}.trades li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px}.trades li span{display:block;font-size:14px;margin-top:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:10px;font-size:14.5px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button,.btn{font:inherit;font-size:14px;min-height:36px;min-width:44px;padding:0 10px;background:transparent;border:1px solid var(--rule);color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover,.seg button:hover{border-color:var(--ink);color:var(--ink)}
+.cv{position:relative;height:360px}.cv.tall{height:420px}.cv.short{height:300px}
+select,input[type=search]{font:inherit;font-size:14.5px;min-height:38px;padding:4px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);max-width:100%}
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.lines label{font-size:13.5px;color:var(--mute);display:grid;gap:4px}
+.lines label b{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.filters label{font-size:14.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
+#t-bonds td{padding:8px 10px;font-size:14.5px}#t-bonds td.nm{font-weight:500}
+.tbl-cap{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);padding:14px 16px;display:grid;gap:2px;background:var(--bg)}
+.tile[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
+.tile:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tile b{font-size:18px}.tile span,.tile small{font-size:13.5px;color:var(--mute)}.tile strong{font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}.tile em{font-style:normal;font-size:14.5px;font-variant-numeric:tabular-nums}
+.gap{margin-top:22px}
+@media(max-width:900px){.recap .wrap,.pair{grid-template-columns:minmax(0,1fr)}.buckets{grid-template-columns:minmax(0,1fr)}.figs4,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.figs4 div:nth-child(3){border-left:0;padding-left:0}.lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cv{height:300px}.cv.tall{height:340px}}
+
+/* US Rates additions */
+.strip-tabs{margin-bottom:12px}
+#t-strip td,#t-spreads td,#t-path td,#t-fv td{padding:8px 10px;font-size:14.5px}
+#t-strip td.c,#t-spreads td.c{font-weight:600}
+#t-strip tr.sep td{border-top:1px solid var(--ink)}
+td.mut{color:var(--mute)}
+.pill{display:inline-block;font-size:12.5px;border:1px solid var(--rule);padding:0 6px;border-radius:2px;color:var(--mute);margin-left:6px}
+.pill.est{border-style:dashed}
+.prob{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.prob i{display:block;height:6px;border-radius:1px;background:var(--red)}
+.prob i.c{background:var(--blue)}
+.lab{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(18px,3vw,36px);align-items:start}
+.ctl{border-top:1px solid var(--ink)}
+.ctl fieldset{border:0;margin:0;padding:12px 0;border-bottom:1px solid var(--rule)}
+.ctl legend{font-weight:600;font-size:15.5px;padding:0;margin-bottom:6px}
+.ctl p{font-size:14.5px;color:var(--mute);margin:6px 0 0}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 8px;align-items:center;font-size:14.5px}
+.mv span{color:var(--mute)}.mv b{font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right;font-weight:600}
+.mv button{font:inherit;font-size:14px;min-height:32px;min-width:36px;background:transparent;border:1px solid var(--rule);color:var(--ink);cursor:pointer}
+.mv button:hover{border-color:var(--ink)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:2px 10px;align-items:center;font-size:14px;color:var(--mute);margin:6px 0}
+.sl input{width:100%;accent-color:var(--red)}
+.sl output{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.verdict{font-size:16px;margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--red);background:var(--bg);max-width:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);margin-top:12px}
+.kpis div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--mute)}
+.kpis div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.kpis b{display:block;font-size:20px;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+#recap-body h4{font-size:17px;margin:24px 0 8px;padding-top:12px;border-top:1px solid var(--rule);color:var(--red)}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border-left:0;padding-left:0}}
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="wrap">
+  <a class="brand" href="../">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Sections">
+    <a href="../">Overview</a>
+    <a href="../equity/">Equity research</a>
+    <a href="../china/">China</a>
+    <a href="./" aria-current="page">US Rates</a>
+    <a href="#recap">Commentary</a>
+    <a href="#strip">SOFR strip</a>
+    <a href="#curve">Strip curve</a>
+    <a href="#path">Fed path</a>
+    <a href="#lab">Forecast lab</a>
+    <a href="#spreads">Spreads</a>
+    <a href="#history">History</a>
+  </nav>
+</div></header>
+
+<section class="band recap" id="recap"><div class="wrap">
+  <div>
+    <h2>US front-end rates</h2>
+    <p class="when" id="recap-when">Loading…</p>
+    <p class="when">SOFR futures, Fed pricing and calendar spreads, read as a rates strategist. Prices refresh hourly while CME is open; the commentary is written after the US session.</p>
+    <p class="when" id="data-when"></p>
+  </div>
+  <div>
+    <div class="figs4" id="recap-figs"></div>
+    <h1 id="recap-head" style="font-size:clamp(26px,3.2vw,36px);margin-bottom:18px"></h1>
+    <div id="recap-body"></div>
+  </div>
+</div></section>
+
+<section class="band paper" id="strip"><div class="wrap">
+  <div class="head">
+    <h2>Every listed SOFR future</h2>
+    <p>All 3-month (SR3) quarterlies and 1-month (SR1) contracts, plus 30-day Fed funds (ZQ) for comparison. Implied rate is 100 minus price. A price fall is a yield rise: one tick of 0.005 is 0.5bp, worth $12.50 on SR3 and $20.84 on SR1.</p>
+  </div>
+  <div class="bar">
+    <div class="seg" id="strip-set"></div>
+    <span id="strip-asof"></span>
+  </div>
+  <div class="scroll"><table id="t-strip"><thead></thead><tbody></tbody></table></div>
+  <p class="tbl-cap">DTD compares with the previous session's close, WTD with last Friday, MTD with the last session of the previous month. Yield changes are in basis points (red = yields higher, prices lower). Reference period is the window of daily SOFR the contract settles on. Click a row to chart it below.</p>
+</div></section>
+
+<section class="band" id="curve"><div class="wrap">
+  <div class="head">
+    <h2>Strip curve</h2>
+    <p>Implied rate along the strip today against an earlier date, with the change in basis points under it. This is where you see whether a move was the front end (Fed meetings) or the reds and greens (the cycle after).</p>
+  </div>
+  <figure class="plate">
+    <figcaption><span><b>SOFR strip</b>, implied rate %</span><span class="seg" id="curve-cmp"></span></figcaption>
+    <div class="bar"><div class="seg" id="curve-set"></div><span id="curve-note"></span></div>
+    <div class="cv tall"><canvas id="c-curve" role="img" aria-label="SOFR futures implied rate by contract, today and an earlier date"></canvas></div>
+    <div class="cv short"><canvas id="c-curve-chg" role="img" aria-label="Change in implied rate by contract, basis points"></canvas></div>
+  </figure>
+</div></section>
+
+<section class="band paper" id="path"><div class="wrap">
+  <div class="head">
+    <h2>Market-implied Fed path</h2>
+    <p>The strip bootstrapped into the policy rate after every FOMC decision: a least-squares step path fitted to all SR1 and SR3 prices, net of the SOFR–target spread, compounding and convexity. The Fed funds futures path is shown as a cross-check.</p>
+  </div>
+  <figure class="plate">
+    <figcaption><span><b>Fed funds target midpoint</b> priced after each meeting, %</span><span class="seg" id="path-cmp"></span></figcaption>
+    <div class="cv tall"><canvas id="c-path" role="img" aria-label="Market-implied Fed funds target path by FOMC meeting"></canvas></div>
+    <div class="cv short"><canvas id="c-prob" role="img" aria-label="Basis points of hikes or cuts priced at each meeting"></canvas></div>
+  </figure>
+  <figure class="plate gap">
+    <figcaption><span><b>How pricing has moved</b>: implied target midpoint after key meetings, refitted every session</span><span class="seg" id="drift-range"></span></figcaption>
+    <div class="cv"><canvas id="c-drift" role="img" aria-label="Cumulative basis points of hikes priced for key meetings over time"></canvas></div>
+    <p class="foot" id="drift-foot"></p>
+  </figure>
+  <div class="scroll gap"><table id="t-path" class="mini"><thead></thead><tbody></tbody></table></div>
+  <p class="tbl-cap" id="path-cap"></p>
+</div></section>
+
+<section class="band" id="lab"><div class="wrap">
+  <div class="head">
+    <h2>Forecast lab: our path against the market's</h2>
+    <p>Pick a scenario or build your own meeting by meeting. Every SOFR future is repriced on that path, so the bars show where the strip would move from today's prices if it played out: fair value against market in basis points and dollars per contract.</p>
+  </div>
+  <div class="lab">
+    <div class="ctl">
+      <fieldset><legend>Scenario</legend><div class="seg" id="lab-scn"></div><p id="lab-story"></p></fieldset>
+      <fieldset id="lab-moves"><legend>Meeting moves, bp</legend><div class="mv" id="lab-mv"></div><p>Edit any meeting to switch to a custom path. Moves are in 25bp steps.</p></fieldset>
+      <fieldset id="lab-rule" hidden><legend>Policy rule inputs</legend><div id="lab-sl"></div><p>Inertial Taylor (1999) rule: neutral real rate + inflation + 0.5×(inflation − 2) + 2×(u* − u), smoothed each quarter and rounded to 25bp at meetings.</p></fieldset>
+    </div>
+    <div>
+      <figure class="plate">
+        <figcaption><span><b>Path vs market</b>, target midpoint %</span><span id="lab-sum"></span></figcaption>
+        <div class="cv"><canvas id="c-lab" role="img" aria-label="Selected scenario path against the market-implied path"></canvas></div>
+        <div class="kpis" id="lab-kpi"></div>
+      </figure>
+      <figure class="plate gap">
+        <figcaption><span><b>Repricing if the path is realised</b>: fair value minus market</span><span class="seg" id="lab-unit"></span></figcaption>
+        <div class="cv"><canvas id="c-fv" role="img" aria-label="Fair value minus market price for each SOFR future under the selected path"></canvas></div>
+        <p class="verdict" id="lab-verdict"></p>
+      </figure>
+    </div>
+  </div>
+  <div class="scroll gap"><table id="t-fv" class="mini"><thead></thead><tbody></tbody></table></div>
+  <p class="tbl-cap">Fair value is the futures price implied by the selected path: compounded daily SOFR at the path plus today's SOFR–target spread, with the same convexity adjustment as the bootstrap. It is a pure-expectations value, so it ignores term premium; back-month contracts usually look cheap on this basis because forwards carry a risk premium. P&amp;L is per long contract held to expiry at today's price.</p>
+</div></section>
+
+<section class="band paper" id="spreads"><div class="wrap">
+  <div class="head">
+    <h2>Calendar spreads, packs and flies</h2>
+    <p>How the market trades the cycle. A positive 1-year calendar (front minus next year, in price) means the strip prices higher rates a year out; a negative one means cuts are priced. Z-scores compare today's level with the past three months.</p>
+  </div>
+  <div class="scroll"><table id="t-spreads" class="mini"><thead></thead><tbody></tbody></table></div>
+  <p class="tbl-cap">Spreads and flies are in price basis points (100 × price difference); buy the spread = buy the first leg, sell the second. Packs are the average implied rate of four consecutive quarterlies: whites are the first four, reds the second year, greens the third, blues the fourth. Click a row to chart it below.</p>
+</div></section>
+
+<section class="band" id="history"><div class="wrap">
+  <div class="head">
+    <h2>History</h2>
+    <p>Any contract or spread over time, as price or implied rate, with a 20-day average and bands two standard deviations wide. Add a second contract to compare.</p>
+  </div>
+  <figure class="plate">
+    <figcaption><span id="hist-title"><b>SR3</b></span><span class="seg" id="hist-range"></span></figcaption>
+    <div class="lines">
+      <label>Series A<select id="hist-a"></select></label>
+      <label>Series B (optional)<select id="hist-b"></select></label>
+      <label>Show as<select id="hist-mode"><option value="rate">Implied rate %</option><option value="px">Price</option></select></label>
+      <label>Overlay<select id="hist-ov"><option value="bb">20-day average + bands</option><option value="none">None</option></select></label>
+    </div>
+    <div class="cv tall"><canvas id="c-hist" role="img" aria-label="History of the selected SOFR future or spread"></canvas></div>
+    <p class="foot" id="hist-foot"></p>
+  </figure>
+</div></section>
+
+<section class="band paper" id="method"><div class="wrap two">
+  <div>
+    <h2>Method and sources</h2>
+    <p style="margin-top:22px">Prices: TradingView's delayed CME feed for the latest price and the exchange's daily change; history is the last trade of each CME session from Yahoo Finance hourly bars, so it can differ from official settlement by a tick. SOFR and EFFR fixings: Federal Reserve Bank of New York. Treasury yields: US Treasury par curve.</p>
+  </div>
+  <div class="wt">
+    <div><b>Path bootstrap</b><em>1</em><span>One policy level per FOMC decision, effective the day after; quarterly nodes beyond the published calendar. Fitted by weighted least squares to every SR1 and SR3, with elapsed days in each contract fixed at the published SOFR prints and a small penalty on jumps.</span></div>
+    <div><b>Target midpoint</b><em>2</em><span>Fitted SOFR minus its 20-day average spread to the target midpoint. For ZQ the same with EFFR. Probabilities read the step at each meeting as a share of 25bp.</span></div>
+    <div><b>Compounding</b><em>3</em><span>SR3 settles on compounded SOFR, about r²×days/720 above the simple average: roughly 2bp at a 4% rate.</span></div>
+    <div><b>Convexity</b><em>4</em><span>Futures rate minus forward rate ≈ ½σ²·t₁·t₂ with σ = 0.9% a year (Ho–Lee). Under 1bp in year one, about 5bp at three years, 13bp at five years.</span></div>
+    <div><b>Calendar</b><em>5</em><span>2027 FOMC dates are the Fed's revised schedule of 12 Nov 2026: no decision at the October strategy meeting, last 2027 decision on 17 Nov. 2028 dates after January are estimates.</span></div>
+    <div><b>Scenarios</b><em>6</em><span>House paths are a judgement, weighted 50/25/25. The probability-weighted path is the expected value we compare with the market.</span></div>
+  </div>
+</div></section>
+
+<section class="band disc" id="disclosure"><div class="wrap">
+  <h2>For research and education only</h2>
+  <div><p>Nothing here is investment advice or a recommendation to trade any futures contract. Futures are leveraged. Data are delayed and may contain errors.</p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Markets Research Dashboard · US Rates</span><span>Research and education only</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="model.js?v=1"></script>
+<script src="rates.js?v=1"></script>
+
+</body>
+</html>
