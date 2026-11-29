@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro · Markets Research Dashboard</title>
+<meta name="description" content="Crude oil, gold, silver and 2Y/5Y/10Y yields for the US, Germany, France and Japan, with daily commentary and candlestick charts with MACD, RSI and Parabolic SAR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cross-asset macro desk note; numbers first, sourced, calm
+   LAYOUT: masthead, commentary, market board, chart with indicators, spreads, method */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#f7f6f3,#151920);--ink:light-dark(#10131a,#e9e7e2);
+--mute:light-dark(#5c6170,#9aa0ad);--rule:light-dark(#dcdad4,#2a2f38);--hair:light-dark(#ebe9e4,#1e232b);
+--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fa8e0);--pos:light-dark(#0b4f8a,#6fa8e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.8vw,50px);letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0 0 16px;max-width:66ch}
+.mute{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+header.mast{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;padding:16px max(5vw,18px)}
+.brand{font-size:19px;font-weight:600;text-decoration:none;margin-right:auto}
+.brand i{color:var(--red);font-style:normal}
+header.mast nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+header.mast nav a{text-decoration:none;font-size:15.5px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+header.mast nav a:hover,header.mast nav a[aria-current]{color:var(--ink)}
+header.mast nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--red)}
+/* hero */
+.dateline{font-size:15px;color:var(--mute);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.lede{font-size:18px;margin-top:22px;color:light-dark(#2b2f3a,#c9ccd3)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:28px}
+.figs div{padding:14px 0 14px;border-bottom:1px solid var(--rule)}
+.figs div:nth-child(odd){padding-right:16px;border-right:1px solid var(--rule)}
+.figs div:nth-child(even){padding-left:16px}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.plate{background:var(--paper);border:1px solid var(--rule);padding:clamp(14px,2vw,24px);margin:0}
+.plate figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:10px}
+.fig{position:relative;min-height:470px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.plate .foot{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+/* table */
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,5vw,72px);margin-bottom:clamp(22px,3vw,40px);align-items:end}
+.head p{margin:0;color:var(--mute)}
+.paper{background:var(--paper);border-block:1px solid var(--rule)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+thead th{border-bottom:2px solid var(--ink);border-top:1px solid var(--ink);padding:0;font-weight:500;color:var(--mute);font-size:14px;vertical-align:bottom}
+thead th button{all:unset;cursor:pointer;display:block;width:100%;padding:12px 10px;min-height:44px;box-sizing:border-box;text-align:inherit;white-space:nowrap}
+thead th button:hover{color:var(--ink)}
+thead th button[aria-sort]::after{content:" ↓";color:var(--red)}
+thead th button[aria-sort=ascending]::after{content:" ↑"}
+td{padding:11px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td.r,th.r{text-align:right}
+tbody tr:hover{background:color-mix(in srgb,var(--red) 4%,transparent)}
+td.t a{font-weight:600;text-decoration:none}
+td.n{white-space:normal;min-width:170px;color:var(--mute)}
+.neg{color:var(--red)}.pos{color:var(--pos)}
+.sc{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.sc i{display:block;height:6px;background:var(--ink);border-radius:1px}
+.sc b{font-weight:600;min-width:2ch;text-align:right}
+/* notes */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);border-top:1px solid var(--ink)}
+.note{padding:26px 0 24px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:3em minmax(0,1fr);gap:0 4px}
+.note .rk{font-size:21px;font-weight:600;color:var(--red);line-height:1.1}
+.note h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.note h3 small{font-size:15px;font-weight:400;color:var(--mute)}
+.note .line{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--mute);margin:8px 0 12px}
+.note .line b{color:var(--ink);font-weight:500}
+.note p{font-size:16px;margin:0 0 14px}
+.note p.open{font-size:15px;margin:-4px 0 14px}.note p.open a{color:var(--blue);text-decoration:none}.note p.open a:hover{color:var(--red)}
+.note h3 a{text-decoration:none}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:13px;color:var(--mute)}
+.bars div span{display:block;height:5px;background:var(--hair);margin-top:4px;position:relative}
+.bars div span i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bars b{color:var(--ink);font-weight:500}
+/* method */
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,5vw,72px)}
+.wt{border-top:1px solid var(--ink)}
+.wt div{display:grid;grid-template-columns:minmax(0,9em) 3.2em minmax(0,1fr);gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.wt b{font-weight:600}.wt em{font-style:normal;color:var(--red);font-weight:600;text-align:right}
+.wt span{color:var(--mute)}
+.disc{border-top:3px double var(--ink)}
+.disc .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,72px)}
+.disc h2{font-size:clamp(22px,2.4vw,28px)}
+.disc p{color:var(--mute);font-size:16px}
+footer{padding:22px max(5vw,18px) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--mute)}
+
+/* commentary */
+.brief{border-bottom:1px solid var(--rule)}
+.brief .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.brief h2{font-size:clamp(24px,2.6vw,30px)}
+.brief .when{font-size:14px;color:var(--mute);margin-top:10px}
+.brief ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.brief li{padding:10px 0;border-bottom:1px solid var(--rule);position:relative;font-size:16.5px;line-height:1.5}
+.brief li b{font-weight:600}
+
+@media(max-width:900px){.hero .wrap,.head,.two,.disc .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ body{font-size:16.5px}
+ .fig{min-height:380px}
+ table{font-size:14px}
+ .bars{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wt div{grid-template-columns:minmax(0,1fr) 3em}.wt span{grid-column:1/-1}
+ .note{grid-template-columns:2.2em minmax(0,1fr)}}
+
+/* China tab additions */
+.figs4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin:0 0 26px}
+.figs4 div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.figs4 div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.figs4 b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs4 span{font-size:14px;color:var(--mute)}.figs4 em{font-style:normal}
+.recap .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.recap h2{font-size:clamp(24px,2.6vw,30px)}
+.when{font-size:14.5px;color:var(--mute);margin-top:10px}.when b{color:var(--ink);font-weight:600}
+#recap-body p{max-width:74ch;font-size:16.5px}
+h3.sub{font-size:18px;margin:26px 0 10px;padding-top:12px;border-top:1px solid var(--ink)}
+table.mini{font-size:14.5px}table.mini td,table.mini th{padding:8px 10px;text-align:left}table.mini th{padding:10px;color:var(--mute);font-weight:500}
+table.mini td.r,table.mini th.r{text-align:right}
+table.mini td.n{white-space:normal;min-width:240px;max-width:420px}table.mini td.w{white-space:normal;min-width:180px}table.mini td.w2{white-space:normal;min-width:110px;max-width:200px}
+.buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+.buckets div{padding:10px 0;border-bottom:1px solid var(--rule)}.buckets b{font-weight:600;margin-right:8px}.buckets p{font-size:15px;margin:4px 0 0}
+.tag{font-size:13px;border:1px solid currentColor;padding:1px 7px;border-radius:2px}
+.trades{list-style:none;margin:0;padding:0}.trades li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px}.trades li span{display:block;font-size:14px;margin-top:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:10px;font-size:14.5px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button,.btn{font:inherit;font-size:14px;min-height:36px;min-width:44px;padding:0 10px;background:transparent;border:1px solid var(--rule);color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover,.seg button:hover{border-color:var(--ink);color:var(--ink)}
+.cv{position:relative;height:360px}.cv.tall{height:420px}.cv.short{height:300px}
+select,input[type=search]{font:inherit;font-size:14.5px;min-height:38px;padding:4px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);max-width:100%}
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.lines label{font-size:13.5px;color:var(--mute);display:grid;gap:4px}
+.lines label b{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.filters label{font-size:14.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
+#t-bonds td{padding:8px 10px;font-size:14.5px}#t-bonds td.nm{font-weight:500}
+.tbl-cap{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);padding:14px 16px;display:grid;gap:2px;background:var(--bg)}
+.tile[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
+.tile:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tile b{font-size:18px}.tile span,.tile small{font-size:13.5px;color:var(--mute)}.tile strong{font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}.tile em{font-style:normal;font-size:14.5px;font-variant-numeric:tabular-nums}
+.gap{margin-top:22px}
+@media(max-width:900px){.recap .wrap,.pair{grid-template-columns:minmax(0,1fr)}.buckets{grid-template-columns:minmax(0,1fr)}.figs4,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.figs4 div:nth-child(3){border-left:0;padding-left:0}.lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cv{height:300px}.cv.tall{height:340px}}
+
+/* US Rates additions */
+.strip-tabs{margin-bottom:12px}
+#t-strip td,#t-spreads td,#t-path td,#t-fv td{padding:8px 10px;font-size:14.5px}
+#t-strip td.c,#t-spreads td.c{font-weight:600}
+#t-strip tr.sep td{border-top:1px solid var(--ink)}
+td.mut{color:var(--mute)}
+.pill{display:inline-block;font-size:12.5px;border:1px solid var(--rule);padding:0 6px;border-radius:2px;color:var(--mute);margin-left:6px}
+.pill.est{border-style:dashed}
+.prob{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.prob i{display:block;height:6px;border-radius:1px;background:var(--red)}
+.prob i.c{background:var(--blue)}
+.lab{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(18px,3vw,36px);align-items:start}
+.ctl{border-top:1px solid var(--ink)}
+.ctl fieldset{border:0;margin:0;padding:12px 0;border-bottom:1px solid var(--rule)}
+.ctl legend{font-weight:600;font-size:15.5px;padding:0;margin-bottom:6px}
+.ctl p{font-size:14.5px;color:var(--mute);margin:6px 0 0}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 8px;align-items:center;font-size:14.5px}
+.mv span{color:var(--mute)}.mv b{font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right;font-weight:600}
+.mv button{font:inherit;font-size:14px;min-height:32px;min-width:36px;background:transparent;border:1px solid var(--rule);color:var(--ink);cursor:pointer}
+.mv button:hover{border-color:var(--ink)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:2px 10px;align-items:center;font-size:14px;color:var(--mute);margin:6px 0}
+.sl input{width:100%;accent-color:var(--red)}
+.sl output{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.verdict{font-size:16px;margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--red);background:var(--bg);max-width:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);margin-top:12px}
+.kpis div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--mute)}
+.kpis div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.kpis b{display:block;font-size:20px;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+#recap-body h4{font-size:17px;margin:24px 0 8px;padding-top:12px;border-top:1px solid var(--rule);color:var(--red)}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border-left:0;padding-left:0}}
+
+/* Macro additions */
+#t-board td,#t-spr td{padding:8px 10px;font-size:14.5px}
+#t-board tr[data-k],#t-spr tr[data-k]{cursor:pointer}
+#t-board tr[data-k]:hover td,#t-spr tr[data-k]:hover td{background:var(--bg)}
+#t-board tr.on td,#t-spr tr.on td{background:var(--bg)}#t-board tr.on td:first-child,#t-spr tr.on td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+#t-board tr.grp td{font-weight:600;border-top:1px solid var(--ink);padding-top:14px;color:var(--ink);font-size:15px;background:transparent;cursor:default}
+.rng{display:inline-block;position:relative;width:90px;height:6px;background:var(--rule);vertical-align:middle;border-radius:1px}
+.rng i{position:absolute;top:-3px;width:3px;height:12px;background:var(--ink)}
+.sig{display:inline-block;font-size:12.5px;padding:0 6px;border:1px solid var(--rule);border-radius:2px;margin-right:4px;white-space:nowrap}
+.sig.b{color:var(--blue);border-color:currentColor}.sig.s{color:var(--red);border-color:currentColor}
+.ch-wrap{border:1px solid var(--rule);background:var(--bg)}
+.ch-main{height:440px}.ch-sub{height:120px;border-top:1px solid var(--rule)}
+.ch-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);padding:8px 12px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.ch-legend b{color:var(--ink);font-weight:600}
+.ch-legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:4px}
+.ch-label{position:relative}.ch-label span{position:absolute;left:10px;top:6px;font-size:12px;color:var(--mute);z-index:3}
+.tread{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,36px);margin-top:22px}
+.tread p{max-width:none}
+#sigtab td{padding:7px 8px;font-size:14px}
+.focus-note{font-size:14px;color:var(--mute);margin:0 0 10px}
+@media(max-width:900px){.tread{grid-template-columns:minmax(0,1fr)}.ch-main{height:340px}}
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="wrap">
+  <a class="brand" href="../">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Sections">
+    <a href="../">Overview</a>
+    <a href="../equity/">Equity research</a>
+    <a href="../china/">China</a>
+    <a href="../us-rates/">US Rates</a>
+    <a href="./" aria-current="page">Macro</a>
+    <a href="#recap">Commentary</a>
+    <a href="#board">Board</a>
+    <a href="#chart">Chart</a>
+    <a href="#spreads">Spreads</a>
+  </nav>
+</div></header>
+
+<section class="band recap" id="recap"><div class="wrap">
+  <div>
+    <h2>Macro: oil, metals and government bonds</h2>
+    <p class="when" id="recap-when">Loading…</p>
+    <p class="when">Daily commentary on crude, gold, silver and the 2, 5 and 10-year curves of the US, Germany, France and Japan, written as a market and quantitative researcher from the economic, political and market news. Prices refresh hourly on weekdays.</p>
+    <p class="when" id="data-when"></p>
+  </div>
+  <div>
+    <div class="figs4" id="recap-figs"></div>
+    <h1 id="recap-head" style="font-size:clamp(26px,3.2vw,36px);margin-bottom:18px"></h1>
+    <div id="recap-body"></div>
+  </div>
+</div></section>
+
+<section class="band paper" id="board"><div class="wrap">
+  <div class="head">
+    <h2>Market board</h2>
+    <p>Last close and changes for every instrument. Yields move in basis points, commodities in percent. The signals column reads the daily trend: price against its 50 and 200-day averages, MACD and Parabolic SAR. For bonds, a falling yield is a bond rally. Click any row to chart it.</p>
+  </div>
+  <div class="scroll"><table id="t-board"><thead></thead><tbody></tbody></table></div>
+  <p class="tbl-cap" id="board-cap"></p>
+</div></section>
+
+<section class="band" id="chart"><div class="wrap">
+  <div class="head">
+    <h2 id="chart-h">Chart</h2>
+    <p>Daily candlesticks with 20, 50 and 200-day moving averages and Parabolic SAR (0.02, 0.2) dots, MACD (12, 26, 9) and RSI (14) below. Pick any instrument or spread; the chart of the day is the one the commentary is about.</p>
+  </div>
+  <div class="bar">
+    <label class="mute" style="font-size:14px">Instrument <select id="ch-sel" style="font:inherit;font-size:14.5px;margin-left:6px;padding:4px 6px;background:var(--bg);color:var(--ink);border:1px solid var(--rule)"></select></label>
+    <span class="seg" id="ch-range"></span>
+  </div>
+  <p class="focus-note" id="ch-focus"></p>
+  <div class="ch-wrap">
+    <div class="ch-legend" id="ch-legend"></div>
+    <div class="ch-main" id="ch-main" role="img" aria-label="Candlestick chart with moving averages and Parabolic SAR"></div>
+    <div class="ch-label"><span>MACD 12, 26, 9</span><div class="ch-sub" id="ch-macd"></div></div>
+    <div class="ch-label"><span>RSI 14</span><div class="ch-sub" id="ch-rsi"></div></div>
+  </div>
+  <div class="tread">
+    <div><h3 style="font-size:19px;margin:0 0 8px">Technical read</h3><div id="ch-read"></div></div>
+    <div><h3 style="font-size:19px;margin:0 0 8px">Signals now</h3><table id="sigtab" class="mini"><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band paper" id="spreads"><div class="wrap">
+  <div class="head">
+    <h2>Spreads, curves and ratios</h2>
+    <p>The relationships that carry the macro story: France's risk premium over Germany, the US premium over Bunds and JGBs, curve slopes, the Brent–WTI gap and the gold–silver ratio. Z-scores compare today with the past year. Click a row to chart it.</p>
+  </div>
+  <div class="scroll"><table id="t-spr" class="mini"><thead></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap two">
+  <div>
+    <h2>Method and sources</h2>
+    <p style="margin-top:22px">Prices: CNBC's chart and quote services (daily open, high, low and close; delayed quotes), with TradingView as a fallback. Crude and metals are front-month futures (NYMEX WTI, ICE Brent, COMEX gold and silver). Yields are generic benchmark yields. A filter caps yield candle wicks more than 25bp beyond the open/close, which removes stray ticks in the source.</p>
+  </div>
+  <div class="wt">
+    <div><b>Changes</b><em>1</em><span>1D against the previous close, WTD against last Friday, MTD against the last close of the previous month, YTD against the last close of 2025. Yields in basis points, commodities in percent.</span></div>
+    <div><b>Indicators</b><em>2</em><span>Simple moving averages 20/50/200; MACD 12/26/9 on closes; Wilder RSI 14; Parabolic SAR with step 0.02 and maximum 0.2; ATR 14.</span></div>
+    <div><b>Signals</b><em>3</em><span>Five checks, each bullish or bearish for the price: close vs 50-day, close vs 200-day, MACD vs signal, SAR side, RSI above or below 50. For yields the price is the bond, so a falling yield counts as bullish.</span></div>
+    <div><b>Commentary</b><em>4</em><span>Written after the New York close from economic data, central bank, political and market news, with every number checked against this page's data.</span></div>
+  </div>
+</div></section>
+
+<section class="band disc" id="disclosure"><div class="wrap">
+  <h2>For research and education only</h2>
+  <div><p>Nothing here is investment advice or a recommendation to trade. Data are delayed and may contain errors.</p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Markets Research Dashboard · Macro</span><span>Research and education only</span></div></footer>
+
+<script src="ta.js?v=1"></script>
+<script src="macro.js?v=1"></script>
+
+</body>
+</html>

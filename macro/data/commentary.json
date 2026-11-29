@@ -1,0 +1,39 @@
+{
+  "session": "Fri 27 Nov 2026 session (US half day)",
+  "written": "Sun 29 Nov 2026, SGT",
+  "focus": "sp:fr10y-de10y",
+  "focusWhy": "the OAT–Bund 10Y spread. It has tightened 21bp this month to 144bp, but S&P moved France to a negative outlook after Friday's close, so Monday tests whether the rally holds.",
+  "headline": "Europe's rally meets a rating warning, Treasuries bear-flatten into the Fed, and metals bounce off 15-month lows in a downtrend that has not turned.",
+  "sections": [
+    { "h": "What happened",
+      "p": [
+        "<b>Rates diverged by region.</b> In a thin post-Thanksgiving session the US 2-year rose 6bp to 4.71% and the 10-year 7bp to 4.94%. The 2-year is up 9.7bp on the week and the 2s10s curve is 7bp flatter at 23bp: the market keeps pricing a Fed that hikes into 2027 (see the US Rates tab). Europe and Japan rallied instead. The 10-year OAT fell 17bp on the week to 4.70%, the Bund 10Y 3.6bp to 3.27%, and the JGB 10Y 14.6bp to 2.64%.",
+        "<b>France was the week's story.</b> Commerzbank's Christoph Rieger has pointed to coupon and redemption backflows being reinvested in OATs, and the OAT–Bund spread fell from 157bp to 144bp over the week, down from a 175bp closing high on 22 October. After the European close on Friday, S&P kept France at A+ but cut the outlook to negative. It expects a 5.3% deficit in 2027 and cited political polarisation beyond the 2027 election. All three big agencies now have France on negative outlook.",
+        "<b>Japan priced out some BoJ.</b> The 5-year fell 11.7bp and the 2-year 6.8bp on the week as investors trimmed the expected end-point for BoJ hikes toward 1.75%. Swap-implied odds of a hike on 18 December slipped from about 84% to 78%. The US–JGB 10Y gap widened 17bp to 229bp, matching its widest since mid-November.",
+        "<b>Oil split on geography.</b> January Brent rose 3.1% on the week to $95.44 after mine strikes on tankers in Hormuz and an attack on a Saudi refinery, its first weekly gain in November. January WTI slipped 0.4% to $83.08 and is still down 20% this month as the surplus trade dominated. The Brent–WTI spread is $12.36, near the widest of the year.",
+        "<b>Metals bounced hard from the lows.</b> Gold rose 2.9% on Friday to $3,640 and silver 7.8% to $43.17, rebounding from 15-month lows on a softer dollar and short covering in thin holiday trade. Both are still down on the month: gold 6.7%, silver 12.4%."
+      ] },
+    { "h": "Our read: market researcher",
+      "p": [
+        "<b>The central bank gap is the macro trade.</b> The Fed and ECB are both tightening into energy-driven inflation. Euro-area inflation is 4.0% and swaps price a 94% chance of a 25bp ECB hike on 17 December. The BoJ is hiking less than feared. That combination flattens the US and Bund curves (US 2s10s z-score −1.8, Bund 2s10s at a one-year low of 19bp) and keeps the dollar-yen carry anchor wide. We stay with curve flatteners in the US and Germany until the hiking cycles are priced to their end.",
+        "<b>France: the rally has run ahead of the fundamentals.</b> The 30bp tightening since October came from flows and relief, not budget progress, and S&P's warning restates that. We do not think it forces a gap wider, because a negative outlook was largely expected. But at 144bp the spread is still 1.9 standard deviations above its one-year mean of 86bp, and the deficit path has not improved. We would not chase the tightening. Our preference is to fade it near 135–140bp rather than add OAT risk here.",
+        "<b>Oil: the front end is a war premium, not a demand story.</b> The OPEC+ ministers meet today (Sunday 29 November) and are expected to hold quotas at least through the first quarter. That leaves Gulf shipping risk as the driver. Expect a mechanical drop in the Brent chart on Monday when the January contract expires: February traded about $4.60 lower on Friday."
+      ] },
+    { "h": "Our read: quantitative researcher",
+      "p": [
+        "<b>Trend signals still say down for metals and up for US yields.</b> Gold scores 0 of 5 bullish checks. It is below its 20, 50 and 200-day averages, Parabolic SAR has pointed down since 12 November with the stop at $3,851 (right at the 20-day average), and RSI is 37. Silver is the same at RSI 36 and the 2nd percentile of its one-year range. The gold/silver ratio is 84x, 2.5 standard deviations above its one-year mean, which is where silver bounces like Friday's tend to start. Without a close above the SAR, though, they are counter-trend.",
+        "<b>The bond rally in Europe and Japan is stretched short term.</b> JGB 10Y RSI is 33 and the 5Y is 35, near oversold, with yields 11–12bp below their 20-day averages. The OAT 10Y's MACD has been below its signal since 8 October, a seven-week bond rally, and its SAR stop is 4.96%. US yields are the opposite: the 2Y SAR flipped down on 25 November, but Friday's 6bp rise put it back above its 20-day average. The trend has not broken."
+      ] },
+    { "h": "Positioning ideas",
+      "list": [
+        "<b>Bund 2s10s flattener, stay in at 19bp, target 10bp, stop 30bp.</b> The ECB hike on 17 December and the 1 December flash HICP favour the front end cheapening against the 10-year.<span class=\"mute\">Risk: a soft HICP print that pushes hike pricing into 2027.</span>",
+        "<b>Fade OAT–Bund tightening: pay the spread (sell OATs, buy Bunds) at 135–140bp, target 155bp, stop 125bp.</b> The negative outlook from all three agencies and the 2027 budget fight should cap the relief rally.<span class=\"mute\">Risk: backflows and a budget deal keep pulling the spread toward 120bp.</span>",
+        "<b>Gold: sell rallies into $3,850 (the 20-day average and SAR) while it closes below it, target $3,425 (Wednesday's intraday low).</b> The trend model stays short until the SAR flips.<span class=\"mute\">Risk: a dovish turn in Fed pricing or a Gulf escalation that brings the haven bid back.</span>"
+      ] },
+    { "h": "What could happen next",
+      "p": [
+        "<b>Sun 29 Nov:</b> OPEC+ ministerial meeting on 2027 quotas. <b>Mon 30 Nov:</b> market reaction to S&P on OATs, Brent January expiry, month-end. <b>Tue 1 Dec:</b> euro-area flash HICP for November and US ISM manufacturing. <b>Fri 4 Dec:</b> US payrolls. <b>9 Dec:</b> FOMC (a hike is about fully priced). <b>17 Dec:</b> ECB. <b>18 Dec:</b> BoJ.",
+        "<span class=\"mute\">Sources: CNBC and Reuters (oil settlements, S&amp;P France), Finimize (OAT backflows), MarketPulse (ECB pricing, euro-area inflation), Reuters via Rallies (JGB curve, BoJ end-point), Nero Signal (BoJ swap odds), KuCoin/Economies.com (metals), CNBC and Treasury data on this page.</span>"
+      ] }
+  ]
+}

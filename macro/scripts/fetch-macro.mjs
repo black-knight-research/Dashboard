@@ -78,6 +78,9 @@ for (const [k, name, grp, unit, dp, cn, tvs] of ITEMS) {
   } catch (e) { log(`cnbc ${cn}: ${e.message}`); }
   await sleep(200);
   const d = [...m.keys()].sort().slice(-520);
+  // bad-tick filter for yields: CNBC bars occasionally carry a stray high/low far outside the body.
+  // A wick more than 25bp beyond the open/close is capped at the body (real yield days rarely do this).
+  if (unit === "%") for (const x of d) { const [o, h, l, c] = m.get(x), top = Math.max(o, c), bot = Math.min(o, c); m.set(x, [o, h - top > 0.25 ? top : h, bot - l > 0.25 ? bot : l, c]); }
   const hist = { d, o: d.map((x) => m.get(x)[0]), h: d.map((x) => m.get(x)[1]), l: d.map((x) => m.get(x)[2]), c: d.map((x) => m.get(x)[3]) };
   const q = quotes[cn], t = tv[tvs];
   const live = q?.px != null ? { px: q.px, chg: q.chg, time: q.time, src: "CNBC" } : t?.px != null ? { px: t.px, chg: t.chg, time: new Date().toISOString(), src: "TradingView" } : byK[k]?.live || null;
