@@ -1,0 +1,17 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > p.mjs <<'JS'
+          const UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
+          const t=async(k,u,o={})=>{try{const r=await fetch(u,{headers:{"User-Agent":UA,Accept:"*/*"},...o});const x=await r.text();console.log("PROBE",k,r.status,x.length,x.slice(0,220).replace(/\s+/g," "))}catch(e){console.log("PROBE",k,"ERR",e.message)}};
+          for (const s of ["US2Y","DE10Y-DE","FR5Y-FR","JP2Y-JP","@CL.1","@GC.1"]) await t("cnbc "+s,`https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=${encodeURIComponent(s)}`);
+          for (const s of ["10dey.b","2jpy.b","cl.f"]) await t("stooq "+s,`https://stooq.com/q/d/l/?s=${s}&i=d`);
+          for (const s of ["CL=F","GC=F","SI=F","^TNX","^FVX","2YY=F"]) await t("yahoo "+s,`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=5d&interval=1d`);
+          await t("cnbcquote","https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=DE10Y-DE|JP10Y-JP|FR2Y-FR&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1");
+          await t("tvpost","https://scanner.tradingview.com/bonds/scan",{method:"POST",headers:{"User-Agent":UA,"Content-Type":"application/json"},body:JSON.stringify({symbols:{tickers:["TVC:DE10Y","TVC:JP02Y","TVC:FR05Y","TVC:US02Y"]},columns:["close","open","high","low","change_abs"]})});
+          JS
+          node p.mjs
