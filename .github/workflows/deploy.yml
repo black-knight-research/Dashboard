@@ -94,6 +94,8 @@ jobs:
           mkdir -p _site/inflation/data
           cp inflation/inflation.js _site/inflation/
           cp inflation/data/*.json _site/inflation/data/
+          mkdir -p _site/grok-messages
+          cp grok-messages/index.html grok-messages/messages.json _site/grok-messages/
 
       - uses: actions/configure-pages@v5
 
