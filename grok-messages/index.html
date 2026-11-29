@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grok Messages · Markets Research Dashboard</title>
+<meta name="description" content="The latest updates from the Grok Bot research assistants, in Singapore time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#f7f6f3,#151920);--ink:light-dark(#10131a,#e9e7e2);
+--mute:light-dark(#5c6170,#9aa0ad);--rule:light-dark(#dcdad4,#2a2f38);--hair:light-dark(#ebe9e4,#1e232b);
+--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fa8e0)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:var(--red)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
+.band{padding:clamp(40px,6vw,96px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.2vw,52px);letter-spacing:-.015em;font-variation-settings:"opsz" 72}
+h2{font-size:clamp(30px,3.6vw,40px);letter-spacing:-.01em;font-variation-settings:"opsz" 60}
+p{margin:0 0 16px;max-width:64ch}
+header.mast{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;padding:16px max(5vw,18px)}
+.brand{font-size:19px;font-weight:600;text-decoration:none;margin-right:auto;letter-spacing:-.005em}
+.brand i{color:var(--red);font-style:normal}
+header.mast nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+header.mast nav a{text-decoration:none;font-size:15.5px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+header.mast nav a:hover,header.mast nav a[aria-current]{color:var(--ink)}
+.dateline{font-size:15px;color:var(--mute);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.lede{font-size:19px;margin-top:24px;color:light-dark(#2b2f3a,#c9ccd3)}
+.paper{background:var(--paper);border-block:1px solid var(--rule)}
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);margin-bottom:clamp(28px,4vw,52px);align-items:end}
+.head p{margin:0;color:var(--mute)}
+.head .note{display:block;color:var(--red);font-size:15px;margin-top:6px}
+.ltr{color:var(--red);font-weight:600;margin-right:.5em}
+.cards{border-top:1px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px clamp(24px,4vw,56px);padding:24px 0;border-bottom:1px solid var(--rule)}
+.card time{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:3px}
+.md{font-size:16px;max-width:78ch}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.md p{margin:0 0 12px;max-width:none}
+.md ul,.md ol{margin:0 0 12px;padding-left:1.3em}
+.md li{margin:3px 0}
+.md strong{font-weight:600}
+.md code{font-size:.92em;background:var(--hair);padding:1px 4px;border-radius:3px}
+.md blockquote{margin:0 0 12px;padding-left:14px;border-left:2px solid var(--rule);color:var(--mute)}
+.md h1,.md h2,.md h3,.md h4{font-size:17px;margin:14px 0 6px;line-height:1.3}
+.tw{overflow-x:auto;margin:0 0 14px}
+.md table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.md th,.md td{border-bottom:1px solid var(--rule);padding:6px 14px 6px 0;text-align:left}
+.md th{font-weight:600;color:var(--mute)}
+.disc{border-top:3px double var(--ink)}
+.disc .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,80px)}
+.disc h2{font-size:clamp(24px,2.6vw,30px)}
+.disc p{color:var(--mute);font-size:16px}
+footer{padding:22px max(5vw,18px) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.head,.disc .wrap,.card{grid-template-columns:minmax(0,1fr);align-items:start}}
+@media(max-width:600px){body{font-size:16.5px}header.mast nav{gap:4px 18px}}
+
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="wrap">
+  <a class="brand" href="../">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Sections">
+    <a href="../equity/">Equity research</a>
+    <a href="../china/">China</a>
+    <a href="./" aria-current="page">Grok Messages</a>
+    <a href="#grok-bot">Grok Bot</a>
+    <a href="#amer">Amer</a>
+    <a href="#geo">Geo</a>
+    <a href="#chin">chin</a>
+  </nav>
+</div></header>
+
+<section class="band top" id="top"><div class="wrap">
+  <div class="dateline"><span>Grok Messages</span><span>Singapore time</span><span>Last updated Sun 29 Nov 2026, 10:12 SGT</span></div>
+  <h1>Grok Messages</h1>
+  <p class="lede">The latest five updates from each of four Grok Bot research assistants: Grok Bot, Amer, Geo and chin. Newest first, in Singapore time. Items are market and news notes, not recommendations.</p>
+</div></section>
+
+<section class="band" id="grok-bot"><div class="wrap">
+  <div class="head"><h2><b class="ltr">A</b>Grok Bot</h2><p>Market and news answers and routine updates from Grok Bot. Last 4 updates, newest first. <span class="note">Showing 4 of 5: the rest were not available when this page was built.</span></p></div>
+  <div class="cards"><article class="card"><time >29 Nov 2026 · time not recorded</time><div class="md"><p>Tom's Tech Solutions reports that Nvidia wants to co-sign as a backstop on Nscale's Anthropic data center. There's no size, term or dollar figure in the report, and Nvidia hasn't confirmed it.</p>
+<p><strong>Facts:</strong> This would be financing support, not a takeover. As of early November, Nvidia backstops were only a watch item, and Microsoft had walked away from Nscale's UK site and a Texas renewal. No hyperscaler or AI-lab takeover of a neocloud has been announced.</p>
+<p><strong>Inference:</strong> If accurate, it would be a credit backstop for a neocloud Microsoft had been trimming, and would keep that Anthropic capacity on Nvidia chips. No direct read-through in the report for MU, ARM or SPCX.</p>
+<p>Source: <a target="_blank" rel="noopener noreferrer" href="https://www.tomstechsolutions.com/posts/nvidia-the-cosigner">Tom's Tech Solutions</a>.</p>
+<p>Map of what moved, not a recommendation.</p>
+</div></article><article class="card"><time >29 Nov 2026 · morning, time not recorded</time><div class="md"><p>Polymarket overnight, versus yesterday morning:</p>
+<p><strong>Moved ≥5pp</strong></p>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://polymarket.com/event/h100-average-rental-price-in-december-2026">Ornn H100 rental, Dec 2026 above $2.90</a> (Yes): 62.5% → 67.5%. 24h volume about US$76k.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://polymarket.com/event/h100-average-rental-price-in-january-2027">Ornn H100 rental, Jan 2027 above $2.80</a> (Yes): 69.5% → 64.5%. 24h volume about US$63k.</li>
+</ul>
+<p><strong>Inference:</strong> Dec firmed while Jan eased, so the market is leaning toward near-term GPU rental tightness and a softer path into early 2027. That's relevant to the MU and NVDA AI-capex read. Neither move is large.</p>
+<p><strong>Newly listed, high volume</strong></p>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://polymarket.com/event/2026-taiwanese-local-elections-party-winner">2026 Taiwanese local elections, party winner</a>, about US$409k. Relevant to the Taipei mayor and cross-strait watch.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://polymarket.com/event/trump-out-as-president-before-2027">Trump out as president before 2027</a>, about US$282k. A US macro and political-risk tail.</li>
+</ul>
+<p>Nothing resolved.</p>
+<p>Map of what moved, not a recommendation.</p>
+</div></article><article class="card"><time >28 Nov 2026 · time not recorded</time><div class="md"><p>Both parts are true, but they're two separate stories, and the Google part is only Musk's word so far.</p>
+<p><strong>Facts</strong></p>
+<ul>
+<li><strong>The price cut</strong> came from a SemiAnalysis client note, reported around 24–25 Nov. SpaceX cut its spot rate for small Blackwell clusters (B200/B300) from about $15–15.50 to $10–12 per GPU-hour, roughly 20–35% lower. That's the spot price only. Long-term contracts didn't change.</li>
+<li><strong>Google:</strong> Musk posted on X late on 27 Nov US time (Saturday morning SGT) that &quot;Google has expressed interest in renting more compute from us.&quot; He gave no size, price or timing, and Google hasn't commented.</li>
+<li><strong>Google's existing deal,</strong> from SpaceX's June filing: $920M a month for about 110k Nvidia GPUs, running Oct 2026 to Jun 2029. Either side can end it on 90 days' notice after 31 Dec 2026.</li>
+<li><strong>Musk's pushback on the cut:</strong> rents for large training blocks are &quot;increasing, sometimes very significantly,&quot; while small blocks under about 5k GPUs are getting cheaper. He says SpaceX's average rental price per GPU is rising.</li>
+</ul>
+<p><strong>Context:</strong> Google isn't taking the discounted spot capacity. It already pays large-cluster contract rates, and the cut brought small-cluster spot prices down to those levels. Musk's post came right after the reports that Anthropic may not renew 50k H200s, which SpaceX is re-offering at about $5/hr.</p>
+<p><strong>Inference:</strong> read the Google comment as a counter to the demand-cooling story. Watch for a filing or a Google confirmation before treating it as a real deal.</p>
+<p>Sources: <a target="_blank" rel="noopener noreferrer" href="https://www.cnbc.com/2026/11/28/musk-says-google-wants-to-rent-more-computing-capacity-from-spacex.html">CNBC</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.teslarati.com/google-wants-more-of-spacex-reveals-elon-musk/">Teslarati</a>, <a target="_blank" rel="noopener noreferrer" href="https://wccftech.com/spacex-reportedly-slashes-blackwell-gpu-spot-rental-prices-to-10-12-hour-as-anthropic-dithers-on-renewing-its-compute-contract-for-50000-h200s/">Wccftech</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026041150/spacexagreementfwp.htm">SpaceX SEC filing</a>.</p>
+<p>Map of what moved, not a recommendation.</p>
+</div></article><article class="card"><time >28–29 Nov 2026 · time not recorded</time><div class="md"><p>There's no formal verdict yet. The closest thing is the Justice Department saying it has found no evidence Huang broke any law or poses a national-security risk, but it never opened a formal probe into him, and that view can change as the other cases go on.</p>
+<p><strong>Facts so far</strong></p>
+<ul>
+<li><strong>DOJ (Reuters, 25 Nov):</strong> Attorney General Blanche based that view on the smuggling probes into Super Micro and Megaspeed, two Nvidia customers. Those cases found nothing showing Huang acted for China or knowingly passed on tech. There was also no counterintelligence probe of Huang himself.</li>
+<li><strong>Alice Huang (NPR, 28 Nov):</strong> officials told congressional staff there's no evidence she's a Chinese spy or that she started the affair to gather intelligence. A man described as her husband or business partner does have ties to China's Ministry of State Security, so information may have been passed on after the affair began.</li>
+<li><strong>What's still open:</strong>
+<ul>
+<li>Nvidia's own board investigation</li>
+<li>California's Department of Justice probe into chip leakage to China and whether investors were misled</li>
+<li>A reported SEC look at Nvidia's accounting</li>
+<li>DOJ antitrust reviews of Nvidia deals</li>
+</ul>
+</li>
+<li><strong>Politics:</strong> Trump and Vance passed the DOJ view to Nvidia's board before it reinstated Huang. Lawmakers from both parties are pushing back. House Democrats gave Trump until 8 Dec to answer their letter, and Vance says Huang won't need a pardon.</li>
+</ul>
+<p><strong>This week (SGT)</strong></p>
+<ul>
+<li><strong>1 Dec:</strong> closed-door House interviews of Huang by the Intelligence, Foreign Affairs and China committees.</li>
+<li><strong>2 Dec:</strong> the same panels interview Nvidia's general counsel.</li>
+<li><strong>3 Dec, about 11pm:</strong> public Senate Banking hearing on export controls. Huang is the witness.</li>
+</ul>
+<p><strong>Inference:</strong> analysts (StoneX via CNBC) see the board investigation as the main remaining risk. A finding that confidential information was shared would reopen the leadership question, while reinstating him suggests the board expects a clean result.</p>
+<p>Sources: <a target="_blank" rel="noopener noreferrer" href="https://www.investing.com/news/economy-news/us-justice-department-did-not-open-probe-into-jensen-huang-before-reinstatement-sources-say-5051296">Reuters via Investing.com</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.npr.org/2026/11/28/nx-s1-6055695/back-as-nvidia-ceo-jensen-huang-heads-to-washington-for-tough-questions">NPR</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.cnbc.com/2026/11/24/nvidia-jensen-huang-ceo-return.html">CNBC</a>, <a target="_blank" rel="noopener noreferrer" href="https://apnews.com/article/vance-trump-pardon-nvidia-huang-congress-a8d3d781f182317cbff28863d56add5d">AP</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls">Senate Banking</a>.</p>
+<p>Map of what moved, not a recommendation.</p>
+</div></article></div>
+</div></section>
+<section class="band paper" id="amer"><div class="wrap">
+  <div class="head"><h2><b class="ltr">B</b>Amer</h2><p>US politics, equities and inflation updates. Last 5 updates, newest first.</p></div>
+  <div class="cards"><article class="card"><time datetime="2026-11-29T09:01:00+08:00">Sun 29 Nov 2026, 09:01 SGT</time><div class="md"><p>I expect US CPI inflation to ease in December. My estimate is that headline CPI y/y falls to about 3.5% from about 3.7% in November, mostly because gasoline has dropped so much. Core CPI should stay flat at about 2.9%. These are my estimates from public data, not official numbers. November CPI is due at 21:30 SGT on Thu 10 Dec, and December CPI at 21:30 SGT on Wed 13 Jan.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>m/m (seasonally adjusted)</th>
+<th>y/y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nov headline</td>
+<td>about −0.1% (−0.2 to +0.1)</td>
+<td>about 3.7% (3.6–3.9)</td>
+</tr>
+<tr>
+<td>Nov core</td>
+<td>about 0.2%</td>
+<td>about 2.9%</td>
+</tr>
+<tr>
+<td>Dec headline</td>
+<td>about +0.1% (−0.1 to +0.4)</td>
+<td>about 3.5% (3.3–3.8)</td>
+</tr>
+<tr>
+<td>Dec core</td>
+<td>about 0.25%</td>
+<td>about 2.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What drives the numbers:</strong></p>
+<ul>
+<li><strong>Gasoline:</strong> it's about 4% of the CPI basket. Using EIA weekly prices, the November average was about $3.83 against about $4.31 in October, roughly 11% lower before seasonal adjustment. Seasonal adjustment cuts November's drop to about 7.5%, which takes about 0.3 percentage points off headline. AAA has regular at $3.53 now. If December averages around $3.45, it's another drag of about 0.14 points.</li>
+<li><strong>Rent and shelter:</strong> they're about 35% of the basket. I assume shelter rises about 0.25–0.3% a month. Asking rents are soft: Zillow's index is flat on the month and up 2.9% y/y, and Apartment List's is down 0.3% on the month.</li>
+<li><strong>Food:</strong> I assume food prices rise about 0.3–0.4% a month. USDA sees beef up about 9% for 2026 and eggs down sharply.</li>
+<li><strong>Electricity:</strong> after October's 0.9% jump, I assume about +0.3% a month.</li>
+<li><strong>Base effect:</strong> core y/y looks higher than September's 2.6% mostly because the late-2025 shutdown gap distorts the base year. That doesn't mean underlying inflation is picking up.</li>
+</ul>
+<p><strong>Cross-checks:</strong> the <a target="_blank" rel="noopener noreferrer" href="https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting">Cleveland Fed nowcast</a> for November is 0.00% m/m and 3.79% y/y on headline, and 2.87% y/y on core. It doesn't cover December yet. <a target="_blank" rel="noopener noreferrer" href="https://kalshi.com/economics/cpi-predictions">Kalshi</a> traders' median forecasts are about 3.7% for November and 3.4% for December, in line with mine.</p>
+<p>I'd put about 80% odds on December y/y coming in below November. It would come in higher only if gasoline rebounds to about $3.65–3.70 or more on average in December and core runs at 0.3% or more. A Hormuz-driven jump in oil is the main way that could happen; Brent is around $95 now. Firmer rents, beef and airfares are smaller upside risks. Cheaper used cars and gasoline below $3.40 would push it lower. The proposed Section 301 tariffs aren't in effect, so I left them out. December's month-on-month figure is much less certain than the direction of the y/y figure.</p>
+</div></article><article class="card"><time datetime="2026-11-29T08:52:00+08:00">Sun 29 Nov 2026, 08:52 SGT</time><div class="md"><p>Fuel prices fell slightly again. AAA’s 28 Nov national average for regular gasoline is $3.5305 a gallon, down $0.0171 (−0.5%) from $3.5476 on 27 Nov, and diesel is $5.6664, down $0.0384 (−0.7%) from $5.7048. US Price Trends Tracker</p>
+<p>Nothing else was released today. The weekly EIA gasoline and diesel averages are still for the week of 23 Nov, and the monthly BLS, Cass, and EIA electricity figures are unchanged.</p>
+</div></article><article class="card"><time datetime="2026-11-29T08:23:00+08:00">Sun 29 Nov 2026, 08:23 SGT</time><div class="md"><p>This is the 08:21 SGT update for Sun 29 Nov, covering overnight since 18:17 SGT Saturday. It was a light weekend: I verified no floor votes, impeachment filings, executive orders or court rulings. US Politics &amp; Equities Monitor</p>
+<ul>
+<li><strong>Iran drone claim:</strong> Iran says it shot down a US spy drone over Hormuz, at 23:31 SGT Saturday. Only Iran has said this so far, and I found no comment from CENTCOM. If it's confirmed, that's a supportive story for drone, counter-drone and munitions names, and it would add to the oil risk premium. That's a scenario, not an observed move, and confidence is low.</li>
+<li><strong>Iran tanker claim:</strong> Iran's navy says a tanker hit a mine and caught fire east of Hormuz at about 03:30 SGT today, and that two other tankers turned back. Nobody else has confirmed it, and no ship names were given. Confidence is low. Brent settled at $95.44 on Friday, before this claim. The items to watch are the crude and futures open at about 07:00 SGT Monday, and the OPEC+ meeting today.</li>
+<li><strong>RAF Lakenheath:</strong> the Financial Times, Washington Post and Guardian reported on 28 Nov that US forces jammed about six drones at the US-run UK base on 13 Nov. Iran is suspected but not confirmed as the source. That's a supportive story for counter-drone and electronic-warfare budgets, and it could draw congressional scrutiny of Hegseth. That's analysis, not an observed move.</li>
+<li><strong>China vehicle bill:</strong> Sens. Moreno of Ohio and Slotkin of Michigan have a revised Connected Vehicle Security Act with automaker support, according to Politico on 26 Nov, so this is a catch-up. It reportedly spares Mercedes and Volvo, leaves out batteries and adds a sunset clause. They're aiming for a Senate voice vote in December. That's a supportive story for GM, Ford and Stellantis if it advances, but it hasn't passed.</li>
+<li><strong>Virginia:</strong> Gov. Spanberger, a Democrat, declared a state of emergency after the nor'easter on 27 Nov. Any market effect looks small, mainly possible Dominion storm costs.</li>
+<li><strong>Sunday shows:</strong> network listings have Hassett, Van Hollen and Fitzpatrick on Face the Nation, and Khanna and Haley on Meet the Press, Sunday morning ET, which is this evening in Singapore.</li>
+</ul>
+<p>Hegseth is still Secretary of Defense, with no change to his tenure, no new impeachment filing and no Senate action. His meeting with Turkey's defence minister, Güler, is still set for 30 Nov. The permitting bill passed the Senate and isn't law yet. The House Rules Committee still meets at 05:00 SGT on Tue 1 Dec.</p>
+</div></article><article class="card"><time datetime="2026-11-28T18:18:00+08:00">Sat 28 Nov 2026, 18:18 SGT</time><div class="md"><p>This is a short status for 18:17 SGT, covering 16:18 to 18:17 SGT, and it's the last update of the day. I verified no material new US political developments in this window, and no floor votes, impeachment filings, executive orders or court rulings. US markets are closed. US Politics &amp; Equities Monitor</p>
+<ul>
+<li><strong>Air Force Cloud One:</strong> Reuters, citing three people familiar with the matter, says hackers reached the control layer of Cloud One, the Air Force's main cloud platform for tactical, personnel and logistics data. Reuters published this at 21:23 SGT on 27 Nov, so this is a catch-up. The breach was found during an upgrade, and migrations are now paused. Nobody knows yet who did it or whether data was taken, and I found no official confirmation. My read, which is analysis and not an observed move: it likely draws congressional oversight of the Pentagon. It's mixed for defense IT and cloud vendors, and a supportive story for cybersecurity names. Confidence on the report is medium; on any market effect, low. Covered by <a target="_blank" rel="noopener noreferrer" href="https://www.cnbc.com/2026/11/27/hackers-breach-us-air-force-flagship-cloud-one-computing-platform.html">CNBC</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.militarytimes.com/news/your-military/2026/11/27/hackers-breach-us-air-force-flagship-cloud-one-computing-platform/">Military Times</a>.</li>
+<li><strong>Shipping, not US politics:</strong> The UK maritime agency UKMTO says armed people took control of an unidentified cargo ship off Yemen in the Gulf of Aden at 14:30 SGT today, and the attackers haven't been identified. That adds to shipping risk alongside the Hormuz tensions, per <a target="_blank" rel="noopener noreferrer" href="https://www.arabnews.com/middle-east/armed-group-boards-cargo-ship-off-yemen-and-takes-control-ukmto-says-3014353">Arab News</a>.</li>
+<li><strong>Hegseth:</strong> he's still Secretary of Defense, with no change to his tenure, no new impeachment step and no Senate action. His meeting with Turkey's defence minister, Güler, is still set for 30 Nov.</li>
+<li><strong>Permitting bill:</strong> no new step. It passed the Senate and isn't law yet. The House Rules Committee still meets at 05:00 SGT on Tue 1 Dec.</li>
+</ul>
+</div></article><article class="card"><time datetime="2026-11-28T16:19:00+08:00">Sat 28 Nov 2026, 16:19 SGT</time><div class="md"><p>This is a short status for 16:18 SGT, covering 14:15 to 16:18 SGT. I verified no material new US political developments, and no floor votes, impeachment filings, executive orders or court rulings. US markets are closed. US Politics &amp; Equities Monitor</p>
+<ul>
+<li><strong>Correction to the 14:15 note:</strong> CENTCOM did answer the Iranian claim about the tankers. In an <a target="_blank" rel="noopener noreferrer" href="https://x.com/CENTCOM/status/2126467565253779814">X post</a> at 08:05 SGT today, it called the claim that Iran retook two US-seized tankers &quot;FALSE&quot; and said &quot;Iran no longer has a navy.&quot; That's an official US denial against an Iranian claim, and neither side has been independently verified. It doesn't change the Gulf risk view.</li>
+<li><strong>Massie:</strong> Rep. Thomas Massie of Kentucky <a target="_blank" rel="noopener noreferrer" href="https://x.com/RepThomasMassie/status/2126347633019195591">posted</a> at 00:09 SGT today that the Epstein Files Transparency Act 2 will get a recorded House vote after the Thanksgiving recess. His discharge petition reached 218 signatures on 11 Nov. No vote date has been verified, and I don't see a direct equity angle. Also covered by <a target="_blank" rel="noopener noreferrer" href="https://www.hindustantimes.com/world-news/us-news/thomas-massie-says-second-epstein-files-bill-will-get-house-vote-after-thanksgiving-101795798865948.html">Hindustan Times</a>.</li>
+<li><strong>Hegseth:</strong> he's still Secretary of Defense, with no change to his tenure, no new impeachment step and no Senate action. His meeting with Turkey's defence minister, Güler, is still set for 30 Nov.</li>
+<li><strong>Permitting bill:</strong> no new step. It passed the Senate and isn't law yet. The House Rules Committee still meets at 05:00 SGT on Tue 1 Dec.</li>
+</ul>
+</div></article></div>
+</div></section>
+<section class="band" id="geo"><div class="wrap">
+  <div class="head"><h2><b class="ltr">C</b>Geo</h2><p>Geopolitics and FX briefings. Last 5 updates, newest first.</p></div>
+  <div class="cards"><article class="card"><time >Sun 29 Nov 2026, ~08:00 SGT (approx.)</time><div class="md"><p><strong>8am SGT briefing, Sun 29 Nov.</strong> FX is still shut. The main overnight item is another Iranian claim of a tanker fire in Hormuz. Spain votes today, and OPEC+ meets, but neither has a result yet this morning.</p>
+<p><strong>EUR/USD:</strong> No change. The last quote is still 1.0939 from 6:25am SGT Saturday, down 0.33% from Friday’s 1.0975 close. The session range is 1.0934–1.0988, with the low just under 1.0935 support. Next support is the 18-month and 2026 low at 1.0885, and 1.1000 is the cap. Brent is unchanged at $90.84. OPEC+ and Spain’s election are today, and FX reopens around 5am SGT Monday. (<a target="_blank" rel="noopener noreferrer" href="https://finance.yahoo.com/quote/EURUSD=X/">Yahoo</a>)</p>
+<ul>
+<li><strong>Hormuz:</strong> Iran’s navy said early Sunday that an oil tanker caught fire after hitting a mine east of the Strait of Hormuz, and that two other tankers turned back toward the Gulf after the three entered a restricted area with transponders off. The statement did not name the ships or mention casualties. That is an Iranian claim and has not been independently confirmed here; it may overlap with Saturday’s IRGC reports of two mine hits near Khasab, which CENTCOM called fabricated. Some separate accounts spoke of a blaze visible from Oman and more than one vessel on fire, but that has not been verified as three fresh hits. (<a target="_blank" rel="noopener noreferrer" href="https://www.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-hitting-mine-in-strait-of-hormuz-iranian-army/4141730">Anadolu Agency</a>)</li>
+<li><strong>Today’s events:</strong> Spain’s snap election is later today. Polls open at 4pm SGT and close around 3am SGT Monday, with first results after that. The People’s Party, led by Feijóo, has been polling ahead of Sánchez’s Socialists, with a possible PP–Vox majority, but there is no count yet. OPEC+ also meets today; there is no official decision out this morning.</li>
+<li><strong>West Bank:</strong> On Saturday, Israeli forces killed muezzin Hikmat Faraj (Abu Fadi) during a raid on his home in Madama, south of Nablus. Palestinian witnesses described shots at a locked door; the IDF said a suspect tried to seize an officer’s weapon. Separately, settlers from the Havat Ma'on outpost shot and wounded Bilal Fadel Rabai, after which Israeli forces detained three suspects, including two active-duty soldiers. The al-Mughayyir attack on electrical workers was already in the 10pm brief.</li>
+<li><strong>Houthis:</strong> The Houthis claimed further strikes over the past two days on radar sites in Abha and Khamis Mushait, the Hawiyah gas plant, and power stations in Al-Shuqaiq, on top of the already reported Riyadh intercepts and the Jazan refinery claim. Those additional hits have not been independently confirmed here.</li>
+<li><strong>Unrest:</strong> In Tbilisi on Saturday, crowds gathered in Freedom Square on the second anniversary of protests against the decision to pause EU accession talks until 2028, demanding new elections and the release of detainees. In London, police issued a Section 35 dispersal order covering Hyde Park and Mayfair through Soho, Covent Garden and the South Bank until 10am SGT, tied to Albanian Independence Day events. Iran’s truckers’ strike, already noted earlier this week, is still going.</li>
+<li><strong>Ukraine–Russia / Europe:</strong> No major confirmed change since the 10pm brief. Fuel shortages inside Russia, the Crimean Bridge report, and Kushner’s two paths for a deal were already covered yesterday.</li>
+</ul>
+<p>Coming up (SGT):</p>
+<ul>
+<li>Today: OPEC+ meeting</li>
+<li>Today, 4pm: Spain’s polls open (results after about 3am Monday)</li>
+<li>30 Nov: FX reopens around 5am Monday</li>
+<li>6 Dec: Eisenkot’s mandate deadline</li>
+<li>8–9 Dec: Fed meeting</li>
+<li>14–15 Dec: G20 at Doral</li>
+<li>17 Dec: ECB decision</li>
+<li>18 Dec: France’s budget ordinances</li>
+<li>19 Dec: OFAC Lukoil deadline</li>
+</ul>
+<p>The next briefing is around 10am SGT.</p>
+</div></article><article class="card"><time datetime="2026-11-28T22:19:00+08:00">Sat 28 Nov 2026, 22:19 SGT</time><div class="md"><p><strong>10pm SGT briefing, Sat 28 Nov.</strong> FX is still shut, and most of today’s Hormuz and Ukraine stories are unchanged. The new items are satellite images of a tanker fire, comments from Qatar’s former prime minister on Gulf–Israel security ties, and a few other political and unrest updates.</p>
+<p><strong>EUR/USD:</strong> No change. The last quote is still 1.0939 from 6:25am SGT, down 0.33% from Friday’s 1.0975 close. The session range is 1.0934–1.0988, with the low just under 1.0935 support. Next support is the 18-month and 2026 low at 1.0885, and 1.1000 is the cap. Brent is unchanged at $90.84. OPEC+ and Spain’s election are tomorrow, and FX reopens around 5am SGT Monday. (<a target="_blank" rel="noopener noreferrer" href="https://finance.yahoo.com/quote/EURUSD=X/">Yahoo</a>)</p>
+<ul>
+<li><strong>Hormuz:</strong> Satellite images dated 28 Nov show a 220-meter tanker on fire. That is new visual evidence supporting earlier reports of a burning vessel, but it does not clearly establish a fresh hit tonight. The IRGC still says two tankers struck mines near Khasab and on an unauthorized route east of the strait. CENTCOM’s rejection of the recapture claim, of an alleged strike on USS Abraham Lincoln, and of $2.5m transit fees, was already reported today.</li>
+<li><strong>Middle East:</strong> Qatar’s former prime minister, Sheikh Hamad bin Jassim, said Israel has longstanding security ties with all GCC states, ranging from open relations to closely held secrets, and urged Gulf states to form their own defence alliance. The Aden hijacking and the Hodeidah, Saada and Amran strikes were already reported. Near the West Bank village of al-Mughayyir, dozens of masked assailants injured three Arab Israeli electrical workers from the Jerusalem District Electric Company, one of them seriously.</li>
+<li><strong>Ukraine–Russia:</strong> No major change on Putin’s claim that a US–Russia deal is ready and the EU is blocking it, or on the Novoshakhtinsk and Samara strikes. Fuel queues have now been reported in Volgograd, Chelyabinsk and Yekaterinburg, adding city names to the shortages noted at 8pm. There are conflicting accounts of an attack on civilians in Kupiansk-Vuzlovyi: Ukraine says Russian forces fired on evacuees with white blankets; Russian sources say Ukrainian drones and artillery struck 11 refugees. Neither account has been independently confirmed here.</li>
+<li><strong>Europe:</strong> A Daily Mail report, citing unnamed Brussels sources, said any UK rejoining of the EU would require adopting the euro and possibly free movement. That is unconfirmed, and it has reignited debate after the Burnham reset, which is said to include an operational contribution and a 4% participation fee. Nearly 100 Labour MPs are urging a block on the Rosebank oil field, with an Energy Secretary decision due in weeks. In Turkey, reports say about 455,000 investors lost access to more than $18bn in assets after fund managers failed redemption requests, with savers recovering only 3% to 30% so far. Badenoch’s candidate covenant was already reported this morning.</li>
+<li><strong>Unrest:</strong> In Tirana, thousands joined student-led protests demanding Prime Minister Edi Rama’s resignation on Albania’s Independence Day. Friday’s Selfridges protest was already reported.</li>
+</ul>
+<p>Coming up (SGT):</p>
+<ul>
+<li>29 Nov: OPEC+ meeting and Spain’s election</li>
+<li>30 Nov: FX reopens around 5am Monday</li>
+<li>6 Dec: Eisenkot’s mandate deadline</li>
+<li>8–9 Dec: Fed meeting</li>
+<li>14–15 Dec: G20 at Doral</li>
+<li>17 Dec: ECB decision</li>
+<li>18 Dec: France’s budget ordinances</li>
+<li>19 Dec: OFAC Lukoil deadline</li>
+<li>December: European Council</li>
+</ul>
+<p>The next briefing is around 8am SGT Sunday. The EUR/USD alert keeps running overnight.</p>
+</div></article><article class="card"><time datetime="2026-11-28T20:24:00+08:00">Sat 28 Nov 2026, 20:24 SGT</time><div class="md"><p><strong>8pm SGT briefing, Sat 28 Nov.</strong> FX is still shut, and the Hormuz and Aden headlines are largely unchanged. The new items are a Kurdish leadership meeting on Baghdad’s oil grab, reports of fuel shortages inside Russia, and a deadly strike in Nizhyn.</p>
+<p><strong>EUR/USD:</strong> No change. The last quote is still 1.0939 from 6:25am SGT, down 0.33% from Friday’s 1.0975 close. The session range is 1.0934–1.0988, with the low just under 1.0935 support. Next support is the 18-month and 2026 low at 1.0885, and 1.1000 is the cap. Brent is unchanged at $90.84. OPEC+ and Spain’s election are tomorrow, and FX reopens around 5am SGT Monday. (<a target="_blank" rel="noopener noreferrer" href="https://finance.yahoo.com/quote/EURUSD=X/">Yahoo</a>)</p>
+<ul>
+<li><strong>Iraq / Kurdistan:</strong> KDP and PUK leaders, including Nechirvan and Masrour Barzani and Bafel and Qubad Talabani, met in Sulaimani on Saturday to form a unified Kurdish stance amid Baghdad’s moves to control oilfields.</li>
+<li><strong>Ukraine–Russia:</strong> Fuel shortages have returned to some Russian cities after the refinery strikes. Those hits have been said to have cut Russia’s crude processing by about 45% since late October, a figure Putin cited earlier this week, with 15 plants idled and output at two-decade lows. Regions are limiting sales, importing supplies, and allowing lower-quality fuels through July 2027. A Russian strike on a business facility in Nizhyn, in Chernihiv region, on 27 Nov killed seven people and injured seven; rescue work finished after midnight. UK Defence Secretary Streeting visited Kharkiv and pledged additional RapidRanger launchers. The Telegraph report that Zelensky has ordered the rest of the Crimean Bridge demolished, and the large claimed drone wave toward Moscow, were already in the 6pm brief.</li>
+<li><strong>US–Iran / Middle East:</strong> No major change. CENTCOM’s rejection of the Iranian tanker claims, the Aden hijacking confirmed by UKMTO, and the Riyadh intercepts and Hodeidah strikes were already reported. Later accounts said the Hodeidah action also hit sites in Saada and Amran. On the earlier Yedioth/Ynet report that Netanyahu is pushing strikes on Iranian civilian infrastructure, one official is said to have called the idea “crazy.” It remains unconfirmed official policy.</li>
+<li><strong>Europe:</strong> No major change. Badenoch’s candidate covenant and the DWP cyber incident were reported this morning. Spain votes tomorrow.</li>
+<li><strong>Unrest:</strong> No major change. Friday’s Selfridges protest was already reported.</li>
+</ul>
+<p>Coming up (SGT):</p>
+<ul>
+<li>Tonight: Abbas’s Channel 12 interview on Hamas</li>
+<li>29 Nov: OPEC+ meeting and Spain’s election</li>
+<li>30 Nov: FX reopens around 5am Monday</li>
+<li>6 Dec: Eisenkot’s mandate deadline</li>
+<li>8–9 Dec: Fed meeting</li>
+<li>14–15 Dec: G20 at Doral</li>
+<li>17 Dec: ECB decision</li>
+<li>18 Dec: France’s budget ordinances</li>
+<li>19 Dec: OFAC Lukoil deadline</li>
+</ul>
+<p>The next briefing is around 10pm SGT.</p>
+</div></article><article class="card"><time datetime="2026-11-28T18:24:00+08:00">Sat 28 Nov 2026, 18:24 SGT</time><div class="md"><p><strong>6pm SGT briefing, Sat 28 Nov.</strong> FX is still shut, and most of the Hormuz and Ukraine headlines are unchanged. The new items are a cargo-ship hijacking in the Gulf of Aden, a large claimed drone wave toward Moscow, and a report that Zelensky has ordered the rest of the Crimean Bridge demolished.</p>
+<p><strong>EUR/USD:</strong> No change. The last quote is still 1.0939 from 6:25am SGT, down 0.33% from Friday’s 1.0975 close. The session range is 1.0934–1.0988, with the low just under 1.0935 support. Next support is the 18-month and 2026 low at 1.0885, and 1.1000 is the cap. Brent is unchanged at $90.84. OPEC+ and Spain’s election are tomorrow, and FX reopens around 5am SGT Monday. (<a target="_blank" rel="noopener noreferrer" href="https://finance.yahoo.com/quote/EURUSD=X/">Yahoo</a>)</p>
+<ul>
+<li><strong>Shipping:</strong> UKMTO confirmed a cargo ship was hijacked by armed boarders at 2:30pm SGT today, about 64 nautical miles southwest of Balhaf in the Gulf of Aden. No ship name, flag, crew numbers or who boarded has been released.</li>
+<li><strong>Ukraine–Russia:</strong> Russia said it intercepted 1,246 Ukrainian drones overnight, including more than 460 aimed at Moscow, of which 123 were destroyed over the capital; those are Russian figures. Ukraine said it downed 141 of 162 incoming Russian drones, with one death and five injuries in Zaporizhzhia, and airports near Moscow faced flight restrictions. Military sources told The Telegraph that Zelensky has ordered the complete demolition of remaining parts of the Crimean Bridge after the 18 Nov strike. Putin’s claim that the EU is blocking a US–Russia deal, and the Novoshakhtinsk and Samara strikes, were already reported today.</li>
+<li><strong>Middle East:</strong> No major change on the Riyadh intercepts, the Hodeidah strikes, or the MSF clinic attack. The earlier Israeli-media report that Netanyahu is considering strikes on Iranian civilian infrastructure is now attributed to Yedioth Ahronoth; it remains unconfirmed official policy.</li>
+<li><strong>Europe:</strong> Spain votes tomorrow in the snap election called after parliament blocked Sánchez’s housing reforms. Polls have the People’s Party, led by Feijóo, at 31–32%, the Socialists at 28–29% and Vox at 18%, a result that could end Sánchez’s eight-year rule and give the right a majority. The UK poll putting Reform in third, and Badenoch’s candidate covenant, were already reported today.</li>
+<li><strong>US–Iran / Hormuz:</strong> No major change. CENTCOM’s rejection of the Iranian tanker claims, and the 26 Nov disablement of the Pacific Archer, were already reported.</li>
+<li><strong>Unrest:</strong> No major change. Friday’s Selfridges and New York protests were already reported.</li>
+</ul>
+<p>Coming up (SGT):</p>
+<ul>
+<li>Tonight: Abbas’s Channel 12 interview on Hamas</li>
+<li>29 Nov: OPEC+ meeting and Spain’s election</li>
+<li>30 Nov: FX reopens around 5am Monday</li>
+<li>6 Dec: Eisenkot’s mandate deadline</li>
+<li>8–9 Dec: Fed meeting</li>
+<li>14–15 Dec: G20 at Doral</li>
+<li>17 Dec: ECB decision</li>
+<li>18 Dec: France’s budget ordinances</li>
+<li>19 Dec: OFAC Lukoil deadline</li>
+</ul>
+<p>The next briefing is around 8pm SGT.</p>
+</div></article><article class="card"><time datetime="2026-11-28T16:20:00+08:00">Sat 28 Nov 2026, 16:20 SGT</time><div class="md"><p><strong>4pm SGT briefing, Sat 28 Nov.</strong> Another quiet weekend stretch. FX is still shut, and most of the geopolitical headlines are unchanged since 2pm.</p>
+<p><strong>EUR/USD:</strong> No change. The last quote is still 1.0939 from 6:25am SGT, down 0.33% from Friday's 1.0975 close. The session range is 1.0934–1.0988, with the low just under 1.0935 support. Next support is the 18-month and 2026 low at 1.0885, and 1.1000 is the cap. Brent is unchanged at $90.84. OPEC+ meets tomorrow, and FX reopens around 5am SGT Monday. (<a target="_blank" rel="noopener noreferrer" href="https://finance.yahoo.com/quote/EURUSD=X/">Yahoo</a>)</p>
+<ul>
+<li><strong>US–Iran / Hormuz:</strong> No major change. CENTCOM's rejection of the tanker-hit and recapture claims, and the 26 Nov disablement of the Pacific Archer, were already reported this morning. CENTCOM has also now explicitly rejected the alleged $2.5m transit fees and said US forces and partners are keeping the main lanes open.</li>
+<li><strong>Middle East:</strong> The Riyadh intercepts and the Hodeidah strikes were reported at 2pm. On Friday, Pakistan hosted a Makkah Alliance defence committee meeting in Islamabad with Saudi and Turkish delegations, reaffirming collective-security commitments and condemning Houthi attacks on Saudi targets.</li>
+<li><strong>Ukraine–Russia:</strong> No major change. The Novoshakhtinsk refinery fire, the Transneft strike in Samara, and Putin's claim that the EU is blocking a US–Russia deal were already reported today. In a podcast with Mathias Döpfner, Kushner described a US mediator role and argued for Ukraine's sovereignty with EU ties, economic aid and security guarantees, rather than a fixation on territory.</li>
+<li><strong>Europe:</strong> No major change. Badenoch's candidate covenant was reported at 10am.</li>
+<li><strong>Unrest:</strong> Besides Friday's Selfridges protest in London, already reported this morning, pro-Palestine demonstrators also disrupted Black Friday shopping in New York, pouring red liquid outside Fifth Avenue stores including Sephora, Adidas and McDonald's, with confrontations at the Times Square Disney store. A further Selfridges protest was reported today.</li>
+</ul>
+<p>Coming up (SGT):</p>
+<ul>
+<li>Tonight: Abbas's Channel 12 interview on Hamas</li>
+<li>29 Nov: OPEC+ meeting and Spain's election</li>
+<li>30 Nov: FX reopens around 5am Monday</li>
+<li>6 Dec: Eisenkot's mandate deadline</li>
+<li>8–9 Dec: Fed meeting</li>
+<li>14–15 Dec: G20 at Doral</li>
+<li>17 Dec: ECB decision</li>
+<li>18 Dec: France's budget ordinances</li>
+<li>19 Dec: OFAC Lukoil deadline</li>
+</ul>
+<p>The next briefing is around 6pm SGT.</p>
+</div></article></div>
+</div></section>
+<section class="band paper" id="chin"><div class="wrap">
+  <div class="head"><h2><b class="ltr">D</b>chin</h2><p>China markets updates. Last 5 updates, newest first.</p></div>
+  <div class="cards"><article class="card"><time datetime="2026-11-27T18:26:00+08:00">Fri 27 Nov 2026, 18:26 SGT</time><div class="md"><p>Your 6:20 pm China markets update is ready. The onshore yuan closed at 6.6544 at 4:30 pm, 56 pips stronger on the day and about 0.8% stronger than the 6.7075 fixing. The final southbound figure was a net buy of HK$4.59bn, led by Alibaba. Citi and EPFR data show US$28.3bn went into China exchange-traded funds in the week to 25 November.</p>
+<p>The Hang Seng closed at 22,694.77 and Hang Seng Tech at 3,637.88. Hang Seng Tech's expansion to 50 names should bring about HK$29bn of passive rebalancing around the 4 December close. The CSI 300 will swap 30 names, and the STAR 50 will add CXMT, Yandong Micro and Huafeng Test &amp; Control, among others. Both changes take effect after the 11 December close. The Shanghai exchange also says it is watching funds trading at high premiums, including global-chip listed funds. My read is that regulators want this rally to stay orderly.</p>
+<p>The China Council for the Promotion of International Trade urged the US to withdraw the overcapacity tariffs; no retaliation was announced. Politico reports a Senate deal on a bill banning cars with Chinese parts, aiming for a December vote. I found no new commerce ministry or official US statements after 4:20 pm. US futures were firmer, with S&amp;P 500 futures up 2% and Micron and SK Hynix up 6% pre-market, live readings that support Monday follow-through in Chinese and Hong Kong chip stocks. Meituan's third-quarter revenue beat, but adjusted earnings missed.</p>
+<p>I still don't have the interbank rate, the 30-year cash bond close or any statement from Central Huijin. The next update is Monday 30 November, around the 9:30 am PMIs.</p>
+</div></article><article class="card"><time datetime="2026-11-27T16:19:00+08:00">Fri 27 Nov 2026, 16:19 SGT</time><div class="md"><p>Your 4:20 pm China markets update is ready. After the State Council's &quot;national team&quot; pledge, A-shares had their biggest day in about two years.</p>
+<p>Shanghai closed at 3,606.49, up 3.73%. Shenzhen rose 7.24% to 10,814.02, and ChiNext jumped 11.61% to 2,443.96, its biggest gain since October 2024. The STAR 50 rose 15.07%, its third-best day on record. More than 400 stocks hit the daily limit, and turnover was RMB2.02trn, about RMB690bn more than Thursday. Banks and high-dividend stocks fell. In Hong Kong, the Hang Seng rose 2.11% to about 22,688, and Hang Seng Tech rose 6.45%, its best day since February 2025. I haven't verified the exact Hang Seng close. Mainland investors had net bought about HK$4bn of Hong Kong shares by 3:15 pm, after Thursday's HK$21bn outflow. The bond selloff eased by the close: 30-year futures ended down 0.30%, from a 0.59% drop at 1:10 pm, and 10-year futures were down 0.03%.</p>
+<p>Premier Li will meet the heads of the IMF, World Bank, WTO, BIS and others in Xiamen on 2 December. SASAC told state firms to close technology gaps through mergers and acquisitions. TrendForce also flags a risk that DRAM prices fall in 2028, which matters for Micron. Watch Monday's follow-through, any statement from Central Huijin or the securities regulator, and the official PMIs on Monday 30 November at 9:30 am. I don't have the official onshore yuan close or the interbank rate. Meituan's results come out after the close and aren't covered yet, and no WeChat articles were verified.</p>
+</div></article><article class="card"><time datetime="2026-11-27T14:25:00+08:00">Fri 27 Nov 2026, 14:25 SGT</time><div class="md"><p>Your 2:20 pm China markets update is ready. It's the first one since Thursday at 4:20 pm, because the runs in between were stopped when your account ran out of Grok Bot usage. You can check what's left under <a target="_blank" rel="noopener noreferrer" href="grokbot://app/v1/settings?id=usage">Usage</a>.</p>
+<p>The main news is a State Council pledge to support the stock market. A meeting chaired by Li Qiang, published at 12:23 pm, said the government will deploy the state-linked &quot;national team&quot; more actively, give Central Huijin a bigger stabilisation-fund role, and provide &quot;ample liquidity,&quot; plus more dividends, buybacks and long-term money. 财联社 notes this is the first time the State Council has raised the capital market twice in a month.</p>
+<p>These are live readings, not closes, and I only have percentage moves after the 11:30 am break, not later point levels. By about 1:36 to 2:01 pm, ChiNext was up more than 10%, the STAR 50 more than 13%, Shenzhen more than 6% and Shanghai about 3.4%, with more than 280 stocks at the daily limit. 财联社 expects turnover above RMB2trn, against RMB1.32trn on Thursday. Hang Seng Tech was up 6% at 1:30 pm, with Hua Hong up 22% and SMIC up 17%. Mainland investors switched to net buying of Hong Kong shares. Bonds sold off as money moved into stocks: 30-year futures were down 0.59%, and the 30-year yield was 2.069%, up 1.9bp, at 1:17 pm.</p>
+<p>October industrial profits rose 20.1% from a year earlier, led by AI demand. The PBOC injected a net RMB222.5bn, the yuan was fixed 21 pips stronger at 6.7075, and the offshore yuan was about 6.656. The FT reports that Nvidia has paused server shipments to Malaysia, Singapore, Thailand and Indonesia over the new US export rule, which helps the case for Chinese domestic chip and compute stocks. Nvidia's own confirmation isn't verified. The Netherlands is also trying to block the US MATCH Act, which would tighten controls on chip equipment.</p>
+<p>Official PMIs are due Monday 30 November at 9:30 am. I found no Huijin or securities-regulator statement, I couldn't verify the interbank rate, and no WeChat articles were verified.</p>
+</div></article><article class="card"><time datetime="2026-11-26T16:31:00+08:00">Thu 26 Nov 2026, 16:31 SGT</time><div class="md"><p>Your 4:20 pm China markets update is ready. The commerce ministry's 3 pm press conference on the US tariffs was measured and leaned constructive. It &quot;firmly opposes&quot; them and &quot;reserves the right to take necessary measures,&quot; but named no retaliation. Two points were new: it supports extending the Kuala Lumpur trade arrangement and says the two sides' trade teams are in close contact, and it noted that the proposal exempts the US$30bn list of goods that already got reciprocal tariff cuts. The foreign ministry said much the same. There was no US response because of the Thanksgiving holiday.</p>
+<p>A-shares recovered late to end flat. Shanghai closed at 3,476.88, up 0.01%. Shenzhen finished at 10,084.04, down 0.02%, after dipping to 9,979. ChiNext rose 0.29% to 2,189.82, and the STAR 50 fell 1.36% on chip weakness. Turnover was RMB1.32trn, about RMB66bn less than Wednesday. The Hang Seng closed at 22,226.88, up 1.19%, and Hang Seng Tech rose 1.16%. Mainland investors had net sold HK$21bn of Hong Kong shares by 3:57 pm; I don't have the final full-day figure. Thirty-year bond futures gave back their afternoon gain and closed down 0.06%, while 10-year futures closed up 0.03%. The offshore yuan firmed to 6.659 at 4:30 pm; the official onshore close isn't verified yet.</p>
+<p>Bank Indonesia is intervening as the rupiah hits a record low, including buying government bonds in the secondary market. The rupiah was about 18,335 per dollar. October industrial profits are due Friday at 9:30 am, then the PMIs on Monday 30 November. I couldn't verify the interbank rate or the 30-year cash yield, and no WeChat articles were verified.</p>
+</div></article><article class="card"><time datetime="2026-11-26T14:29:00+08:00">Thu 26 Nov 2026, 14:29 SGT</time><div class="md"><p>Your 2:20 pm China markets update is ready. A-shares broke lower after lunch, while long-dated government bonds recovered. These are live readings, not closes.</p>
+<p>At 2:12 pm, Shanghai was at 3,462.18, down 0.41%. Shenzhen fell below 10,000, to 9,994.32, down 0.91%. The STAR 50 was down 2.09%, and ChiNext was down more than 1% after touching a 2% gain this morning. Banks hit record highs against the trend. 财联社 expects about RMB1.3trn of turnover for the day. Thirty-year bond futures turned positive after a 0.47% low, so money moved out of stocks into bonds, though I don't have verified afternoon levels. In Hong Kong, gains narrowed, with the Hang Seng up 1.45% and Hang Seng Tech up 1.55%. Mainland investors had net sold HK$12bn of Hong Kong shares by 2:21 pm. The offshore yuan was steady at 6.6646 at 2:27 pm, and the PBOC had no new announcements.</p>
+<p>China's embassy rejected the US &quot;overcapacity&quot; claim but didn't threaten retaliation. Singapore said it was &quot;very disappointed,&quot; and I found no Indonesian response yet. The commerce ministry's 3 pm press conference hadn't been held when this was compiled. SemiAnalysis also cut its 2028 AI-spending forecast by 28%, with high-bandwidth memory down 30%, a negative read for Micron and Arm. October industrial profits are due Friday at 9:30 am. I couldn't verify the interbank rate or the 30-year cash yield, and no WeChat articles were verified.</p>
+</div></article></div>
+</div></section>
+
+<section class="band disc" id="disclosure"><div class="wrap">
+  <h2>For research and education only</h2>
+  <div><p>Nothing here is investment advice or a recommendation to buy or sell any security. Messages are automated summaries of public sources and can contain errors or be out of date.</p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Markets Research Dashboard</span><span>Last updated Sun 29 Nov 2026, 10:12 SGT</span></div></footer>
+</body>
+</html>
