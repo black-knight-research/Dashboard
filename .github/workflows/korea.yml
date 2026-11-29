@@ -1,0 +1,56 @@
+name: Korea bonds
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 16:40 SGT (17:40 KST) after KOFIA final quotes (15:30 KST) and the KRX close, Mon-Fri
+    - cron: "40 8 * * 1-5"
+    # 20:40 SGT, after ECOS posts the day's market rates
+    - cron: "40 12 * * 1-5"
+    # 08:40 SGT next morning, catches late ECOS postings
+    - cron: "40 0 * * 2-6"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: korea
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch KTB curves, bonds, KTB futures, FX swaps and rotation inputs
+        env:
+          ECOS_KEY: ${{ secrets.ECOS_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: node korea/scripts/fetch-korea.mjs korea/data
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git add korea/data
+          if git diff --cached --quiet; then
+            echo "No changes."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Korea: refresh curves, bonds, futures, FX swaps and rotation"
+          git pull -q --rebase origin main
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Redeploy the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
