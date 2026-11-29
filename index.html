@@ -91,6 +91,25 @@ header.mast nav a:hover{color:var(--ink)}
 .disc p{color:var(--mute);font-size:16px}
 footer{padding:22px max(5vw,18px) 40px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--mute)}
+/* inflation */
+.inf-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-bottom:clamp(24px,3vw,40px)}
+.inf-figs div{padding:16px 18px 16px 0;border-bottom:1px solid var(--rule)}
+.inf-figs div+div{padding-left:18px;border-left:1px solid var(--rule)}
+.inf-figs b{display:block;font-size:clamp(26px,3vw,36px);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.inf-figs span{font-size:14.5px;color:var(--mute)}
+.inf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.5vw,32px);margin-top:clamp(18px,2.5vw,32px)}
+.inf-cv{position:relative;height:340px}.inf-cv.s{height:300px}
+.inf-t{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin-top:14px}
+.inf-t th,.inf-t td{padding:8px 8px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+.inf-t th{color:var(--mute);font-weight:500}
+.inf-t .r{text-align:right}.inf-t tr.tot td{border-top:1px solid var(--ink)}
+.inf-scroll{overflow-x:auto}
+.inf-note{font-size:14px;color:var(--mute);margin-top:12px;max-width:none}
+.inf-method{margin-top:clamp(20px,3vw,36px);border-top:1px solid var(--rule);padding-top:14px}
+.inf-method summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.inf-method li{font-size:15px;color:var(--mute);margin-bottom:6px;max-width:90ch}
+@media(max-width:900px){.inf-grid{grid-template-columns:minmax(0,1fr)}.inf-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.inf-figs div:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:600px){.inf-t{font-size:13px}.inf-t th,.inf-t td{padding:7px 5px;white-space:normal}.inf-cv{height:290px}.inf-cv.s{height:260px}}
 @media(max-width:900px){.hero .wrap,.head,.two,.disc .wrap{grid-template-columns:minmax(0,1fr);align-items:start}.desks{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
  body{font-size:16.5px}
@@ -108,6 +127,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
   <nav aria-label="Sections">
     <a href="equity/">Equity research</a>
     <a href="china/">China</a>
+    <a href="#inflation">Inflation</a>
     <a href="#coverage">Coverage</a>
     <a href="#schedule">Schedule</a>
     <a href="#method">Method</a>
@@ -133,7 +153,57 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
   </figure>
 </div></section>
 
-<section class="band paper" id="coverage"><div class="wrap">
+<section class="band paper" id="inflation"><div class="wrap">
+  <div class="head">
+    <h2>Inflation</h2>
+    <p>A bottom-up US CPI model. Gasoline, food, electricity, piped gas, shelter and the rest of core are each forecast from external prices, weekly where they exist, then added up with the BLS weights. Every month is forecast using only data available before that CPI release.</p>
+  </div>
+  <div class="inf-figs" id="inf-figs"></div>
+  <p class="lede" id="inf-lede" style="font-size:18px;max-width:80ch">Loading the inflation model…</p>
+
+  <figure class="plate" style="margin:clamp(18px,2.5vw,32px) 0 0">
+    <figcaption><span><b>Model vs actual CPI</b>, headline m/m, seasonally adjusted</span><span>Sep 2024 to Nov 2026</span></figcaption>
+    <div class="inf-cv"><canvas id="inf-main" role="img" aria-label="Actual monthly CPI with three model forecasts"></canvas></div>
+    <p class="inf-note">Bars are the published print; lines are each model version's real-time forecast. October and November 2025 have no print because of the government shutdown.</p>
+  </figure>
+
+  <div class="inf-grid">
+    <figure class="plate" style="margin:0">
+      <figcaption><span><b>How the model improved</b></span><span>average miss over the past 6 prints</span></figcaption>
+      <div class="inf-cv s"><canvas id="inf-progress" role="img" aria-label="Rolling forecast error by model version"></canvas></div>
+      <div class="inf-scroll"><table class="inf-t" id="inf-acc"><thead><tr><th>Version</th><th class="r">Avg miss</th><th class="r">RMSE</th><th class="r">Bias</th><th class="r">Core miss</th><th class="r">Exact 0.1</th></tr></thead><tbody></tbody></table></div>
+    </figure>
+    <figure class="plate" style="margin:0">
+      <figcaption><span><b>November 2026 nowcast by component</b></span><span>contribution, pp</span></figcaption>
+      <div class="inf-cv s"><canvas id="inf-comp" role="img" aria-label="Each component's contribution to the November CPI nowcast"></canvas></div>
+      <div class="inf-scroll"><table class="inf-t" id="inf-comp-t"><thead><tr><th>Component</th><th class="r">Weight %</th><th class="r">m/m %</th><th class="r">Contribution</th></tr></thead><tbody></tbody></table></div>
+    </figure>
+    <figure class="plate" style="margin:0">
+      <figcaption><span><b>Weekly pump prices</b> feeding the model</span><span>EIA, $/gal</span></figcaption>
+      <div class="inf-cv s"><canvas id="inf-fuel" role="img" aria-label="Weekly US gasoline and diesel prices"></canvas></div>
+    </figure>
+    <figure class="plate" style="margin:0">
+      <figcaption><span><b>December 2026 scenarios</b></span><span>by average pump price</span></figcaption>
+      <div class="inf-scroll"><table class="inf-t" id="inf-dec"><thead><tr><th>Dec gasoline avg</th><th class="r">Gasoline CPI m/m %</th><th class="r">Headline m/m %</th><th class="r">Core m/m %</th></tr></thead><tbody></tbody></table></div>
+      <p class="inf-note">Assumes diesel, crude and natural gas flat at November levels, and November CPI at the model's nowcast.</p>
+    </figure>
+  </div>
+
+  <details class="inf-method">
+    <summary>How the model works</summary>
+    <ul>
+      <li><b>Gasoline:</b> monthly average of EIA's weekly retail price, a fitted pass-through to the CPI gasoline index, then the seasonal factor implied by the previous three years for the same month.</li>
+      <li><b>Electricity and piped gas:</b> Henry Hub natural gas changes over the previous one to four months plus each index's own trend.</li>
+      <li><b>Food:</b> producer prices for consumer foods, weekly diesel and food CPI's own trend.</li>
+      <li><b>Shelter:</b> Zillow's market rent index over the past year (CPI rent lags market rents) and shelter's own trend.</li>
+      <li><b>Core excluding shelter:</b> its own trend and Brent crude (airfares). It has no good weekly driver and causes most of the remaining error.</li>
+      <li><b>Versions:</b> v1 uses the raw pump change and recent averages; v2 fits ridge regressions on the external drivers, refitted monthly; v3 weights five candidate models per component by their accuracy against actual CPI over the previous 12 months.</li>
+      <li><b>Data as of:</b> EIA prices to 23–24 Nov 2026, BLS CPI and Zillow rents to October 2026. November assumes the 30 Nov pump price at $3.58. November 2026 CPI is released on 10 December.</li>
+    </ul>
+  </details>
+</div></section>
+
+<section class="band" id="coverage"><div class="wrap">
   <div class="head">
     <h2>What's covered</h2>
     <p>Six desks, each a tab on the dashboard. Every one carries its own charts, data tables and written commentary.</p>
@@ -226,6 +296,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
 
 <footer><div class="wrap"><span>© 2026 Markets Research Dashboard</span><span>Research and education only</span></div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="inflation/inflation.js"></script>
 <script>
 {
   const desks=[["A","Equity research"],["B","Rates and currencies"],["C","Asian bond markets"],["D","AI infrastructure"],["E","Sector rotation"],["F","Model portfolios"]];

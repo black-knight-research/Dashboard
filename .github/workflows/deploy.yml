@@ -91,6 +91,9 @@ jobs:
           mkdir -p _site/china/data
           cp china/index.html china/china.js _site/china/
           cp china/data/*.json _site/china/data/ 2>/dev/null || true
+          mkdir -p _site/inflation/data
+          cp inflation/inflation.js _site/inflation/
+          cp inflation/data/*.json _site/inflation/data/
 
       - uses: actions/configure-pages@v5
 
