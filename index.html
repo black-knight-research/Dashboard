@@ -59,6 +59,26 @@ header.mast nav a:hover{color:var(--ink)}
 .curve{fill:none;stroke:var(--ink);stroke-width:1.6}
 @media (prefers-reduced-motion:no-preference){.curve{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s cubic-bezier(.3,.7,.2,1) .25s forwards}}
 @keyframes draw{to{stroke-dashoffset:0}}
+/* overnight commentary */
+.hero .wrap{align-items:start}
+.oc h3.oc-h{font-size:clamp(20px,2vw,24px);line-height:1.25;margin:14px 0 16px}
+.oc h4{font-size:17px;font-weight:600;margin:26px 0 10px;padding-top:12px;border-top:1px solid var(--rule);color:var(--red)}
+.oc p{font-size:15.5px;max-width:none}
+.oc p b{font-weight:600}
+.oc-t{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.oc-t th,.oc-t td{padding:6px 8px;border-bottom:1px solid var(--hair);text-align:left;white-space:nowrap}
+.oc-t th{color:var(--mute);font-weight:500;border-bottom:1px solid var(--ink)}
+.oc-t .r{text-align:right}.oc-t tr.g td{border-top:1px solid var(--rule)}
+.oc-t .up{color:var(--blue)}.oc-t .dn{color:var(--red)}
+.oc-t.sc td{white-space:normal;vertical-align:top;font-size:14.5px;line-height:1.5}
+.oc-t.sc td:first-child{white-space:nowrap}
+.oc-t .p{display:block;color:var(--mute);font-size:13px}
+.oc-scroll{overflow-x:auto}
+.oc-src{font-size:13.5px!important;color:var(--mute);margin-top:10px}
+.oc-l{margin:0;padding:0;list-style:none}
+.oc-l li{font-size:15.5px;padding:8px 0 8px 18px;position:relative;border-top:1px solid var(--hair)}
+.oc-l li:first-child{border-top:0}
+.oc-l li::before{content:"";position:absolute;left:0;top:1.2em;width:8px;height:1px;background:var(--mute)}
 /* desks */
 .paper{background:var(--paper);border-block:1px solid var(--rule)}
 .head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);margin-bottom:clamp(28px,4vw,52px);align-items:end}
@@ -147,10 +167,60 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
       <a href="#schedule">See the update schedule</a>
     </div>
   </div>
-  <figure class="plate" style="margin:0">
-    <figcaption><span>Plate 1. Six research desks across one market day</span><span>Illustrative</span></figcaption>
-    <div class="fig" id="fig"><svg id="s" role="img" aria-label="An engraved curve with six lettered markers, one for each research desk"></svg></div>
-    <ul class="key" id="key"></ul>
+  <figure class="plate oc" style="margin:0" id="overnight">
+    <figcaption><span>Plate 1. Overnight: US rates, FX and equities</span><span>Fri 27 Nov session · written Sun 29 Nov, SGT</span></figcaption>
+    <h3 class="oc-h">A short-covering rally, not a dovish one. Stocks, the dollar and gold all rose while Treasuries sold off.</h3>
+    <div class="oc-scroll"><table class="oc-t">
+      <thead><tr><th>Market</th><th class="r">Close</th><th class="r">Day</th><th class="r">Week</th></tr></thead>
+      <tbody>
+        <tr><td>S&amp;P 500</td><td class="r">7,297.49</td><td class="r up">+1.60%</td><td class="r up">+5.6%</td></tr>
+        <tr><td>Nasdaq Composite</td><td class="r">24,129.50</td><td class="r up">+2.31%</td><td class="r up">+6.7%</td></tr>
+        <tr><td>Dow Jones</td><td class="r">50,774.90</td><td class="r up">+1.18%</td><td class="r">&nbsp;</td></tr>
+        <tr><td>VIX</td><td class="r">23.81</td><td class="r dn">&minus;2.99 pts</td><td class="r">&nbsp;</td></tr>
+        <tr class="g"><td>UST 2-year</td><td class="r">4.69%</td><td class="r dn">+8 bp</td><td class="r dn">+6 bp</td></tr>
+        <tr><td>UST 10-year</td><td class="r">4.94%</td><td class="r dn">+9 bp</td><td class="r dn">+2 bp</td></tr>
+        <tr><td>UST 30-year</td><td class="r">5.33%</td><td class="r dn">+9 bp</td><td class="r dn">+2 bp</td></tr>
+        <tr><td>2s10s curve</td><td class="r">+25 bp</td><td class="r">+1 bp</td><td class="r">&minus;4 bp</td></tr>
+        <tr class="g"><td>Dollar index (DXY)</td><td class="r">104.04</td><td class="r up">+0.36%</td><td class="r up">+0.2%</td></tr>
+        <tr><td>USD/JPY</td><td class="r">159.57</td><td class="r up">+0.2%</td><td class="r up">+0.7%</td></tr>
+        <tr><td>EUR/USD</td><td class="r">1.0935</td><td class="r dn">&minus;0.31%</td><td class="r dn">&minus;0.3%</td></tr>
+        <tr class="g"><td>Gold</td><td class="r">$3,668.50</td><td class="r up">+3.75%</td><td class="r">&nbsp;</td></tr>
+        <tr><td>Copper</td><td class="r">$5.60</td><td class="r up">+5.0%</td><td class="r">&nbsp;</td></tr>
+      </tbody></table></div>
+    <p class="oc-src">Half-day Black Friday session on thin volume. Treasury yields are constant-maturity closes. The &ldquo;week&rdquo; column compares with Fri 20 Nov.</p>
+
+    <h4>What happened</h4>
+    <p>US equities had their best week since April 2025 after a near-crash. On 20 Nov the S&amp;P 500 closed at 6,910, 11.6% below its 6 Oct record of 7,819. That decline came from an AI de-rating: the Nvidia leadership shock, worries about returns on data-centre capex, and a Fed that is now <em>hiking</em>. This week the S&amp;P gained 5.6% and the Nasdaq 6.7%. Friday's half-day added 1.6% and 2.3%, led again by semis and AI hardware.</p>
+    <p>The less obvious move was elsewhere. Treasuries sold off by a near-parallel 8&ndash;9 bp across the curve, the dollar rose, and gold rose almost 4% anyway. Copper gained 5% and silver about 9%. When stocks, the dollar, yields and gold all rise on the same day, it is not a growth scare and not an easing story. It looks like positions being unwound everywhere at once: tech shorts, duration longs and short metals positions were all covered together.</p>
+
+    <h4>Our read</h4>
+    <p><b>1. The rally came from positioning, not a change in the fundamentals.</b> Fast money cut its tech exposure hard into 20 Nov. Monday's Nvidia reversal gave it a reason to buy back. The rally was broad: about 96% of S&amp;P members rose and the equal-weight index gained 5.2%. That makes it healthier than a mega-cap squeeze. However, the AI basket gave back about 2% from Tuesday to Friday. The stocks that caused the decline are not the ones leading the recovery, apart from Monday and Friday's thin tape.</p>
+    <p><b>2. The rates market is the ceiling on valuations.</b> Fed funds are at 3.75&ndash;4.00%. October core PCE was 3.3% and Q3 GDP was revised to 4.3%. A 25 bp hike on 9 Dec is close to fully priced, so the market is now debating January. A 10-year at 4.94% and a 30-year at 5.33% leave a very thin equity risk premium at current index levels. In other words, equities rallied <em>into</em> higher real yields. That can continue while positioning is light, but it cannot continue indefinitely. The curve flattened 4 bp on the week as the 2-year led. That is how a market prices a Fed that tightens into resilient growth. It is not pricing a recession.</p>
+    <p><b>3. The dollar has carry and momentum behind it, but USD/JPY is close to its pain point.</b> The DXY is set for a third straight monthly gain and its longest weekly winning streak since January 2025, supported by US rate differentials. USD/JPY at 159.6 is just below 160, the level the Japanese finance ministry has defended before. The year's high of 164 shows how far it can overshoot. The risk is lopsided: carry earns a small amount each day, but an intervention or a hawkish BoJ surprise could take off 3&ndash;5 big figures in one session. A sharp yen rally would also force carry-funded positions out of US tech.</p>
+    <p><b>4. Gold is pricing a risk to policy credibility.</b> Bullion rose almost 4% on a day when real yields and the dollar both moved against it. That points to hedging against a policy error or a fiscal or political shock, not to inflation hedging. Treat it as a warning light. It sits alongside public warnings from figures such as Ackman and Bessent that the Fed risks a policy error.</p>
+
+    <h4>Technical map</h4>
+    <ul class="oc-l">
+      <li><b>S&amp;P 500 7,297.</b> It has reclaimed the 38.2% retracement of the Oct&ndash;Nov decline at 7,257, but it is still below the 200-day average (7,352) and the 50% retracement (7,365). The 50-day average (7,603) is now falling. Our view: a bear-market rally into resistance until 7,365 is reclaimed on a closing basis. The next level above is the 61.8% retracement at 7,472. Support is at 7,257, then 7,000, then the 6,910 low.</li>
+      <li><b>Nasdaq 24,130.</b> It is below both its 200-day (25,168) and 50-day (25,979) averages, and 13% below its high of 27,723. Structurally it is the weakest of the three indices, so we would sell rallies toward 25,000&ndash;25,200.</li>
+      <li><b>Dow 50,775.</b> It sits exactly on its 200-day average (50,773) and below its 50-day (51,582). A clean test of trend.</li>
+      <li><b>Volatility and sentiment.</b> The VIX at 23.8 is still well above its 50-day average of 19.2, so the market is not yet pricing calm. The Fear &amp; Greed index is at 25, &ldquo;extreme fear&rdquo;, which is contrarian-supportive and fits a rally that is still being chased.</li>
+      <li><b>US 10-year 4.94%.</b> 5.00% is the line that matters, and the 18 Nov high of 5.07% is above it. A weekly close above 5% would probably end the equity bounce.</li>
+      <li><b>USD/JPY 159.6.</b> Resistance at 160.00, then 164. Support at the 200-day average (158.97) and the 50-day (158.26).</li>
+    </ul>
+
+    <h4>What could happen next: NFP on Fri 4 Dec, FOMC on 9 Dec</h4>
+    <div class="oc-scroll"><table class="oc-t sc">
+      <thead><tr><th>Scenario</th><th>Trigger</th><th>Rates / FX / equities</th></tr></thead>
+      <tbody>
+        <tr><td><b>Base</b> <span class="p">50%</span></td><td>NFP close to the 90k consensus, unemployment around 4.1%. The hike is delivered and the dots are hawkish.</td><td>10-year at 4.85&ndash;5.00%, DXY firm. The S&amp;P chops between 7,250 and 7,470 while the 200-day average is fought over.</td></tr>
+        <tr><td><b>Bull</b> <span class="p">25%</span></td><td>Soft NFP (below 50k) and softer ISM prices paid. January hike pricing fades.</td><td>2-year back to about 4.55% and 10-year to about 4.80%. Underweight investors keep buying. The S&amp;P clears 7,365 and reaches 7,470, with semis leading. The yen firms modestly.</td></tr>
+        <tr><td><b>Bear</b> <span class="p">25%</span></td><td>Hot NFP (above 150k, wages +0.4% m/m). January hike priced in.</td><td>2-year above 4.80% and 10-year above 5%. The S&amp;P fails at the 200-day and retests 7,000 and then 6,910. USD/JPY breaks 160, which raises the risk of intervention and a disorderly unwind of yen carry trades.</td></tr>
+      </tbody></table></div>
+
+    <h4>Positioning view</h4>
+    <p>Treat the bounce as an opportunity to rebalance. It does not signal the all-clear. We prefer equal weight to cap weight and cyclicals with real earnings to high-multiple AI. In mega-cap AI we would fade strength into the 200-day average. In rates we stay short duration at the front end into the hike, and only add duration if the 10-year runs to 5.05&ndash;5.10% with a weak payrolls number. In FX we stay long USD against EUR but keep USD/JPY tactical, with less exposure above 160 because of the intervention risk. Gold is the hedge to keep. The risk to this view is a soft payrolls number arriving while positioning is still light. That combination could take the S&amp;P back to 7,500 faster than the fundamentals justify.</p>
+    <p class="oc-src">Sources: US Treasury curve, FMP and Stocklake market data, and post-session wires (CNBC, Yahoo Finance, Newsquawk). For research only. This is not investment advice.</p>
   </figure>
 </div></section>
 
@@ -299,34 +369,5 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="inflation/inflation.js"></script>
-<script>
-{
-  const desks=[["A","Equity research"],["B","Rates and currencies"],["C","Asian bond markets"],["D","AI infrastructure"],["E","Sector rotation"],["F","Model portfolios"]];
-  document.getElementById('key').innerHTML=desks.map(([k,n])=>`<li><b>${k}</b><span>${n}</span></li>`).join('');
-  const s=document.getElementById('s');
-  const draw=()=>{
-    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-    const n=W<520,pl=n?14:24,pr=n?14:24,top=40,bot=34;
-    const x=t=>pl+t*(W-pl-pr),y=v=>H-bot-v*(H-top-bot);
-    const N=60,pts=[];
-    for(let i=0;i<=N;i++){const t=i/N,base=.18+.62*(1-Math.exp(-2.4*t))/(1-Math.exp(-2.4)),wob=.05*Math.sin(t*9.5)+.025*Math.sin(t*23+1);pts.push([x(t),y(base+wob)])}
-    const d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
-    let g='';for(let k=0;k<=4;k++){const gy=top+k*(H-top-bot)/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${gy}" y2="${gy}" stroke="var(--hair)" stroke-width="1"/>`}
-    let hatch='';const every=n?3:2;pts.forEach(([px,py],i)=>{if(i%every===0)hatch+=`<line x1="${px}" x2="${px}" y1="${py+6}" y2="${H-bot}" stroke="var(--rule)" stroke-width=".8"/>`});
-    const marks=desks.map(([k],i)=>{
-      const idx=Math.round((i+.5)/desks.length*N),[px,py]=pts[idx];
-      const up=i%2===0,ly=up?Math.max(14,py-(n?34:46)):Math.min(H-bot-6,py+(n?36:48));
-      return `<line x1="${px}" x2="${px}" y1="${py}" y2="${ly+(up?8:-16)}" stroke="var(--blue)" stroke-width="1"/>
-      <circle cx="${px}" cy="${py}" r="${n?4:5}" fill="var(--bg)" stroke="var(--red)" stroke-width="1.6"/>
-      <text x="${px}" y="${ly+(up?2:0)}" text-anchor="middle" font-size="${n?13:15}" font-weight="600" fill="var(--red)">${k}</text>`}).join('');
-    const axis=`<line x1="${pl}" x2="${W-pr}" y1="${H-bot}" y2="${H-bot}" stroke="var(--ink)" stroke-width="1"/>
-      <text x="${pl}" y="${H-10}" font-size="13" fill="var(--mute)">Pre-open</text>
-      <text x="${W-pr}" y="${H-10}" text-anchor="end" font-size="13" fill="var(--mute)">Close</text>`;
-    s.innerHTML=g+hatch+`<path class="curve" id="cv" d="${d}"/>`+marks+axis;
-    const cv=document.getElementById('cv');cv.style.setProperty('--len',Math.ceil(cv.getTotalLength()));
-  };
-  const ro=new ResizeObserver(draw);ro.observe(s);
-}
-</script>
 </body>
 </html>
