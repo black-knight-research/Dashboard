@@ -1,0 +1,32 @@
+{
+  "updated": "2026-11-29",
+  "updatedLabel": "Sun 29 Nov 2026, covering Thu 26 and Fri 27 Nov",
+  "headline": "BoK hikes to 3.25% and the K-dot leans higher: the front end reprices while the ultra-long end rallies on supply",
+  "paras": [
+    "The Bank of Korea raised the base rate 25bp to 3.25% on Thursday, its third hike of 2026 after July and August, with two members (Hwang Geon-il and Lee Soo-hyung) dissenting for a hold. The bigger message was in the projections: growth was lifted to 3.9% for 2026 and 4.1% for 2027 on the chip-export boom, CPI stays at 2.7% this year and 2.4% next, and the K-dot moved its six-month median to 3.50% with 7 of 21 dots at 3.75%, a level that was not on the August chart. Governor Shin framed the move as pre-emptive ahead of an expected Fed hike in December and argued that roughly 700 trillion won of chipmaker operating profit will flow back into the wider economy with a lag.",
+    "KTBs had rallied into the meeting (the 3Y touched a six-month low of 3.583% on the 25th on safe-haven buying and foreign futures demand) and then gave it back in two sessions. Friday's close: 3Y 3.685% (+6.3bp), 2Y 3.716% (+4.9bp), 5Y 3.734% (+4.7bp), 10Y 3.832% (+4.2bp). The ultra-long end went the other way, with the 30Y at 3.900% (−2.7bp) and the 50Y at 3.892% (−1.8bp), both the lowest since May, after the December issuance plan confirmed further supply cuts funded by excess tax revenue. A KOSPI rally back above 4,900 added to the pressure on the belly. The result is a sharp bear flattening: 3s10s at 14.7bp is the flattest since February 2025 and 10s30s is only 6.8bp.",
+    "Quant read: the three-month move is a textbook policy-driven flattener. The 1Y KTB is up 26bp in three months while the 10Y is down 46bp and the 30Y down 70bp. The 3Y now sits 43.5bp over the base rate, which prices roughly one more hike within the year, consistent with the K-dot median but not with the 3.75% tail. Our rotation model is still in rally mode (signal +0.71; rally calls have been right 76% of the time over 10 days in the back-test), but it is driven by the long end and by the US: the KTB 10Y beta to the prior US 10Y move is 0.43 over 60 days, and of the 17.6bp fall in the 10Y over 20 sessions, about 6bp is US-linked and 11.5bp local (supply and duration demand).",
+    "Funding and FX: KRW implied yields from the forward points are 2.3–2.9% against MSBs at 3.32% (91-day) and 3.63% (1Y), so a dollar-based investor who buys MSBs and swaps back picks up roughly 75–100bp over the onshore holder. That basis is the engine behind persistent foreign buying of KTBs and futures (foreigners bought 8,051 KTB3 and 372 KTB10 futures contracts on Friday) and explains why the front end has not sold off harder despite the hawkish dots. Credit is calm: KDB 1Y trades 22bp over KTBs, AA− 3Y corporates at 4.34%, and CD at 3.40% has moved up with the hike.",
+    "Next week: November exports (1 Dec) and CPI (early December) will test the BoK's 2.7% call; the Fed decision in mid-December is the main external risk, since a US hike would revive the KRW and spill over to the front end through the 0.4–0.5 beta; and the 2027 annual KTB issuance plan, due in December, is the key event for the long end. A cut in the ultra-long share from 35% toward 30% would keep the 30Y bid; an unchanged mix would leave 10s30s too flat."
+  ],
+  "data": [
+    {"date": "2026-11-26", "name": "BoK base rate", "actual": "3.25%", "prior": "3.00%", "impact": "Hawkish: third hike of 2026, 5–2 vote, K-dot median 3.50%"},
+    {"date": "2026-11-26", "name": "BoK GDP forecast 2026 / 2027", "actual": "3.9% / 4.1%", "prior": "3.3% / 2.9%", "impact": "Growth upgrade on chip exports raises the neutral-rate debate"},
+    {"date": "2026-11-26", "name": "BoK CPI forecast 2026 / 2027", "actual": "2.7% / 2.4%", "prior": "2.7% / 2.3%", "impact": "Inflation stays above the 2% target until 2028"},
+    {"date": "2026-11-27", "name": "KTB 3Y close", "actual": "3.685%", "prior": "3.622%", "impact": "Second day of front-end selling after the hike"},
+    {"date": "2026-11-27", "name": "KTB 30Y close", "actual": "3.900%", "prior": "3.927%", "impact": "Lowest since May on December supply cuts"},
+    {"date": "2026-12-01", "name": "November exports", "actual": "–", "prior": "–", "impact": "Chip shipments are the swing factor for the BoK's growth call"},
+    {"date": "2026-12", "name": "2027 KTB annual issuance plan", "actual": "–", "prior": "35% ultra-long share in 2026", "impact": "Main driver for 10s30s"}
+  ],
+  "buckets": [
+    {"bucket": "Front end (MSB, 1–3Y KTB)", "view": "Bearish", "text": "3Y at 43.5bp over the base rate prices one more hike. The K-dot's 3.75% tail and strong equities argue for a further 10–15bp, though the FX-swap basis keeps foreign buyers active on dips."},
+    {"bucket": "Belly (5–10Y)", "view": "Neutral", "text": "The 10Y follows the US with a 0.4–0.5 beta. Supply is lighter, but the 10Y no longer has carry over the 3Y at a 14.7bp spread."},
+    {"bucket": "Ultra-long (20–50Y)", "view": "Bullish", "text": "Supply cuts and insurer demand into year-end. The December annual plan is the catalyst; the inverted 20s30s shows how much demand there is at the very long end."},
+    {"bucket": "Credit and bank paper", "view": "Neutral", "text": "KDB 1Y at +22bp and AA− 3Y at 4.34% are fair. A wide BBB print reflects a thin market, not stress."}
+  ],
+  "trades": [
+    {"name": "Short KTB 3Y futures on bounces", "text": "Hawkish dots, a growth upgrade and the KOSPI at 4,900 leave the 3Y vulnerable if November CPI is firm. Sell into strength rather than chase.", "entry": "103.85–103.90 (≈3.62%)", "target": "103.45 (≈3.78%)", "stop": "104.10 (≈3.55%)"},
+    {"name": "30s10s flattener into the annual plan", "text": "Stay long the 30Y against the 10Y (DV01-neutral) ahead of a likely cut in ultra-long issuance share. The 10Y carries more US beta, so the trade also hedges a Fed-driven sell-off.", "entry": "6.8bp", "target": "0bp", "stop": "14bp"},
+    {"name": "FX-hedged MSB 1Y for USD money", "text": "Buy MSB 1Y and sell KRW forward 1Y: the implied KRW yield of about 2.9% against the 3.63% MSB gives roughly 75bp of pickup on top of the USD rate. Exit if the basis compresses below 30bp.", "entry": "≈75bp pickup", "target": "Hold to maturity", "stop": "<30bp pickup"}
+  ]
+}
