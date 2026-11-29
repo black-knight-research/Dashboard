@@ -1,0 +1,19 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > p.mjs <<'JS'
+          const UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
+          const r=await fetch("https://fc.yahoo.com",{headers:{"User-Agent":UA},redirect:"manual"});
+          const cookie=(r.headers.getSetCookie?.()||[]).map(c=>c.split(";")[0]).join("; ");
+          const crumb=await (await fetch("https://query2.finance.yahoo.com/v1/test/getcrumb",{headers:{"User-Agent":UA,Cookie:cookie}})).text();
+          for (const s of ["SR3Z26.CME","SR3Z27.CME","SR3=F","SR1F27.CME","ZQF27.CBT"]) for (const q of ["range=1y&interval=1d","period1=1735689600&period2=1764460800&interval=1d"]) {
+            const j=await (await fetch(`https://query2.finance.yahoo.com/v8/finance/chart/${s}?${q}&crumb=${encodeURIComponent(crumb)}`,{headers:{"User-Agent":UA,Cookie:cookie}})).json();
+            const res=j?.chart?.result?.[0]; const c=res?.indicators?.quote?.[0]?.close||[];
+            console.log(s,q,"n",res?.timestamp?.length,"nonnull",c.filter(x=>x!=null).length,"first",res?.timestamp?.[0]&&new Date(res.timestamp[0]*1000).toISOString(),"range",res?.meta?.validRanges?.join(","), JSON.stringify(c.slice(-5)), j?.chart?.error?.description||"");
+          }
+          JS
+          node p.mjs
