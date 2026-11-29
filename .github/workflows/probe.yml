@@ -9,7 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: timeout 300 python3 cpi/probe.py || true
-      - run: |
+      - run: pip install -q pandas xlrd openpyxl
+      - run: timeout 900 python3 cpi/fetch.py
+      - if: always()
+        run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo done
+          git add cpi/data; git commit -q -m "cpi data [skip ci]" && git push
