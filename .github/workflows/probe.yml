@@ -5,24 +5,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          echo "PROBE kofia curl"; curl -sk -m 20 -o /dev/null -w "PROBE kofia-curl %{http_code} %{remote_ip}\n" https://www.kofiabond.or.kr/ || echo "PROBE kofia-curl fail $?"
+          curl -s -m 20 -o /dev/null -w "PROBE kofia-http %{http_code}\n" http://www.kofiabond.or.kr/ || echo "PROBE kofia-http fail"
           cat > p.mjs <<'JS'
           const UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
-          const t=async(k,u,o={})=>{try{const r=await fetch(u,{headers:{"User-Agent":UA,Accept:"*/*",...(o.headers||{})},method:o.method,body:o.body,signal:AbortSignal.timeout(20000)});const b=Buffer.from(await r.arrayBuffer());let x=b.toString("utf8");if(o.enc)x=new TextDecoder(o.enc).decode(b);console.log("PROBE",k,r.status,x.length,x.slice(0,o.n||260).replace(/\s+/g," "))}catch(e){console.log("PROBE",k,"ERR",e.message)}};
-          for (const s of ["KR3Y-KR","KR10Y-KR","KR30Y-KR","KR2Y-KR","KR5Y-KR","KR1Y-KR","KR20Y-KR","KR50Y-KR"]) await t("cnbc "+s,`https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=${encodeURIComponent(s)}`,{n:140});
-          await t("ecos sample",`https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/817Y002/D/20261101/20261127/010200000`);
-          await t("ecos items",`https://ecos.bok.or.kr/api/StatisticItemList/sample/json/kr/1/10/817Y002`,{n:600});
-          await t("naver ktb3",`https://finance.naver.com/marketindex/interestDailyQuote.naver?marketindexCd=IRR_GOVT03Y&page=1`,{enc:"euc-kr",n:200});
-          await t("kofia main","https://www.kofiabond.or.kr/index.html",{n:150});
-          const kx=`<?xml version="1.0" encoding="utf-8"?><message><proframeHeader><pfmAppName>BIS-KOFIABOND</pfmAppName><pfmSvcName>BISLastAskPrcROPSrchSO</pfmSvcName><pfmFnName>listTrm</pfmFnName></proframeHeader><systemHeader></systemHeader><BISComDspDatDTO><val1>DD</val1><val2>20261120</val2><val3>20261127</val3><val4>1530</val4><val5>3000000</val5><val6></val6><val7></val7></BISComDspDatDTO></message>`;
-          await t("kofia xml","https://www.kofiabond.or.kr/proframeWeb/XMLSERVICES/",{method:"POST",headers:{"Content-Type":"application/xml; charset=UTF-8",Referer:"https://www.kofiabond.or.kr/websquare/websquare.html?w2xPath=/xml/bondint/lastrop/BISLastAskPrcROP.xml"},body:kx,n:600});
-          await t("smbs swap","http://www.smbs.biz/Exchange/SwapPoint.jsp",{enc:"euc-kr",n:200});
-          await t("krx json","https://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Referer:"https://data.krx.co.kr/"},body:"bld=dbms/MDC/STAT/standard/MDCSTAT11001&locale=ko_KR&trdDd=20261127&mktId=KTS",n:300});
-          await t("tv kr",`https://scanner.tradingview.com/global/scan`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({symbols:{tickers:["TVC:KR10Y","TVC:KR03Y","KRX:KTB1!","KRX:LKTB1!","FX_IDC:USDKRW","KRX:3KTB1!","KRX:10KTB1!"]},columns:["close","change_abs","description"]}),n:600});
-          for (const s of ["^KS11","069500.KS","KRW=X","KRW1M=X","KRW3M=X","439870.KS","148070.KS"]) await t("yahoo "+s,`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=5d&interval=1d`,{n:160});
-          await t("naver invest","https://finance.naver.com/sise/investorDealTrendDay.naver?bizdate=20261127&sosok=01",{enc:"euc-kr",n:200});
-          await t("naver deposit","https://finance.naver.com/sise/sise_deposit.naver",{enc:"euc-kr",n:200});
-          await t("naver fut","https://finance.naver.com/marketindex/",{enc:"euc-kr",n:100});
-          await t("investing","https://www.investing.com/rates-bonds/korea-3-year-bond-yield-historical-data",{n:100});
-          await t("cnbc quote","https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=KR10Y-KR|KR3Y-KR|@KTB.1&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1",{n:600});
+          const t=async(k,u,o={})=>{try{const r=await fetch(u,{headers:{"User-Agent":UA,Accept:"*/*",...(o.headers||{})},method:o.method,body:o.body,signal:AbortSignal.timeout(20000)});const b=Buffer.from(await r.arrayBuffer());let x=b.toString("utf8");if(o.enc)x=new TextDecoder(o.enc).decode(b);if(o.all)return x;console.log("PROBE",k,r.status,x.length,x.slice(0,o.n||260).replace(/\s+/g," "))}catch(e){console.log("PROBE",k,"ERR",e.message)}};
+          for (const p of [[1,10],[11,20],[21,30]]) { const x=await t("",`https://ecos.bok.or.kr/api/StatisticItemList/sample/json/kr/${p[0]}/${p[1]}/817Y002`,{all:1}); try{for(const r of JSON.parse(x).StatisticItemList.row) console.log("PROBE item",r.ITEM_CODE,r.ITEM_NAME,r.START_TIME,r.END_TIME)}catch(e){console.log("PROBE item err",x.slice(0,200))} }
+          await t("ecos big",`https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/100/817Y002/D/20260101/20261127/010200000`,{n:300});
+          const s=await t("",`https://ecos.bok.or.kr/api/StatisticTableList/sample/json/kr/1/10/`,{all:1}); console.log("PROBE tables",(s||"").slice(0,300));
+          for (const c of ["KR3YT=RR","KR10YT=RR","KR1YT=RR","KR30YT=RR"]) await t("naver m "+c,`https://m.stock.naver.com/front-api/marketIndex/prices?category=bond&reutersCode=${encodeURIComponent(c)}&page=1&pageSize=5`,{n:300});
+          await t("naver bond list",`https://m.stock.naver.com/front-api/marketIndex/bondList`,{n:300});
+          await t("tv fwd",`https://scanner.tradingview.com/global/scan`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({symbols:{tickers:["FX_IDC:USDKRW1M","FX_IDC:USDKRW3M","FX_IDC:USDKRW1Y","FX_IDC:USDKRWSW1M","TVC:KR02Y","TVC:KR05Y","TVC:KR20Y","TVC:KR30Y","TVC:KR01Y","TVC:KR50Y"]},columns:["close","change_abs","description"]}),n:900});
+          await t("tv fut search",`https://symbol-search.tradingview.com/symbol_search/v3/?text=KTB&hl=1&exchange=KRX&lang=en&search_type=futures&domain=production`,{headers:{Origin:"https://www.tradingview.com"},n:600});
+          await t("smbs swap2","http://www.smbs.biz/Exchange/SwapPoint.jsp?StrSch_sYear=2026&StrSch_sMonth=11&StrSch_sDay=27",{enc:"euc-kr",n:300});
+          await t("datago","https://apis.data.go.kr/1160100/service/GetBondSecuritiesInfoService/getBondPriceInfo?numOfRows=2&pageNo=1&resultType=json",{n:300});
+          await t("cnbc fut",`https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=@KTB3.1|@KTB10.1|KRW1M=|KRW3M=|KRW1Y=|KRWSW=&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1`,{n:900});
+          await t("naver fx fwd",`https://m.stock.naver.com/front-api/marketIndex/prices?category=exchange&reutersCode=FX_USDKRW&page=1&pageSize=3`,{n:300});
+          await t("investing api","https://api.investing.com/api/financialdata/historical/29295?start-date=2026-11-01&end-date=2026-11-27&time-frame=Daily&add-missing-rows=false",{headers:{"domain-id":"www"},n:200});
           JS
           node p.mjs
