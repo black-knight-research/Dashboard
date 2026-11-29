@@ -1,0 +1,92 @@
+// Macro tab data build. Runs in GitHub Actions.
+// Daily OHLC for crude oil, gold, silver and 2Y/5Y/10Y government yields (US, Germany, France, Japan)
+// from CNBC's chart service, latest quotes from CNBC (TradingView as fallback), written to
+// macro/data/macro.json. History accumulates in the file; one source failing keeps the last good data.
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync } from "node:fs";
+
+const OUT = process.argv[2] || "macro/data";
+mkdirSync(OUT, { recursive: true });
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const log = (...a) => console.log(...a);
+const load = (f, d) => { try { return JSON.parse(readFileSync(`${OUT}/${f}`, "utf8")); } catch { return d; } };
+const num = (x) => { const v = parseFloat(String(x ?? "").replace(/[^0-9.\-]/g, "")); return isFinite(v) ? v : null; };
+
+// k, name, group, unit, decimals, CNBC symbol, TradingView symbol
+const ITEMS = [
+  ["wti", "WTI crude", "cmd", "$/bbl", 2, "@CL.1", "NYMEX:CL1!"],
+  ["brent", "Brent crude", "cmd", "$/bbl", 2, "@LCO.1", "ICEEUR:BRN1!"],
+  ["gold", "Gold", "cmd", "$/oz", 1, "@GC.1", "COMEX:GC1!"],
+  ["silver", "Silver", "cmd", "$/oz", 3, "@SI.1", "COMEX:SI1!"],
+  ["us2y", "US 2Y", "us", "%", 3, "US2Y", "TVC:US02Y"],
+  ["us5y", "US 5Y", "us", "%", 3, "US5Y", "TVC:US05Y"],
+  ["us10y", "US 10Y", "us", "%", 3, "US10Y", "TVC:US10Y"],
+  ["de2y", "Bund 2Y", "de", "%", 3, "DE2Y-DE", "TVC:DE02Y"],
+  ["de5y", "Bund 5Y", "de", "%", 3, "DE5Y-DE", "TVC:DE05Y"],
+  ["de10y", "Bund 10Y", "de", "%", 3, "DE10Y-DE", "TVC:DE10Y"],
+  ["fr2y", "OAT 2Y", "fr", "%", 3, "FR2Y-FR", "TVC:FR02Y"],
+  ["fr5y", "OAT 5Y", "fr", "%", 3, "FR5Y-FR", "TVC:FR05Y"],
+  ["fr10y", "OAT 10Y", "fr", "%", 3, "FR10Y-FR", "TVC:FR10Y"],
+  ["jp2y", "JGB 2Y", "jp", "%", 3, "JP2Y-JP", "TVC:JP02Y"],
+  ["jp5y", "JGB 5Y", "jp", "%", 3, "JP5Y-JP", "TVC:JP05Y"],
+  ["jp10y", "JGB 10Y", "jp", "%", 3, "JP10Y-JP", "TVC:JP10Y"],
+];
+
+async function get(url, opt = {}, tries = 2) {
+  let err;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json,*/*", ...(opt.headers || {}) }, method: opt.method, body: opt.body, signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    } catch (e) { err = e; await sleep(700 * (i + 1)); }
+  }
+  throw err;
+}
+
+const prev = load("macro.json", {});
+const byK = Object.fromEntries((prev.items || []).map((x) => [x.k, x]));
+const items = [];
+let okHist = 0, okLive = 0;
+
+// latest quotes, one call
+let quotes = {};
+try {
+  const j = await get(`https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=${encodeURIComponent(ITEMS.map((x) => x[5]).join("|"))}&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1`);
+  for (const q of j?.FormattedQuoteResult?.FormattedQuote || []) quotes[q.symbol] = { px: num(q.last), chg: num(q.change), time: q.last_time || null, prev: num(q.previous_day_closing) };
+} catch (e) { log("cnbc quotes:", e.message); }
+let tv = {};
+try {
+  const j = await get("https://scanner.tradingview.com/global/scan", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.tradingview.com" }, body: JSON.stringify({ symbols: { tickers: ITEMS.map((x) => x[6]) }, columns: ["close", "change_abs"] }) });
+  for (const x of j.data || []) tv[x.s] = { px: x.d[0], chg: x.d[1] };
+} catch (e) { log("tradingview:", e.message); }
+
+for (const [k, name, grp, unit, dp, cn, tvs] of ITEMS) {
+  const old = byK[k]?.hist || { d: [], o: [], h: [], l: [], c: [] };
+  const m = new Map(old.d.map((d, i) => [d, [old.o[i], old.h[i], old.l[i], old.c[i]]]));
+  try {
+    const j = await get(`https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=${encodeURIComponent(cn)}`);
+    const bars = j?.barData?.priceBars || [];
+    for (const b of bars) {
+      const d = `${b.tradeTime.slice(0, 4)}-${b.tradeTime.slice(4, 6)}-${b.tradeTime.slice(6, 8)}`;
+      const o = num(b.open), h = num(b.high), l = num(b.low), c = num(b.close);
+      if (c == null || c === 0 && unit !== "%") continue;
+      const wd = new Date(d + "T12:00:00Z").getUTCDay(); if (wd === 0 || wd === 6) continue;
+      m.set(d, [o ?? c, Math.max(h ?? c, o ?? c, c), Math.min(l ?? c, o ?? c, c), c]);
+    }
+    if (bars.length) okHist++;
+  } catch (e) { log(`cnbc ${cn}: ${e.message}`); }
+  await sleep(200);
+  const d = [...m.keys()].sort().slice(-520);
+  const hist = { d, o: d.map((x) => m.get(x)[0]), h: d.map((x) => m.get(x)[1]), l: d.map((x) => m.get(x)[2]), c: d.map((x) => m.get(x)[3]) };
+  const q = quotes[cn], t = tv[tvs];
+  const live = q?.px != null ? { px: q.px, chg: q.chg, time: q.time, src: "CNBC" } : t?.px != null ? { px: t.px, chg: t.chg, time: new Date().toISOString(), src: "TradingView" } : byK[k]?.live || null;
+  if (live && live.src !== byK[k]?.live?.src || live) okLive += live ? 1 : 0;
+  items.push({ k, name, grp, unit, dp, live, hist });
+}
+
+if (!okHist && prev.items) { log("no history fetched at all, keeping previous file"); process.exit(0); }
+writeFileSync(`${OUT}/macro.json`, JSON.stringify({ updated: new Date().toISOString(), source: "CNBC chart and quote services (daily OHLC, delayed quotes); TradingView fallback", items }));
+const msg = `macro: history ${okHist}/${ITEMS.length}, live ${okLive}/${ITEMS.length}, last bar ${items.map((x) => x.hist.d.at(-1)).sort().at(-1)}`;
+log(msg);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, msg + "\n");
