@@ -1,7 +1,7 @@
 // China tab data build. Runs in GitHub Actions (ChinaBond, CFETS, Sina and Eastmoney
 // are not reachable from everywhere). Every section is independent: if a source fails,
 // its previous file is kept and the rest still updates.
-// Writes china/data/{curves,bonds,futures,fxswap,rotation}.json
+// Writes china/data/{curves,bonds,futures,fxswap,rotation}.json, and futlive.json when ONLY=contracts
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync } from "node:fs";
 import { execSync } from "node:child_process";
 
@@ -220,6 +220,54 @@ async function futures() {
   save("futures.json", out);
 }
 
+// ---------------------------------------------------------------- CGB futures by contract (CFFEX via Sina, delayed quotes)
+// The three listed quarterly contracts per tenor; the active one is the highest open interest,
+// "preceding" is the listed contract just before it (or the next one out if the active is the front).
+const secondFriday = (y, m) => { const d = new Date(Date.UTC(y, m - 1, 1)); const f = 1 + ((5 - d.getUTCDay() + 7) % 7); return iso(new Date(Date.UTC(y, m - 1, f + 7))); };
+function listedMonths() {
+  const today = iso(sgtNow()); const out = []; let y = sgtNow().getUTCFullYear(), m = sgtNow().getUTCMonth() + 1;
+  m = Math.ceil(m / 3) * 3;
+  while (out.length < 3) { if (secondFriday(y, m) >= today) out.push({ ym: String(y % 100).padStart(2, "0") + String(m).padStart(2, "0"), exp: secondFriday(y, m) }); m += 3; if (m > 12) { m -= 12; y++; } }
+  return out;
+}
+async function contracts() {
+  const months = listedMonths(), syms = [];
+  for (const s of Object.keys(FUT)) for (const mo of months) syms.push({ s, code: s + mo.ym, exp: mo.exp });
+  const hq = await req("https://hq.sinajs.cn/list=" + syms.map((x) => "nf_" + x.code).join(","), { hdr: SINA, text: true });
+  const prevOut = load("futlive.json", { c: {} });
+  const out = { updated: new Date().toISOString(), source: "CFFEX via Sina Finance, delayed quotes", c: {} };
+  for (const x of syms) {
+    const line = new RegExp(`hq_str_nf_${x.code}="([^"]*)"`).exec(hq)?.[1]?.split(",") || [];
+    if (line.length < 8) { log(`contract ${x.code}: no quote`); continue; }
+    const dt = /(\d{4}-\d{2}-\d{2}),(\d{2}:\d{2}:\d{2})/.exec(line.join(","));
+    let prev = null, prevDate = null;
+    try { // previous close from the contract's daily bars
+      const t = await req(`https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20x=/InnerFuturesNewService.getDailyKLine?symbol=${x.code}`, { hdr: SINA, text: true, timeout: 30000, tries: 2 });
+      const arr = JSON.parse(t.slice(t.indexOf("(") + 1, t.lastIndexOf(")")));
+      const k = arr.length && arr.at(-1).d === dt?.[1] ? arr.length - 2 : arr.length - 1;
+      if (k >= 0) { prev = +arr[k].c; prevDate = arr[k].d; }
+    } catch (e) { log(`contract ${x.code}: no daily bars (${e.message})`); }
+    if (prev == null && +line[14] > 0) prev = +line[14]; // fallback: previous settlement in the quote line
+    const q = { code: x.code, exp: x.exp, px: +line[3] || null, open: +line[0] || null, high: +line[1] || null, low: +line[2] || null,
+      vol: +line[4] || 0, oi: +line[6] || 0, prev, prevDate, date: dt?.[1] || null, time: dt?.[2] || null };
+    if (!q.px) q.px = prev; // no trade yet today: show the last close
+    (out.c[x.s] ||= []).push(q);
+    log(`contract ${x.code}: ${q.px} (prev ${prev} ${prevDate}) oi ${q.oi} ${q.date} ${q.time}`);
+    await sleep(200);
+  }
+  for (const s of Object.keys(FUT)) {
+    const L = out.c[s]; if (!L?.length) { if (prevOut.c?.[s]) out.c[s] = prevOut.c[s]; continue; }
+    const ai = L.reduce((b, q, i) => (q.oi > L[b].oi ? i : b), 0);
+    L.forEach((q) => (q.role = null)); L[ai].role = "Active";
+    if (ai > 0) L[ai - 1].role = "Preceding"; else if (L[1]) L[1].role = "Next";
+  }
+  const stamps = Object.values(out.c).flat().filter((q) => q.date && q.time).map((q) => q.date + " " + q.time).sort();
+  out.asOf = stamps.at(-1) || null;
+  if (!Object.keys(out.c).length) throw new Error("no contract quotes");
+  save("futlive.json", out);
+  summary(`### CGB futures contracts as of ${out.asOf} (Beijing)`);
+}
+
 // ---------------------------------------------------------------- CNY implied yields from USD.CNY FX swaps (CFETS)
 async function usdBills() {
   const y = sgtNow().getUTCFullYear();
@@ -330,7 +378,7 @@ async function rotation() {
 
 // ---------------------------------------------------------------- run
 const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
-const CAP = { curves: 8, bonds: 6, futures: 3, fxswap: 3, rotation: 4 }; // minutes per section
+const CAP = { curves: 8, bonds: 6, futures: 3, contracts: 3, fxswap: 3, rotation: 4 }; // minutes per section
 const run = async (name, fn, ...a) => {
   if (only && !only.includes(name)) return;
   const t0 = Date.now(); log(`▶ ${name}`);
@@ -344,6 +392,7 @@ const run = async (name, fn, ...a) => {
 const cv = (await run("curves", curves)) || load("curves.json", null);
 await run("bonds", bonds, cv);
 await run("futures", futures);
+if (only) await run("contracts", contracts); // contracts run only in the intraday futures job
 await run("fxswap", fxswap);
 await run("rotation", rotation);
 

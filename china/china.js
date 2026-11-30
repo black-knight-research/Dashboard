@@ -36,7 +36,7 @@ function rangeBar(el, def, cb) {
 }
 
 // ---------------------------------------------------------------- data helpers
-let CV, BD, FU, FX, RO, RC;
+let CV, BD, FU, FX, RO, RC, FQ = null;
 const ser = (k, t) => { const c = CV?.curves?.[k]; if (!c) return null; const i = CV.key.indexOf(+t); return i < 0 ? null : { d: c.hist.d, v: c.hist.v.map((r) => r?.[i] ?? null) }; };
 const at = (k, t, back = 0) => { const s = ser(k, t); if (!s) return null; let n = 0; for (let i = s.d.length - 1; i >= 0; i--) if (s.v[i] != null) { if (n === back) return { d: s.d[i], v: s.v[i] }; n++; } return null; };
 const backN = { "1D": 1, "1W": 5, "1M": 21, "3M": 63 };
@@ -168,6 +168,37 @@ function bondsDraw() {
   $("#b-more").hidden = bRows.length <= show.length;
 }
 
+// ---------------------------------------------------------------- CGB futures by contract (recap side column)
+function fqInit() {
+  const body = $("#fq-body"); if (!body) return;
+  if (!FQ?.c) { $("#fq-when").textContent = "Contract quotes are not available yet."; return; }
+  const NM = { TS: "2Y · TS", TF: "5Y · TF", T: "10Y · T", TL: "30Y · TL" };
+  const ymd = (d) => d && new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  const [ad, at] = (FQ.asOf || "").split(" ");
+  const live = ad === today && at && at < "15:16";
+  $("#fq-when").innerHTML = ad ? `<b>${live ? "Delayed" : "Last"} · ${esc(at?.slice(0, 5) || "")} Beijing, ${esc(ymd(ad))}</b>${live ? "" : " · close"}` : "Timestamp not available";
+  const yOf = (s, d, px) => { try { return CV && px ? futYield(s, d, px) : null; } catch { return null; } };
+  const rows = [];
+  for (const s of ["TS", "TF", "T", "TL"]) {
+    const L = (FQ.c[s] || []).filter((q) => q.role === "Active" || q.role === "Preceding" || q.role === "Next")
+      .sort((a, b) => a.code.localeCompare(b.code));
+    if (!L.length) continue;
+    rows.push(`<tr class="g"><th colspan="4" scope="rowgroup">${NM[s]}</th></tr>`);
+    for (const q of L) {
+      const ch = q.px != null && q.prev != null ? q.px - q.prev : null;
+      const y = yOf(s, q.date || today, q.px), yp = yOf(s, q.prevDate || q.date || today, q.prev);
+      const dy = y != null && yp != null ? (y - yp) * 100 : null;
+      const tip = `Open ${q.open ?? "–"} · High ${q.high ?? "–"} · Low ${q.low ?? "–"} · Vol ${q.vol?.toLocaleString() ?? "–"} · OI ${q.oi?.toLocaleString() ?? "–"} · Last trading day ${q.exp}`;
+      rows.push(`<tr class="${q.role === "Active" ? "act" : ""}" title="${esc(tip)}"><td>${esc(q.code)}<small>${esc(q.role)} · OI ${q.oi ? Math.round(q.oi / 1000) + "k" : "–"}</small></td>` +
+        `<td class="r">${q.px != null ? q.px.toFixed(3) : "–"}<small>prev ${q.prev != null ? q.prev.toFixed(3) : "–"}</small></td>` +
+        `<td class="r ${ch > 0 ? "pos" : ch < 0 ? "neg" : ""}">${ch == null ? "–" : (ch > 0 ? "+" : ch < 0 ? "−" : "") + Math.abs(ch).toFixed(3)}</td>` +
+        `<td class="r">${y != null ? y.toFixed(3) + "%" : "–"}<small class="${dy > 0 ? "neg" : dy < 0 ? "pos" : ""}">${dy == null ? "" : (dy > 0 ? "+" : dy < 0 ? "−" : "") + Math.abs(dy).toFixed(1) + "bp"}</small></td></tr>`);
+    }
+  }
+  body.innerHTML = rows.join("") || `<tr><td colspan="4">No contract quotes.</td></tr>`;
+}
+
 // ---------------------------------------------------------------- futures
 const FUT = ["TS", "TF", "T", "TL"];
 // price of a bond with annual coupon c (%), maturity m years, at yield y (%), clean, at a coupon date
@@ -268,12 +299,12 @@ function rotDraw() {
 
 // ---------------------------------------------------------------- boot
 async function boot() {
-  [CV, BD, FU, FX, RO, RC] = await Promise.all(["curves.json", "bonds.json", "futures.json", "fxswap.json", "rotation.json", "recap.json"].map(get));
+  [CV, BD, FU, FX, RO, RC, FQ] = await Promise.all(["curves.json", "bonds.json", "futures.json", "fxswap.json", "rotation.json", "recap.json", "futlive.json"].map(get));
   PAL = palette();
   if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
   const run = (f) => { try { f(); } catch (e) { console.error(f.name, e); } };
   if (CV) { run(recap); run(curveCharts); run(histInit); }
-  run(bondsInit); if (CV) run(futuresInit); if (CV) run(fxInit); run(rotInit);
+  run(bondsInit); run(fqInit); if (CV) run(futuresInit); if (CV) run(fxInit); run(rotInit);
   $("#pb-sw").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pbIssuer = b.dataset.k; $("#pb-sw").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); curveCharts(); };
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { PAL = palette(); if (CV) { curveCharts(); histDraw(); futDraw(); fxInit(); } rotDraw(); });
 }
