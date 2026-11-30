@@ -240,17 +240,25 @@ async function contracts() {
     const line = new RegExp(`hq_str_nf_${x.code}="([^"]*)"`).exec(hq)?.[1]?.split(",") || [];
     if (line.length < 8) { log(`contract ${x.code}: no quote`); continue; }
     const dt = /(\d{4}-\d{2}-\d{2}),(\d{2}:\d{2}:\d{2})/.exec(line.join(","));
-    let prev = null, prevDate = null;
-    try { // previous close from the contract's daily bars
+    let prev = null, prevDate = null, bars = null;
+    try { // previous close and the daily bar history (for the candlestick chart) from the contract's daily bars
       const t = await req(`https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20x=/InnerFuturesNewService.getDailyKLine?symbol=${x.code}`, { hdr: SINA, text: true, timeout: 30000, tries: 2 });
-      const arr = JSON.parse(t.slice(t.indexOf("(") + 1, t.lastIndexOf(")")));
+      const arr = JSON.parse(t.slice(t.indexOf("(") + 1, t.lastIndexOf(")"))).filter((r) => +r.c > 0);
       const k = arr.length && arr.at(-1).d === dt?.[1] ? arr.length - 2 : arr.length - 1;
       if (k >= 0) { prev = +arr[k].c; prevDate = arr[k].d; }
+      bars = { d: arr.map((r) => r.d), o: arr.map((r) => +r.o), h: arr.map((r) => +r.h), l: arr.map((r) => +r.l), c: arr.map((r) => +r.c), v: arr.map((r) => +r.v || 0) };
     } catch (e) { log(`contract ${x.code}: no daily bars (${e.message})`); }
+    if (!bars) bars = prevOut.c?.[x.s]?.find((q) => q.code === x.code)?.bars || null;
     if (prev == null && +line[14] > 0) prev = +line[14]; // fallback: previous settlement in the quote line
     const q = { code: x.code, exp: x.exp, px: +line[3] || null, open: +line[0] || null, high: +line[1] || null, low: +line[2] || null,
       vol: +line[4] || 0, oi: +line[6] || 0, prev, prevDate, date: dt?.[1] || null, time: dt?.[2] || null };
     if (!q.px) q.px = prev; // no trade yet today: show the last close
+    if (bars && q.date && +line[3] > 0 && q.open && q.high && q.low) { // today's bar from the delayed quote if the daily bars do not have it yet
+      const j = bars.d.indexOf(q.date), bar = [q.open, q.high, q.low, q.px, q.vol];
+      if (j < 0 && q.date > (bars.d.at(-1) || "")) { bars.d.push(q.date); ["o", "h", "l", "c", "v"].forEach((f, i) => bars[f].push(bar[i])); }
+      else if (j === bars.d.length - 1) ["o", "h", "l", "c", "v"].forEach((f, i) => (bars[f][j] = bar[i]));
+    }
+    q.bars = bars;
     (out.c[x.s] ||= []).push(q);
     log(`contract ${x.code}: ${q.px} (prev ${prev} ${prevDate}) oi ${q.oi} ${q.date} ${q.time}`);
     await sleep(200);

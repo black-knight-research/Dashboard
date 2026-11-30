@@ -261,6 +261,24 @@ table.fq-t tr.act td:first-child{box-shadow:inset 3px 0 0 var(--red);padding-lef
 table.fq-t td small.neg{color:var(--red)}table.fq-t td small.pos{color:var(--pos)}
 .fq-note{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.45}.fq-note a{color:inherit}
 @media(max-width:900px){#recap .wrap{grid-template-columns:minmax(0,1fr)}.fq{order:9}}
+
+/* contract candlestick plate */
+.kc{margin-bottom:14px}
+.seg button[aria-pressed=true]:hover{color:var(--bg)}
+.kc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:8px}
+.kc-top h3{font-size:18px;font-weight:600}.kc-top h3 small{font-size:13.5px;font-weight:400;color:var(--mute);margin-left:6px}
+.kc-ctl{display:flex;flex-wrap:wrap;gap:6px 14px}
+#kc-pick button{min-width:0;padding:0 8px;font-variant-numeric:tabular-nums}
+#kc-pick button.pre{border-style:dashed}
+.ch-wrap{border:1px solid var(--rule);background:var(--bg)}
+.ch-main{height:420px}.ch-sub{height:130px;border-top:1px solid var(--rule)}
+.ch-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);padding:7px 12px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.ch-legend b{color:var(--ink);font-weight:600}
+.ch-legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:4px}
+.ch-label{position:relative}.ch-label span{position:absolute;left:10px;top:6px;font-size:12px;color:var(--mute);z-index:3}
+.kc-read{font-size:14px;color:var(--mute);margin-top:8px}.kc-read b{color:var(--ink)}
+table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hover td{background:var(--paper,rgba(0,0,0,.03))}
+@media(max-width:900px){.ch-main{height:320px}.ch-sub{height:110px}}
 </style>
 </head>
 <body>
@@ -296,7 +314,7 @@ table.fq-t td small.neg{color:var(--red)}table.fq-t td small.pos{color:var(--pos
         <thead><tr><th scope="col">Contract</th><th scope="col" class="r">Price</th><th scope="col" class="r">Chg</th><th scope="col" class="r">Yield</th></tr></thead>
         <tbody id="fq-body"></tbody>
       </table>
-      <p class="fq-note">Active = highest open interest; preceding = the listed contract before it. Delayed quotes, refreshed every 15 minutes in the session. Change is against the previous close. Yield is a cheapest-to-deliver proxy (2Y, 4.5Y, 7.5Y, 27Y on the CCDC curve), so read it as a guide. <a href="#futures">Charts</a></p>
+      <p class="fq-note">Active = highest open interest; preceding = the listed contract before it. Delayed quotes, refreshed every 15 minutes in the session. Change is against the previous close. Yield is a cheapest-to-deliver proxy (2Y, 4.5Y, 7.5Y, 27Y on the CCDC curve), so read it as a guide. Tap a contract for its candlestick chart.</p>
     </div>
   </div>
   <div>
@@ -385,6 +403,22 @@ table.fq-t td small.neg{color:var(--red)}table.fq-t td small.pos{color:var(--pos
     <h2>CGB bond futures</h2>
     <p id="fut-when">Loading…</p>
   </div>
+  <figure class="plate kc" id="kc" aria-labelledby="kc-h">
+    <div class="kc-top">
+      <h3 id="kc-h">Contract candles <small id="kc-sub"></small></h3>
+      <div class="kc-ctl">
+        <span class="seg" id="kc-pick" role="group" aria-label="Contract"></span>
+        <span class="seg" id="kc-mode" role="group" aria-label="Price or yield"><button type="button" data-m="px" aria-pressed="true">Price</button><button type="button" data-m="y" aria-pressed="false">Yield</button></span>
+        <span class="seg" id="kc-rng" role="group" aria-label="Chart range"></span>
+      </div>
+    </div>
+    <div class="ch-wrap">
+      <div class="ch-legend" id="kc-legend"></div>
+      <div class="ch-main" id="kc-main" role="img" aria-label="Candlestick chart of the selected CGB futures contract with moving averages and Parabolic SAR"></div>
+      <div class="ch-label"><span>MACD 12, 26, 9</span><div class="ch-sub" id="kc-macd"></div></div>
+    </div>
+    <p class="kc-read" id="kc-read"></p>
+  </figure>
   <div class="tiles" id="fut-tiles"></div>
   <div class="pair">
     <figure class="plate">
@@ -457,7 +491,8 @@ table.fq-t td small.neg{color:var(--red)}table.fq-t td small.pos{color:var(--pos
 <footer><div class="wrap"><span>© 2026 Markets Research Dashboard</span><a href="../">Back to overview</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="china.js?v=1"></script>
+<script src="ta.js?v=1"></script>
+<script src="china.js?v=2"></script>
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>

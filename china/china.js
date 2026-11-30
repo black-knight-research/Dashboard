@@ -190,14 +190,98 @@ function fqInit() {
       const y = yOf(s, q.date || today, q.px), yp = yOf(s, q.prevDate || q.date || today, q.prev);
       const dy = y != null && yp != null ? (y - yp) * 100 : null;
       const tip = `Open ${q.open ?? "–"} · High ${q.high ?? "–"} · Low ${q.low ?? "–"} · Vol ${q.vol?.toLocaleString() ?? "–"} · OI ${q.oi?.toLocaleString() ?? "–"} · Last trading day ${q.exp}`;
-      rows.push(`<tr class="${q.role === "Active" ? "act" : ""}" title="${esc(tip)}"><td>${esc(q.code)}<small>${esc(q.role)} · OI ${q.oi ? Math.round(q.oi / 1000) + "k" : "–"}</small></td>` +
+      rows.push(`<tr data-code="${esc(q.code)}" tabindex="0" class="${q.role === "Active" ? "act" : ""}" title="${esc(tip + " · click for the candlestick chart")}"><td>${esc(q.code)}<small>${esc(q.role)} · OI ${q.oi ? Math.round(q.oi / 1000) + "k" : "–"}</small></td>` +
         `<td class="r">${q.px != null ? q.px.toFixed(3) : "–"}<small>prev ${q.prev != null ? q.prev.toFixed(3) : "–"}</small></td>` +
         `<td class="r ${ch > 0 ? "pos" : ch < 0 ? "neg" : ""}">${ch == null ? "–" : (ch > 0 ? "+" : ch < 0 ? "−" : "") + Math.abs(ch).toFixed(3)}</td>` +
         `<td class="r">${y != null ? y.toFixed(3) + "%" : "–"}<small class="${dy > 0 ? "neg" : dy < 0 ? "pos" : ""}">${dy == null ? "" : (dy > 0 ? "+" : dy < 0 ? "−" : "") + Math.abs(dy).toFixed(1) + "bp"}</small></td></tr>`);
     }
   }
   body.innerHTML = rows.join("") || `<tr><td colspan="4">No contract quotes.</td></tr>`;
+  const go = (e) => { const t = e.target.closest("tr[data-code]"); if (!t || (e.type === "keydown" && e.key !== "Enter")) return; kcPick(t.dataset.code); $("#kc").scrollIntoView({ behavior: "smooth", block: "start" }); };
+  body.onclick = go; body.onkeydown = go;
+  kcInit();
 }
+
+// ---------------------------------------------------------------- contract candlestick chart (price or yield, MA, Parabolic SAR, MACD)
+const TA = window.MacroTA;
+const LW_SRC = "https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js";
+const ensureLW = () => new Promise((res, rej) => { if (window.LightweightCharts) return res(window.LightweightCharts); const sc = document.createElement("script"); sc.src = LW_SRC; sc.onload = () => res(window.LightweightCharts); sc.onerror = rej; document.head.appendChild(sc); });
+const alpha = (c, a) => { const m = /^#([0-9a-f]{6})$/i.exec(c || ""); if (m) { const n = parseInt(m[1], 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; } const r = /rgba?\(([^)]+)\)/.exec(c || ""); return r ? `rgba(${r[1].split(",").slice(0, 3).join(",")},${a})` : c; };
+const KC_R = { "1M": 22, "3M": 66, "6M": 130, "All": 9999 };
+let kcList = [], kcCode = null, kcMode = "px", kcRange = "3M", kcCharts = [];
+function kcInit() {
+  if (!FQ?.c || !$("#kc")) return;
+  kcList = [];
+  for (const s of ["TS", "TF", "T", "TL"]) for (const q of (FQ.c[s] || []).filter((q) => q.role && q.bars?.d?.length).sort((a, b) => a.code.localeCompare(b.code))) kcList.push({ s, q });
+  if (!kcList.length) { $("#kc").hidden = true; return; }
+  $("#kc-pick").innerHTML = kcList.map(({ q }) => `<button type="button" data-c="${esc(q.code)}" class="${q.role === "Active" ? "" : "pre"}" title="${esc(q.role)}">${esc(q.code)}</button>`).join("");
+  $("#kc-rng").innerHTML = Object.keys(KC_R).map((k) => `<button type="button" data-r="${k}" aria-pressed="${k === kcRange}">${k}</button>`).join("");
+  $("#kc-pick").onclick = (e) => { const b = e.target.closest("button"); if (b) kcPick(b.dataset.c); };
+  $("#kc-mode").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; kcMode = b.dataset.m; $("#kc-mode").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); kcDraw(); };
+  $("#kc-rng").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; kcRange = b.dataset.r; $("#kc-rng").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); kcSetRange(); };
+  kcPick(kcCode || (kcList.find((x) => x.s === "T" && x.q.role === "Active") || kcList[0]).q.code);
+}
+function kcPick(code) {
+  if (!kcList.some((x) => x.q.code === code)) return;
+  kcCode = code; $("#kc-pick").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === code));
+  kcDraw();
+}
+function kcSeries() { // OHLC in price, or converted to the CTD-proxy yield (low price = high yield)
+  const { s, q } = kcList.find((x) => x.q.code === kcCode), b = q.bars;
+  if (kcMode === "px") return { s, q, d: b.d, o: b.o, h: b.h, l: b.l, c: b.c, dp: 3, u: "" };
+  const d = [], o = [], h = [], l = [], c = [];
+  b.d.forEach((dd, i) => { const yo = futYield(s, dd, b.o[i]), yh = futYield(s, dd, b.l[i]), yl = futYield(s, dd, b.h[i]), yc = futYield(s, dd, b.c[i]);
+    if ([yo, yh, yl, yc].some((v) => v == null || !isFinite(v))) return; d.push(dd); o.push(yo); h.push(Math.max(yh, yl, yo, yc)); l.push(Math.min(yh, yl, yo, yc)); c.push(yc); });
+  return { s, q, d, o, h, l, c, dp: 3, u: "%" };
+}
+async function kcDraw() {
+  let LW; try { LW = await ensureLW(); } catch { $("#kc-main").textContent = "Chart library could not load."; return; }
+  if (!TA) { $("#kc-main").textContent = "Indicator library could not load."; return; }
+  kcCharts.forEach((c) => c.remove()); kcCharts = [];
+  const x = kcSeries(), n = x.d.length, Y = kcMode === "y";
+  $("#kc-sub").textContent = `${x.q.code} · ${x.q.role} · ${Y ? "yield equivalent, %" : "price"} · daily`;
+  if (n < 2) { $("#kc-main").textContent = "Not enough history yet."; return; }
+  const fmt = (v) => (v == null ? "–" : v.toFixed(x.dp) + x.u);
+  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Literata, Georgia, serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(x.dp) } };
+  const main = LW.createChart($("#kc-main"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true });
+  const up = Y ? C.red : C.blue, dn = Y ? C.blue : C.red; // yield up = price down, so it keeps the price colours
+  const cs = main.addCandlestickSeries({ upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceLineVisible: true });
+  cs.setData(x.d.map((d, i) => ({ time: d, open: x.o[i], high: x.h[i], low: x.l[i], close: x.c[i] })));
+  const line = (arr, color, extra = {}) => { const l = main.addLineSeries({ color, lineWidth: 1.2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, ...extra }); l.setData(x.d.map((d, i) => (arr[i] == null ? { time: d } : { time: d, value: arr[i] }))); return arr; };
+  const m10 = line(TA.sma(x.c, 10), C.gold), m20 = line(TA.sma(x.c, 20), C.green), m50 = line(TA.sma(x.c, 50), C.ink);
+  const p = TA.psar(x.h, x.l), violet = "#7b4fc9";
+  line(p.sar.map((v, i) => (i < 2 ? null : v)), violet, { lineVisible: false, pointMarkersVisible: true, pointMarkersRadius: 1.6 });
+  kcCharts.push(main);
+  const m = TA.macd(x.c), mc = LW.createChart($("#kc-macd"), { ...base, autoSize: true, localization: { priceFormatter: (v) => v.toFixed(3) } });
+  const hs = mc.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false });
+  hs.setData(x.d.map((d, i) => (m.hist[i] == null ? { time: d } : { time: d, value: m.hist[i], color: alpha(m.hist[i] >= 0 ? C.blue : C.red, 0.55) })));
+  const ml = mc.addLineSeries({ color: C.ink, lineWidth: 1.4, priceLineVisible: false, lastValueVisible: false }), sl = mc.addLineSeries({ color: C.red, lineWidth: 1.2, priceLineVisible: false, lastValueVisible: false });
+  ml.setData(x.d.map((d, i) => (m.macd[i] == null ? { time: d } : { time: d, value: m.macd[i] })));
+  sl.setData(x.d.map((d, i) => (m.signal[i] == null ? { time: d } : { time: d, value: m.signal[i] })));
+  kcCharts.push(mc);
+  let busy = false;
+  kcCharts.forEach((c) => c.timeScale().subscribeVisibleLogicalRangeChange((lr) => { if (busy || !lr) return; busy = true; kcCharts.forEach((o) => o !== c && o.timeScale().setVisibleLogicalRange(lr)); busy = false; }));
+  kcSetRange();
+  const leg = (i) => {
+    $("#kc-legend").innerHTML = `<span><b>${fmtD(x.d[i])}</b></span><span>O <b>${fmt(x.o[i])}</b> H <b>${fmt(x.h[i])}</b> L <b>${fmt(x.l[i])}</b> C <b>${fmt(x.c[i])}</b></span>` +
+      `<span><i style="background:${C.gold}"></i>MA10 ${fmt(m10[i])}</span><span><i style="background:${C.green}"></i>MA20 ${fmt(m20[i])}</span><span><i style="background:${C.ink}"></i>MA50 ${fmt(m50[i])}</span>` +
+      `<span><i style="background:${violet};height:4px;width:4px;border-radius:50%"></i>SAR ${fmt(i < 2 ? null : p.sar[i])}</span><span>MACD ${m.macd[i] == null ? "–" : m.macd[i].toFixed(3)} / ${m.signal[i] == null ? "–" : m.signal[i].toFixed(3)}</span>`;
+  };
+  leg(n - 1);
+  const idx = new Map(x.d.map((d, i) => [d, i]));
+  main.subscribeCrosshairMove((pm) => { const i = pm?.time != null ? idx.get(pm.time) : null; leg(i ?? n - 1); });
+  // one-line technical read on the latest bar
+  const k = n - 1, last = x.c[k], w = Y ? "yield" : "price";
+  const vs = (a) => (a == null ? null : Y ? `${(last - a) * 100 > 0 ? "+" : "−"}${Math.abs((last - a) * 100).toFixed(1)}bp` : `${last - a > 0 ? "+" : "−"}${Math.abs(last - a).toFixed(3)}`);
+  const bits = [`Last ${w} <b>${fmt(last)}</b> (${fmtD(x.d[k])})`];
+  if (m20[k] != null) bits.push(`${last > m20[k] ? "above" : "below"} MA20 (${vs(m20[k])})`);
+  if (m50[k] != null) bits.push(`${last > m50[k] ? "above" : "below"} MA50 (${vs(m50[k])})`);
+  if (p.sar[k] != null) bits.push(`SAR ${p.up[k] ? "rising" : "falling"}, stop ${fmt(p.sar[k])}`);
+  if (m.hist[k] != null) bits.push(`MACD ${m.hist[k] > 0 ? "above" : "below"} signal, histogram ${m.hist[k - 1] != null && Math.abs(m.hist[k]) > Math.abs(m.hist[k - 1]) ? "widening" : "narrowing"}`);
+  $("#kc-read").innerHTML = bits.join(" · ") + `. ${n} trading days of history${n < 50 ? ", so the longer averages are still building" : ""}.`;
+}
+function kcSetRange() { const c = kcCharts[0]; if (!c) return; const n = kcSeries().d.length, k = Math.min(KC_R[kcRange], n); c.timeScale().setVisibleLogicalRange({ from: n - k - 0.5, to: n + 2 }); }
+
 
 // ---------------------------------------------------------------- futures
 const FUT = ["TS", "TF", "T", "TL"];
@@ -306,7 +390,7 @@ async function boot() {
   if (CV) { run(recap); run(curveCharts); run(histInit); }
   run(bondsInit); run(fqInit); if (CV) run(futuresInit); if (CV) run(fxInit); run(rotInit);
   $("#pb-sw").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pbIssuer = b.dataset.k; $("#pb-sw").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); curveCharts(); };
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { PAL = palette(); if (CV) { curveCharts(); histDraw(); futDraw(); fxInit(); } rotDraw(); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { PAL = palette(); if (CV) { curveCharts(); histDraw(); futDraw(); fxInit(); } rotDraw(); if (kcCode) kcDraw(); });
 }
 document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
 })();
