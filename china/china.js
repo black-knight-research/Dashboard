@@ -64,8 +64,40 @@ function recap() {
   $("#recap-head").textContent = RC.headline || "China bond market recap";
   el.innerHTML = (RC.paras || []).map((p) => `<p>${p}</p>`).join("") +
     (RC.data?.length ? `<h3 class="sub">Data releases and policy</h3><div class="scroll"><table class="mini"><thead><tr><th>Date</th><th>Release</th><th>Actual</th><th>Prior / consensus</th><th>Read-across for bonds</th></tr></thead><tbody>${RC.data.map((r) => `<tr><td>${esc(r.date)}</td><td class="w">${esc(r.name)}</td><td class="w2">${esc(r.actual)}</td><td class="w2">${esc(r.prior)}</td><td class="n">${esc(r.impact)}</td></tr>`).join("")}</tbody></table></div>` : "") +
-    (RC.buckets?.length ? `<h3 class="sub">Curve buckets: rich or cheap</h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b><span class="tag ${b.view === "Rich" ? "neg" : b.view === "Cheap" ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p></div>`).join("")}</div>` : "") +
+    (RC.buckets?.length ? `<h3 class="sub">Curve buckets: rich or cheap</h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b><span class="tag ${b.view === "Rich" ? "neg" : b.view === "Cheap" ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p>${bucketRanges(b.bucket)}</div>`).join("")}</div><p class="tbl-cap">Bars show each measure's 1-year low–high from CCDC curves; the dot is today. Left is rich (lower yield or tighter spread), right is cheap. Pctile is the share of the past year's closes below today.</p>` : "") +
     (RC.trades?.length ? `<h3 class="sub">Trade ideas</h3><ul class="trades">${RC.trades.map((t) => `<li><b>${esc(t.name)}</b> ${t.text} <span class="mute">Entry ${esc(t.entry)} · target ${esc(t.target)} · stop ${esc(t.stop)}</span></li>`).join("")}</ul>` : "");
+}
+
+// ---------------------------------------------------------------- 1Y ranges for rich/cheap buckets
+// Each measure: higher = cheaper (yields, spreads, 10s30s steepness, 5s7s10s fly).
+const BUCKET_RANGES = [
+  [/^1.3Y/, [["2Y yield", "%", [["cgb", 2]]], ["3Y yield", "%", [["cgb", 3]]]]],
+  [/^5.7Y/, [["7Y yield", "%", [["cgb", 7]]], ["5s7s10s fly", "bp", [["cgb", 7, 2], ["cgb", 5, -1], ["cgb", 10, -1]]]]],
+  [/^10Y/, [["10Y yield", "%", [["cgb", 10]]]]],
+  [/^20.30Y/, [["30Y yield", "%", [["cgb", 30]]], ["10s30s", "bp", [["cgb", 30], ["cgb", 10, -1]]]]],
+  [/^Policy/, [["CDB−CGB 5Y", "bp", [["cdb", 5], ["cgb", 5, -1]]], ["CDB−CGB 7Y", "bp", [["cdb", 7], ["cgb", 7, -1]]], ["CDB−CGB 10Y", "bp", [["cdb", 10], ["cgb", 10, -1]]]]],
+  [/^AAA/, [["Bank 5Y−CGB", "bp", [["bank", 5], ["cgb", 5, -1]]], ["MTN 5Y−CGB", "bp", [["mtn", 5], ["cgb", 5, -1]]]]],
+];
+function rangeSeries(legs, unit) {
+  const maps = legs.map(([c, t]) => { const h = CV?.curves?.[c]?.hist, i = CV?.key?.indexOf(t); const m = new Map(); if (h && i >= 0) h.d.forEach((d, j) => { const v = h.v[j]?.[i]; if (v != null) m.set(d, v); }); return m; });
+  if (!maps.length || !maps[0].size) return [];
+  const last = [...maps[0].keys()].pop(), cut = new Date(new Date(last).getTime() - 365 * 864e5).toISOString().slice(0, 10);
+  const out = [];
+  for (const d of maps[0].keys()) { if (d <= cut || !maps.every((m) => m.has(d))) continue; out.push([d, legs.reduce((a, l, k) => a + (l[2] ?? 1) * maps[k].get(d), 0) * (unit === "bp" ? 100 : 1)]); }
+  return out;
+}
+function bucketRanges(name) {
+  const hit = BUCKET_RANGES.find(([re]) => re.test(name)); if (!hit || !CV) return "";
+  return `<div class="rng">` + hit[1].map(([lab, unit, legs]) => {
+    const s = rangeSeries(legs, unit); if (s.length < 20) return "";
+    const cur = s[s.length - 1][1]; let lo = s[0], hi = s[0]; s.forEach((x) => { if (x[1] < lo[1]) lo = x; if (x[1] > hi[1]) hi = x; });
+    const pos = hi[1] > lo[1] ? (cur - lo[1]) / (hi[1] - lo[1]) * 100 : 50, pct = Math.round(s.filter((x) => x[1] < cur).length / (s.length - 1) * 100);
+    const f = (v) => unit === "%" ? f2(v, 3) + "%" : f2(v, 1) + "bp";
+    const zone = pos <= 20 ? "neg" : pos >= 80 ? "pos" : "";
+    return `<div class="rng-row"><div class="rng-h"><span>${lab}</span><b class="${zone}">${f(cur)}</b><em>${cur <= lo[1] ? "1Y low" : cur >= hi[1] ? "1Y high" : pct + "th pctile"}</em></div>` +
+      `<div class="rng-bar"><i style="left:${pos.toFixed(1)}%" class="${zone}"></i></div>` +
+      `<div class="rng-e"><span title="${lo[0]}">${f(lo[1])} · ${fmtD(lo[0])}</span><span title="${hi[0]}">${f(hi[1])} · ${fmtD(hi[0])}</span></div></div>`;
+  }).join("") + `</div>`;
 }
 
 // ---------------------------------------------------------------- curves
