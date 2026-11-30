@@ -82,7 +82,7 @@ def build(spec_path):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../assets/stock.css?v=2">
 <style>.chart.rev{{height:320px}} tr.guide td{{color:var(--muted);font-style:italic}}</style>
-<link rel="stylesheet" href="../assets/theme.css?v=2">
+<link rel="stylesheet" href="../assets/theme.css?v=3">
 </head>
 <body>
 <header class="bar"><div class="bar-in">

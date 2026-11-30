@@ -131,6 +131,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
  .mast-row nav a,nav.jumps a{flex:none;white-space:nowrap}
  .mast-sub{padding-inline:16px;flex-wrap:wrap}
  .mast-sub nav.jumps{padding-inline:0;margin-inline:0}}
+
+/* ── Spacing pass v2: match the wider container and side margins used on the other tabs ── */
+.wrap{max-width:1440px}
+header.mast .wrap{padding-inline:max(2.5vw,14px)}
+.intro,.board,.disc,footer{padding-inline:max(2.5vw,14px)}
+.intro{padding-top:10px}
+.disc p{max-width:none}
+@media(max-width:600px){header.mast .wrap{padding-inline:0}.intro,.board,.disc,footer{padding-inline:14px}}
 </style>
 </head>
 <body>

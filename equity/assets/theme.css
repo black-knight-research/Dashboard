@@ -44,24 +44,29 @@ nav.sec a[href="../"]{color:var(--copper)!important}
 .pill{border-radius:2px!important}
 a{text-underline-offset:3px}
 
-/* ── Spacing pass (30 Nov 2026): two-row header (price + tools, then one scrolling section nav), even section rhythm ── */
-.bar-in{gap:4px 14px;padding:6px 16px 0}
+/* ── Spacing pass v2 (30 Nov 2026): wider page, two-row header (price + tools, then one scrolling section nav), tight section rhythm ── */
+body{line-height:1.5}
+.wrap{max-width:1440px;padding-inline:max(2.5vw,12px);padding-bottom:20px}
+.bar-in{max-width:1440px;gap:2px 14px;padding:4px max(2.5vw,12px) 0}
 .bar-in .tools{margin-left:auto}
-nav.sec{order:9;flex:1 1 100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;border-top:1px solid var(--line);margin-inline:-16px;padding:2px 12px;
+nav.sec{order:9;flex:1 1 100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;border-top:1px solid var(--line);margin-inline:calc(-1 * max(2.5vw,12px));padding:1px calc(max(2.5vw,12px) - 6px);
   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 nav.sec::-webkit-scrollbar{display:none}
-nav.sec a{flex:none;white-space:nowrap;padding:6px 8px}
-section{padding-block:clamp(18px,2.4vw,28px);scroll-margin-top:96px}
-h2{margin-bottom:6px}
-.sub{margin-bottom:16px}
-.hero{padding-block:clamp(24px,3.4vw,40px) 18px;row-gap:20px}
-.grid,.wl,.cal{gap:clamp(12px,1.6vw,18px)}
-.panel{padding:clamp(12px,1.6vw,18px)}
-.wrap{padding-bottom:32px}
+nav.sec a{flex:none;white-space:nowrap;padding:5px 7px}
+section{padding-block:clamp(12px,1.6vw,20px);scroll-margin-top:84px}
+h2{margin-bottom:4px;padding-top:10px}
+.sub{margin-bottom:10px;max-width:none}
+.lede{max-width:none}
+.hero{padding-block:clamp(14px,2vw,24px) 10px;row-gap:14px}
+h1{margin:.15em 0 .2em}
+.grid,.wl,.cal{gap:clamp(10px,1.2vw,14px)}
+.panel{padding:clamp(10px,1.2vw,14px)}
+.item{padding:10px 12px}
+.cell{padding:8px 12px}
+th,td{padding:6px 8px}
+.legend,.range{margin-bottom:6px}
+footer{padding-top:12px}
 @media (max-width:860px){nav.sec{display:flex}}
 @media (max-width:620px){
-  .bar-in{padding-inline:12px}
-  nav.sec{margin-inline:-12px;padding-inline:8px}
-  .wrap{padding-inline:12px}
-  section{padding-block:22px}
-  .cell{padding:10px 12px}}
+  section{padding-block:12px}
+  .cell{padding:8px 10px}}

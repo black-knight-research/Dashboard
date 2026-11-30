@@ -162,38 +162,86 @@ select,input[type=search]{font:inherit;font-size:14.5px;min-height:38px;padding:
 @media(max-width:900px){.recap .wrap,.pair{grid-template-columns:minmax(0,1fr)}.buckets{grid-template-columns:minmax(0,1fr)}.figs4,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.figs4 div:nth-child(3){border-left:0;padding-left:0}.lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cv{height:300px}.cv.tall{height:340px}}
 
-/* ── Spacing pass (30 Nov 2026): tighter vertical rhythm, compact masthead, one-row nav on phones ── */
-:root{--sp-band:clamp(36px,4.4vw,64px);--sp-head:clamp(18px,2.4vw,32px)}
-header.mast .wrap{padding-block:8px;row-gap:0;align-items:center}
-header.mast nav{gap:0 22px}
-header.mast nav a{min-height:40px;white-space:nowrap}
-.band{padding-block:var(--sp-band)}
-.band.disc{padding-block:clamp(28px,3.4vw,48px)}
-.head{margin-bottom:var(--sp-head);align-items:end}
-.dateline{margin-bottom:20px}
-.links{gap:6px 26px;margin-top:22px}
-.hero .lede,.lede{margin-top:18px}
-table td,table th{line-height:1.45}
+/* ── Spacing pass v2 (30 Nov 2026): dense layout — wider container, full-width text, tight vertical rhythm, one-row phone nav ── */
+:root{--sp-band:clamp(22px,2.6vw,38px);--sp-head:clamp(12px,1.4vw,20px);--sp-x:max(2.5vw,14px)}
+body{line-height:1.55}
+.wrap{max-width:1440px}
+p{margin-bottom:10px;max-width:none}
 p:last-child{margin-bottom:0}
-footer{padding:16px max(5vw,18px) 28px}
-footer .wrap{padding-top:14px}
+/* masthead */
+header.mast .wrap{padding:4px var(--sp-x);row-gap:0;column-gap:24px;align-items:center}
+header.mast nav{gap:0 18px}
+header.mast nav a{min-height:34px;white-space:nowrap}
+/* bands and heads */
+.band{padding:var(--sp-band) var(--sp-x)}
+.band.disc{padding-block:clamp(18px,2vw,28px)}
+.head{margin-bottom:var(--sp-head);gap:8px clamp(16px,3vw,48px);align-items:end}
+.head p{max-width:none}
+h2{font-size:clamp(24px,2.6vw,32px)}
+.dateline{margin-bottom:12px;padding-top:8px}
+.hero .wrap{gap:clamp(20px,3vw,44px)}
+.hero .lede,.lede{margin-top:12px}
+.links{gap:4px 22px;margin-top:14px}
+.figs,.figs4,.inf-figs{margin-top:14px;margin-bottom:14px}
+.figs div,.figs4 div,.inf-figs div,.kpis div{padding-block:8px}
+/* commentary / recap: text uses the full column; side column stays in view */
+.recap .wrap,.brief .wrap{gap:clamp(16px,2.4vw,36px);grid-template-columns:minmax(200px,2.4fr) minmax(0,9.6fr)}
+.recap .wrap>:first-child,.brief .wrap>:first-child{position:sticky;top:64px}
+#recap-body p,.oc p,.oc-main p,.brief li{max-width:none}
+#recap-body h4,.oc h4{margin:14px 0 6px;padding-top:8px}
+h3.sub{margin:16px 0 8px;padding-top:8px}
+.oc h3.oc-h{margin:8px 0 10px}
+.oc-grid h4:first-child,.oc-side>h4:first-child{margin-top:10px}
+.oc-scen{margin-top:16px}
+.oc-l li,.brief li,.trades li{padding-block:6px}
+/* tables */
+table td,table th{line-height:1.4}
+td{padding-block:7px}
+thead th button{padding-block:8px;min-height:36px}
+.oc-t th,.oc-t td,.inf-t th,.inf-t td{padding-block:5px}
+/* plates, charts, grids */
+.plate,.fg-plate{padding:clamp(10px,1.3vw,16px)}
+.plate figcaption{padding-bottom:6px}
+.inf-grid,.pair,.tread,.lab{gap:clamp(12px,1.6vw,20px)}
+.inf-grid{margin-top:12px}
+.inf-method{margin-top:14px;padding-top:8px}
+.tiles{gap:8px;margin-bottom:10px}.tile{padding:10px 12px}
+.bar,.fg-bar{padding-bottom:6px;margin-bottom:6px}
+.filters,.lines{margin-bottom:8px}
+.gap{margin-top:14px}
+.fg-top{gap:12px;margin-bottom:12px}
+/* lists of desks, notes, schedule, method */
+.desk{padding:14px 0 12px}
+.desk .it{margin:2px 0 6px}
+.desk li{padding-block:4px}
+.note{padding:14px 0 12px}
+.note .line{margin:4px 0 8px}
+.note p{margin-bottom:8px}
+.sched li{padding:10px 0;gap:4px 24px}
+.facts div,.wt div{padding:10px 0}
+.buckets div{padding:6px 0}
+.ctl fieldset{padding:8px 0}
+/* footer */
+footer{padding:10px var(--sp-x) 20px}
+footer .wrap{padding-top:10px}
 @media(max-width:900px){
- .head,.two,.disc .wrap,.recap .wrap,.brief .wrap{row-gap:12px!important}
- .hero .wrap{row-gap:28px}}
+ .head,.two,.disc .wrap,.recap .wrap,.brief .wrap{row-gap:8px!important;grid-template-columns:minmax(0,1fr)}
+ .recap .wrap>:first-child,.brief .wrap>:first-child{position:static}
+ .hero .wrap{row-gap:18px}}
 @media(max-width:600px){
- html{scroll-padding-top:96px}
- header.mast .wrap{padding:6px 0 0;column-gap:0}
- header.mast .brand{padding-inline:16px;line-height:32px}
- header.mast nav{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:0 18px;padding:0 16px;
+ html{scroll-padding-top:84px}
+ body{line-height:1.5}
+ header.mast .wrap{padding:4px 0 0;column-gap:0}
+ header.mast .brand{padding-inline:14px;line-height:28px}
+ header.mast nav{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:0 16px;padding:0 14px;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
  header.mast nav::-webkit-scrollbar{display:none}
- header.mast nav a{min-height:40px;flex:none}
- .band{padding:32px 16px}
- .band.disc{padding-block:28px}
- .links{gap:0 22px;margin-top:16px}
- .dateline{margin-bottom:16px}
- td{padding-block:9px}
- footer{padding-inline:16px}}
+ header.mast nav a{min-height:36px;flex:none}
+ .band{padding:20px 14px}
+ .band.disc{padding-block:18px}
+ .links{gap:0 18px;margin-top:10px}.links a{min-height:36px}
+ td{padding-block:6px}
+ footer{padding-inline:14px}}
 </style>
 </head>
 <body>
