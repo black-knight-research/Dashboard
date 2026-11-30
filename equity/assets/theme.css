@@ -43,3 +43,25 @@ nav.sec a{font-family:var(--f-body)}
 nav.sec a[href="../"]{color:var(--copper)!important}
 .pill{border-radius:2px!important}
 a{text-underline-offset:3px}
+
+/* ── Spacing pass (30 Nov 2026): two-row header (price + tools, then one scrolling section nav), even section rhythm ── */
+.bar-in{gap:4px 14px;padding:6px 16px 0}
+.bar-in .tools{margin-left:auto}
+nav.sec{order:9;flex:1 1 100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;border-top:1px solid var(--line);margin-inline:-16px;padding:2px 12px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+nav.sec::-webkit-scrollbar{display:none}
+nav.sec a{flex:none;white-space:nowrap;padding:6px 8px}
+section{padding-block:clamp(18px,2.4vw,28px);scroll-margin-top:96px}
+h2{margin-bottom:6px}
+.sub{margin-bottom:16px}
+.hero{padding-block:clamp(24px,3.4vw,40px) 18px;row-gap:20px}
+.grid,.wl,.cal{gap:clamp(12px,1.6vw,18px)}
+.panel{padding:clamp(12px,1.6vw,18px)}
+.wrap{padding-bottom:32px}
+@media (max-width:860px){nav.sec{display:flex}}
+@media (max-width:620px){
+  .bar-in{padding-inline:12px}
+  nav.sec{margin-inline:-12px;padding-inline:8px}
+  .wrap{padding-inline:12px}
+  section{padding-block:22px}
+  .cell{padding:10px 12px}}

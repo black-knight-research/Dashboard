@@ -119,6 +119,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* ── Spacing pass (30 Nov 2026): one-row scrolling nav on phones ── */
+@media(max-width:600px){
+ .mast-row{flex-wrap:wrap;row-gap:0}
+ header.mast .wrap{padding-inline:0}
+ header.mast .brand{padding-inline:16px}
+ .mast-row nav,nav.jumps{flex:1 1 100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding:0 16px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .mast-row nav::-webkit-scrollbar,nav.jumps::-webkit-scrollbar{display:none}
+ .mast-row nav a,nav.jumps a{flex:none;white-space:nowrap}
+ .mast-sub{padding-inline:16px;flex-wrap:wrap}
+ .mast-sub nav.jumps{padding-inline:0;margin-inline:0}}
 </style>
 </head>
 <body>
@@ -467,5 +479,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Markets Research Dashboard</span><span>Last updated Mon 30 Nov 2026, 09:04 SGT</span></div></footer>
+<script>/* keep the current tab visible in the scrolling phone nav */
+(function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>
 </html>

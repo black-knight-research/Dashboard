@@ -214,6 +214,39 @@ td.mut{color:var(--mute)}
 #sigtab td{padding:7px 8px;font-size:14px}
 .focus-note{font-size:14px;color:var(--mute);margin:0 0 10px}
 @media(max-width:900px){.tread{grid-template-columns:minmax(0,1fr)}.ch-main{height:340px}}
+
+/* ── Spacing pass (30 Nov 2026): tighter vertical rhythm, compact masthead, one-row nav on phones ── */
+:root{--sp-band:clamp(36px,4.4vw,64px);--sp-head:clamp(18px,2.4vw,32px)}
+header.mast .wrap{padding-block:8px;row-gap:0;align-items:center}
+header.mast nav{gap:0 22px}
+header.mast nav a{min-height:40px;white-space:nowrap}
+.band{padding-block:var(--sp-band)}
+.band.disc{padding-block:clamp(28px,3.4vw,48px)}
+.head{margin-bottom:var(--sp-head);align-items:end}
+.dateline{margin-bottom:20px}
+.links{gap:6px 26px;margin-top:22px}
+.hero .lede,.lede{margin-top:18px}
+table td,table th{line-height:1.45}
+p:last-child{margin-bottom:0}
+footer{padding:16px max(5vw,18px) 28px}
+footer .wrap{padding-top:14px}
+@media(max-width:900px){
+ .head,.two,.disc .wrap,.recap .wrap,.brief .wrap{row-gap:12px!important}
+ .hero .wrap{row-gap:28px}}
+@media(max-width:600px){
+ html{scroll-padding-top:96px}
+ header.mast .wrap{padding:6px 0 0;column-gap:0}
+ header.mast .brand{padding-inline:16px;line-height:32px}
+ header.mast nav{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:0 18px;padding:0 16px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ header.mast nav::-webkit-scrollbar{display:none}
+ header.mast nav a{min-height:40px;flex:none}
+ .band{padding:32px 16px}
+ .band.disc{padding-block:28px}
+ .links{gap:0 22px;margin-top:16px}
+ .dateline{margin-bottom:16px}
+ td{padding-block:9px}
+ footer{padding-inline:16px}}
 </style>
 </head>
 <body>
@@ -310,5 +343,7 @@ td.mut{color:var(--mute)}
 <script src="ta.js?v=1"></script>
 <script src="macro.js?v=1"></script>
 
+<script>/* keep the current tab visible in the scrolling phone nav */
+(function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>
 </html>
