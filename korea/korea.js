@@ -36,7 +36,7 @@ function rangeBar(el, def, cb) {
 }
 
 // ---------------------------------------------------------------- data helpers
-let CV, BD, FU, FX, RO, RC;
+let CV, BD, FU, FX, RO, RC, FQ = null;
 const ser = (k, t) => { const c = CV?.curves?.[k]; if (!c) return null; const i = CV.key.indexOf(+t); return i < 0 ? null : { d: c.hist.d, v: c.hist.v.map((r) => r?.[i] ?? null) }; };
 const at = (k, t, back = 0) => { const s = ser(k, t); if (!s) return null; let n = 0; for (let i = s.d.length - 1; i >= 0; i--) if (s.v[i] != null) { if (n === back) return { d: s.d[i], v: s.v[i] }; n++; } return null; };
 const backN = { "1D": 1, "1W": 5, "1M": 21, "3M": 63 };
@@ -48,6 +48,36 @@ const curveAt = (k, d, t) => { // yield on curve k at date d (or earlier), matur
   for (let j = 1; j < K.length; j++) if (K[j] >= t) { const a = row[j - 1], b = row[j]; if (a == null || b == null) return b ?? a; return a + ((b - a) * (t - K[j - 1])) / (K[j] - K[j - 1]); }
   return row.at(-1);
 };
+
+// ---------------------------------------------------------------- 1Y ranges for rich/cheap buckets
+// Each measure: higher = cheaper (yields, spreads, curve steepness).
+const BUCKET_RANGES = [
+  [/front|msb|1.3Y/i, [["MSB 1Y", "%", [["msb", 1]]], ["KTB 3Y", "%", [["ktb", 3]]]]],
+  [/belly|5.10Y/i, [["KTB 5Y", "%", [["ktb", 5]]], ["KTB 10Y", "%", [["ktb", 10]]], ["3s10s", "bp", [["ktb", 10], ["ktb", 3, -1]]]]],
+  [/ultra|long|20.50Y|30Y/i, [["KTB 30Y", "%", [["ktb", 30]]], ["10s30s", "bp", [["ktb", 30], ["ktb", 10, -1]]], ["20s30s", "bp", [["ktb", 30], ["ktb", 20, -1]]]]],
+  [/credit|bank/i, [["AA− 3Y − KTB", "bp", [["aa", 3], ["ktb", 3, -1]]], ["KDB 1Y − KTB", "bp", [["kdb", 1], ["ktb", 1, -1]]], ["NHB 5Y − KTB", "bp", [["nhb", 5], ["ktb", 5, -1]]], ["CD − MSB 91d", "bp", [["cd", 0.25], ["msb", 0.25, -1]]]]],
+];
+function rangeSeries(legs, unit) {
+  const maps = legs.map(([c, t]) => { const h = CV?.curves?.[c]?.hist, i = CV?.key?.indexOf(t); const m = new Map(); if (h && i >= 0) h.d.forEach((d, j) => { const v = h.v[j]?.[i]; if (v != null) m.set(d, v); }); return m; });
+  if (!maps.length || !maps[0].size) return [];
+  const last = [...maps[0].keys()].pop(), cut = new Date(new Date(last).getTime() - 365 * 864e5).toISOString().slice(0, 10);
+  const out = [];
+  for (const d of maps[0].keys()) { if (d <= cut || !maps.every((m) => m.has(d))) continue; out.push([d, legs.reduce((a, l, k) => a + (l[2] ?? 1) * maps[k].get(d), 0) * (unit === "bp" ? 100 : 1)]); }
+  return out;
+}
+function bucketRanges(name) {
+  const hit = BUCKET_RANGES.find(([re]) => re.test(name)); if (!hit || !CV) return "";
+  return `<div class="rng">` + hit[1].map(([lab, unit, legs]) => {
+    const s = rangeSeries(legs, unit); if (s.length < 20) return "";
+    const cur = s[s.length - 1][1]; let lo = s[0], hi = s[0]; s.forEach((x) => { if (x[1] < lo[1]) lo = x; if (x[1] > hi[1]) hi = x; });
+    const pos = hi[1] > lo[1] ? (cur - lo[1]) / (hi[1] - lo[1]) * 100 : 50, pct = Math.min(99, Math.max(1, Math.floor(s.filter((x) => x[1] < cur).length / (s.length - 1) * 100)));
+    const f = (v) => unit === "%" ? f2(v, 3) + "%" : f2(v, 1) + "bp";
+    const zone = pos <= 20 ? "neg" : pos >= 80 ? "pos" : "";
+    return `<div class="rng-row"><div class="rng-h"><span>${lab}</span><b class="${zone}">${f(cur)}</b><em>${cur <= lo[1] ? "1Y low" : cur >= hi[1] ? "1Y high" : pct + ([, "st", "nd", "rd"][pct % 100 >> 3 ^ 1 && pct % 10] || "th") + " pctile"}</em></div>` +
+      `<div class="rng-bar"><i style="left:${pos.toFixed(1)}%" class="${zone}"></i></div>` +
+      `<div class="rng-e"><span title="${lo[0]}">${f(lo[1])} · ${fmtD(lo[0])}</span><span title="${hi[0]}">${f(hi[1])} · ${fmtD(hi[0])}</span></div></div>`;
+  }).join("") + `</div>`;
+}
 
 // ---------------------------------------------------------------- recap
 function recap() {
@@ -61,11 +91,11 @@ function recap() {
     ["KDB − KTB 1Y", k1 && g1 && f2((k1.v - g1.v) * 100, 1) + "bp", d1("kdb", "ktb", 1, 1)],
   ].map(([l, v, c]) => `<div><b>${v || "–"}</b><span>${l} · <em class="${cls(c)}">${sgn(c)}bp 1D</em></span></div>`).join("");
   if (!RC) { el.innerHTML = "<p class='mute'>Commentary not available yet.</p>"; return; }
+  { const bx = $("#rc-buckets"); if (bx) { bx.innerHTML = RC.buckets?.length ? `<h3>Curve buckets: rich or cheap <small>1Y range</small></h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b><span class="tag ${/^(Rich|Bearish)/.test(b.view) ? "neg" : /^(Cheap|Bullish)/.test(b.view) ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p>${bucketRanges(b.bucket)}</div>`).join("")}</div><p class="fq-note">Bars show each measure's 1-year low–high from KOFIA curves; the dot is today. Left is rich (lower yield or tighter spread), right is cheap. Pctile is the share of the past year's closes below today.</p>`  : ""; bx.hidden = !RC.buckets?.length; } }
   $("#recap-when").innerHTML = `<b>Last updated: ${esc(RC.updatedLabel || RC.updated)}</b>`;
   $("#recap-head").textContent = RC.headline || "Korea bond market recap";
   el.innerHTML = (RC.paras || []).map((p) => `<p>${p}</p>`).join("") +
     (RC.data?.length ? `<h3 class="sub">Data releases and policy</h3><div class="scroll"><table class="mini"><thead><tr><th>Date</th><th>Release</th><th>Actual</th><th>Prior / consensus</th><th>Read-across for bonds</th></tr></thead><tbody>${RC.data.map((r) => `<tr><td>${esc(r.date)}</td><td class="w">${esc(r.name)}</td><td class="w2">${esc(r.actual)}</td><td class="w2">${esc(r.prior)}</td><td class="n">${esc(r.impact)}</td></tr>`).join("")}</tbody></table></div>` : "") +
-    (RC.buckets?.length ? `<h3 class="sub">Curve buckets: rich or cheap</h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b><span class="tag ${b.view === "Rich" ? "neg" : b.view === "Cheap" ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p></div>`).join("")}</div>` : "") +
     (RC.trades?.length ? `<h3 class="sub">Trade ideas</h3><ul class="trades">${RC.trades.map((t) => `<li><b>${esc(t.name)}</b> ${t.text} <span class="mute">Entry ${esc(t.entry)} · target ${esc(t.target)} · stop ${esc(t.stop)}</span></li>`).join("")}</ul>` : "");
 }
 
@@ -280,16 +310,133 @@ function rotDraw() {
     options: { scales: { y: { title: { display: true, text: "cumulative bp", color: C.mute } } } } });
 }
 
+const FN = { KTB3: 3, KTB5: 5, KTB10: 10, KTB30: 30 };
+// ---------------------------------------------------------------- KTB futures by contract (recap side column)
+function fqInit() {
+  const body = $("#fq-body"); if (!body) return;
+  if (!FQ?.c) { $("#fq-when").textContent = "Contract quotes are not available yet."; return; }
+  const NM = { KTB3: "3Y · KTB3", KTB5: "5Y · KTB5", KTB10: "10Y · KTB10", KTB30: "30Y · KTB30" };
+  const ymd = (d) => d && new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const [ad, at] = (FQ.asOf || "").split(" ");
+  const live = ad === today && at && at < "15:45";
+  $("#fq-when").innerHTML = ad ? `<b>${live ? "Delayed" : "Last"} · ${esc(at?.slice(0, 5) || "")} Seoul, ${esc(ymd(ad))}</b>${live ? "" : " · close"}` : "Timestamp not available";
+  const yOf = (s, d, px) => (px ? fyield(px, FN[s]) : null);
+  const rows = [];
+  for (const s of ["KTB3", "KTB5", "KTB10", "KTB30"]) {
+    const L = (FQ.c[s] || []).filter((q) => q.role)
+      .sort((a, b) => a.code.localeCompare(b.code));
+    if (!L.length) continue;
+    rows.push(`<tr class="g"><th colspan="4" scope="rowgroup">${NM[s]}</th></tr>`);
+    for (const q of L) {
+      const ch = q.px != null && q.prev != null ? q.px - q.prev : null;
+      const y = yOf(s, q.date || today, q.px), yp = yOf(s, q.prevDate || q.date || today, q.prev);
+      const dy = y != null && yp != null ? (y - yp) * 100 : null;
+      const tip = `Open ${q.open ?? "–"} · High ${q.high ?? "–"} · Low ${q.low ?? "–"} · Vol ${q.vol?.toLocaleString() ?? "–"} · OI ${q.oi?.toLocaleString() ?? "–"}${q.exp ? " · Last trading day " + q.exp : ""}`;
+      rows.push(`<tr data-code="${esc(q.code)}" tabindex="0" class="${q.role === "Active" ? "act" : ""}" title="${esc(tip + " · click for the candlestick chart")}"><td>${esc(q.code)}<small>${esc(q.role)}${q.date && q.date < today ? " · last " + esc(ymd(q.date)) : ""} · OI ${q.oi ? (q.oi >= 1000 ? Math.round(q.oi / 1000) + "k" : q.oi) : "–"}</small></td>` +
+        `<td class="r">${q.px != null ? q.px.toFixed(2) : "–"}<small>prev ${q.prev != null ? q.prev.toFixed(2) : "–"}</small></td>` +
+        `<td class="r ${ch > 0 ? "pos" : ch < 0 ? "neg" : ""}">${ch == null ? "–" : (ch > 0 ? "+" : ch < 0 ? "−" : "") + Math.abs(ch).toFixed(2)}</td>` +
+        `<td class="r">${y != null ? y.toFixed(3) + "%" : "–"}<small class="${dy > 0 ? "neg" : dy < 0 ? "pos" : ""}">${dy == null ? "" : (dy > 0 ? "+" : dy < 0 ? "−" : "") + Math.abs(dy).toFixed(1) + "bp"}</small></td></tr>`);
+    }
+  }
+  body.innerHTML = rows.join("") || `<tr><td colspan="4">No contract quotes.</td></tr>`;
+  const go = (e) => { const t = e.target.closest("tr[data-code]"); if (!t || (e.type === "keydown" && e.key !== "Enter")) return; kcPick(t.dataset.code); $("#kc").scrollIntoView({ behavior: "smooth", block: "start" }); };
+  body.onclick = go; body.onkeydown = go;
+  kcInit();
+}
+
+// ---------------------------------------------------------------- contract candlestick chart (price or yield, MA, Parabolic SAR, MACD)
+const TA = window.MacroTA;
+const LW_SRC = "https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js";
+const ensureLW = () => new Promise((res, rej) => { if (window.LightweightCharts) return res(window.LightweightCharts); const sc = document.createElement("script"); sc.src = LW_SRC; sc.onload = () => res(window.LightweightCharts); sc.onerror = rej; document.head.appendChild(sc); });
+const alpha = (c, a) => { const m = /^#([0-9a-f]{6})$/i.exec(c || ""); if (m) { const n = parseInt(m[1], 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; } const r = /rgba?\(([^)]+)\)/.exec(c || ""); return r ? `rgba(${r[1].split(",").slice(0, 3).join(",")},${a})` : c; };
+const KC_R = { "1M": 22, "3M": 66, "6M": 130, "All": 9999 };
+let kcList = [], kcCode = null, kcMode = "px", kcRange = "3M", kcCharts = [];
+function kcInit() {
+  if (!FQ?.c || !$("#kc")) return;
+  kcList = [];
+  for (const s of ["KTB3", "KTB5", "KTB10", "KTB30"]) for (const q of (FQ.c[s] || []).filter((q) => q.role && q.bars?.d?.length).sort((a, b) => a.code.localeCompare(b.code))) kcList.push({ s, q });
+  if (!kcList.length) { $("#kc").hidden = true; return; }
+  $("#kc-pick").innerHTML = kcList.map(({ q }) => `<button type="button" data-c="${esc(q.code)}" class="${q.role === "Active" ? "" : "pre"}" title="${esc(q.role)}">${esc(q.code)}</button>`).join("");
+  $("#kc-rng").innerHTML = Object.keys(KC_R).map((k) => `<button type="button" data-r="${k}" aria-pressed="${k === kcRange}">${k}</button>`).join("");
+  $("#kc-pick").onclick = (e) => { const b = e.target.closest("button"); if (b) kcPick(b.dataset.c); };
+  $("#kc-mode").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; kcMode = b.dataset.m; $("#kc-mode").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); kcDraw(); };
+  $("#kc-rng").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; kcRange = b.dataset.r; $("#kc-rng").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); kcSetRange(); };
+  kcPick(kcCode || (kcList.find((x) => x.s === "KTB10" && x.q.role === "Active") || kcList[0]).q.code);
+}
+function kcPick(code) {
+  if (!kcList.some((x) => x.q.code === code)) return;
+  kcCode = code; $("#kc-pick").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === code));
+  kcDraw();
+}
+function kcSeries() { // OHLC in price, or converted to the exact yield equivalent (low price = high yield)
+  const { s, q } = kcList.find((x) => x.q.code === kcCode), b = q.bars;
+  if (kcMode === "px") return { s, q, d: b.d, o: b.o, h: b.h, l: b.l, c: b.c, dp: 2, u: "" };
+  const d = [], o = [], h = [], l = [], c = [];
+  b.d.forEach((dd, i) => { const yo = fyield(b.o[i], FN[s]), yh = fyield(b.l[i], FN[s]), yl = fyield(b.h[i], FN[s]), yc = fyield(b.c[i], FN[s]);
+    if ([yo, yh, yl, yc].some((v) => v == null || !isFinite(v))) return; d.push(dd); o.push(yo); h.push(Math.max(yh, yl, yo, yc)); l.push(Math.min(yh, yl, yo, yc)); c.push(yc); });
+  return { s, q, d, o, h, l, c, dp: 3, u: "%" };
+}
+async function kcDraw() {
+  let LW; try { LW = await ensureLW(); } catch { $("#kc-main").textContent = "Chart library could not load."; return; }
+  if (!TA) { $("#kc-main").textContent = "Indicator library could not load."; return; }
+  kcCharts.forEach((c) => c.remove()); kcCharts = [];
+  const x = kcSeries(), n = x.d.length, Y = kcMode === "y";
+  $("#kc-sub").textContent = `${x.q.code} · ${x.q.role} · ${Y ? "yield equivalent, %" : "price"} · daily`;
+  if (n < 2) { $("#kc-main").textContent = "Not enough history yet."; return; }
+  const fmt = (v) => (v == null ? "–" : v.toFixed(x.dp) + x.u);
+  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Literata, Georgia, serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(x.dp) } };
+  const main = LW.createChart($("#kc-main"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true });
+  const up = Y ? C.red : C.blue, dn = Y ? C.blue : C.red; // yield up = price down, so it keeps the price colours
+  const cs = main.addCandlestickSeries({ upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceLineVisible: true });
+  cs.setData(x.d.map((d, i) => ({ time: d, open: x.o[i], high: x.h[i], low: x.l[i], close: x.c[i] })));
+  const line = (arr, color, extra = {}) => { const l = main.addLineSeries({ color, lineWidth: 1.2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, ...extra }); l.setData(x.d.map((d, i) => (arr[i] == null ? { time: d } : { time: d, value: arr[i] }))); return arr; };
+  const m10 = line(TA.sma(x.c, 10), C.gold), m20 = line(TA.sma(x.c, 20), C.green), m50 = line(TA.sma(x.c, 50), C.ink);
+  const p = TA.psar(x.h, x.l), violet = "#7b4fc9";
+  line(p.sar.map((v, i) => (i < 2 ? null : v)), violet, { lineVisible: false, pointMarkersVisible: true, pointMarkersRadius: 1.6 });
+  kcCharts.push(main);
+  const m = TA.macd(x.c), mc = LW.createChart($("#kc-macd"), { ...base, autoSize: true, localization: { priceFormatter: (v) => v.toFixed(3) } });
+  const hs = mc.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false });
+  hs.setData(x.d.map((d, i) => (m.hist[i] == null ? { time: d } : { time: d, value: m.hist[i], color: alpha(m.hist[i] >= 0 ? C.blue : C.red, 0.55) })));
+  const ml = mc.addLineSeries({ color: C.ink, lineWidth: 1.4, priceLineVisible: false, lastValueVisible: false }), sl = mc.addLineSeries({ color: C.red, lineWidth: 1.2, priceLineVisible: false, lastValueVisible: false });
+  ml.setData(x.d.map((d, i) => (m.macd[i] == null ? { time: d } : { time: d, value: m.macd[i] })));
+  sl.setData(x.d.map((d, i) => (m.signal[i] == null ? { time: d } : { time: d, value: m.signal[i] })));
+  kcCharts.push(mc);
+  let busy = false;
+  kcCharts.forEach((c) => c.timeScale().subscribeVisibleLogicalRangeChange((lr) => { if (busy || !lr) return; busy = true; kcCharts.forEach((o) => o !== c && o.timeScale().setVisibleLogicalRange(lr)); busy = false; }));
+  kcSetRange();
+  const leg = (i) => {
+    $("#kc-legend").innerHTML = `<span><b>${fmtD(x.d[i])}</b></span><span>O <b>${fmt(x.o[i])}</b> H <b>${fmt(x.h[i])}</b> L <b>${fmt(x.l[i])}</b> C <b>${fmt(x.c[i])}</b></span>` +
+      `<span><i style="background:${C.gold}"></i>MA10 ${fmt(m10[i])}</span><span><i style="background:${C.green}"></i>MA20 ${fmt(m20[i])}</span><span><i style="background:${C.ink}"></i>MA50 ${fmt(m50[i])}</span>` +
+      `<span><i style="background:${violet};height:4px;width:4px;border-radius:50%"></i>SAR ${fmt(i < 2 ? null : p.sar[i])}</span><span>MACD ${m.macd[i] == null ? "–" : m.macd[i].toFixed(3)} / ${m.signal[i] == null ? "–" : m.signal[i].toFixed(3)}</span>`;
+  };
+  leg(n - 1);
+  const idx = new Map(x.d.map((d, i) => [d, i]));
+  main.subscribeCrosshairMove((pm) => { const i = pm?.time != null ? idx.get(pm.time) : null; leg(i ?? n - 1); });
+  // one-line technical read on the latest bar
+  const k = n - 1, last = x.c[k], w = Y ? "yield" : "price";
+  const vs = (a) => (a == null ? null : Y ? `${(last - a) * 100 > 0 ? "+" : "−"}${Math.abs((last - a) * 100).toFixed(1)}bp` : `${last - a > 0 ? "+" : "−"}${Math.abs(last - a).toFixed(3)}`);
+  const bits = [`Last ${w} <b>${fmt(last)}</b> (${fmtD(x.d[k])})`];
+  if (m20[k] != null) bits.push(`${last > m20[k] ? "above" : "below"} MA20 (${vs(m20[k])})`);
+  if (m50[k] != null) bits.push(`${last > m50[k] ? "above" : "below"} MA50 (${vs(m50[k])})`);
+  if (p.sar[k] != null) bits.push(`SAR ${p.up[k] ? "rising" : "falling"}, stop ${fmt(p.sar[k])}`);
+  if (m.hist[k] != null) bits.push(`MACD ${m.hist[k] > 0 ? "above" : "below"} signal, histogram ${m.hist[k - 1] != null && Math.abs(m.hist[k]) > Math.abs(m.hist[k - 1]) ? "widening" : "narrowing"}`);
+  $("#kc-read").innerHTML = bits.join(" · ") + `. ${n} trading days of history${n < 50 ? ", so the longer averages are still building" : ""}.`;
+}
+function kcSetRange() { const c = kcCharts[0]; if (!c) return; const n = kcSeries().d.length, k = Math.min(KC_R[kcRange], n); c.timeScale().setVisibleLogicalRange({ from: n - k - 0.5, to: n + 2 }); }
+
+
+
 // ---------------------------------------------------------------- boot
 async function boot() {
-  [CV, BD, FU, FX, RO, RC] = await Promise.all(["curves.json", "bonds.json", "futures.json", "fxswap.json", "rotation.json", "recap.json"].map(get));
+  [CV, BD, FU, FX, RO, RC, FQ] = await Promise.all(["curves.json", "bonds.json", "futures.json", "fxswap.json", "rotation.json", "recap.json", "futlive.json"].map(get));
   PAL = palette();
   if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
   const run = (f) => { try { f(); } catch (e) { console.error(f.name, e); } };
   if (CV) { run(recap); run(curveCharts); run(histInit); }
-  run(bondsInit); if (CV) run(futuresInit); if (CV) run(fxInit); run(rotInit);
+  run(bondsInit); if (CV) run(futuresInit); run(fqInit); if (CV) run(fxInit); run(rotInit);
   $("#pb-sw").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pbIssuer = b.dataset.k; $("#pb-sw").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); curveCharts(); };
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { PAL = palette(); if (CV) { curveCharts(); histDraw(); futDraw(); fxInit(); } rotDraw(); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { PAL = palette(); if (CV) { curveCharts(); histDraw(); futDraw(); fxInit(); } rotDraw(); if (kcCode) kcDraw(); });
 }
 document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
 })();

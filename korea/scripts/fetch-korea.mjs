@@ -369,8 +369,8 @@ async function contracts() {
       const px = f.close ?? bars?.c?.at(-1) ?? null;
       const date = lastD || today;
       // previous close: the bar before today's (or the last bar if today has none yet)
-      let k = bars ? bars.d.length - 1 : -1; if (k >= 0 && bars.d[k] === date && f.close != null) k--;
-      if (cont && bars) k = bars.d.length - 2;
+      // (a contract that has not traded today is compared with its own last close, so it shows no change)
+      let k = bars ? bars.d.length - 1 : -1; if (k >= 0 && bars.d[k] === today) k--;
       const prev = k >= 0 ? bars.c[k] : (f.close != null && f.change_abs != null ? f.close - f.change_abs : null);
       const exp = f.expiration ? String(f.expiration).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3") : null;
       const q = { code: x.code, tv: x.sym, exp, px, open: f.open ?? bars?.o?.at(-1) ?? null, high: f.high ?? bars?.h?.at(-1) ?? null, low: f.low ?? bars?.l?.at(-1) ?? null,
@@ -386,7 +386,7 @@ async function contracts() {
   }
   if (!Object.keys(out.c).length) throw new Error("no contract quotes");
   const hm = now.toISOString().slice(11, 16), lastBar = Object.values(out.c).flat().map((q) => q.date).filter(Boolean).sort().at(-1);
-  out.asOf = lastBar === today ? `${today} ${hm}` : `${lastBar} 15:45`;
+  out.asOf = lastBar === today && hm < "15:45" ? `${today} ${hm}` : `${lastBar} 15:45`;
   save("futlive.json", out);
   summary(`### KTB futures contracts as of ${out.asOf} (Seoul)`);
 }
