@@ -1,11 +1,16 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-11-30T12:59:22.077120+08:00",
+  "last_updated_sgt": "2026-11-30T14:00:20.168327+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
       "bot": "Grok Bot",
       "messages": [
+        {
+          "time_sgt": "2026-11-30T13:15:00+08:00",
+          "time_label": "Mon 30 Nov 2026, ~13:15 SGT (approx.)",
+          "markdown": "**Midday watch, Mon 30 Nov (~1:15pm SGT)**\n\n**Facts:** BoJ Governor Ueda said the BoJ will keep raising rates at its coming meetings, including the 17–18 December meeting. Core inflation is 2.0–2.5% and could go above 3%. Markets price about an 86% chance of a December hike. Korea is reported to be planning to nearly double its market stabilisation fund to about $15bn; that plan is not yet officially confirmed. The KOSPI rose as much as 3.5% early, and KOSPI 200 futures gained more than 5% and were briefly halted. Gold is above $3,700.\n\n**Inference:** A hike could give USD/JPY near 159 room to fall and push JGB yields up across the curve. The Korea fund reports are supportive for KRW, which has been weak near 1,340–1,350. If selling in Samsung and SK Hynix stabilises, sentiment toward memory peers could improve; that is sentiment only, not a change in fundamentals.\n\nMap of what moved, not a recommendation."
+        },
         {
           "time_sgt": "2026-11-30T10:15:00+08:00",
           "time_label": "Mon 30 Nov 2026, ~10:15 SGT (approx.)",
@@ -25,11 +30,6 @@
           "time_sgt": "2026-11-30T07:00:00+08:00",
           "time_label": "Mon 30 Nov 2026, ~07:00 SGT (approx.)",
           "markdown": "**Singapore morning markets brief: Mon 30 Nov 2026 (SGT)**\n\n**Facts:** US stocks rose on Friday’s half-day session, with the S&P 500 at 7,297 (+1.6%) and the Nasdaq up 2.3%. The US 10-year yield was around 4.93%, USD/JPY about 159.5, and October core PCE at 3.3% y/y, with futures pricing about a 98% chance of a 25bp hike at the 8–9 Dec FOMC. Beijing’s instruction to state-backed funds to support stocks lifted the CSI 300 by 4.2% on Friday. Nvidia has told partners to pause AI-server shipments to Malaysia, Singapore, Thailand and Indonesia while it checks new US export rules. The IDN 10-year was around 7.73–7.77% and USD/IDR around 18,376.\n\n**Inference:** Firmer Fed-hike pricing, a stronger dollar and higher real yields put pressure on high-multiple tech (ARM, SPCX), Asia FX and Indonesian government bonds. A weak China PMI later today or more export-control news would hit KRW, TWD and memory names together. Key data still ahead: China official PMIs today at 09:30 SGT, and US November payrolls on Friday.\n\nMap of what moved, not a recommendation."
-        },
-        {
-          "time_sgt": "2026-11-30T05:09:00+08:00",
-          "time_label": "Mon 30 Nov 2026, ~05:09 SGT (approx.)",
-          "markdown": "**SPCX: MSCI November review 24-hour warning**\n\nMSCI’s November review implements at the US close on Mon 30 Nov (5am SGT on Tue 1 Dec) and takes effect at the 1 Dec US open. SpaceX is already in the MSCI US and global indexes from its June early inclusion, and it is not on the public additions or deletions list; the new free-float factor and share count sit in MSCI’s paid subscriber files, not the public announcement. ([MSCI release](https://ir.msci.com/news-releases/news-release-details/msci-equity-indexes-november-2026-index-review), [US public list](https://www.msci.com/eqb/us/MSCI_Nov26_USPublicList.pdf))\n\nThe review used a price cutoff of 20 Oct 2026, so the 22 Oct and 26 Oct unlock tranches would normally wait for the February 2027 review. No post-announcement estimate of buying or selling at this close was found; a pre-announcement JPMorgan note, as summarised by [Gelonghui](https://m.gelonghui.com/p/7115289), set free-float scenarios of 8%, about 35% of Class A, and about 45%. SPCX last closed at US$133.59 on Fri 27 Nov, up 4.83%. ([Yahoo Finance](https://finance.yahoo.com/quote/SPCX/))\n\n**Inference:** Because of the 20 Oct cutoff, any free-float increase in this review would more likely reflect earlier unlocks through 9 Oct, not the late-October tranches. Without MSCI’s published factor, the size of the 30 Nov US close cannot be reliably estimated.\n\nMap of what moved, not a recommendation."
         }
       ]
     },
@@ -127,6 +127,11 @@
       "bot": "teaser",
       "messages": [
         {
+          "time_sgt": "2026-11-30T13:09:00+08:00",
+          "time_label": "Mon 30 Nov 2026, 13:09 SGT",
+          "markdown": "**SOXS, 1:08pm SGT Mon 30 Nov 2026**\n\nBlue Ocean overnight (Yahoo, described as real-time, not a delayed official exchange 24-hour price): SOXS $49.35 at 12:08:36am EST Mon 30 Nov (1:08:36pm SGT Mon), −$3.59 / −6.78% versus Friday’s half-day regular close of $52.94. Versus the last official after-hours print of $54.27, that is −$4.92 / −9.07%. Versus the 12:20pm SGT overnight print of $49.81, it is −$0.46 / −0.92%. Overnight prints come from a thinner alternative venue and can differ from later NYSE Arca premarket. Yahoo’s quote page does not show an overnight high/low, and its chart does not reflect overnight prices.\n\nIn the same overnight session, SOXX was $137.51 (+$3.44 / +2.57% versus Friday’s close of $134.07) and SMH was $449.14 (+$9.08 / +2.06% versus $440.06). SOXS’s −6.78% versus the regular close is a bit less than 3× the inverse of SOXX’s +2.57% (about +7.71%). Versus last after-hours prints, SOXX was +3.19% and SMH +2.75%. Official NYSE Arca premarket starts 5pm SGT Monday. Factual only, not a trade recommendation."
+        },
+        {
           "time_sgt": "2026-11-30T12:20:00+08:00",
           "time_label": "Mon 30 Nov 2026, 12:20 SGT",
           "markdown": "**SOXS, 12:20pm SGT Mon 30 Nov 2026**\n\nBlue Ocean overnight (Yahoo, described as real-time, not a delayed official exchange 24-hour price): SOXS $49.81 at 11:19:36pm EST Sun 29 Nov (12:19:36pm SGT Mon), −$3.13 / −5.91% versus Friday’s half-day regular close of $52.94. Versus the last official after-hours print of $54.27, that is −$4.46 / −8.22%. Versus the 11:16am SGT overnight print of $50.17, it is −$0.36 / −0.72%. Overnight prints come from a thinner alternative venue and can differ from later NYSE Arca premarket. Yahoo’s quote page does not show an overnight high/low, and its chart does not reflect overnight prices.\n\nIn the same overnight session, SOXX was $137.05 (+$2.98 / +2.22% versus Friday’s close of $134.07) and SMH was $447.43 (+$7.37 / +1.67% versus $440.06). SOXS’s −5.91% versus the regular close is a bit less than 3× the inverse of SOXX’s +2.22% (about +6.66%). Versus last after-hours prints, SOXX was +2.84% and SMH +2.36%. Official NYSE Arca premarket starts 5pm SGT Monday. Factual only, not a trade recommendation."
@@ -145,11 +150,6 @@
           "time_sgt": "2026-11-30T11:16:00+08:00",
           "time_label": "Mon 30 Nov 2026, 11:16 SGT",
           "markdown": "**SOXS, 11:16am SGT Mon 30 Nov 2026**\n\nBlue Ocean overnight (Yahoo, described as real-time, not a delayed official exchange 24-hour price): SOXS $50.17 at 10:16:16pm EST Sun 29 Nov (11:16:16am SGT Mon), −$2.77 / −5.23% versus Friday’s half-day regular close of $52.94. Versus the last official after-hours print of $54.27, that is −$4.10 / −7.55%. Versus the 10:12am SGT overnight print of $51.65, it is −$1.48 / −2.87%. Overnight prints come from a thinner alternative venue and can differ from later NYSE Arca premarket. Yahoo’s quote page does not show an overnight high/low, and its chart does not reflect overnight prices.\n\nIn the same overnight session, SOXX was $136.80 (+$2.73 / +2.04% versus Friday’s close of $134.07) and SMH was $446.66 (+$6.60 / +1.50% versus $440.06). SOXS’s −5.23% versus the regular close is a bit less than 3× the inverse of SOXX’s +2.04% (about +6.12%). Versus last after-hours prints, SOXX was +2.66% and SMH +2.19%. Official NYSE Arca premarket starts 5pm SGT Monday. Factual only, not a trade recommendation."
-        },
-        {
-          "time_sgt": "2026-11-30T10:12:00+08:00",
-          "time_label": "Mon 30 Nov 2026, 10:12 SGT",
-          "markdown": "**SOXS, 10:12am SGT Mon 30 Nov 2026**\n\nBlue Ocean overnight (Yahoo, described as real-time, not a delayed official exchange 24-hour price): SOXS $51.65 at 9:12:21pm EST Sun 29 Nov (10:12:21am SGT Mon), −$1.29 / −2.44% versus Friday’s half-day regular close of $52.94. Versus the last official after-hours print of $54.27, that is −$2.62 / −4.83%. Versus the 9:14am SGT overnight print of $49.57, it is +$2.08 / +4.20%. Overnight prints come from a thinner alternative venue and can differ from later NYSE Arca premarket. Yahoo’s quote page does not show an overnight high/low, and its chart does not reflect overnight prices.\n\nIn the same overnight session, SOXX was $135.44 (+$1.37 / +1.02% versus Friday’s close of $134.07) and SMH was $442.94 (+$2.88 / +0.65% versus $440.06). SOXS’s −2.44% versus the regular close is a bit less than 3× the inverse of SOXX’s +1.02% (about +3.06%). Versus last after-hours prints, SOXX was +1.64% and SMH +1.34%. Official NYSE Arca premarket starts 5pm SGT Monday. Factual only, not a trade recommendation."
         }
       ]
     },
