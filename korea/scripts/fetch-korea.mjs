@@ -316,9 +316,84 @@ async function rotation(cv) {
   log("rotation", out.asOf, "signal", sig.at(-1), JSON.stringify(out.stats), "ust", JSON.stringify(ustStats));
 }
 
+// ---------------------------------------------------------------- KTB futures by contract (KRX via TradingView, delayed) → futlive.json
+// Quotes and open interest from TradingView's futures scanner; daily bars from its chart websocket (needs Node 22 for WebSocket).
+// TradingView lists the individual quarterly contracts for KTB3 and KTB10; KTB5 and KTB30 only as the continuous front series.
+const TVH = { "User-Agent": UA, Origin: "https://www.tradingview.com", Referer: "https://www.tradingview.com/" };
+const TVP = { KTB3: "BM3", KTB5: "BM5", KTB10: "BMA", KTB30: "BML" };
+const MCODE = { F: "01", G: "02", H: "03", J: "04", K: "05", M: "06", N: "07", Q: "08", U: "09", V: "10", X: "11", Z: "12" };
+function tvBars(sym, n = 400) {
+  return new Promise((res) => {
+    let ws; try { ws = new WebSocket("wss://data.tradingview.com/socket.io/websocket?type=chart", { headers: TVH }); } catch (e) { return res(null); }
+    const cs = "cs_" + Math.random().toString(36).slice(2, 12);
+    const send = (m, p) => { const t = JSON.stringify({ m, p }); ws.send("~m~" + t.length + "~m~" + t); };
+    const done = (v) => { clearTimeout(tm); try { ws.close(); } catch {} res(v); };
+    const tm = setTimeout(() => done(null), 25000);
+    ws.onopen = () => { send("set_auth_token", ["unauthorized_user_token"]); send("chart_create_session", [cs, ""]); send("resolve_symbol", [cs, "s1", "=" + JSON.stringify({ symbol: sym, adjustment: "splits" })]); send("create_series", [cs, "sds_1", "s1", "s1", "1D", n, ""]); };
+    ws.onmessage = (e) => {
+      for (const part of String(e.data).split(/~m~\d+~m~/).filter(Boolean)) {
+        if (part.startsWith("~h~")) { ws.send("~m~" + part.length + "~m~" + part); continue; }
+        let m; try { m = JSON.parse(part); } catch { continue; }
+        if (m.m === "timescale_update") {
+          const b = (m.p?.[1]?.sds_1?.s || []).map((x) => x.v);
+          const by = new Map(); // keep one bar per KST date
+          for (const [t, o, h, l, c, v] of b) if (c > 0) by.set(iso(new Date(t * 1000 + 9 * 3600e3)), [o, h, l, c, v || 0]);
+          const d = [...by.keys()].sort();
+          done({ d, o: d.map((k) => by.get(k)[0]), h: d.map((k) => by.get(k)[1]), l: d.map((k) => by.get(k)[2]), c: d.map((k) => by.get(k)[3]), v: d.map((k) => by.get(k)[4]) });
+        } else if (m.m === "symbol_error" || m.m === "series_error" || m.m === "critical_error") done(null);
+      }
+    };
+    ws.onerror = () => done(null);
+  });
+}
+async function contracts() {
+  if (typeof WebSocket === "undefined") throw new Error("needs Node 22+ (global WebSocket)");
+  const prevOut = load("futlive.json", { c: {} });
+  const cols = ["name", "close", "change_abs", "open", "high", "low", "volume", "open_interest", "expiration"];
+  const scan = await req("https://scanner.tradingview.com/futures/scan", { post: { filter: [{ left: "exchange", operation: "equal", right: "KRX" }], columns: cols, range: [0, 500] }, hdr: TVH });
+  const listed = (scan.data || []).map((x) => ({ sym: x.s, f: Object.fromEntries(cols.map((k, i) => [k, x.d[i]])) }));
+  const now = kstNow(), today = iso(now);
+  const out = { updated: new Date().toISOString(), source: "KRX KTB futures via TradingView, delayed quotes", c: {} };
+  for (const [s, pre] of Object.entries(TVP)) {
+    const re = new RegExp(`^KRX:${pre}([FGHJKMNQUVXZ])(\\d{4})$`);
+    let L = listed.filter((x) => re.test(x.sym)).map((x) => { const [, mc, yr] = re.exec(x.sym); return { ...x, code: `${s} ${yr.slice(2)}${MCODE[mc]}` }; })
+      .sort((a, b) => a.code.localeCompare(b.code));
+    const cont = !L.length;
+    if (cont) L = [{ sym: `KRX:${pre}1!`, f: {}, code: `${s} front` }];
+    const qs = [];
+    for (const x of L) {
+      const bars = (await tvBars(x.sym)) || prevOut.c?.[s]?.find((q) => q.code === x.code)?.bars || null;
+      await sleep(300);
+      const f = x.f, lastD = bars?.d?.at(-1);
+      if (cont && (!lastD || lastD < addDays(today, -10))) { log(`contract ${x.code}: stale or no bars (${lastD})`); continue; }
+      const px = f.close ?? bars?.c?.at(-1) ?? null;
+      const date = lastD || today;
+      // previous close: the bar before today's (or the last bar if today has none yet)
+      let k = bars ? bars.d.length - 1 : -1; if (k >= 0 && bars.d[k] === date && f.close != null) k--;
+      if (cont && bars) k = bars.d.length - 2;
+      const prev = k >= 0 ? bars.c[k] : (f.close != null && f.change_abs != null ? f.close - f.change_abs : null);
+      const exp = f.expiration ? String(f.expiration).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3") : null;
+      const q = { code: x.code, tv: x.sym, exp, px, open: f.open ?? bars?.o?.at(-1) ?? null, high: f.high ?? bars?.h?.at(-1) ?? null, low: f.low ?? bars?.l?.at(-1) ?? null,
+        vol: f.volume ?? bars?.v?.at(-1) ?? 0, oi: f.open_interest ?? null, prev, prevDate: k >= 0 ? bars.d[k] : null, date, cont, bars };
+      if (bars && f.close != null && f.open && f.high && f.low && date === bars.d.at(-1)) { const j = bars.d.length - 1; [bars.o[j], bars.h[j], bars.l[j], bars.c[j]] = [f.open, f.high, f.low, f.close]; }
+      qs.push(q); log(`contract ${q.code}: ${q.px} (prev ${q.prev} ${q.prevDate}) oi ${q.oi} bars ${bars?.d?.length ?? 0} last ${lastD}`);
+    }
+    if (!qs.length) { if (prevOut.c?.[s]) out.c[s] = prevOut.c[s]; continue; }
+    const ai = qs.reduce((b, q, i) => ((q.oi || 0) > (qs[b].oi || 0) ? i : b), 0);
+    qs.forEach((q) => (q.role = null)); qs[ai].role = qs[ai].cont ? "Front" : "Active";
+    if (ai > 0) qs[ai - 1].role = "Preceding"; else if (qs[1]) qs[1].role = "Next";
+    out.c[s] = qs;
+  }
+  if (!Object.keys(out.c).length) throw new Error("no contract quotes");
+  const hm = now.toISOString().slice(11, 16), lastBar = Object.values(out.c).flat().map((q) => q.date).filter(Boolean).sort().at(-1);
+  out.asOf = lastBar === today ? `${today} ${hm}` : `${lastBar} 15:45`;
+  save("futlive.json", out);
+  summary(`### KTB futures contracts as of ${out.asOf} (Seoul)`);
+}
+
 // ---------------------------------------------------------------- run
 const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
-const CAP = { curves: 14, bonds: 6, futures: 3, fxswap: 3, rotation: 4 };
+const CAP = { curves: 14, bonds: 6, futures: 3, fxswap: 3, rotation: 4, contracts: 4 };
 const run = async (name, fn, ...a) => {
   if (only && !only.includes(name)) return;
   const t0 = Date.now(); log(`▶ ${name}`);
@@ -329,6 +404,7 @@ const run = async (name, fn, ...a) => {
     return r;
   } catch (e) { log(`⚠️ ${name} failed: ${e.message}`); summary(`### ⚠️ ${name} failed: ${e.message} (kept previous data)`); }
 };
+if (only?.includes("contracts")) { await run("contracts", contracts); process.exit(0); }
 const cv = (await run("curves", curves)) || load("curves.json", null);
 await run("bonds", bonds, cv);
 if (cv) await run("futures", futures, cv);
