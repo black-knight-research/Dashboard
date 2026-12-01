@@ -81,6 +81,32 @@ function recap() {
   $("#recap-body").innerHTML = (CM.sections || []).map((s) => `${s.h ? `<h4>${esc(s.h)}</h4>` : ""}${(s.p || []).map((x) => `<p>${x}</p>`).join("")}${s.list ? `<ul class="trades">${s.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`).join("");
 }
 
+// ---------------------------------------------------------------- front SOFR futures quotes (recap side column)
+let fqSet = "SR3";
+function fq() {
+  const now = new Date().toISOString().slice(0, 10);
+  const cs = D.contracts.filter((c) => c.type === fqSet && c.end > now && (c.live?.px != null || H(c.s)?.d?.length)).slice(0, 6);
+  const t = cs.map((c) => c.live?.time).filter(Boolean).sort().at(-1);
+  const tm = t ? new Date(t) : null, fresh = tm && Date.now() - tm < 2.5 * 3600e3;
+  const sgt = tm ? tm.toLocaleString("en-GB", { timeZone: "Asia/Singapore", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : null;
+  const ct = tm ? tm.toLocaleTimeString("en-GB", { timeZone: "America/Chicago", hour: "2-digit", minute: "2-digit" }) : null;
+  $("#fq-when").innerHTML = tm ? `<b>${fresh ? "Delayed" : "Last"} · ${esc(sgt)} SGT</b> (${esc(ct)} Chicago)${fresh ? "" : ` · ${fmtD(AS)} session`}` : `<b>Last · ${fmtD(AS)} session</b>`;
+  const vmax = Math.max(...cs.map((c) => c.live?.vol ?? 0));
+  $("#fq-body").innerHTML = cs.map((c) => {
+    const p = c.live?.px ?? px(c.s, AS), d = chg(c.s, "1D"), w = chg(c.s, "WTD");
+    const prev = p != null && d.dp != null ? p - d.dp : null, vol = c.live?.vol;
+    const ref = c.type === "SR3" ? `${fmtD(c.start, false)} → ${fmtD(c.end, false)}` : new Date(c.start + "T00:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+    const tip = `High ${c.live?.hi ?? "–"} · Low ${c.live?.lo ?? "–"} · Volume ${vol?.toLocaleString("en-US") ?? "–"} · WTD ${sgn(w.bp, 1)}bp · ${c.live?.src || "close"} · click for its history`;
+    return `<tr data-s="${c.s}" tabindex="0" class="${vol && vol === vmax ? "act" : ""}" title="${esc(tip)}"><td>${code(c)}<small>${esc(ref)}${vol ? " · vol " + (vol >= 1000 ? Math.round(vol / 1000) + "k" : vol) : ""}</small></td>` +
+      `<td class="r">${f(p, 4).replace(/0$/, "")}<small>prev ${prev != null ? f(prev, 4).replace(/0$/, "") : "–"}</small></td>` +
+      `<td class="r ${pc(d.dp)}">${d.dp == null ? "–" : sgn(d.dp, 4).replace(/0$/, "")}</td>` +
+      `<td class="r">${p != null ? f(100 - p, 3) + "%" : "–"}<small class="${yc(d.bp)}">${d.bp == null ? "" : sgn(d.bp, 1) + "bp"}</small></td></tr>`;
+  }).join("") || `<tr><td colspan="4">No quotes.</td></tr>`;
+  $("#fq-note").textContent = `First six listed ${fqSet === "SR3" ? "3-month" : "1-month"} SOFR contracts. Bold = most traded today. Delayed CME quotes via TradingView (about 10 minutes), refreshed hourly while Globex is open; after the close they show the last trade. Change is against the previous settlement; yield is 100 − price, with the day's move in bp (red = yields higher). Tap a contract for its history.`;
+  const go = (e) => { const r = e.target.closest("tr[data-s]"); if (!r || (e.type === "keydown" && e.key !== "Enter")) return; $("#hist-a").value = r.dataset.s; hist(); $("#history").scrollIntoView({ behavior: "smooth", block: "start" }); };
+  $("#fq-body").onclick = go; $("#fq-body").onkeydown = go;
+}
+
 // ---------------------------------------------------------------- strip sheet
 let stripSet = "SR3";
 function strip() {
@@ -383,7 +409,8 @@ Promise.all([get("sofr.json"), get("views.json"), get("commentary.json")]).then(
   seg($("#curve-cmp"), Object.keys(CMP), curveCmp, (k) => { curveCmp = k; curve(); });
   seg($("#path-cmp"), Object.keys(CMP), pathCmp, (k) => { pathCmp = k; path(); });
   seg($("#drift-range"), Object.keys(DR), dRange, (k) => { dRange = k; drift(); });
-  recap(); strip(); curve(); path(); drift(); labInit(); spreads(); histInit();
+  seg($("#fq-set"), ["SR3", "SR1"], fqSet, (k) => { fqSet = k; fq(); }, { SR3: "3M SOFR", SR1: "1M SOFR" });
+  recap(); strip(); curve(); path(); drift(); labInit(); spreads(); histInit(); fq();
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", renderAll);
 });
 })();
