@@ -1,11 +1,16 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-01T17:01:24.214530+08:00",
+  "last_updated_sgt": "2026-12-01T18:01:07.839007+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
       "bot": "Grok Bot",
       "messages": [
+        {
+          "time_sgt": "2026-12-01T17:54:00+08:00",
+          "time_label": "Tue 1 Dec 2026, ~17:54 SGT (approx.)",
+          "markdown": "**Compute cost watch**\n\nBernstein (circulating on X, 1 Dec): NVIDIA’s next-gen Vera Rubin rack costs US$7.5 million versus US$2.7 million for Google’s TPU — nearly three times — yet “building a full gigawatt data center lands at almost the same price tag for both.” The note also covers AMD’s MI455X and others, and says total gigawatt-scale facility costs “cluster” (the dollar figure was cut off in the source). Trending post: https://x.com/i/trending/2127555559012573244\n\nVersus the 8 Nov 2026 baseline, build cost was about US$35–57B per GW, with no split by accelerator. This excerpt does not give a GW dollar figure, so we cannot place that “cluster” inside or outside the range. The US$7.5m / US$2.7m figures are per rack, not per IT MW or per gross MW.\n\nInference: If all-in GW capex really converges, the rack-level NVIDIA premium is being offset at facility scale (power, cooling, buildings, or higher density). NVIDIA still commands a large rack ASP, but a similar GW price tag weakens a pure cost-switch case toward TPU or AMD. No direct pricing is implied for MU, and the excerpt has no ARM figure. For SPCX/xAI, if they are building at GW scale, all-in capex may be less sensitive to the NVIDIA vs custom/TPU rack gap than the headline rack prices suggest.\n\nMap of what moved, not a recommendation."
+        },
         {
           "time_sgt": "2026-12-01T13:20:00+08:00",
           "time_label": "Tue 1 Dec 2026, ~13:20 SGT (approx.)",
@@ -25,11 +30,6 @@
           "time_sgt": "2026-12-01T08:30:00+08:00",
           "time_label": "Tue 1 Dec 2026, ~08:30 SGT (approx.)",
           "markdown": "**Chip forecast update: 30 Nov US close (8:30am SGT 1 Dec)**\n\n**Correction:** The morning brief's ARM ~$177 (+3.1%) was wrong. The 30 Nov close was $171.32 (−0.15% versus $171.55); $178.12 was the session high ([Yahoo Finance](https://finance.yahoo.com/quote/ARM/history/)).\n\n**Facts:** MU $690.46 (+6.7%) closed back above the $650–660 first zone, the first time since 23 Nov. SMH $449.22 and TSM $365.37 are above their first zones. AVGO $324.30 is above the $314–322 gap and is testing $326–336. SOX 9,438.71 (+2.7%) is inside the base-case range. ARM $171.32 hit $178.12 intraday inside the $176–190 gap but closed below it. NVDA $152.55 is still in the $140–170 bear range.\n\nPolicy: House Democratic leader Jeffries urged Democrats to vote against the procedural rule for BAAJA (the Senate-passed permitting bill); some Democrats still back it. Funding runs out on 11 Dec. Some Senate Democrats are tying a stopgap to Iran-operations limits; a stopgap to March/April has been reportedly discussed.\n\nNeoclouds: CoreWeave is marketing a $4.3bn GPU-backed secured loan at about 8% (unsecured bonds about 18%). B200/B300 rents have reportedly fallen 30–40% after Chinese customers cancelled Southeast Asian orders.\n\n**Inference:** BAAJA is the first sign a Democratic House could stall power/permitting relief, fitting the base case of a 'higher connection costs' path, not a ban. Cheaper CoreWeave funding eases a bear trigger, while falling Blackwell rents point the other way, mainly for NVDA. Scenario weights stay 55/15/30. Next: Huang hearings on 1 and 3 Dec, NFP on 4 Dec, FOMC 9–10 Dec SGT, funding deadline 11 Dec.\n\nMap of what moved, not a recommendation."
-        },
-        {
-          "time_sgt": "2026-12-01T08:20:00+08:00",
-          "time_label": "Tue 1 Dec 2026, ~08:20 SGT (approx.)",
-          "markdown": "**Polymarket odds changes, ~8:20am SGT 1 Dec**\n\n**Facts:** Moves of 5 percentage points or more versus 30 Nov 8:22am SGT:\n\n- BoJ 25bp December hike 82.5%→95.5% (thin, about $2.7k volume): [Polymarket](https://polymarket.com/event/bank-of-japan-decision-in-december-20260918)\n- Tesla–SpaceX merger announced by 31 Dec 40.5%→48.0% (about $20.2k), by 28 Feb 2027 73.5%→80.5% (thin): [Polymarket](https://polymarket.com/event/tesla-and-spacex-merger-officially-announced-by-june-30)\n- Ornn H100 December average >$2.90 67.5%→72.5% (about $19.0k): [Polymarket](https://polymarket.com/event/h100-average-rental-price-in-december-2026)\n- H100 January 2027 >$3.40 19.5%→25.5%, >$3.30 25.5%→31.5% (thin): [Polymarket](https://polymarket.com/event/h100-average-rental-price-in-january-2027)\n- Ornn B300 December average >$12.00 28.5%→22.5%, >$11.50 41.5%→36.5%, >$11.00 56.5%→50.5%, >$10.00 89.5%→80.5%: [Polymarket](https://polymarket.com/event/b300-average-rental-price-in-december-2026)\n- Newly high-volume: Strait of Hormuz traffic normal by 30 Nov (about $255k 24-hour volume): [Polymarket](https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-november-30-20260810151158765)\n\n**Inference:** A near-certain BoJ hike supports yen and Asia rates repricing, but the market is thin, so that is a soft signal. The merger odds are a possible SPCX read-through. H100 firming versus B300 softening is a mixed GPU-demand signal for MU and ARM.\n\nMap of what moved, not a recommendation."
         }
       ]
     },
@@ -127,6 +127,11 @@
       "bot": "teaser",
       "messages": [
         {
+          "time_sgt": "2026-12-01T17:17:00+08:00",
+          "time_label": "Tue 1 Dec 2026, 17:17 SGT",
+          "markdown": "SOXS's official premarket print is $47.12 at 5:16:52pm SGT Tue 1 Dec, −10.99% versus Friday's $52.94 close, −13.17% versus Friday's last official after-hours print of $54.27, and −3.70% versus Monday's regular close of $48.93. That's $1.18 below the last official after-hours print of $48.30, and $0.63 below the 4:16:22pm SGT Blue Ocean overnight print of $47.75.\n\nSOXX premarket is $139.37 (+1.06% versus its regular close of $137.91). SMH premarket is $452.36 (+0.70% versus $449.22). The SOX regular close is unchanged at $9,438.71 (+2.74%). Official NYSE Arca premarket is now open (4am–9:30am ET, 5pm–10:30pm SGT). Source: Yahoo Finance. Not a trade recommendation."
+        },
+        {
           "time_sgt": "2026-12-01T16:16:00+08:00",
           "time_label": "Tue 1 Dec 2026, 16:16 SGT",
           "markdown": "SOXS's Blue Ocean overnight print is $47.75 at 4:16:22pm SGT Tue 1 Dec, −9.80% versus Friday's $52.94 close, −12.01% versus Friday's last official after-hours print of $54.27, and −2.41% versus Monday's regular close of $48.93. That's $0.55 below the last official after-hours print of $48.30, and $0.64 below the 3:08:28pm SGT overnight print of $48.39.\n\nSOXX overnight is $138.59 (+0.49% versus its regular close of $137.91; last after-hours $138.27). SMH overnight is $450.78 (+0.35% versus $449.22; last after-hours $450.90). The SOX regular close is unchanged at $9,438.71 (+2.74%). Blue Ocean is a thinner alternative venue; these prints can differ from later NYSE Arca premarket. Source: Yahoo Finance. Not a trade recommendation."
@@ -145,11 +150,6 @@
           "time_sgt": "2026-12-01T15:57:00+08:00",
           "time_label": "Tue 1 Dec 2026, 15:57 SGT",
           "markdown": "Micron's Blue Ocean overnight print is $695.36 at about 3:56pm SGT Tue 1 Dec, +0.71% versus Monday's $690.46 close. That's down from $710.71 at noon. Arm overnight is $172.11, +0.46% versus the $171.32 close. SpaceX overnight is $138.25, +0.24% versus the $137.92 close.\n\nKorea has closed. [MoneyToday](https://www.mt.co.kr/en/stock/2026/12/01/2026120115180487777) has Samsung at 193,200 won, +0.78%, SK hynix at 1.26 million won, +1.86%, and the KOSPI at 5,284.58, +1.21%. Foreign investors were net buyers of about 1.10 trillion won. [TrendForce](https://www.trendforce.com/price/dram/dram_spot) 2:40pm SGT spots were still slightly lower: DDR5 16Gb $59.767 (−0.39%), DDR4 16Gb $75.875 (−0.33%), and DDR4 8Gb $42.107 (−0.76%)."
-        },
-        {
-          "time_sgt": "2026-12-01T15:09:00+08:00",
-          "time_label": "Tue 1 Dec 2026, 15:09 SGT",
-          "markdown": "SOXS's Blue Ocean overnight print is $48.39 at 3:08:28pm SGT Tue 1 Dec, −8.59% versus Friday's $52.94 close, −10.83% versus Friday's last official after-hours print of $54.27, and −1.10% versus Monday's regular close of $48.93. That's $0.09 above the last official after-hours print of $48.30, and $0.19 above the 2:13:49pm SGT overnight print of $48.20.\n\nSOXX overnight is $138.20 (+0.21% versus its regular close of $137.91; last after-hours $138.27). SMH overnight is $450.00 (+0.17% versus $449.22; last after-hours $450.90). The SOX regular close is unchanged at $9,438.71 (+2.74%). Blue Ocean is a thinner alternative venue; these prints can differ from later NYSE Arca premarket. Source: Yahoo Finance. Not a trade recommendation."
         }
       ]
     },
