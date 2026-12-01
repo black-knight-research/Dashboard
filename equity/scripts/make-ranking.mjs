@@ -61,7 +61,7 @@ let asof = null, live = 0;
 const rows = base.stocks.map((b) => {
   const h = read(`${b.dir}/data/history.json`), q = read(`${b.dir}/data/quote.json`), an = read(`${b.dir}/analysts.json`);
   const r = { sym: b.sym, name: b.name, dir: b.dir, revg: b.revg, om: b.om, earn: b.earn, note: b.note, quality: b.quality, growth: b.growth,
-    price: b.px0, chg: null, dd: null, vs50: null, vs200: null, rsi: null, s50: null, s200: null, macd: null, stale: true };
+    price: b.px0, chg: b.chg0 ?? null, dd: b.dd0 ?? null, vs50: null, vs200: null, rsi: b.rsi0 ?? null, _trend0: b.trend0, s50: null, s200: null, macd: null, stale: true };
   const c = Array.isArray(h?.c) ? h.c.filter(ok) : [];
   if (c.length >= 2) {
     live++; r.stale = false;
@@ -88,14 +88,14 @@ const rows = base.stocks.map((b) => {
 });
 
 // trend: mean of available component scores
-const tc = [pscore(rows, (r) => r.vs50), pscore(rows, (r) => r.vs200), pscore(rows, (r) => r.macd), pscore(rows, (r) => r.dd)];
+const tc = [pscore(rows, (r) => r.vs50), pscore(rows, (r) => r.vs200), pscore(rows, (r) => r.macd), pscore(rows, (r) => (r.stale ? null : r.dd))];
 // value: cheaper forward P/E, and P/E per point of revenue growth (no growth = worst)
 const pe = pscore(rows, (r) => (ok(r.fpe) && r.fpe > 0 ? -r.fpe : null));
 const peg = pscore(rows, (r) => (ok(r.fpe) && r.fpe > 0 ? (r.revg > 0 ? -r.fpe / (r.revg * 100) : -1e9) : null));
 const au = pscore(rows, (r) => r.up), ar = pscore(rows, (r) => (ok(r.rating) ? -r.rating : null));
 
 rows.forEach((r) => {
-  const t = mean(tc.map((m) => m.get(r.sym)));
+  const t = r.stale && r._trend0 != null ? r._trend0 : mean(tc.map((m) => m.get(r.sym)));
   const v = mean([pe.get(r.sym), peg.get(r.sym)]);
   const a = mean([au.get(r.sym), ar.get(r.sym)]);
   r.f = { trend: Math.round(t ?? 50), quality: r.quality, value: Math.round(v ?? r._value0 ?? 50), growth: r.growth, analyst: Math.round(a ?? 50) };
@@ -103,7 +103,7 @@ rows.forEach((r) => {
   r.score = Math.round(Object.entries(W).reduce((s, [k, w]) => s + w * r.f[k], 0));
 });
 rows.sort((a, b) => b.score - a.score || b.fund - a.fund);
-rows.forEach((r, i) => { r.rank = i + 1; delete r.quality; delete r.growth; delete r._value0; delete r.rating; delete r.macd; });
+rows.forEach((r, i) => { r.rank = i + 1; delete r.quality; delete r.growth; delete r._value0; delete r._trend0; delete r.rating; delete r.macd; });
 
 const vix = read("data/vix/quote.json");
 const r4 = (x) => (ok(x) ? Math.round(x * 1e4) / 1e4 : x);

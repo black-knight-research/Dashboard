@@ -40,7 +40,7 @@ async function yahoo() {
   let lastErr;
   for (const host of ["query2.finance.yahoo.com", "query1.finance.yahoo.com"]) {
     try {
-      const r = await get(`https://${host}/v8/finance/chart/${SYMBOL}?range=${RANGE}&interval=1d&includePrePost=false${q}`,
+      const r = await get(`https://${host}/v8/finance/chart/${encodeURIComponent(SYMBOL)}?range=${RANGE}&interval=1d&includePrePost=false${q}`,
         { Accept: "application/json", ...(cookie ? { Cookie: cookie } : {}) });
       const res = (await r.json())?.chart?.result?.[0];
       if (!res) throw new Error("empty result");
