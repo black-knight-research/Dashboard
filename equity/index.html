@@ -263,9 +263,9 @@ footer .wrap{padding-top:10px}
 <section class="band brief" id="brief"><div class="wrap">
   <div>
     <h2>Market commentary</h2>
-    <p class="when">After the US close, Fri 27 Nov 2026 · written Sat 28 Nov 2026, 13:49 SGT</p>
+    <p class="when" id="briefWhen">After the US close, Fri 27 Nov 2026 · written Sat 28 Nov 2026, 13:49 SGT</p>
   </div>
-  <ul>
+  <ul id="briefList">
     <li><b>AI hardware is the fault line:</b> the 5 Nov midterm rout, driven by fears that a Democratic Congress slows data-center build-outs and tightens AI rules, sent the SOX down about 9% in a day and pushed the Nasdaq into correction. Most chip, memory and optics names on this list now sit 40–70% below their highs.</li>
     <li><b>Rates add pressure:</b> a strong jobs report lifted futures to about 80% odds of a hike at the 8–9 Dec FOMC, and the 10-year broke above 5% in mid-November before easing to about 4.9%. Higher discount rates hit long-duration growth multiples hardest, which is why the de-rating has been sharpest in the most expensive AI names.</li>
     <li><b>Confidence is thin:</b> Nvidia's CEO exit on 12 Nov shook the leader of the AI trade. The VIX holds near 24, the market-wide fear &amp; greed gauge sits at 25, and our own gauges below read extreme fear for both the Nasdaq and chips, with SMH about 22% below its 125-day average.</li>
@@ -300,13 +300,13 @@ footer .wrap{padding-top:10px}
 <section class="band hero" id="top"><div class="wrap">
   <div>
     <div class="dateline"><span>Equity research</span><span>20 stocks</span><span id="asof"></span></div>
-    <h1>Memory stocks lead the quant ranking, but their charts have not turned up yet.</h1>
-    <p class="lede">Micron and SK hynix score highest on fundamentals: the best margins, the fastest growth and forward P/Es near 3. They also sit deep below their 50-day averages, so the market is pricing in a peak in the memory cycle. Across the 20 names, AI hardware has had a broad sell-off, with the typical stock about 41% below its 52-week high. In a market this fearful, the stocks to favour are those that combine solid fundamentals with an intact trend, Broadcom, TSMC and Meta first among them.</p>
+    <h1 id="heroH">Memory stocks lead the quant ranking, but their charts have not turned up yet.</h1>
+    <p class="lede" id="heroL">Micron and SK hynix score highest on fundamentals: the best margins, the fastest growth and forward P/Es near 3. They also sit deep below their 50-day averages, so the market is pricing in a peak in the memory cycle. Across the 20 names, AI hardware has had a broad sell-off, with the typical stock about 41% below its 52-week high. In a market this fearful, the stocks to favour are those that combine solid fundamentals with an intact trend, Broadcom, TSMC and Meta first among them.</p>
     <div class="figs">
       <div><b id="k1"></b><span>Stocks below their 50-day average</span></div>
       <div><b id="k2"></b><span>Median drop from 52-week high</span></div>
-      <div><b>23.8</b><span>VIX volatility index</span></div>
-      <div><b>24.9</b><span>Fear &amp; greed index (extreme fear)</span></div>
+      <div><b id="kvix">23.8</b><span>VIX volatility index</span></div>
+      <div><b id="kfg">24.9</b><span id="kfgl">Fear &amp; greed index (extreme fear)</span></div>
     </div>
   </div>
   <figure class="plate">
@@ -319,7 +319,7 @@ footer .wrap{padding-top:10px}
 <section class="band paper" id="ranking"><div class="wrap">
   <div class="head">
     <h2>Quant ranking</h2>
-    <p>A composite of five factors, each scored by rank within the group. Click a column heading to sort, or a ticker to open its full analysis. Prices are US closes on Friday, delayed about 15 minutes.</p>
+    <p>A composite of five factors, each scored by rank within the group. Click a column heading to sort, or a ticker to open its full analysis. <span id="pxnote">Prices are US closes on Friday, delayed about 15 minutes.</span></p>
   </div>
   <div class="scroll">
     <table id="tbl">
@@ -341,7 +341,7 @@ footer .wrap{padding-top:10px}
   <div>
     <h2>Method</h2>
     <p style="margin-top:22px">Each factor is scored 0–100 by where the stock ranks among these 20 names, then the factors are combined with the weights shown. Because the scores are relative, a stock can rank first and still be in a downtrend. This ranking is a starting point for research, not a buy list.</p>
-    <p class="mute" style="font-size:15.5px">Data: Stocklake market data, prices as of the US close on 27 Nov 2026, delayed about 15 minutes. SK hynix uses its US-listed shares (SKHY) so that all figures are in USD. Fundamentals are trailing twelve months unless marked forward. Some figures come straight from the data feed and can contain errors, which the notes point out where they matter.</p>
+    <p class="mute" style="font-size:15.5px">Data: Stocklake market data, prices as of <span id="pxdate">the US close on 27 Nov 2026</span>, delayed about 15 minutes. SK hynix uses its US-listed shares (SKHY) so that all figures are in USD. Fundamentals are trailing twelve months unless marked forward. Some figures come straight from the data feed and can contain errors, which the notes point out where they matter.</p>
   </div>
   <div class="wt">
     <div><b>Trend</b><em>30%</em><span>Price vs 50- and 200-day averages, MACD direction and distance from the 52-week high</span></div>
@@ -370,11 +370,12 @@ const money=x=>x==null?'–':'$'+(x>=1000?x.toLocaleString('en-US',{maximumFract
 const mc=x=>x>=1e12?'$'+(x/1e12).toFixed(2)+'T':'$'+(x/1e9).toFixed(0)+'B';
 const fx=x=>x==null?'–':x.toFixed(1)+'x';
 const fdate=s=>{if(!s)return'–';const d=new Date(s+'T00:00:00Z');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})};
-document.getElementById('asof').textContent='US close, 27 Nov 2026';
+const drawK=()=>{
 const below=D.filter(r=>r.vs50!=null&&r.vs50<0).length,withMA=D.filter(r=>r.vs50!=null).length;
 document.getElementById('k1').textContent=below+' of '+withMA;
 const dds=D.map(r=>r.dd).sort((a,b)=>a-b),m=dds.length/2;
-document.getElementById('k2').textContent=pc((dds[Math.floor(m)-1]+dds[Math.floor(m)])/2);
+document.getElementById('k2').textContent=pc((dds[Math.floor(m)-1]+dds[Math.floor(m)])/2);};
+document.getElementById('asof').textContent='US close, 27 Nov 2026';drawK();
 
 /* table */
 const cols=[
@@ -405,13 +406,13 @@ drawT();
 
 /* cards */
 const F=[['trend','Trend'],['quality','Quality'],['value','Value'],['growth','Growth'],['analyst','Analyst']];
-document.getElementById('cards').innerHTML=D.map(r=>`<article class="note" id="n-${esc(r.sym)}"><div class="rk">${r.rank}</div><div>
+const drawC=()=>{document.getElementById('cards').innerHTML=D.map(r=>`<article class="note" id="n-${esc(r.sym)}"><div class="rk">${r.rank}</div><div>
   <h3><a href="${dir(r.sym)}/">${esc(r.sym)}</a> <small>${esc(r.name)} · score ${r.score}</small></h3>
   <div class="line"><span>Price <b>${money(r.price)}</b></span><span>50-day <b>${money(r.s50)}</b></span><span>200-day <b>${r.s200?money(r.s200):'n/a'}</b></span><span>Next earnings <b>${fdate(r.earn)}</b></span></div>
   <p>${esc(r.note)}</p>
   <p class="open"><a href="${dir(r.sym)}/">Full analysis: price, technicals, financials, cash flow, holders, insiders, options, news →</a></p>
   <div class="bars">${F.map(([k,t])=>`<div>${t} <b>${r.f[k]}</b><span><i style="width:${r.f[k]}%"></i></span></div>`).join('')}</div>
-</div></article>`).join('');
+</div></article>`).join('');};drawC();
 
 /* scatter */
 const s=document.getElementById('sc');
@@ -448,6 +449,25 @@ const drawS=()=>{
   s.innerHTML=o+dots+labs;
 };
 const ro=new ResizeObserver(drawS);ro.observe(s);
+/* live ranking (data/ranking.json, rebuilt by scripts/make-ranking.mjs on every deploy) and daily commentary (data/brief.json) */
+const fdl=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+fetch('data/ranking.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+  if(!Array.isArray(j.rows)||j.rows.length<D.length/2)return;
+  D.splice(0,D.length,...j.rows);
+  const open=j.rows.some(r=>!r.stale)&&(Date.now()-Date.parse(j.updated))<36e5&&new Date().getUTCDay()%6&&(()=>{const h=new Date().getUTCHours()+new Date().getUTCMinutes()/60;return h>=14.5&&h<21})();
+  const lab=(open?'Live, ':'US close, ')+fdl(j.asof);
+  document.getElementById('asof').textContent=lab;
+  document.getElementById('pxnote').textContent=(open?'Prices are intraday, delayed about 15 minutes; ':'Prices are US closes on '+fdl(j.asof)+'; ')+'scores refresh with every price update.';
+  document.getElementById('pxdate').textContent=(open?'intraday on ':'the US close on ')+fdl(j.asof);
+  if(j.vix&&j.vix.v!=null)document.getElementById('kvix').textContent=j.vix.v.toFixed(1);
+  drawK();drawT();drawC();drawS();
+}).catch(()=>{});
+fetch('data/brief.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(b=>{
+  if(b.when)document.getElementById('briefWhen').textContent=b.when;
+  if(Array.isArray(b.items)&&b.items.length)document.getElementById('briefList').innerHTML=b.items.map(t=>`<li>${t}</li>`).join('');
+  if(b.headline)document.getElementById('heroH').textContent=b.headline;
+  if(b.lede)document.getElementById('heroL').innerHTML=b.lede;
+}).catch(()=>{});
 
 /* fear & greed */
 const FGU={nasdaq:'Nasdaq 100',chips:'Chip stocks'};
@@ -495,7 +515,7 @@ function fgDraw(){if(typeof Chart==='undefined'){document.querySelector('.fg-cha
   showDay(N-1)}
 document.querySelectorAll('.gauge').forEach(b=>b.addEventListener('click',()=>{fgU=b.dataset.u;if(FG){fgGauges();fgComp()}}));
 document.querySelectorAll('.rng button').forEach(b=>b.addEventListener('click',()=>{fgN=+b.dataset.r;document.querySelectorAll('.rng button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(FG)fgDraw()}));
-fetch('data/feargreed.json?t='+Math.floor(Date.now()/36e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{FG=j;
+fetch('data/feargreed.json?t='+Math.floor(Date.now()/36e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{FG=j;{const L=j.nasdaq&&j.nasdaq.latest;if(L&&L.score!=null){document.getElementById('kfg').textContent=L.score;document.getElementById('kfgl').textContent='Nasdaq 100 fear & greed ('+(L.label||fgLabel(L.score)).toLowerCase()+')'}}
   document.getElementById('fgAsof').textContent='As of '+fmtDay(j.asof)+(j.mock?' · TEST DATA':'');fgGauges();fgComp();fgDraw();
   new MutationObserver(()=>{fgGauges();fgComp();fgDraw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})})
  .catch(()=>{document.querySelectorAll('.gauge .lab').forEach(x=>x.textContent='Data not available yet');document.getElementById('fgDay').textContent='The fear & greed data is computed after each US close and will appear here once the first run finishes.'});

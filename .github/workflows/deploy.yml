@@ -62,6 +62,12 @@ jobs:
           node scripts/fetch-quote.mjs GLW glw/data 2y
           node scripts/fetch-quote.mjs BRK-B brk/data 2y
 
+      - name: Rebuild the quant ranking from the latest prices
+        run: |
+          mkdir -p data/vix
+          node scripts/fetch-quote.mjs ^VIX data/vix 1mo || true
+          node scripts/make-ranking.mjs
+
       - name: Write the technical read and key levels
         run: node scripts/make-ta.mjs
 

@@ -1,0 +1,15 @@
+{
+ "session": "2026-11-27",
+ "when": "After the US close, Fri 27 Nov 2026 · written Sat 28 Nov 2026, 13:49 SGT",
+ "headline": "Memory stocks lead the quant ranking, but their charts have not turned up yet.",
+ "lede": "Micron and SK hynix score highest on fundamentals: the best margins, the fastest growth and forward P/Es near 3. They also sit deep below their 50-day averages, so the market is pricing in a peak in the memory cycle. Across the 20 names, AI hardware has had a broad sell-off, with the typical stock about 41% below its 52-week high. In a market this fearful, the stocks to favour are those that combine solid fundamentals with an intact trend, Broadcom, TSMC and Meta first among them.",
+ "items": [
+  "<b>AI hardware is the fault line:</b> the 5 Nov midterm rout, driven by fears that a Democratic Congress slows data-center build-outs and tightens AI rules, sent the SOX down about 9% in a day and pushed the Nasdaq into correction. Most chip, memory and optics names on this list now sit 40–70% below their highs.",
+  "<b>Rates add pressure:</b> a strong jobs report lifted futures to about 80% odds of a hike at the 8–9 Dec FOMC, and the 10-year broke above 5% in mid-November before easing to about 4.9%. Higher discount rates hit long-duration growth multiples hardest, which is why the de-rating has been sharpest in the most expensive AI names.",
+  "<b>Confidence is thin:</b> Nvidia's CEO exit on 12 Nov shook the leader of the AI trade. The VIX holds near 24, the market-wide fear &amp; greed gauge sits at 25, and our own gauges below read extreme fear for both the Nasdaq and chips, with SMH about 22% below its 125-day average.",
+  "<b>Fundamentals have not cracked:</b> the latest quarters were strong. Applied Materials posted record revenue and guided above consensus, Marvell raised its two-year outlook, Corning's optical sales grew 44%, and ASML says supply will fall short of demand into 2028. The market is questioning how long AI capex lasts, not this year's orders.",
+  "<b>Friday's half-day bounce</b> (QQQ +2.6%, SPY +2.0%) came on thin holiday volume as Treasuries sold off (TLT −1.2%) and gold rose. That looks like short covering into month-end rather than a change in trend, until chips reclaim their 50-day averages.",
+  "<b>Where it is holding:</b> Berkshire is within 2% of its high, and Meta and Rockwell keep intact trends. Memory trades on about 3x forward earnings, which prices in a peak in the cycle rather than a bargain.",
+  "<b>Next tests:</b> Marvell (1 Dec) and Broadcom (9 Dec) on custom-silicon demand, then the Fed decision. A dovish surprise is the main upside risk for chips; a cut to hyperscaler capex plans is the main downside risk."
+ ]
+}
