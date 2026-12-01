@@ -1,16 +1,9 @@
 window.FCF = {
  "sub": {
-  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q3 2021 to Q2 2026. Shaded bars and italic rows are estimates.",
-  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 年第三季至 2026 年第二季共 20 个季度。浅色柱与斜体行为估算。"
+  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q4 2021 to Q3 2026. Shaded bars and italic rows are estimates.",
+  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 年第四季至 2026 年第三季共 20 个季度。浅色柱与斜体行为估算。"
  },
  "hist": [
-  [
-   "Q3 2021",
-   "Sep 2021",
-   14090,
-   4346,
-   9744
-  ],
   [
    "Q4 2021",
    "Dec 2021",
@@ -143,36 +136,43 @@ window.FCF = {
    31862,
    30116,
    1746
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   32786,
+   33942,
+   -1156
   ]
  ],
  "est": [
   [
-   "Q3 2026",
-   "Sep 2026",
-   33000,
-   42000,
-   -9000
-  ],
-  [
    "Q4 2026",
    "Dec 2026",
-   36000,
-   45000,
-   -9000
+   38000,
+   53000,
+   -15000
   ],
   [
    "Q1 2027",
    "Mar 2027",
-   34000,
-   45000,
-   -11000
+   36000,
+   58000,
+   -22000
   ],
   [
    "Q2 2027",
    "Jun 2027",
-   33000,
-   47000,
-   -14000
+   36000,
+   62000,
+   -26000
+  ],
+  [
+   "Q3 2027",
+   "Sep 2027",
+   38000,
+   65000,
+   -27000
   ]
  ],
  "cash": {
@@ -180,20 +180,20 @@ window.FCF = {
    "en": "Cash & securities",
    "zh": "现金及有价证券"
   },
-  "v": "$90.3B",
+  "v": "$82.4B",
   "s": {
-   "en": "Jun 30, 2026",
-   "zh": "2026年6月30日"
+   "en": "Sep 30, 2026 · total debt $83.7B",
+   "zh": "2026年9月30日 · 总债务 837 亿"
   }
  },
  "read": [
   {
-   "en": "Meta generated $5–16B of free cash flow almost every quarter for five years, enough to fund large buybacks. Capex has more than tripled since early 2024, and in Q2 2026 it nearly matched operating cash flow: $31.9B in, $30.1B out, leaving $1.7B (Meta's own figure, which also deducts finance leases, was $0.8B).",
-   "zh": "过去五年 Meta 几乎每季产生 50–160 亿美元自由现金流，足以支撑大规模回购。自 2024 年初以来资本开支增至三倍以上，2026 年第二季几乎与经营现金流持平：流入 319 亿、流出 301 亿，剩余 17 亿（按 Meta 自身口径另扣融资租赁后为 8 亿）。"
+   "en": "Meta generated $5–16B of free cash flow almost every quarter for five years. Capex has since more than tripled: in Q3 2026 operating cash flow of $32.8B was fully absorbed by $33.9B of capex, for −$1.2B here (−$2.1B on Meta's own measure, which also deducts finance leases).",
+   "zh": "过去五年 Meta 几乎每季产生 50–160 亿美元自由现金流。此后资本开支增至三倍以上：2026 年第三季 328 亿美元经营现金流被 339 亿美元资本开支全部吸收，本表口径为 −12 亿美元（公司口径另扣融资租赁，为 −21 亿）。"
   },
   {
-   "en": "The $130–145B guide for 2026 implies about $87B of capex in the second half, so I expect free cash flow to turn negative, roughly −$9B a quarter, and to stay negative into 2027 if spending keeps rising. Meta is filling the gap with bonds, about $55B over the last year, and has slowed buybacks.",
-   "zh": "2026 年 1300–1450 亿美元的指引意味着下半年资本开支约 870 亿，因此我预计自由现金流将转负，每季约 −90 亿美元；若支出继续上升，2027 年仍将为负。Meta 以债券填补缺口（过去一年约 550 亿），并放缓了回购。"
+   "en": "The $135–145B guide implies about $54B of capex in Q4 including leases. For 2027 I use the roughly $255B analysts expect, which leaves free cash flow at about −$90B over the next four quarters. That has to be funded with more bonds, since cash and debt are now roughly equal.",
+   "zh": "1,350–1,450 亿美元的指引意味第四季含租赁资本开支约 540 亿。2027 年按分析师预期的约 2,550 亿估算，未来四季自由现金流约 −900 亿美元。由于现金与债务已大致相当，缺口需继续靠发债弥补。"
   }
  ],
  "out": [
@@ -263,29 +263,29 @@ window.FCF = {
  "bridge": [
   [
    {
-    "en": "Cash & securities, Jun 2026",
-    "zh": "2026年6月现金及证券"
+    "en": "Cash & securities, Sep 2026",
+    "zh": "2026年9月现金及证券"
    },
-   90260
+   82400
   ],
   [
    {
     "en": "Free cash flow, 4 quarters (est.)",
-    "zh": "4季自由现金流（估）"
+    "zh": "未来四季自由现金流（估）"
    },
-   -43000
+   -90000
   ],
   [
    {
-    "en": "Dividends (~$1.35B a quarter)",
-    "zh": "股息（每季约13.5亿）"
+    "en": "Dividends (~$1.36B a quarter)",
+    "zh": "股息（每季约 13.6 亿）"
    },
    -5400
   ]
  ],
  "bridgeEnd": {
-  "en": "Cash & securities, Jun 2027 (est.)",
-  "zh": "2027年6月现金及证券（估）"
+  "en": "Cash & securities before new debt, Sep 2027 (est.)",
+  "zh": "新增债务前现金及证券，2027年9月（估）"
  },
  "bridgeNote": {
   "en": "Before any new bonds or buybacks. Meta has been issuing debt roughly every other quarter.",

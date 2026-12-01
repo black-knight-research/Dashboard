@@ -6,9 +6,9 @@
  "shares": 7083000000.0,
  "beta": "2.39",
  "snapshot": {
-  "price": "$169.03",
-  "date": "Oct 9, 2026",
-  "mcap": "$1.20T",
+  "price": "$134.00",
+  "date": "Dec 1, 2026",
+  "mcap": "$949.1B",
   "range": "$125–200"
  },
  "eyebrow": {
@@ -20,18 +20,18 @@
   "zh": "HBM 龙头，<em>如今在纽约交易</em>。"
  },
  "lede": {
-  "en": "SK hynix makes most of the high-bandwidth memory stacked next to NVIDIA's AI chips. Revenue rose 257% to ₩79.3 trillion (about $53B) last quarter at a 76% operating margin, and HBM4 entered mass production. The Nasdaq ADS listed in July in a record $26.5B offering and trades at a large premium to the Seoul shares, so the two prices are not interchangeable.",
-  "zh": "SK 海力士生产英伟达 AI 芯片旁所堆叠的大部分高带宽内存。上季营收增长 257% 至 79.3 万亿韩元（约 530 亿美元），营业利润率 76%，HBM4 进入量产。纳斯达克 ADS 于7月以创纪录的 265 亿美元发行上市，且相对首尔股票大幅溢价，两者价格不可直接互换。"
+  "en": "SK hynix makes most of the high-bandwidth memory stacked next to NVIDIA's AI chips. Q3 revenue passed ₩100 trillion for the first time (₩104.6T, about $74B, +328%) at an 80% operating margin, HBM4 is in full production, and the company plans about ₩100 trillion of shareholder returns for 2026. The ADS has nonetheless fallen about 20% from its October high in the AI sell-off.",
+  "zh": "SK 海力士生产了 NVIDIA AI 芯片旁的大部分高带宽内存。第三季营收首次突破 100 万亿韩元（104.6 万亿，约 740 亿美元，+328%），营业利润率 80%；HBM4 已全面量产，公司计划 2026 年股东回报约 100 万亿韩元。尽管如此，ADS 在 AI 抛售中较 10 月高点下跌约 20%。"
  },
  "valuation": {
   "k": {
-   "en": "P/E (forward)",
-   "zh": "市盈率（预期）"
+   "en": "P/E (trailing)",
+   "zh": "市盈率（历史）"
   },
-  "v": "~5×",
+  "v": "~7×",
   "s": {
-   "en": "consensus, at ADS price · trailing ~11×",
-   "zh": "一致预期，按 ADS 价格 · 历史约 11 倍"
+   "en": "per ADS · Q2 includes ₩63T of investment gains, Q3 ₩34.5T of FX and valuation losses",
+   "zh": "按 ADS · 第二季含 63 万亿投资收益，第三季含 34.5 万亿汇兑与估值损失"
   }
  },
  "analysts": {
@@ -39,17 +39,17 @@
    "en": "Analyst target",
    "zh": "分析师目标价"
   },
-  "v": "$252",
+  "v": "$253",
   "s": {
-   "en": "14 analysts · strong buy consensus",
-   "zh": "14 位分析师 · 一致强烈买入"
+   "en": "consensus of 14 · range $164–400",
+   "zh": "14 位分析师一致预期 · 区间 $164–400"
   }
  },
  "earnings": {
-  "v": "Late Oct",
+  "v": "Late Jan",
   "s": {
-   "en": "Q3 2026 · date not yet announced",
-   "zh": "2026 第三季 · 日期未公布"
+   "en": "Q4 2026 · date not yet announced",
+   "zh": "2026 第四季 · 日期未公布"
   }
  },
  "sub_price": {
@@ -63,13 +63,13 @@
  "rev_cells": [
   {
    "k": {
-    "en": "Q2 2026",
-    "zh": "2026 Q2"
+    "en": "Q3 2026",
+    "zh": "2026 第三季"
    },
-   "v": "₩79.3T",
+   "v": "₩104.6T",
    "s": {
-    "en": "≈ $52.8B · +257% YoY",
-    "zh": "≈ 528 亿美元 · 同比 +257%"
+    "en": "≈ $73.6B · +328% YoY · +32% QoQ",
+    "zh": "≈ 736 亿美元 · 同比 +328% · 环比 +32%"
    }
   },
   {
@@ -77,10 +77,10 @@
     "en": "Operating profit",
     "zh": "营业利润"
    },
-   "v": "₩60.5T",
+   "v": "₩83.3T",
    "s": {
-    "en": "76% margin · record",
-    "zh": "利润率 76% · 创纪录"
+    "en": "80% margin · record",
+    "zh": "利润率 80% · 创纪录"
    }
   },
   {
@@ -88,10 +88,10 @@
     "en": "Gross margin",
     "zh": "毛利率"
    },
-   "v": "83.2%",
+   "v": "85.7%",
    "s": {
-    "en": "vs 53.9% a year ago",
-    "zh": "一年前 53.9%"
+    "en": "83.2% in Q2",
+    "zh": "第二季为 83.2%"
    }
   },
   {
@@ -99,10 +99,10 @@
     "en": "Net cash",
     "zh": "净现金"
    },
-   "v": "₩69.4T",
+   "v": "₩98.7T",
    "s": {
-    "en": "cash ₩88T · debt ₩18.6T",
-    "zh": "现金 88 万亿 · 债务 18.6 万亿"
+    "en": "cash ₩114.5T · debt ₩15.8T",
+    "zh": "现金 114.5 万亿 · 债务 15.8 万亿"
    }
   },
   {
@@ -110,21 +110,21 @@
     "en": "DRAM price",
     "zh": "DRAM 价格"
    },
-   "v": "~+30%",
+   "v": "+high-20s%",
    "s": {
-    "en": "QoQ · NAND +mid-50%",
-    "zh": "环比 · NAND 约 +55%"
+    "en": "QoQ · bits +10% · NAND price +mid-20s%",
+    "zh": "环比 · 位元 +10% · NAND 价格 +25% 左右"
    }
   },
   {
    "k": {
-    "en": "2026 capex",
-    "zh": "2026 资本开支"
+    "en": "2026 returns",
+    "zh": "2026 股东回报"
    },
-   "v": "high-₩40T",
+   "v": "~₩100T",
    "s": {
-    "en": "for HBM4 and NAND",
-    "zh": "用于 HBM4 与 NAND"
+    "en": "≥₩30T dividends · ≥₩60T buybacks",
+    "zh": "股息 ≥30 万亿 · 回购 ≥60 万亿"
    }
   }
  ],
@@ -132,106 +132,122 @@
   {
    "kind": "plus",
    "h": {
-    "en": "HBM leadership",
-    "zh": "HBM 领先"
+    "en": "HBM4 takes over",
+    "zh": "HBM4 接棒"
    },
    "p": {
-    "en": "SK hynix holds roughly 60% of HBM supply and is the lead supplier to NVIDIA. HBM4 is in mass production with yields near mature HBM3E, and HBM4E samples have shipped.",
-    "zh": "SK 海力士约占 HBM 供应 60%，为英伟达主要供应商。HBM4 已量产，良率接近成熟的 HBM3E，HBM4E 已送样。"
+    "en": "HBM4 entered full mass production in Q3 with yields above plan, and is expected to pass HBM3E in both shipments and revenue in Q4.",
+    "zh": "HBM4 于第三季全面量产，良率高于计划，预计第四季出货量与营收均超过 HBM3E。"
    }
   },
   {
    "kind": "plus",
    "h": {
     "en": "Contracted demand",
-    "zh": "合约需求"
+    "zh": "合约锁定需求"
    },
    "p": {
-    "en": "Long-term supply agreements with about 10 customers, with DRAM bit shipments guided up about 10% in Q3 and demand growth in the mid-20s for the year.",
-    "zh": "与约 10 家客户签订长期供应协议；Q3 DRAM 出货量指引增长约 10%，全年需求增长约 25%。"
+    "en": "Long-term agreements now cover more than half of 2027–2028 capacity with 14 major customers. DRAM bit shipments are guided up by the mid-20s percent in Q4.",
+    "zh": "长期协议已覆盖 2027–2028 年逾半产能，涉及 14 家主要客户。第四季 DRAM 位元出货指引增长约 25%。"
+   }
+  },
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Shareholder returns",
+    "zh": "股东回报"
+   },
+   "p": {
+    "en": "About ₩100T for 2026: a ₩20,000 Q3 dividend (₩14T, half of it a special payout from Kioxia gains) and a ₩20T buyback in Q4, half to be cancelled.",
+    "zh": "2026 年约 100 万亿韩元：第三季每股 20,000 韩元股息（14 万亿，其中一半为 Kioxia 收益特别股息），以及第四季 20 万亿回购（一半注销）。"
    }
   },
   {
    "kind": "watch",
    "h": {
-    "en": "ADS premium",
-    "zh": "ADS 溢价"
+    "en": "Below-the-line losses",
+    "zh": "营业外损失"
    },
    "p": {
-    "en": "The ADS trades about 35% above the Seoul shares after currency conversion (₩1,681,000 ÷ 10 ≈ $124 vs $169). The premium topped 50% in July and could narrow.",
-    "zh": "按汇率换算后，ADS 较首尔股价溢价约 35%（₩1,681,000 ÷ 10 ≈ $124，对比 $169）。7月溢价曾超过 50%，未来可能收窄。"
-   }
-  },
-  {
-   "kind": "watch",
-   "h": {
-    "en": "One-off gains",
-    "zh": "一次性收益"
-   },
-   "p": {
-    "en": "Q2 net profit of ₩93.9T included ₩63.3T of investment gains, mainly the Kioxia stake sale, so trailing P/E flatters the business.",
-    "zh": "Q2 净利润 93.9 万亿韩元，其中 63.3 万亿为投资收益（主要是出售铠侠股份），因此历史市盈率偏低失真。"
+    "en": "Q3 net profit fell to ₩39.8T from ₩93.9T despite record operating profit, on an ₩11.6T FX loss from the stronger won and a ₩22.9T valuation loss on investments.",
+    "zh": "尽管营业利润创新高，第三季净利润由 93.9 万亿降至 39.8 万亿韩元，原因是韩元走强导致 11.6 万亿汇兑损失及 22.9 万亿投资估值损失。"
    }
   },
   {
    "kind": "risk",
    "h": {
-    "en": "Memory cycle",
-    "zh": "内存周期"
+    "en": "Memory cycle and capex",
+    "zh": "内存周期与资本开支"
    },
    "p": {
-    "en": "SK hynix lost money for five straight quarters in 2022–23. Q2 2026 already missed consensus by about 5%, and HBM is sold on fixed contracts that lag spot prices.",
-    "zh": "SK 海力士 2022–23 年连续五个季度亏损。2026 Q2 已低于一致预期约 5%，且 HBM 以固定合约销售，价格滞后于现货。"
+    "en": "2027 capex will rise significantly for leading-edge nodes and the Yongin fab. SK hynix lost money for five straight quarters in 2022–23; a turn in pricing would hit an 80% margin hard.",
+    "zh": "2027 年资本开支将因先进制程与龙仁厂大幅增加。SK 海力士在 2022–23 年曾连续五季亏损，价格一旦反转，80% 的利润率将大受冲击。"
    }
   },
   {
    "kind": "risk",
    "h": {
-    "en": "Currency",
-    "zh": "汇率"
+    "en": "ADS premium and currency",
+    "zh": "ADS 溢价与汇率"
    },
    "p": {
-    "en": "Results are in won. The won strengthened from about ₩1,500 to ₩1,353 per dollar since June, which lifts dollar figures but trims won revenue from exports.",
-    "zh": "业绩以韩元计。自6月以来韩元由约 1,500 升至 1,353 兑 1 美元，抬高美元数字，但压低出口的韩元营收。"
+    "en": "The ADS trades at a premium to the Seoul shares, and results are in won. The won strengthened from about ₩1,550 to ₩1,335 per dollar since June, which lifts dollar figures but caused Q3's FX loss.",
+    "zh": "ADS 相对首尔股票存在溢价，业绩以韩元计。自 6 月以来韩元由约 1,550 升至 1,335 兑 1 美元，抬高美元数据，但也造成第三季汇兑损失。"
    }
   }
  ],
  "calendar": [
   {
-   "date": "Late Oct 2026",
+   "date": "Q4 2026",
    "h": {
-    "en": "Q3 2026 earnings",
-    "zh": "2026 第三季财报"
+    "en": "₩20T buyback",
+    "zh": "20 万亿回购"
    },
    "p": {
-    "en": "DRAM bit shipments were guided up about 10% sequentially, NAND up low single digits; HBM4 ramp is the key variable.",
-    "zh": "DRAM 出货量指引环比增约 10%，NAND 增幅为低个位数；HBM4 放量为关键变量。"
+    "en": "Half to be cancelled, half for employee compensation.",
+    "zh": "一半注销，一半用于员工薪酬。"
    }
   },
   {
-   "date": "2H 2026",
+   "date": "Late Jan 2027",
    "h": {
-    "en": "HBM4 ramp",
-    "zh": "HBM4 放量"
+    "en": "Q4 2026 earnings",
+    "zh": "2026 第四季财报"
    },
    "p": {
-    "en": "Production ramps through the second half after first mass shipments in Q2.",
-    "zh": "Q2 首次量产出货后，下半年持续放量。"
+    "en": "DRAM bits guided up by the mid-20s percent; HBM4 becomes the flagship product.",
+    "zh": "DRAM 位元指引增长约 25%；HBM4 成为主力产品。"
    }
   },
   {
    "date": "2027",
    "h": {
-    "en": "HBM4E mass production",
-    "zh": "HBM4E 量产"
+    "en": "Capex step-up",
+    "zh": "资本开支上升"
    },
    "p": {
-    "en": "Samples completed in the first half of 2026; volume production targeted for 2027.",
-    "zh": "2026 上半年完成送样，目标 2027 年量产。"
+    "en": "Significantly higher capex for leading-edge processes and the Yongin fab ramp.",
+    "zh": "先进制程与龙仁厂爬坡带动资本开支显著增加。"
    }
   }
  ],
  "sources": [
+  [
+   "SK hynix 3Q26 results (newsroom)",
+   "https://news.skhynix.com/en/q3-2026-business-results/"
+  ],
+  [
+   "3Q26 financial results (PR Newswire)",
+   "https://prnewswire.com/news-releases/sk-hynix-announces-3q26-financial-results-302921407.html"
+  ],
+  [
+   "3Q26 gross profit, EPS and cash flow (Valuaize)",
+   "https://valuaize.com/research/sk-hynix/q3-2026"
+  ],
+  [
+   "KRW/USD monthly averages (Seoul Economic Daily)",
+   "https://en.sedaily.com/atlas/access-fx.html"
+  ],
   [
    "2Q26 results (SK hynix press release)",
    "https://morningstar.com/news/pr-newswire/20260728cn14480/sk-hynix-announces-2q26-financial-results"
@@ -266,8 +282,8 @@
   ]
  ],
  "foot": {
-  "en": "Fundamentals as of Oct 9, 2026. Won figures converted at quarterly average rates; estimates at ₩1,360 per US$. For information only, not investment advice. Not affiliated with SK hynix Inc.",
-  "zh": "基本面数据截至 2026年10月9日。韩元数字按季度平均汇率换算；估算按 1 美元 = 1,360 韩元。仅供参考，不构成投资建议。与 SK hynix Inc. 无关联。"
+  "en": "Fundamentals as of Dec 1, 2026. Won figures converted at quarterly average rates; estimates at ₩1,360 per US$. For information only, not investment advice. Not affiliated with SK hynix Inc.",
+  "zh": "基本面数据截至 2026年12月1日。韩元数字按季度平均汇率换算；估算按 1 美元 = 1,360 韩元。仅供参考，不构成投资建议。与 SK hynix Inc. 无关联。"
  },
  "quarters": [
   [
@@ -429,13 +445,21 @@
    83.2,
    76.33,
    8.75
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   73626,
+   85.7,
+   79.66,
+   3.83
   ]
  ],
  "guide": null,
  "fcf": {
   "sub": {
-   "en": "Free cash flow is operating cash flow minus capital spending, converted from won to US$ millions at each quarter's average rate, for the 10 quarters from Q1 2024 to Q2 2026 (earlier fourth quarters are missing in the source). Shaded bars and italic rows are estimates.",
-   "zh": "自由现金流 = 经营现金流 − 资本开支，按各季平均汇率由韩元换算为百万美元，涵盖 2024 Q1 至 2026 Q2 共 10 个季度（更早的第四季数据源缺失）。浅色柱与斜体行为估算。"
+   "en": "Free cash flow is operating cash flow minus capital spending, converted from won to US$ millions at each quarter's average rate, for the 11 quarters from Q1 2024 to Q3 2026 (earlier fourth quarters are missing in the source). Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，按各季平均汇率由韩元换算为百万美元，涵盖 2024 Q1 至 2026 Q3 共 11 个季度（更早的第四季数据源缺失）。浅色柱与斜体行为估算。"
   },
   "hist": [
    [
@@ -507,36 +531,43 @@
     43553,
     7105,
     36448
+   ],
+   [
+    "Q3 2026",
+    "Sep 2026",
+    38553,
+    8924,
+    29629
    ]
   ],
   "est": [
    [
-    "Q3 2026",
-    "Sep 2026",
-    51471,
-    11029,
-    40442
-   ],
-   [
     "Q4 2026",
     "Dec 2026",
-    55147,
-    11029,
-    44118
+    44900,
+    10500,
+    34400
    ],
    [
     "Q1 2027",
     "Mar 2027",
-    57353,
-    12500,
-    44853
+    46800,
+    12000,
+    34800
    ],
    [
     "Q2 2027",
     "Jun 2027",
-    58824,
-    12500,
-    46324
+    48700,
+    12700,
+    36000
+   ],
+   [
+    "Q3 2027",
+    "Sep 2027",
+    50600,
+    13500,
+    37100
    ]
   ],
   "cash": {
@@ -544,20 +575,20 @@
     "en": "Cash",
     "zh": "现金"
    },
-   "v": "₩88T",
+   "v": "₩114.5T",
    "s": {
-    "en": "≈ $59B · Jun 30, 2026 (before ADS proceeds)",
-    "zh": "≈ 590 亿美元 · 2026年6月30日（未计 ADS 募资）"
+    "en": "≈ $86B · Sep 30, 2026 · net cash ₩98.7T",
+    "zh": "≈ 860 亿美元 · 2026年9月30日 · 净现金 98.7 万亿"
    }
   },
   "read": [
    {
-    "en": "SK hynix's cash flow exploded in 2026. Free cash flow went from about $2–6B a quarter through 2025 (and negative in Q3 2025) to $12.7B in Q1 2026 and $36.4B in Q2 2026, as memory prices surged and capex lagged revenue.",
-    "zh": "SK 海力士的现金流在 2026 年爆发。自由现金流由 2025 年每季约 20–60 亿美元（2025 Q3 为负）增至 2026 Q1 的 127 亿与 Q2 的 364 亿，原因是内存价格飙升而资本开支增幅落后于营收。"
+    "en": "SK hynix's cash flow exploded in 2026. Free cash flow went from about $2–6B a quarter through 2025 to $12.7B in Q1, $36.4B in Q2 and about $29.6B in Q3 2026 (operating cash of ₩54.8T less about ₩12.7T of capex). Q3 was lower than Q2 partly because the stronger won shrinks the dollar figures.",
+    "zh": "SK 海力士 2026 年现金流暴增。自由现金流由 2025 年每季约 20–60 亿美元，升至 2026 年第一季 127 亿、第二季 364 亿、第三季约 296 亿（经营现金 54.8 万亿减资本开支约 12.7 万亿韩元）。第三季低于第二季部分源于韩元走强缩小了美元数字。"
    },
    {
-    "en": "My base case assumes operating cash of ₩70–80 trillion a quarter as HBM4 ramps and capex of ₩15–17 trillion a quarter (consistent with the high-₩40T 2026 budget), converted at ₩1,360. That gives about $175B over four quarters. The biggest risks are memory prices, which fell hard in 2023, and the won, which moves these dollar figures several percent either way.",
-    "zh": "我的基准情景假设 HBM4 放量下每季经营现金流 70–80 万亿韩元、资本开支每季 15–17 万亿（与 2026 年接近 50 万亿的预算一致），按 1,360 换算，四季合计约 1,750 亿美元。最大风险是内存价格（2023 年曾大跌）以及韩元汇率，后者会令美元数字上下波动数个百分点。"
+    "en": "My base case assumes operating cash of ₩60–68 trillion a quarter as HBM4 ramps and capex rising from ₩14T toward ₩18T a quarter as 2027 spending steps up, converted at ₩1,335. That gives about $142B over four quarters, of which roughly ₩34T (about $25B) goes to the Q3 dividend and Q4 buyback.",
+    "zh": "基准情形假设 HBM4 放量期间每季经营现金 60–68 万亿韩元，资本开支随 2027 年加码由每季 14 万亿升向 18 万亿，按 1,335 换算，未来四季合计约 1,420 亿美元，其中约 34 万亿韩元（约 250 亿美元）用于第三季股息与第四季回购。"
    }
   ],
   "out": [
@@ -627,33 +658,33 @@
   "bridge": [
    [
     {
-     "en": "Cash, Jun 2026 (₩88T)",
-     "zh": "2026年6月现金（88 万亿韩元）"
+     "en": "Cash, Sep 2026 (₩114.5T)",
+     "zh": "2026年9月现金（114.5 万亿韩元）"
     },
-    64700
-   ],
-   [
-    {
-     "en": "ADS offering proceeds, Jul 2026",
-     "zh": "ADS 发行募资，2026年7月"
-    },
-    26500
+    85770
    ],
    [
     {
      "en": "Free cash flow, 4 quarters (est.)",
-     "zh": "4季自由现金流（估）"
+     "zh": "未来四季自由现金流（估）"
     },
-    175737
+    142300
+   ],
+   [
+    {
+     "en": "Q3 dividend and Q4 buyback (₩34T)",
+     "zh": "第三季股息与第四季回购（34 万亿）"
+    },
+    -25470
    ]
   ],
   "bridgeEnd": {
-   "en": "Cash before dividends and buybacks, Jun 2027 (est.)",
-   "zh": "2027年6月现金，未计股息与回购（估）"
+   "en": "Cash before further returns, Sep 2027 (est.)",
+   "zh": "其他回报前现金，2027年9月（估）"
   },
   "bridgeNote": {
-   "en": "Cash is converted at ₩1,360 per US$, close to the current rate.",
-   "zh": "现金按 1 美元 = 1,360 韩元换算，接近当前汇率。"
+   "en": "Cash is converted at ₩1,335 per US$, close to the current rate. Excludes the rest of the ₩100T return plan beyond Q4.",
+   "zh": "现金按 1 美元兑 1,335 韩元换算，接近现价。不含第四季之后 100 万亿回报计划的其余部分。"
   },
   "extraNote": {
    "en": "Won figures are converted at each quarter's average rate, so US$ growth rates differ from won growth rates.",

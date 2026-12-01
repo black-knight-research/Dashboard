@@ -1,16 +1,9 @@
 window.FCF = {
  "sub": {
-  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q3 FY22 to Q2 FY27. Marvell's fiscal year ends around January 31. Shaded bars and italic rows are estimates.",
-  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第三季至 FY27 第二季共 20 个季度。迈威尔财年约在1月31日结束。浅色柱与斜体行为估算。"
+  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q4 FY22 to Q3 FY27. Marvell's fiscal year ends around January 31. Shaded bars and italic rows are estimates.",
+  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第四季至 FY27 第三季共 20 个季度。迈威尔财年约在1月31日结束。浅色柱与斜体行为估算。"
  },
  "hist": [
-  [
-   "Q3 FY22",
-   "Oct 2021",
-   265,
-   77,
-   188
-  ],
   [
    "Q4 FY22",
    "Jan 2022",
@@ -143,57 +136,64 @@ window.FCF = {
    606,
    127,
    479
+  ],
+  [
+   "Q3 FY27",
+   "Oct 2026",
+   775.5,
+   181.5,
+   594.0
   ]
  ],
  "est": [
   [
-   "Q3 FY27",
-   "Oct 2026",
-   650,
-   140,
-   510
-  ],
-  [
    "Q4 FY27",
    "Jan 2027",
-   760,
-   150,
-   610
+   900,
+   190,
+   710
   ],
   [
    "Q1 FY28",
    "Apr 2027",
-   800,
-   160,
-   640
+   950,
+   200,
+   750
   ],
   [
    "Q2 FY28",
    "Jul 2027",
-   880,
-   170,
-   710
+   1050,
+   210,
+   840
+  ],
+  [
+   "Q3 FY28",
+   "Oct 2027",
+   1150,
+   220,
+   930
   ]
  ],
  "cash": {
   "k": {
-   "en": "Total debt",
-   "zh": "总债务"
+   "en": "Cash",
+   "zh": "现金"
   },
-  "v": "$4.96B",
+  "v": "$3.92B",
   "s": {
-   "en": "Aug 2026 · net debt/EBITDA 0.27×",
-   "zh": "2026年8月 · 净债务/EBITDA 0.27 倍"
+   "en": "Oct 31, 2026",
+   "zh": "2026年10月31日"
   }
  },
  "read": [
   {
-   "en": "Free cash flow has stepped up with revenue, from about $230M a quarter in early FY25 to roughly $480M in each of the last two quarters, even after capacity prepayments to suppliers.",
-   "zh": "自由现金流随营收提升，由 FY25 初每季约 2.3 亿美元增至最近两季约 4.8 亿美元，且已扣除对供应商的产能预付款。"
+   "en": "Free cash flow has stepped up with revenue, from about $230M a quarter in early FY25 to about $480M in Q1–Q2 FY27 and $594M in Q3 FY27, even after capacity prepayments to suppliers.",
+   "zh": "自由现金流随营收提升，由 FY25 初每季约 2.3 亿美元，升至 FY27 第一、二季各约 4.8 亿、第三季 5.94 亿，且已扣除对供应商的产能预付款。"
   },
   {
-   "en": "My base case keeps free cash flow near 17–18% of revenue while the custom ramp and prepayments absorb cash, giving about $2.5B over the next four quarters. Upside comes if prepayments ease in FY28 as guided revenue reaches about $18B.",
-   "zh": "我的基准情形假设在定制放量与预付款占用现金期间，自由现金流约为营收的 17–18%，未来四季合计约 25 亿美元。若 FY28 营收按指引达到约 180 亿、预付款回落，则有上行空间。"
+   "en": "With Q4 guided to $3.9B and data center more than doubling, I assume free cash flow of about 18–20% of revenue, giving about $3.2B over the next four quarters for Marvell alone. The Lumentum deal is all-stock, so it does not use cash before closing.",
+   "zh": "第四季指引 39 亿美元、数据中心翻倍以上，我假设自由现金流约为营收的 18–20%，迈威尔独立未来四季约 32 亿美元。Lumentum 交易为全股票，完成前不消耗现金。"
   }
  ],
  "out": [
@@ -264,9 +264,9 @@ window.FCF = {
   [
    {
     "en": "Free cash flow, 4 quarters (est.)",
-    "zh": "4季自由现金流（估）"
+    "zh": "未来四季自由现金流（估）"
    },
-   2470
+   3210
   ],
   [
    {
@@ -277,15 +277,15 @@ window.FCF = {
   ],
   [
    {
-    "en": "Buybacks at Q2 pace (est.)",
-    "zh": "按 Q2 节奏回购（估）"
+    "en": "Buybacks at Q3 pace (est.)",
+    "zh": "按第三季节奏回购（估）"
    },
    -800
   ]
  ],
  "bridgeEnd": {
-  "en": "Cash left for debt or more buybacks, Jul 2027 (est.)",
-  "zh": "2027年7月可用于偿债或加大回购的现金（估）"
+  "en": "Cash left for debt or more buybacks, Oct 2027 (est.)",
+  "zh": "可用于偿债或加大回购的现金，2027年10月（估）"
  },
  "bridgeNote": {
   "en": "Starts from zero to show the next year's cash generation only.",

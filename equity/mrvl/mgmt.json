@@ -1,20 +1,20 @@
 {
  "ticker": "MRVL",
- "asof": "2026-11-27",
+ "asof": "2026-12-02",
  "quarter": {
-  "en": "Q2 FY2027 (July quarter)",
-  "zh": "2027 财年第二季（7 月季度）"
+  "en": "Q3 FY2027 (October quarter)",
+  "zh": "FY2027 第三季（10月季度）"
  },
- "reported": "2026-08-27",
+ "reported": "2026-12-01",
  "timing": "amc",
  "review": {
   "en": [
-   "Revenue rose 37% to a record $2.739B, $39M above the guidance midpoint, with data center up 46% to $2.17B (79% of sales). Non-GAAP EPS was $0.94. CEO Matt Murphy said AI bookings remain exceptionally robust and raised the FY27 outlook to about $12B and FY28 to about $18B. The Q3 guide of $3.15B implies 15% sequential growth, with non-GAAP gross margin guided down to 57.5–58.5% as custom products ramp.",
-   "The shares fell sharply after the report even though both revenue and earnings beat. Investors focused on timing: material revenue from the large Google custom program starts only in fiscal 2029, and the guided margin dip showed the cost of the custom mix. The stock then sold off further with the rest of AI hardware into November."
+   "Revenue rose 52% to a record $3.155B, in line with guidance and a hair below the $3.157B consensus, with data center up 75% to $2.65B. Non-GAAP EPS of $1.11 beat by a cent or two; GAAP EPS was $0.75. Q4 is guided to $3.9B ±5%, above the ~$3.75B consensus, with non-GAAP EPS of $1.47 ±$0.09. CEO Matt Murphy said AI bookings remain exceptionally strong, raised the FY28 outlook again, and set a combined-company FY31 EPS target above $35 including Lumentum.",
+   "The stock closed at $153.83 before the release and fell about 4% after hours to roughly $147–148, as a merely in-line quarter outweighed the strong guide. It had fallen from $218 on Oct 29 to $171 on Nov 2 when the Lumentum deal was announced, and to a low of $122 on Nov 20."
   ],
   "zh": [
-   "营收增长 37% 至创纪录的 27.39 亿美元，较指引中值高 3,900 万；数据中心增长 46% 至 21.7 亿（占营收 79%）。非 GAAP 每股收益 0.94 美元。CEO Matt Murphy 表示 AI 订单依然异常强劲，并将 FY27 展望上调至约 120 亿、FY28 至约 180 亿美元。Q3 指引 31.5 亿美元意味着环比增长 15%，但随着定制产品放量，非 GAAP 毛利率指引降至 57.5–58.5%。",
-   "尽管营收与盈利双双超预期，财报后股价大跌。投资者关注时点：谷歌大型定制项目要到 2029 财年才带来实质营收，而毛利率下调也显示定制业务的代价。其后股价随整个 AI 硬件板块在 11 月进一步下挫。"
+   "营收增长 52% 至创纪录的 31.55 亿美元，符合指引、略低于 31.57 亿的一致预期；数据中心增长 75% 至 26.5 亿。非GAAP每股收益 $1.11，高出预期 1–2 美分；GAAP 每股收益 $0.75。第四季指引 39 亿美元 ±5%，高于约 37.5 亿的一致预期，非GAAP每股收益 $1.47 ±$0.09。CEO Matt Murphy 表示 AI 订单依旧异常强劲，再次上调 FY28 展望，并给出含 Lumentum 的 FY31 合并每股收益超过 $35 的目标。",
+   "公布前收盘价 $153.83，盘后下跌约 4% 至约 $147–148，仅符合预期的季度业绩盖过了强劲指引。此前 10 月 29 日股价为 $218，11 月 2 日宣布收购 Lumentum 后跌至 $171，11 月 20 日低见 $122。"
   ]
  },
  "ceo": {
@@ -40,6 +40,14 @@
   }
  },
  "sources": [
+  {
+   "t": "Q3 FY27 results and Q4 guide (Morningstar / Dow Jones)",
+   "u": "https://morningstar.com/news/dow-jones/202612018594/marvell-reports-higher-3q-revenue-on-strong-data-center-demand"
+  },
+  {
+   "t": "Q3 FY27 after-hours reaction (Chip Dispatch)",
+   "u": "https://chipdispatch.com/articles/marvell-guides-to-3-9-billion-as-data-center-sales-jump-75"
+  },
   {
    "t": "Q2 FY27 results (Marvell)",
    "u": "https://investor.marvell.com/news-events/press-releases/detail/1031/mar"

@@ -1,31 +1,31 @@
 {
  "ticker": "SKHY",
- "asof": "2026-10-11",
+ "asof": "2026-12-02",
  "quarter": {
-  "en": "Q2 2026",
-  "zh": "2026年第二季"
+  "en": "Q3 2026",
+  "zh": "2026年第三季"
  },
- "reported": "2026-07-29",
+ "reported": "2026-10-28",
  "timing": "krx",
- "pre_close": 130.17,
+ "pre_close": 145.36,
  "react": {
-  "date": "2026-07-29",
-  "close": 126.79,
-  "pct": -2.6
+  "date": "2026-10-28",
+  "close": 164.7,
+  "pct": 13.3
  },
  "since": {
-  "date": "2026-10-09",
-  "close": 169.03,
-  "pct": 29.9
+  "date": "2026-12-01",
+  "close": 134.0,
+  "pct": -7.8
  },
  "review": {
   "en": [
-   "Record revenue of ₩79.3 trillion (+257%) and operating profit of ₩60.5 trillion (+557%, a 76% margin), yet both missed consensus of about ₩84 trillion and ₩64 trillion. Net profit of ₩93.9 trillion was swelled by gains from exiting the Kioxia stake. HBM4 entered mass shipment, long-term supply deals now cover about ten customers, and capex will land at the top of the plan. CEO Kwak Noh-jung has said the memory shortage should peak in 2027, with demand outrunning supply beyond 2030.",
-   "Seoul shares fell about 10% on the miss. The Nasdaq ADS had already dropped 9% on Jul 28 in the AI-hardware selloff and slipped another 2.6% after the results, as investors also worried about rising capex. It rebounded 17.5% on Jul 30 with chip stocks, then climbed to about $199 in early September as memory prices kept rising. Measured from the last ADS close before the report, it is up about 30%."
+   "Revenue rose 328% to ₩104.6T, the first quarter above ₩100T, and operating profit reached a record ₩83.3T at an 80% margin, as DRAM prices rose in the high-20s percent and HBM4 entered full production. Net profit fell to ₩39.8T on an ₩11.6T FX loss and a ₩22.9T investment valuation loss. CEO Kwak Noh-Jung announced about ₩100T of 2026 shareholder returns, a ₩20,000 Q3 dividend and a ₩20T buyback, and the company dropped plans to list Solidigm.",
+   "The ADS rose 1.9% before the release and about 6% after hours, closing up 13.3% the next day at $164.70. It then fell with memory and AI stocks in November, to a low of $103.57 on Nov 20, and recovered to $134 by Dec 1."
   ],
   "zh": [
-   "营收创纪录达 79.3 万亿韩元（+257%），营业利润 60.5 万亿韩元（+557%，利润率 76%），但均未达约 84 万亿和 64 万亿韩元的市场预期。退出铠侠持股的收益令净利润膨胀至 93.9 万亿韩元。HBM4 已开始量产出货，长期供货协议覆盖约十家客户，资本开支将落在计划上限。CEO 郭鲁正此前表示内存短缺将在 2027 年见顶，需求将在 2030 年后仍超过供给。",
-   "首尔股价因不及预期下跌约 10%。纳斯达克 ADS 在 7 月 28 日 AI 硬件抛售中已跌 9%，财报后再跌 2.6%，投资者同时担心资本开支上升。7 月 30 日随芯片股反弹 17.5%，9 月初在内存持续涨价带动下升至约 199 美元。以财报前最后一个 ADS 收盘价计算，目前上涨约 30%。"
+   "营收增长 328% 至 104.6 万亿韩元，首次单季突破 100 万亿；营业利润创纪录 83.3 万亿，利润率 80%，DRAM 价格上涨约 25–30%，HBM4 全面量产。因 11.6 万亿汇兑损失和 22.9 万亿投资估值损失，净利润降至 39.8 万亿。CEO 郭鲁正宣布 2026 年约 100 万亿韩元股东回报、第三季每股 20,000 韩元股息及 20 万亿回购，并放弃 Solidigm 上市计划。",
+   "ADS 公告前上涨 1.9%，盘后再涨约 6%，次日收涨 13.3% 至 $164.70。11 月随内存与 AI 股下跌，11 月 20 日低见 $103.57，12 月 1 日回升至 $134。"
   ]
  },
  "ceo": {
@@ -52,16 +52,20 @@
  },
  "sources": [
   {
+   "t": "3Q26 earnings call (BigGo Finance)",
+   "u": "https://finance.biggo.com/news/US_SKHYV_2026-10-27"
+  },
+  {
+   "t": "3Q26 call transcript (Investing.com)",
+   "u": "https://uk.investing.com/news/stock-market-news/earnings-call-transcript-sk-hynix-posts-record-q3-2026-results-shares-jump-after-hours-93CH-4935915"
+  },
+  {
    "t": "Q2 2026 results (CNBC)",
    "u": "https://www.cnbc.com/2026/07/29/sk-hynix-earnings-profit-revenue-hbm-memory.html"
   },
   {
    "t": "Q2 2026 call transcript",
    "u": "https://investing.com/news/transcripts/earnings-call-transcript-sk-hynix-posts-record-q2-2026-results-as-shares-fall-93CH-4818480"
-  },
-  {
-   "t": "Miss vs. estimates (Quartz)",
-   "u": "https://qz.com/sk-hynix-q2-2026-earnings-record-profit-misses-estimates-072926"
   }
  ]
 }

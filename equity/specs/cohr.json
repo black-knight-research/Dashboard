@@ -6,9 +6,9 @@
  "shares": 195640000.0,
  "beta": "2.11",
  "snapshot": {
-  "price": "$312.62",
-  "date": "Oct 9, 2026",
-  "mcap": "$61.2B",
+  "price": "$265.80",
+  "date": "Dec 1, 2026",
+  "mcap": "$52.0B",
   "range": "$108–440"
  },
  "eyebrow": {
@@ -20,36 +20,36 @@
   "zh": "AI 光学高增长，<em>先投入后回报</em>。"
  },
  "lede": {
-  "en": "Coherent makes optical transceivers, indium phosphide lasers and industrial lasers. Datacenter & Communications is now 79% of revenue and grew 59% last quarter, and management targets a $3B revenue quarter by the end of FY27. To get there it is spending heavily on laser capacity, which has turned free cash flow negative.",
-  "zh": "Coherent 生产光模块、磷化铟激光器和工业激光器。数据中心与通信业务已占营收 79%，上季增长 59%，管理层目标在 FY27 结束前实现单季 30 亿美元营收。为此公司大举投资激光器产能，自由现金流已转负。"
+  "en": "Coherent makes optical transceivers, indium phosphide lasers and industrial lasers. Revenue rose 50% to $2.37B in Q1 FY27 (56% pro forma), Datacenter & Communications is now 82% of sales, and management expects FY27 growth above 60%, a $3B quarter by June and a $4B quarter in FY28. The catch is cash: capex of $776M took free cash flow to −$868M.",
+  "zh": "Coherent 生产光模块、磷化铟激光器与工业激光器。FY27 第一季营收增长 50% 至 23.7 亿美元（备考 +56%），数据中心与通信占 82%；管理层预计 FY27 增长逾 60%、6 月前单季达 30 亿、FY28 单季达 40 亿美元。代价是现金：7.76 亿美元资本开支令自由现金流为 −8.68 亿。"
  },
  "valuation": {
   "k": {
    "en": "P/E",
    "zh": "市盈率"
   },
-  "v": "~40×",
+  "v": "~28×",
   "s": {
-   "en": "Q1 guide EPS $1.95 × 4 (non-GAAP)",
-   "zh": "Q1 指引每股 $1.95 × 4（非GAAP）"
+   "en": "Q2 guide EPS $2.38 × 4 (non-GAAP)",
+   "zh": "第二季指引每股收益 $2.38 × 4（非GAAP）"
   }
  },
  "analysts": {
   "k": {
-   "en": "Q1 FY27 guide",
-   "zh": "FY27 Q1 指引"
+   "en": "Q2 FY27 guide",
+   "zh": "FY27 第二季指引"
   },
-  "v": "$2.3B",
+  "v": "$2.65B",
   "s": {
-   "en": "±$100M · EPS $1.85–2.05",
-   "zh": "±1 亿 · 每股 $1.85–2.05"
+   "en": "±$100M · GM 40–42% · EPS $2.28–2.48",
+   "zh": "±1 亿 · 毛利率 40–42% · 每股收益 $2.28–2.48"
   }
  },
  "earnings": {
-  "v": "Early Nov",
+  "v": "Early Feb",
   "s": {
-   "en": "Q1 FY27 · date not yet announced",
-   "zh": "FY27 第一季 · 日期未公布"
+   "en": "Q2 FY27 · date not yet announced",
+   "zh": "FY27 第二季 · 日期未公布"
   }
  },
  "sub_price": {
@@ -63,13 +63,13 @@
  "rev_cells": [
   {
    "k": {
-    "en": "Q4 FY26",
-    "zh": "FY26 Q4"
+    "en": "Q1 FY27",
+    "zh": "FY27 第一季"
    },
-   "v": "$2.05B",
+   "v": "$2.37B",
    "s": {
-    "en": "+34% YoY · +42% pro forma",
-    "zh": "同比 +34% · 备考 +42%"
+    "en": "+50% YoY · +56% pro forma",
+    "zh": "同比 +50% · 备考 +56%"
    }
   },
   {
@@ -77,10 +77,10 @@
     "en": "Datacenter & Comms",
     "zh": "数据中心与通信"
    },
-   "v": "$1.62B",
+   "v": "$1.95B",
    "s": {
-    "en": "+59% · 79% of revenue",
-    "zh": "+59% · 占营收 79%"
+    "en": "82% of revenue",
+    "zh": "占营收 82%"
    }
   },
   {
@@ -88,10 +88,10 @@
     "en": "Industrial",
     "zh": "工业"
    },
-   "v": "$431M",
+   "v": "$419M",
    "s": {
-    "en": "−16% YoY",
-    "zh": "同比 −16%"
+    "en": "−3% QoQ",
+    "zh": "环比 −3%"
    }
   },
   {
@@ -99,32 +99,32 @@
     "en": "Gross margin",
     "zh": "毛利率"
    },
-   "v": "40.2%",
+   "v": "40.6%",
    "s": {
-    "en": "non-GAAP · Q1 guide 39.5–41.5%",
-    "zh": "非GAAP · Q1 指引 39.5–41.5%"
+    "en": "non-GAAP · GAAP 39.1%",
+    "zh": "非GAAP · GAAP 39.1%"
    }
   },
   {
    "k": {
-    "en": "Q4 EPS",
-    "zh": "Q4 每股收益"
+    "en": "Q1 EPS",
+    "zh": "第一季每股收益"
    },
-   "v": "$1.74",
+   "v": "$2.09",
    "s": {
-    "en": "non-GAAP · +74% YoY",
-    "zh": "非GAAP · 同比 +74%"
+    "en": "non-GAAP · +80% YoY · GAAP $1.90",
+    "zh": "非GAAP · 同比 +80% · GAAP $1.90"
    }
   },
   {
    "k": {
-    "en": "Leverage",
-    "zh": "杠杆"
+    "en": "Capex",
+    "zh": "资本开支"
    },
-   "v": "0.7×",
+   "v": "$776M",
    "s": {
-    "en": "debt / EBITDA · 2.0× a year ago",
-    "zh": "债务/EBITDA · 一年前 2.0 倍"
+    "en": "FCF −$868M",
+    "zh": "自由现金流 −8.68 亿"
    }
   }
  ],
@@ -132,34 +132,23 @@
   {
    "kind": "plus",
    "h": {
-    "en": "Data center demand",
-    "zh": "数据中心需求"
+    "en": "Copper to optics",
+    "zh": "铜缆转光连接"
    },
    "p": {
-    "en": "Data center revenue rose 66% YoY in Q4, and management expects more than 80% YoY growth this quarter. 1.6T transceivers ramp through 2027.",
-    "zh": "第四季数据中心收入同比增 66%，管理层预计本季同比增逾 80%。1.6T 光模块在 2027 年持续放量。"
+    "en": "CEO Jim Anderson expects FY27 pro forma revenue growth above 60% as AI data centers move from copper to optical links.",
+    "zh": "CEO Jim Anderson 预计随着 AI 数据中心由铜缆转向光连接，FY27 备考营收增长将超过 60%。"
    }
   },
   {
    "kind": "plus",
    "h": {
-    "en": "Indium phosphide scale-up",
-    "zh": "磷化铟扩产"
+    "en": "New targets",
+    "zh": "新目标"
    },
    "p": {
-    "en": "Internal InP laser output doubles YoY by the end of Q1 FY27, a quarter early, and more than doubles again by end-2027. A 6-inch wafer gives four times the output of a 3-inch one at half the cost.",
-    "zh": "内部磷化铟激光器产能将在 FY27 第一季末同比翻倍（提前一季），2027 年底前再翻倍以上。6 英寸晶圆产出是 3 英寸的四倍、成本减半。"
-   }
-  },
-  {
-   "kind": "plus",
-   "h": {
-    "en": "New products",
-    "zh": "新产品"
-   },
-   "p": {
-    "en": "Co-packaged optics revenue starts in the December quarter, and the optical circuit switch market estimate doubled to over $4B.",
-    "zh": "共封装光学收入将于12月季度开始贡献，光路交换机市场规模估计翻倍至逾 40 亿美元。"
+    "en": "A first $3B revenue quarter by the end of FY27, a $4B quarter in FY28, and a non-GAAP gross margin above 45% before the end of 2028.",
+    "zh": "FY27 结束前首个 30 亿美元营收季度，FY28 首个 40 亿美元季度，2028 年底前非GAAP毛利率超过 45%。"
    }
   },
   {
@@ -169,69 +158,88 @@
     "zh": "资本开支烧钱"
    },
    "p": {
-    "en": "FY26 operating cash flow was only $80M against $1.1B of capex, so free cash flow was about −$1B. A third InP site is planned for the first half of 2027.",
-    "zh": "FY26 经营现金流仅 8000 万美元，资本开支 11 亿，自由现金流约 −10 亿。第三个磷化铟工厂计划于 2027 年上半年启用。"
+    "en": "Capex was $776M in Q1 and operating cash flow was −$93M as inventory and receivables grew. Free cash flow was −$868M and cash fell to $1.75B.",
+    "zh": "第一季资本开支 7.76 亿美元，因存货与应收增加，经营现金流 −9,300 万。自由现金流 −8.68 亿，现金降至 17.5 亿美元。"
+   }
+  },
+  {
+   "kind": "watch",
+   "h": {
+    "en": "Gross margin",
+    "zh": "毛利率"
+   },
+   "p": {
+    "en": "Non-GAAP gross margin of 40.6% is guided to 40–42% next quarter; the 45% target is two years out.",
+    "zh": "非GAAP毛利率 40.6%，下季指引 40–42%；45% 的目标在两年之后。"
    }
   },
   {
    "kind": "risk",
    "h": {
     "en": "Industrial weakness",
-    "zh": "工业业务疲软"
+    "zh": "工业业务疲弱"
    },
    "p": {
-    "en": "Industrial revenue fell to $431M from $511M a year earlier as Coherent leans into AI.",
-    "zh": "随公司转向 AI，工业收入由一年前的 5.11 亿美元降至 4.31 亿。"
+    "en": "Industrial revenue was $419M as Coherent leans into AI.",
+    "zh": "工业营收 4.19 亿美元，公司资源向 AI 倾斜。"
    }
   },
   {
    "kind": "risk",
    "h": {
-    "en": "Execution",
-    "zh": "执行风险"
+    "en": "Competition and volatility",
+    "zh": "竞争与波动"
    },
    "p": {
-    "en": "InP capacity is the bottleneck; any slip in yields or the ramp caps revenue. The stock is about 30% below its high, so position sizing matters.",
-    "zh": "磷化铟产能是瓶颈，良率或爬坡受阻将限制营收。股价较高点低约 30%，仓位控制很重要。"
+    "en": "Marvell's planned purchase of Lumentum creates a larger optical rival. The stock fell 13% the day after results and has swung between about $170 and $270 since.",
+    "zh": "迈威尔拟收购 Lumentum，将形成更大的光通信对手。财报次日股价下跌 13%，此后在约 $170–270 之间大幅波动。"
    }
   }
  ],
  "calendar": [
   {
-   "date": "Early Nov 2026",
+   "date": "Early Feb 2027",
    "h": {
-    "en": "Q1 FY27 earnings",
-    "zh": "FY27 第一季财报"
+    "en": "Q2 FY27 earnings",
+    "zh": "FY27 第二季财报"
    },
    "p": {
-    "en": "Guide: $2.2–2.4B revenue, 39.5–41.5% non-GAAP gross margin, EPS $1.85–2.05.",
-    "zh": "指引：营收 22–24 亿美元，非GAAP毛利率 39.5–41.5%，每股 $1.85–2.05。"
-   }
-  },
-  {
-   "date": "Dec quarter 2026",
-   "h": {
-    "en": "First CPO revenue",
-    "zh": "首笔 CPO 收入"
-   },
-   "p": {
-    "en": "Co-packaged optics is expected to start contributing.",
-    "zh": "共封装光学预计开始贡献收入。"
+    "en": "Guide: $2.55–2.75B revenue, 40–42% non-GAAP gross margin, EPS $2.28–2.48.",
+    "zh": "指引：营收 25.5–27.5 亿美元，非GAAP毛利率 40–42%，每股收益 $2.28–2.48。"
    }
   },
   {
    "date": "Jun 2027",
    "h": {
     "en": "$3B quarter target",
-    "zh": "单季 30 亿目标"
+    "zh": "30 亿季度目标"
    },
    "p": {
-    "en": "Management aims for a quarter above $3B of revenue by the end of FY27.",
-    "zh": "管理层目标在 FY27 结束前实现单季营收逾 30 亿美元。"
+    "en": "Management aims for a first $3B revenue quarter by the end of FY27.",
+    "zh": "管理层目标在 FY27 结束前实现首个 30 亿美元营收季度。"
+   }
+  },
+  {
+   "date": "FY28",
+   "h": {
+    "en": "$4B quarter target",
+    "zh": "40 亿季度目标"
+   },
+   "p": {
+    "en": "First $4B revenue quarter expected in fiscal 2028.",
+    "zh": "预计 2028 财年实现首个 40 亿美元营收季度。"
    }
   }
  ],
  "sources": [
+  [
+   "Coherent Q1 FY27 results",
+   "https://ir.coherent.com/news-releases/news-release-details/coherent-corp-reports-first-quarter-fiscal-2027-results"
+  ],
+  [
+   "Q1 FY27 Form 10-Q",
+   "https://www.sec.gov/Archives/edgar/data/0000820318/000082031826000023/iivi-20260930.htm"
+  ],
   [
    "Q4 FY26 analysis and guidance (Miracoup)",
    "https://miracoup.com/cohr-q4-2026-earnings-analysis"
@@ -266,18 +274,10 @@
   ]
  ],
  "foot": {
-  "en": "Fundamentals as of Oct 9, 2026. For information only, not investment advice. Not affiliated with Coherent Corp..",
-  "zh": "基本面数据截至 2026年10月9日。仅供参考，不构成投资建议。与 Coherent Corp. 无关联。"
+  "en": "Fundamentals as of Dec 1, 2026. For information only, not investment advice. Not affiliated with Coherent Corp..",
+  "zh": "基本面数据截至 2026年12月1日。仅供参考，不构成投资建议。与 Coherent Corp. 无关联。"
  },
  "quarters": [
-  [
-   "Q1 FY22",
-   "Sep 2021",
-   795.11,
-   38.56,
-   11.95,
-   0.5
-  ],
   [
    "Q2 FY22",
    "Dec 2021",
@@ -429,27 +429,28 @@
    38.48,
    11.83,
    1.19
+  ],
+  [
+   "Q1 FY27",
+   "Sep 2026",
+   2370,
+   39.14,
+   15.94,
+   1.9
   ]
  ],
  "guide": [
-  "Q1 FY27e",
-  2300,
-  "Sep 2026 · guidance midpoint",
-  "2026年9月 · 指引中值"
+  "Q2 FY27e",
+  2650,
+  "Dec 2026 · guidance midpoint",
+  "2026年12月 · 指引中值"
  ],
  "fcf": {
   "sub": {
-   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q1 FY22 to Q4 FY26. Coherent's fiscal year ends June 30. Shaded bars and italic rows are estimates.",
-   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第一季至 FY26 第四季共 20 个季度。Coherent 财年截至6月30日。浅色柱与斜体行为估算。"
+   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q2 FY22 to Q1 FY27. Coherent's fiscal year ends June 30. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第二季至 FY27 第一季共 20 个季度。Coherent 财年截至6月30日。浅色柱与斜体行为估算。"
   },
   "hist": [
-   [
-    "Q1 FY22",
-    "Sep 2021",
-    52.34,
-    47.57,
-    4.77
-   ],
    [
     "Q2 FY22",
     "Dec 2021",
@@ -582,35 +583,42 @@
     69.46,
     555.68,
     -486.23
+   ],
+   [
+    "Q1 FY27",
+    "Sep 2026",
+    -92.7,
+    775.5,
+    -868.2
    ]
   ],
   "est": [
    [
-    "Q1 FY27",
-    "Sep 2026",
-    250,
-    550,
-    -300
-   ],
-   [
     "Q2 FY27",
     "Dec 2026",
-    300,
-    550,
-    -250
+    150,
+    700,
+    -550
    ],
    [
     "Q3 FY27",
     "Mar 2027",
-    350,
-    500,
-    -150
+    300,
+    650,
+    -350
    ],
    [
     "Q4 FY27",
     "Jun 2027",
     400,
-    500,
+    600,
+    -200
+   ],
+   [
+    "Q1 FY28",
+    "Sep 2027",
+    450,
+    550,
     -100
    ]
   ],
@@ -619,20 +627,20 @@
     "en": "Cash",
     "zh": "现金"
    },
-   "v": "$2.59B",
+   "v": "$1.75B",
    "s": {
-    "en": "Jun 30, 2026 · leverage 0.7×",
-    "zh": "2026年6月30日 · 杠杆 0.7 倍"
+    "en": "Sep 30, 2026 · incl. $200M short-term investments",
+    "zh": "2026年9月30日 · 含 2 亿短期投资"
    }
   },
   "read": [
    {
-    "en": "Coherent used to produce modest free cash flow: most quarters from 2023 to 2025 brought in $24–137M, with a few small negatives. FY26 reversed that: operating cash flow fell to $80M for the year as inventory and receivables grew with AI demand, while capex rose to $1.1B, so free cash flow was about −$1B, including −$486M in Q4.",
-    "zh": "Coherent 过去自由现金流不大：2023 至 2025 年多数季度为 2400 万至 1.37 亿美元，偶有小幅为负。FY26 情况逆转：随 AI 需求增长，库存与应收款增加，全年经营现金流降至 8000 万美元，资本开支升至 11 亿，自由现金流约 −10 亿，其中第四季 −4.86 亿。"
+    "en": "Coherent used to produce modest free cash flow, but FY26 reversed that (about −$1B) and Q1 FY27 was worse still: operating cash flow of −$93M as inventory and receivables grew with AI demand, and capex of $776M, for −$868M.",
+    "zh": "Coherent 过去自由现金流规模不大但为正，FY26 转为约 −10 亿美元，FY27 第一季更差：AI 需求带动存货与应收增加，经营现金流 −9,300 万，资本开支 7.76 亿，自由现金流 −8.68 亿美元。"
    },
    {
-    "en": "Capex stays high while Coherent doubles indium phosphide output and builds a third site for the first half of 2027. I assume $500–550M of capex a quarter and operating cash flow recovering toward $400M as working capital catches up, which still leaves about −$800M over four quarters. The $2.6B of cash covers that, but leaves little room for buybacks or faster debt paydown.",
-    "zh": "在磷化铟产能翻倍并于 2027 年上半年建成第三个工厂期间，资本开支仍将维持高位。我假设每季资本开支 5–5.5 亿美元，经营现金流随营运资金回落逐步回升至约 4 亿，四季合计仍约 −8 亿。26 亿现金足以覆盖，但回购或加速还债的空间有限。"
+    "en": "Capex stays high while Coherent doubles indium phosphide output and builds a third site. I assume $550–700M of capex a quarter and operating cash flow recovering toward $450M as working capital catches up, which leaves about −$1.2B over four quarters, close to the $1.75B of cash on hand. More borrowing is likely if the ramp runs at this pace.",
+    "zh": "在磷化铟产能翻倍和建设第三厂期间资本开支维持高位。我假设每季资本开支 5.5–7 亿美元、经营现金流随营运资金改善回升至约 4.5 亿，未来四季合计约 −12 亿美元，接近手头 17.5 亿现金。若扩产节奏持续，可能需要更多借款。"
    }
   ],
   "out": [
@@ -692,22 +700,22 @@
   "bridge": [
    [
     {
-     "en": "Cash, Jun 2026",
-     "zh": "2026年6月现金"
+     "en": "Cash, Sep 2026",
+     "zh": "2026年9月现金"
     },
-    2590
+    1753
    ],
    [
     {
      "en": "Free cash flow, 4 quarters (est.)",
-     "zh": "4季自由现金流（估）"
+     "zh": "未来四季自由现金流（估）"
     },
-    -800
+    -1200
    ]
   ],
   "bridgeEnd": {
-   "en": "Cash, Jun 2027 (est.)",
-   "zh": "2027年6月现金（估）"
+   "en": "Cash, Sep 2027 (est.)",
+   "zh": "2027年9月现金（估）"
   },
   "bridgeNote": {
    "en": "Excludes new borrowing, debt repayment, divestitures and buybacks.",

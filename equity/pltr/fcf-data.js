@@ -1,16 +1,9 @@
 window.FCF = {
  "sub": {
-  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q3 2021 to Q2 2026. Palantir's fiscal year is the calendar year. This is GAAP free cash flow; Palantir's own 'adjusted' figure also adds back employer taxes on stock pay. Shaded bars and italic rows are estimates.",
-  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 第三季至 2026 第二季共 20 个季度。Palantir 财年与日历年一致。此处为 GAAP 自由现金流；公司自报的“调整后”数字另加回股权激励相关的雇主税费。浅色柱与斜体行为估算。"
+  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q4 2021 to Q3 2026. Palantir's fiscal year is the calendar year. This is GAAP free cash flow; Palantir's own 'adjusted' figure also adds back employer taxes on stock pay. Shaded bars and italic rows are estimates.",
+  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 第四季至 2026 第三季共 20 个季度。Palantir 财年与日历年一致。此处为 GAAP 自由现金流；公司自报的“调整后”数字另加回股权激励相关的雇主税费。浅色柱与斜体行为估算。"
  },
  "hist": [
-  [
-   "Q3 2021",
-   "Sep 2021",
-   100.8,
-   5.4,
-   95.4
-  ],
   [
    "Q4 2021",
    "Dec 2021",
@@ -143,36 +136,43 @@ window.FCF = {
    1216.2,
    14.6,
    1201.6
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   1204.6,
+   8.0,
+   1196.6
   ]
  ],
  "est": [
   [
-   "Q3 2026",
-   "Sep 2026",
-   1190,
-   15,
-   1175
-  ],
-  [
    "Q4 2026",
    "Dec 2026",
-   1300,
-   15,
-   1285
+   1560,
+   10,
+   1550
   ],
   [
    "Q1 2027",
    "Mar 2027",
-   1250,
-   15,
-   1235
+   1450,
+   10,
+   1440
   ],
   [
    "Q2 2027",
    "Jun 2027",
-   1550,
-   20,
-   1530
+   1650,
+   15,
+   1635
+  ],
+  [
+   "Q3 2027",
+   "Sep 2027",
+   1800,
+   15,
+   1785
   ]
  ],
  "cash": {
@@ -180,20 +180,20 @@ window.FCF = {
    "en": "Cash",
    "zh": "现金"
   },
-  "v": "$9.2B",
+  "v": "$10.6B",
   "s": {
-   "en": "Jun 30, 2026 · incl. short-term Treasuries · no borrowings",
-   "zh": "2026年6月30日 · 含短期国债 · 无借款"
+   "en": "Sep 30, 2026 · incl. short-term investments · no borrowings",
+   "zh": "2026年9月30日 · 含短期投资 · 无借款"
   }
  },
  "read": [
   {
-   "en": "Palantir spends almost nothing on equipment (capex was $15M in Q2), so free cash flow tracks operating cash flow. It rose from under $100M a quarter in 2021–22 to $1.2B in Q2 2026, and the last four quarters add up to about $3.4B. One caveat: stock-based pay ($265M in Q2) is a real cost to shareholders that never shows up as cash out, so free cash flow flatters the picture; after subtracting it, Q2 was still about $940M.",
-   "zh": "Palantir 几乎不需设备投资（Q2 资本开支仅 1,500 万美元），自由现金流基本等于经营现金流。季度自由现金流由 2021–22 年不足 1 亿美元升至 2026 年 Q2 的 12 亿，近四季合计约 34 亿。需注意：股权激励（Q2 为 2.65 亿）是股东承担的真实成本，却不体现为现金流出，因此自由现金流显得更好看；扣除后 Q2 仍约 9.4 亿。"
+   "en": "Palantir spends almost nothing on equipment (capex was $8M in Q3), so free cash flow tracks operating cash flow. It rose from under $100M a quarter in 2021–22 to $1.2B in each of Q2 and Q3 2026. Stock-based pay ($319M in Q3) is a real cost to shareholders that never shows up as cash out; after subtracting it, Q3 was still about $880M.",
+   "zh": "Palantir 几乎没有设备支出（第三季资本开支 800 万美元），自由现金流基本等于经营现金流。由 2021–22 年每季不足 1 亿美元升至 2026 年第二、三季各约 12 亿。股权激励（第三季 3.19 亿）是股东的真实成本但不体现为现金流出；扣除后第三季仍约 8.8 亿美元。"
   },
   {
-   "en": "My base case uses the $4.5–4.7B full-year adjusted free cash flow guide. With about $2.1B already earned in the first half, the second half needs about $2.4–2.6B, which I split evenly, then let growth continue into 2027. That gives about $5.2B over four quarters. Collections are lumpy: Q1 2025 dropped to $304M from $457M the quarter before, so single quarters can miss.",
-   "zh": "我的基准情景采用 45–47 亿美元的全年调整后自由现金流指引。上半年已产生约 21 亿，下半年需约 24–26 亿，我平均分配，并让增长延续至 2027 年，四季合计约 52 亿。回款有波动：2025 年 Q1 由前一季的 4.57 亿降至 3.04 亿，单季可能不及预期。"
+   "en": "My base case uses the raised $4.8–5.0B full-year adjusted free cash flow guide, which leaves about $1.5B for Q4, then lets growth continue into 2027. That gives about $6.4B over four quarters. Collections are lumpy, so single quarters can miss.",
+   "zh": "基准情形采用上调后的 48–50 亿美元全年调整后自由现金流指引，意味第四季约 15 亿，并假设 2027 年延续增长，未来四季合计约 64 亿美元。回款具有波动性，单季可能不及预期。"
   }
  ],
  "out": [
@@ -263,24 +263,17 @@ window.FCF = {
  "bridge": [
   [
    {
-    "en": "Cash, Jun 2026",
-    "zh": "2026年6月现金"
+    "en": "Cash, Sep 2026",
+    "zh": "2026年9月现金"
    },
-   9200
+   10560
   ],
   [
    {
     "en": "Free cash flow, 4 quarters (est.)",
-    "zh": "4季自由现金流（估）"
+    "zh": "未来四季自由现金流（估）"
    },
-   5225
-  ],
-  [
-   {
-    "en": "Option exercises (est.)",
-    "zh": "期权行权（估）"
-   },
-   20
+   6410
   ],
   [
    {
@@ -291,8 +284,8 @@ window.FCF = {
   ]
  ],
  "bridgeEnd": {
-  "en": "Cash, Jun 2027 (est.)",
-  "zh": "2027年6月现金（估）"
+  "en": "Cash, Sep 2027 (est.)",
+  "zh": "2027年9月现金（估）"
  },
  "bridgeNote": {
   "en": "Palantir pays no dividend and buys back little stock, so cash keeps piling up. The real cost to owners is dilution from stock pay, not cash going out.",

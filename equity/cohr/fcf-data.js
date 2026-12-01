@@ -1,16 +1,9 @@
 window.FCF = {
  "sub": {
-  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q1 FY22 to Q4 FY26. Coherent's fiscal year ends June 30. Shaded bars and italic rows are estimates.",
-  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第一季至 FY26 第四季共 20 个季度。Coherent 财年截至6月30日。浅色柱与斜体行为估算。"
+  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q2 FY22 to Q1 FY27. Coherent's fiscal year ends June 30. Shaded bars and italic rows are estimates.",
+  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第二季至 FY27 第一季共 20 个季度。Coherent 财年截至6月30日。浅色柱与斜体行为估算。"
  },
  "hist": [
-  [
-   "Q1 FY22",
-   "Sep 2021",
-   52.34,
-   47.57,
-   4.77
-  ],
   [
    "Q2 FY22",
    "Dec 2021",
@@ -143,35 +136,42 @@ window.FCF = {
    69.46,
    555.68,
    -486.23
+  ],
+  [
+   "Q1 FY27",
+   "Sep 2026",
+   -92.7,
+   775.5,
+   -868.2
   ]
  ],
  "est": [
   [
-   "Q1 FY27",
-   "Sep 2026",
-   250,
-   550,
-   -300
-  ],
-  [
    "Q2 FY27",
    "Dec 2026",
-   300,
-   550,
-   -250
+   150,
+   700,
+   -550
   ],
   [
    "Q3 FY27",
    "Mar 2027",
-   350,
-   500,
-   -150
+   300,
+   650,
+   -350
   ],
   [
    "Q4 FY27",
    "Jun 2027",
    400,
-   500,
+   600,
+   -200
+  ],
+  [
+   "Q1 FY28",
+   "Sep 2027",
+   450,
+   550,
    -100
   ]
  ],
@@ -180,20 +180,20 @@ window.FCF = {
    "en": "Cash",
    "zh": "现金"
   },
-  "v": "$2.59B",
+  "v": "$1.75B",
   "s": {
-   "en": "Jun 30, 2026 · leverage 0.7×",
-   "zh": "2026年6月30日 · 杠杆 0.7 倍"
+   "en": "Sep 30, 2026 · incl. $200M short-term investments",
+   "zh": "2026年9月30日 · 含 2 亿短期投资"
   }
  },
  "read": [
   {
-   "en": "Coherent used to produce modest free cash flow: most quarters from 2023 to 2025 brought in $24–137M, with a few small negatives. FY26 reversed that: operating cash flow fell to $80M for the year as inventory and receivables grew with AI demand, while capex rose to $1.1B, so free cash flow was about −$1B, including −$486M in Q4.",
-   "zh": "Coherent 过去自由现金流不大：2023 至 2025 年多数季度为 2400 万至 1.37 亿美元，偶有小幅为负。FY26 情况逆转：随 AI 需求增长，库存与应收款增加，全年经营现金流降至 8000 万美元，资本开支升至 11 亿，自由现金流约 −10 亿，其中第四季 −4.86 亿。"
+   "en": "Coherent used to produce modest free cash flow, but FY26 reversed that (about −$1B) and Q1 FY27 was worse still: operating cash flow of −$93M as inventory and receivables grew with AI demand, and capex of $776M, for −$868M.",
+   "zh": "Coherent 过去自由现金流规模不大但为正，FY26 转为约 −10 亿美元，FY27 第一季更差：AI 需求带动存货与应收增加，经营现金流 −9,300 万，资本开支 7.76 亿，自由现金流 −8.68 亿美元。"
   },
   {
-   "en": "Capex stays high while Coherent doubles indium phosphide output and builds a third site for the first half of 2027. I assume $500–550M of capex a quarter and operating cash flow recovering toward $400M as working capital catches up, which still leaves about −$800M over four quarters. The $2.6B of cash covers that, but leaves little room for buybacks or faster debt paydown.",
-   "zh": "在磷化铟产能翻倍并于 2027 年上半年建成第三个工厂期间，资本开支仍将维持高位。我假设每季资本开支 5–5.5 亿美元，经营现金流随营运资金回落逐步回升至约 4 亿，四季合计仍约 −8 亿。26 亿现金足以覆盖，但回购或加速还债的空间有限。"
+   "en": "Capex stays high while Coherent doubles indium phosphide output and builds a third site. I assume $550–700M of capex a quarter and operating cash flow recovering toward $450M as working capital catches up, which leaves about −$1.2B over four quarters, close to the $1.75B of cash on hand. More borrowing is likely if the ramp runs at this pace.",
+   "zh": "在磷化铟产能翻倍和建设第三厂期间资本开支维持高位。我假设每季资本开支 5.5–7 亿美元、经营现金流随营运资金改善回升至约 4.5 亿，未来四季合计约 −12 亿美元，接近手头 17.5 亿现金。若扩产节奏持续，可能需要更多借款。"
   }
  ],
  "out": [
@@ -253,22 +253,22 @@ window.FCF = {
  "bridge": [
   [
    {
-    "en": "Cash, Jun 2026",
-    "zh": "2026年6月现金"
+    "en": "Cash, Sep 2026",
+    "zh": "2026年9月现金"
    },
-   2590
+   1753
   ],
   [
    {
     "en": "Free cash flow, 4 quarters (est.)",
-    "zh": "4季自由现金流（估）"
+    "zh": "未来四季自由现金流（估）"
    },
-   -800
+   -1200
   ]
  ],
  "bridgeEnd": {
-  "en": "Cash, Jun 2027 (est.)",
-  "zh": "2027年6月现金（估）"
+  "en": "Cash, Sep 2027 (est.)",
+  "zh": "2027年9月现金（估）"
  },
  "bridgeNote": {
   "en": "Excludes new borrowing, debt repayment, divestitures and buybacks.",

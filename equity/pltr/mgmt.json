@@ -1,31 +1,31 @@
 {
  "ticker": "PLTR",
- "asof": "2026-10-11",
+ "asof": "2026-12-02",
  "quarter": {
-  "en": "Q2 2026",
-  "zh": "2026年第二季"
+  "en": "Q3 2026",
+  "zh": "2026年第三季"
  },
- "reported": "2026-08-03",
+ "reported": "2026-11-02",
  "timing": "amc",
- "pre_close": 125.65,
+ "pre_close": 178.34,
  "react": {
-  "date": "2026-08-04",
-  "close": 162.66,
-  "pct": 29.5
+  "date": "2026-11-03",
+  "close": 175.4,
+  "pct": -1.6
  },
  "since": {
-  "date": "2026-10-09",
-  "close": 209.05,
-  "pct": 66.4
+  "date": "2026-12-01",
+  "close": 180.64,
+  "pct": 1.3
  },
  "review": {
   "en": [
-   "Revenue rose 93% to about $1.94B. US commercial revenue jumped 149% to $764M and US government 90% to $809M; GAAP operating profit was $912M and operating cash flow topped $1.2B. Palantir raised 2026 guidance for a second time, to about $8.15B of revenue (+82%), over $3.42B of US commercial revenue and $4.5–4.7B of free cash flow. CEO Alex Karp said no company at its scale has grown half as fast and tied demand to governments and firms wanting sovereign control of AI; CFO David Glazer noted US commercial deal value of $6.24B (+124%).",
-   "The stock jumped 29.5% the next day, its biggest one-day gain since February 2024, after falling 29% earlier in the year on AI-valuation worries. It extended the move to about $186 by late August, held up better than chip stocks during September's AI-spending scare, and hit new highs in October. It now trades about two-thirds above the pre-report close."
+   "Revenue rose 96% to $2.31B, its highest growth rate ever, against a $2.18B consensus, and adjusted EPS of $0.44 beat $0.41. US commercial revenue of $984M (+148%) passed US government revenue ($953M, +96%) for the first time. Palantir raised its full-year revenue guide to $8.53B (+91%), US commercial to at least $3.56B, and adjusted free cash flow to $4.8–5.0B, and guided Q4 to $2.65B. CEO Alex Karp called the quarter \"extraordinary\".",
+   "The stock had already fallen 3% on the day of the report and slid about 4% more after hours; it closed down 1.6% the next day. It traded between about $150 and $185 through the November AI sell-off and closed at $180.64 on Dec 1."
   ],
   "zh": [
-   "营收增长 93% 至约 19.4 亿美元。美国商业营收大增 149% 至 7.64 亿美元，美国政府营收增长 90% 至 8.09 亿美元；GAAP 营业利润 9.12 亿美元，经营现金流超过 12 亿美元。Palantir 第二次上调 2026 年指引：营收约 81.5 亿美元（+82%），美国商业营收超过 34.2 亿美元，自由现金流 45–47 亿美元。CEO 亚历克斯·卡普表示同等规模的公司从未有过一半的增速，并将需求归因于政府和企业希望自主掌控 AI；CFO 大卫·格雷泽指出美国商业剩余合同价值达 62.4 亿美元（+124%）。",
-   "次日股价大涨 29.5%，为 2024 年 2 月以来最大单日涨幅；此前年内因 AI 估值担忧已下跌 29%。8 月底升至约 186 美元，9 月 AI 开支恐慌期间表现强于芯片股，10 月创新高，目前较财报前收盘高约三分之二。"
+   "营收增长 96% 至 23.1 亿美元，为史上最高增速，高于 21.8 亿的一致预期；调整后每股收益 $0.44，高于 $0.41。美国商业营收 9.84 亿美元（+148%）首次超过美国政府营收（9.53 亿，+96%）。公司将全年营收指引上调至 85.3 亿美元（+91%），美国商业至少 35.6 亿，调整后自由现金流 48–50 亿，并给出第四季 26.5 亿的指引。CEO Alex Karp 称本季“非同寻常”。",
+   "财报当日股价已跌 3%，盘后再跌约 4%，次日收跌 1.6%。11 月 AI 抛售期间在约 $150–185 区间波动，12 月 1 日收于 $180.64。"
   ]
  },
  "ceo": {
@@ -52,16 +52,20 @@
  },
  "sources": [
   {
+   "t": "Q3 2026 results (Business Wire)",
+   "u": "https://businesswire.com/news/home/20261101396214/en/"
+  },
+  {
+   "t": "Q3 2026: highest-ever growth (Fortune)",
+   "u": "https://fortune.com/2026/11/02/palantir-q3-results-stock-ai-trade-selloff"
+  },
+  {
    "t": "Q2 2026 results (CNBC)",
    "u": "https://www.cnbc.com/2026/08/03/palantir-pltr-earnings-q2-2026.html"
   },
   {
    "t": "Q2 2026 call highlights",
    "u": "https://zacks.com/stock/news/2967561/pltr-q2-earnings-call-spotlights-sovereign-ai-demand"
-  },
-  {
-   "t": "Next-day move (CNBC)",
-   "u": "https://www.cnbc.com/2026/08/04/palantir-2q-earnings-ai-sovereign-tools.html"
   }
  ]
 }

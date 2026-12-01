@@ -1,7 +1,7 @@
 window.FCF = {
  "sub": {
-  "en": "Free cash flow is operating cash flow minus capital spending, converted from won to US$ millions at each quarter's average rate, for the 10 quarters from Q1 2024 to Q2 2026 (earlier fourth quarters are missing in the source). Shaded bars and italic rows are estimates.",
-  "zh": "自由现金流 = 经营现金流 − 资本开支，按各季平均汇率由韩元换算为百万美元，涵盖 2024 Q1 至 2026 Q2 共 10 个季度（更早的第四季数据源缺失）。浅色柱与斜体行为估算。"
+  "en": "Free cash flow is operating cash flow minus capital spending, converted from won to US$ millions at each quarter's average rate, for the 11 quarters from Q1 2024 to Q3 2026 (earlier fourth quarters are missing in the source). Shaded bars and italic rows are estimates.",
+  "zh": "自由现金流 = 经营现金流 − 资本开支，按各季平均汇率由韩元换算为百万美元，涵盖 2024 Q1 至 2026 Q3 共 11 个季度（更早的第四季数据源缺失）。浅色柱与斜体行为估算。"
  },
  "hist": [
   [
@@ -73,36 +73,43 @@ window.FCF = {
    43553,
    7105,
    36448
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   38553,
+   8924,
+   29629
   ]
  ],
  "est": [
   [
-   "Q3 2026",
-   "Sep 2026",
-   51471,
-   11029,
-   40442
-  ],
-  [
    "Q4 2026",
    "Dec 2026",
-   55147,
-   11029,
-   44118
+   44900,
+   10500,
+   34400
   ],
   [
    "Q1 2027",
    "Mar 2027",
-   57353,
-   12500,
-   44853
+   46800,
+   12000,
+   34800
   ],
   [
    "Q2 2027",
    "Jun 2027",
-   58824,
-   12500,
-   46324
+   48700,
+   12700,
+   36000
+  ],
+  [
+   "Q3 2027",
+   "Sep 2027",
+   50600,
+   13500,
+   37100
   ]
  ],
  "cash": {
@@ -110,20 +117,20 @@ window.FCF = {
    "en": "Cash",
    "zh": "现金"
   },
-  "v": "₩88T",
+  "v": "₩114.5T",
   "s": {
-   "en": "≈ $59B · Jun 30, 2026 (before ADS proceeds)",
-   "zh": "≈ 590 亿美元 · 2026年6月30日（未计 ADS 募资）"
+   "en": "≈ $86B · Sep 30, 2026 · net cash ₩98.7T",
+   "zh": "≈ 860 亿美元 · 2026年9月30日 · 净现金 98.7 万亿"
   }
  },
  "read": [
   {
-   "en": "SK hynix's cash flow exploded in 2026. Free cash flow went from about $2–6B a quarter through 2025 (and negative in Q3 2025) to $12.7B in Q1 2026 and $36.4B in Q2 2026, as memory prices surged and capex lagged revenue.",
-   "zh": "SK 海力士的现金流在 2026 年爆发。自由现金流由 2025 年每季约 20–60 亿美元（2025 Q3 为负）增至 2026 Q1 的 127 亿与 Q2 的 364 亿，原因是内存价格飙升而资本开支增幅落后于营收。"
+   "en": "SK hynix's cash flow exploded in 2026. Free cash flow went from about $2–6B a quarter through 2025 to $12.7B in Q1, $36.4B in Q2 and about $29.6B in Q3 2026 (operating cash of ₩54.8T less about ₩12.7T of capex). Q3 was lower than Q2 partly because the stronger won shrinks the dollar figures.",
+   "zh": "SK 海力士 2026 年现金流暴增。自由现金流由 2025 年每季约 20–60 亿美元，升至 2026 年第一季 127 亿、第二季 364 亿、第三季约 296 亿（经营现金 54.8 万亿减资本开支约 12.7 万亿韩元）。第三季低于第二季部分源于韩元走强缩小了美元数字。"
   },
   {
-   "en": "My base case assumes operating cash of ₩70–80 trillion a quarter as HBM4 ramps and capex of ₩15–17 trillion a quarter (consistent with the high-₩40T 2026 budget), converted at ₩1,360. That gives about $175B over four quarters. The biggest risks are memory prices, which fell hard in 2023, and the won, which moves these dollar figures several percent either way.",
-   "zh": "我的基准情景假设 HBM4 放量下每季经营现金流 70–80 万亿韩元、资本开支每季 15–17 万亿（与 2026 年接近 50 万亿的预算一致），按 1,360 换算，四季合计约 1,750 亿美元。最大风险是内存价格（2023 年曾大跌）以及韩元汇率，后者会令美元数字上下波动数个百分点。"
+   "en": "My base case assumes operating cash of ₩60–68 trillion a quarter as HBM4 ramps and capex rising from ₩14T toward ₩18T a quarter as 2027 spending steps up, converted at ₩1,335. That gives about $142B over four quarters, of which roughly ₩34T (about $25B) goes to the Q3 dividend and Q4 buyback.",
+   "zh": "基准情形假设 HBM4 放量期间每季经营现金 60–68 万亿韩元，资本开支随 2027 年加码由每季 14 万亿升向 18 万亿，按 1,335 换算，未来四季合计约 1,420 亿美元，其中约 34 万亿韩元（约 250 亿美元）用于第三季股息与第四季回购。"
   }
  ],
  "out": [
@@ -193,33 +200,33 @@ window.FCF = {
  "bridge": [
   [
    {
-    "en": "Cash, Jun 2026 (₩88T)",
-    "zh": "2026年6月现金（88 万亿韩元）"
+    "en": "Cash, Sep 2026 (₩114.5T)",
+    "zh": "2026年9月现金（114.5 万亿韩元）"
    },
-   64700
-  ],
-  [
-   {
-    "en": "ADS offering proceeds, Jul 2026",
-    "zh": "ADS 发行募资，2026年7月"
-   },
-   26500
+   85770
   ],
   [
    {
     "en": "Free cash flow, 4 quarters (est.)",
-    "zh": "4季自由现金流（估）"
+    "zh": "未来四季自由现金流（估）"
    },
-   175737
+   142300
+  ],
+  [
+   {
+    "en": "Q3 dividend and Q4 buyback (₩34T)",
+    "zh": "第三季股息与第四季回购（34 万亿）"
+   },
+   -25470
   ]
  ],
  "bridgeEnd": {
-  "en": "Cash before dividends and buybacks, Jun 2027 (est.)",
-  "zh": "2027年6月现金，未计股息与回购（估）"
+  "en": "Cash before further returns, Sep 2027 (est.)",
+  "zh": "其他回报前现金，2027年9月（估）"
  },
  "bridgeNote": {
-  "en": "Cash is converted at ₩1,360 per US$, close to the current rate.",
-  "zh": "现金按 1 美元 = 1,360 韩元换算，接近当前汇率。"
+  "en": "Cash is converted at ₩1,335 per US$, close to the current rate. Excludes the rest of the ₩100T return plan beyond Q4.",
+  "zh": "现金按 1 美元兑 1,335 韩元换算，接近现价。不含第四季之后 100 万亿回报计划的其余部分。"
  },
  "extraNote": {
   "en": "Won figures are converted at each quarter's average rate, so US$ growth rates differ from won growth rates.",

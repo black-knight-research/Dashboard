@@ -1,16 +1,9 @@
 window.FCF = {
  "sub": {
-  "en": "Free cash flow is operating cash flow minus capital spending, converted from NT$ to US$ millions at each quarter's rate, for the 20 quarters from Q3 2021 to Q2 2026. Shaded bars and italic rows are estimates.",
-  "zh": "自由现金流 = 经营现金流 − 资本开支，按各季汇率由新台币换算为百万美元，涵盖 2021 Q3 至 2026 Q2 共 20 个季度。浅色柱与斜体行为估算。"
+  "en": "Free cash flow is operating cash flow minus capital spending, converted from NT$ to US$ millions at each quarter's rate, for the 20 quarters from Q4 2021 to Q3 2026. Shaded bars and italic rows are estimates.",
+  "zh": "自由现金流 = 经营现金流 − 资本开支，按各季汇率由新台币换算为百万美元，涵盖 2021 Q4 至 2026 Q3 共 20 个季度。浅色柱与斜体行为估算。"
  },
  "hist": [
-  [
-   "Q3 2021",
-   "Sep 2021",
-   11436,
-   6769,
-   4667
-  ],
   [
    "Q4 2021",
    "Dec 2021",
@@ -143,57 +136,64 @@ window.FCF = {
    24789,
    15696,
    9093
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   29758,
+   13808,
+   15950
   ]
  ],
  "est": [
   [
-   "Q3 2026",
-   "Sep 2026",
-   25000,
-   17000,
-   8000
-  ],
-  [
    "Q4 2026",
    "Dec 2026",
-   31000,
-   18500,
-   12500
+   32000,
+   21400,
+   10600
   ],
   [
    "Q1 2027",
    "Mar 2027",
-   32000,
-   19000,
-   13000
+   33000,
+   22000,
+   11000
   ],
   [
    "Q2 2027",
    "Jun 2027",
-   30000,
-   20000,
+   33000,
+   23000,
    10000
+  ],
+  [
+   "Q3 2027",
+   "Sep 2027",
+   35000,
+   24000,
+   11000
   ]
  ],
  "cash": {
   "k": {
-   "en": "Cash & securities",
-   "zh": "现金及有价证券"
+   "en": "Cash",
+   "zh": "现金"
   },
-  "v": "~$111B",
+  "v": "~$114B",
   "s": {
-   "en": "NT$3.52T · Jun 30, 2026",
-   "zh": "3.52 万亿新台币 · 2026年6月30日"
+   "en": "NT$3.64T · Sep 30, 2026",
+   "zh": "3.64 万亿新台币 · 2026年9月30日"
   }
  },
  "read": [
   {
-   "en": "TSMC turns roughly 45–65% of revenue into operating cash, then spends a large share of it on fabs. Free cash flow dipped below zero only once in five years (Q2 2023) and has run between about $4B and $12B a quarter since 2025, even as capex climbed to a record $15.7B in Q2 2026.",
-   "zh": "台积电约 45–65% 的营收转化为经营现金流，再将其中大部分投入建厂。五年间自由现金流仅一次转负（2023 Q2），2025 年以来每季约 40 亿至 120 亿美元，即便 2026 Q2 资本开支创下 157 亿美元纪录。"
+   "en": "TSMC turns roughly 45–65% of revenue into operating cash, then spends a large share of it on fabs. Q3 2026 was a record: about $29.8B of operating cash and $13.8B of capex left $16.0B of free cash flow.",
+   "zh": "台积电约将营收的 45–65% 转化为经营现金，再将其中很大部分投入晶圆厂。2026 年第三季创纪录：约 298 亿美元经营现金减去 138 亿资本开支，自由现金流 160 亿美元。"
   },
   {
-   "en": "My base case takes Q3 revenue from the monthly sales (~$46.7B), assumes operating cash at about 55–60% of revenue (I assume a softer Q3, as in 2025), and capex of $17–20B a quarter as the raised $60–64B budget and a higher 2027 plan come through. That gives about $44B of free cash flow over four quarters. Capex is the swing factor: management will not cap it, and each extra $5B a year comes straight out of this number.",
-   "zh": "我的基准情景以月度营收推算 Q3 营收（约 467 亿美元），假设经营现金流约为营收的 55–60%（假设 Q3 偏弱，与 2025 年相同），资本开支每季 170–200 亿美元（反映上调后的 600–640 亿预算及更高的 2027 计划），四季自由现金流约 440 亿。资本开支是最大变数：管理层不设上限，每年每多 50 亿美元都直接从这里扣除。"
+   "en": "With $40.6B spent in the first nine months, the $60–64B budget implies about $21B of capex in Q4, and management says 2026–2028 spending will be well above the last three years. I assume $22–24B a quarter in 2027 against operating cash of about 60% of revenue, which gives about $43B of free cash flow over four quarters. Capex is the swing factor.",
+   "zh": "前九个月已投入 406 亿美元，600–640 亿的预算意味第四季约 210 亿，管理层表示 2026–2028 年支出将显著高于前三年。我假设 2027 年每季 220–240 亿资本开支、经营现金约为营收的 60%，未来四季自由现金流约 430 亿美元。资本开支是关键变量。"
   }
  ],
  "out": [
@@ -263,29 +263,29 @@ window.FCF = {
  "bridge": [
   [
    {
-    "en": "Cash & securities, Jun 2026",
-    "zh": "2026年6月现金及有价证券"
+    "en": "Cash, Sep 2026",
+    "zh": "2026年9月现金"
    },
-   111300
+   113800
   ],
   [
    {
     "en": "Free cash flow, 4 quarters (est.)",
-    "zh": "4季自由现金流（估）"
+    "zh": "未来四季自由现金流（估）"
    },
-   43500
+   42600
   ],
   [
    {
     "en": "Dividends (est.)",
     "zh": "股息（估）"
    },
-   -21000
+   -19600
   ]
  ],
  "bridgeEnd": {
-  "en": "Cash & securities, Jun 2027 (est.)",
-  "zh": "2027年6月现金及有价证券（估）"
+  "en": "Cash, Sep 2027 (est.)",
+  "zh": "2027年9月现金（估）"
  },
  "bridgeNote": {
   "en": "TSMC's net cash was about NT$2.49T (~$79B) at the end of June. The NT$/US$ rate alone can move these dollar figures by several billion.",

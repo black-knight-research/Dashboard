@@ -6,9 +6,9 @@
  "shares": 5186500000.0,
  "beta": "1.24",
  "snapshot": {
-  "price": "$453.31",
-  "date": "Oct 9, 2026",
-  "mcap": "$2.35T",
+  "price": "$378.01",
+  "date": "Dec 1, 2026",
+  "mcap": "$1.96T",
   "range": "$267–487"
  },
  "eyebrow": {
@@ -20,36 +20,36 @@
   "zh": "每颗领先的 AI 芯片，<em>都出自同一家晶圆厂</em>。"
  },
  "lede": {
-  "en": "TSMC makes the chips that NVIDIA, Apple, AMD, Broadcom and Marvell design. Revenue in US dollars grew 34% to $40.2B last quarter at a record 67.7% gross margin, and September sales put Q3 at about NT$1.49 trillion, above guidance. The costs are rising too: 2026 capex was raised to $60–64B, and the 2nm ramp and overseas fabs will dilute margins.",
-  "zh": "台积电代工英伟达、苹果、AMD、博通和迈威尔设计的芯片。上季美元营收增长 34% 至 402 亿美元，毛利率创纪录达 67.7%；9月营收显示 Q3 约 1.49 万亿新台币，高于指引。成本亦在上升：2026 年资本开支上调至 600–640 亿美元，2 纳米放量与海外工厂将摊薄毛利率。"
+  "en": "TSMC makes the chips that NVIDIA, Apple, AMD, Broadcom and Marvell design. Q3 revenue rose 41% to $46.7B, above guidance, as 2nm reached 8% of wafer revenue in its first quarter. Q4 is guided to $52.3–54.3B (+58% YoY), and full-year growth to about 44%. Margins are easing from the 2nm ramp and overseas fabs, and the ADR has fallen with the November chip sell-off.",
+  "zh": "台积电为 NVIDIA、苹果、AMD、博通与迈威尔代工芯片。第三季营收增长 41% 至 467 亿美元，高于指引；2 纳米首季即占晶圆营收 8%。第四季指引 523–543 亿美元（同比 +58%），全年增长约 44%。2 纳米爬坡与海外厂令利润率回落，ADR 随 11 月芯片股抛售下跌。"
  },
  "valuation": {
   "k": {
-   "en": "P/E (forward)",
-   "zh": "市盈率（预期）"
+   "en": "P/E (trailing)",
+   "zh": "市盈率（历史）"
   },
-  "v": "~21×",
+  "v": "~25×",
   "s": {
-   "en": "consensus next-year EPS · trailing ~33×",
-   "zh": "一致预期下年每股收益 · 历史约 33 倍"
+   "en": "per ADR, last four quarters",
+   "zh": "按 ADR，近四季"
   }
  },
  "analysts": {
   "k": {
-   "en": "Q3 2026 guide",
-   "zh": "2026 Q3 指引"
+   "en": "Q4 2026 guide",
+   "zh": "2026 第四季指引"
   },
-  "v": "$44.6–45.8B",
+  "v": "$52.3–54.3B",
   "s": {
-   "en": "GM 65–67% · Sep sales imply ~$46.7B",
-   "zh": "毛利率 65–67% · 9月营收显示约 467 亿"
+   "en": "GM 65–67% · op. margin 56.5–58.5%",
+   "zh": "毛利率 65–67% · 营业利润率 56.5–58.5%"
   }
  },
  "earnings": {
-  "v": "Oct 15",
+  "v": "Mid-Jan",
   "s": {
-   "en": "Q3 2026 results and Q4 guidance",
-   "zh": "2026 Q3 业绩及 Q4 指引"
+   "en": "Q4 2026 results and 2027 capex",
+   "zh": "2026 第四季业绩及 2027 资本开支"
   }
  },
  "sub_price": {
@@ -57,19 +57,19 @@
   "zh": "纽交所 ADR 每日收盘价与50日均线。每份 ADR 代表五股台湾上市股票。"
  },
  "sub_rev": {
-  "en": "Revenue in US$ millions as reported by TSMC, with gross margin on the right axis. EPS is per ADR, converted from NT$ at each quarter's rate. The last bar is the Q3 2026 revenue implied by TSMC's July–September monthly sales.",
-  "zh": "营收单位为百万美元（按台积电公布的美元数字），右轴为毛利率。每股收益按每份 ADR 计算，以各季汇率由新台币换算。最后一根柱为台积电 7–9 月月度营收所示的 2026 年第三季营收。"
+  "en": "Revenue in US$ millions as reported by TSMC, with gross margin on the right axis. EPS is per ADR, converted from NT$ at each quarter's rate. The last bar is the midpoint of TSMC's Q4 2026 guidance.",
+  "zh": "营收为台积电公布的美元数（百万），右轴为毛利率。每股收益按 ADR 计，以各季汇率由新台币换算。最后一根柱为台积电 2026 年第四季指引中值。"
  },
  "rev_cells": [
   {
    "k": {
-    "en": "Q2 2026",
-    "zh": "2026 Q2"
+    "en": "Q3 2026",
+    "zh": "2026 第三季"
    },
-   "v": "$40.2B",
+   "v": "$46.7B",
    "s": {
-    "en": "+34% YoY in US$ · top of guide",
-    "zh": "美元计同比 +34% · 达指引上限"
+    "en": "+41% YoY in US$ · above guide",
+    "zh": "美元计同比 +41% · 高于指引"
    }
   },
   {
@@ -77,43 +77,43 @@
     "en": "Gross margin",
     "zh": "毛利率"
    },
-   "v": "67.7%",
+   "v": "66.4%",
    "s": {
-    "en": "record · Q3 guide 65–67%",
-    "zh": "创纪录 · Q3 指引 65–67%"
+    "en": "−1.3 pts QoQ on 2nm ramp",
+    "zh": "因 2 纳米爬坡环比 −1.3 个百分点"
    }
   },
   {
    "k": {
-    "en": "HPC share",
-    "zh": "高性能计算占比"
+    "en": "2nm share",
+    "zh": "2 纳米占比"
    },
-   "v": "66%",
+   "v": "8%",
    "s": {
-    "en": "of revenue · +20% QoQ",
-    "zh": "营收占比 · 环比 +20%"
+    "en": "of wafer revenue · first quarter",
+    "zh": "晶圆营收 · 首个季度"
    }
   },
   {
    "k": {
-    "en": "3nm + 5nm",
-    "zh": "3纳米 + 5纳米"
+    "en": "7nm and below",
+    "zh": "7 纳米及以下"
    },
-   "v": "63%",
+   "v": "79%",
    "s": {
-    "en": "of wafer revenue · 7nm and below 77%",
-    "zh": "晶圆营收占比 · 7纳米及以下 77%"
+    "en": "3nm 33% · 5nm 28%",
+    "zh": "3 纳米 33% · 5 纳米 28%"
    }
   },
   {
    "k": {
-    "en": "Q3 sales (monthly)",
-    "zh": "Q3 营收（月报）"
+    "en": "October sales",
+    "zh": "10 月营收"
    },
-   "v": "NT$1.49T",
+   "v": "NT$586.9B",
    "s": {
-    "en": "+51% YoY · above guide",
-    "zh": "同比 +51% · 高于指引"
+    "en": "+60% YoY · +15% MoM",
+    "zh": "同比 +60% · 环比 +15%"
    }
   },
   {
@@ -123,8 +123,8 @@
    },
    "v": "$60–64B",
    "s": {
-    "en": "raised from $52–56B",
-    "zh": "由 520–560 亿上调"
+    "en": "$40.6B spent in 9 months",
+    "zh": "前九个月已投入 406 亿"
    }
   }
  ],
@@ -136,41 +136,41 @@
     "zh": "AI 需求超过供给"
    },
    "p": {
-    "en": "CEO C.C. Wei called the demand-supply gap very big. Full-year US$ revenue growth was raised to slightly above 40%, and Q3 monthly sales already beat the top of guidance.",
-    "zh": "CEO 魏哲家称供需缺口非常大。全年美元营收增长指引上调至略高于 40%，Q3 月度营收已超出指引上限。"
+    "en": "Q3 beat the top of guidance and full-year US$ growth was raised to about 44%. October sales of NT$586.9B (+60% YoY) already track the Q4 guide of +14% sequential growth.",
+    "zh": "第三季高于指引上限，全年美元营收增长上调至约 44%。10 月营收 5,869 亿新台币（同比 +60%），已符合第四季环比 +14% 的指引节奏。"
    }
   },
   {
    "kind": "plus",
    "h": {
-    "en": "Pricing power",
-    "zh": "定价能力"
+    "en": "2nm ramp",
+    "zh": "2 纳米爬坡"
    },
    "p": {
-    "en": "Gross margin rose from 58.6% to 67.7% in a year even while overseas fabs were ramping, on cost improvement and high utilization.",
-    "zh": "即使海外工厂在爬坡，毛利率一年内仍由 58.6% 升至 67.7%，得益于成本改善与高稼动率。"
+    "en": "2nm reached 8% of wafer revenue in its first production quarter and is ramping steeply into Q4.",
+    "zh": "2 纳米首个量产季即占晶圆营收 8%，第四季将陡峭爬坡。"
    }
   },
   {
    "kind": "watch",
    "h": {
-    "en": "2nm and overseas dilution",
-    "zh": "2纳米与海外稀释"
+    "en": "Margin dilution",
+    "zh": "利润率稀释"
    },
    "p": {
-    "en": "The 2nm ramp is expected to cut gross margin by 3–4 points in the second half of 2026, and overseas fabs by 2–3 points at first, widening to 3–4 points later.",
-    "zh": "2 纳米放量预计令 2026 下半年毛利率下降 3–4 个百分点，海外工厂初期拖累 2–3 个百分点，后期扩大至 3–4 个百分点。"
+    "en": "Gross margin fell 1.3 points to 66.4% in Q3 and is guided to about 66% in Q4, as 2nm and overseas fabs dilute.",
+    "zh": "第三季毛利率下降 1.3 个百分点至 66.4%，第四季指引约 66%，2 纳米与海外厂持续稀释。"
    }
   },
   {
    "kind": "watch",
    "h": {
-    "en": "Capex keeps rising",
-    "zh": "资本开支持续上升"
+    "en": "Capex and AI stakes",
+    "zh": "资本开支与 AI 持股"
    },
    "p": {
-    "en": "Capex was raised to $60–64B for 2026, and management said the next three years will be significantly higher than the last three. Q2 capex alone was $15.7B.",
-    "zh": "2026 年资本开支上调至 600–640 亿美元，管理层表示未来三年将显著高于过去三年。仅 Q2 资本开支就达 157 亿美元。"
+    "en": "On Nov 10 the board approved a $40.9B capital appropriation and up to $500M each in Anthropic (at its IPO price) and OpenAI preferred stock, TSMC's first direct stakes in AI customers. 2026–2028 capex will be well above the prior three years.",
+    "zh": "11 月 10 日董事会批准 409 亿美元资本预算，以及各最多 5 亿美元投资 Anthropic（按 IPO 价）与 OpenAI 优先股，为台积电首次直接入股 AI 客户。2026–2028 年资本开支将显著高于前三年。"
    }
   },
   {
@@ -180,8 +180,8 @@
     "zh": "汇率"
    },
    "p": {
-    "en": "TSMC reports in NT dollars, and the ADR trades in US dollars. Each 1% move in the NT$ shifts gross margin by about 0.4 points.",
-    "zh": "台积电以新台币报告，ADR 以美元交易。新台币每变动 1%，毛利率约变动 0.4 个百分点。"
+    "en": "TSMC reports in NT dollars; Q4 guidance assumes NT$31.8 per US$. Each 1% move in the NT$ shifts gross margin by about 0.4 points.",
+    "zh": "台积电以新台币报告，第四季指引假设 1 美元兑 31.8 新台币。新台币每变动 1%，毛利率约变动 0.4 个百分点。"
    }
   },
   {
@@ -192,31 +192,20 @@
    },
    "p": {
     "en": "Most leading-edge capacity is in Taiwan. Cross-strait tension and US chip tariffs are risks that no amount of earnings growth removes.",
-    "zh": "大部分先进产能位于台湾。两岸紧张局势与美国芯片关税属于盈利增长无法消除的风险。"
+    "zh": "多数先进产能位于台湾。两岸紧张与美国芯片关税是盈利增长无法消除的风险。"
    }
   }
  ],
  "calendar": [
   {
-   "date": "Oct 15, 2026",
+   "date": "Dec 10, 2026",
    "h": {
-    "en": "Q3 2026 earnings",
-    "zh": "2026 第三季财报"
-   },
-   "p": {
-    "en": "Guide: $44.6–45.8B revenue, 65–67% gross margin, 56–58% operating margin. Monthly sales point to about $46.7B.",
-    "zh": "指引：营收 446–458 亿美元，毛利率 65–67%，营业利润率 56–58%。月度营收显示约 467 亿。"
-   }
-  },
-  {
-   "date": "Nov 10, 2026",
-   "h": {
-    "en": "October sales",
-    "zh": "10月营收"
+    "en": "November sales",
+    "zh": "11 月营收"
    },
    "p": {
     "en": "TSMC publishes monthly revenue around the 10th of each month.",
-    "zh": "台积电约在每月10日公布月度营收。"
+    "zh": "台积电约在每月 10 日公布月度营收。"
    }
   },
   {
@@ -226,12 +215,24 @@
     "zh": "2026 第四季财报"
    },
    "p": {
-    "en": "Full-year results and the 2027 capex budget.",
-    "zh": "全年业绩及 2027 年资本开支预算。"
+    "en": "Guide: $52.3–54.3B revenue, 65–67% gross margin. Full-year results and the 2027 capex budget.",
+    "zh": "指引：营收 523–543 亿美元，毛利率 65–67%。将公布全年业绩及 2027 年资本开支。"
    }
   }
  ],
  "sources": [
+  [
+   "TSMC 3Q26 earnings release",
+   "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf"
+  ],
+  [
+   "3Q26 call transcript (Motley Fool)",
+   "https://fool.com/earnings/call-transcripts/2026/10/15/tsmc-tsm-q3-2026-earnings-call-transcript"
+  ],
+  [
+   "Q3 filings, October sales and Nov 10 board decisions (Dicaria)",
+   "https://dicaria.com/insights/tsm-q3-2026.html"
+  ],
   [
    "Q2 2026 results and Q3 guidance (Marvin Labs)",
    "https://app.marvin-labs.com/agent-result/tsm-2q26-record-results-capex-hike-margin-reset"
@@ -262,18 +263,10 @@
   ]
  ],
  "foot": {
-  "en": "Fundamentals as of Oct 9, 2026. For information only, not investment advice. Not affiliated with Taiwan Semiconductor Manufacturing Company Limited.",
-  "zh": "基本面数据截至 2026年10月9日。仅供参考，不构成投资建议。与台湾积体电路制造股份有限公司无关联。"
+  "en": "Fundamentals as of Dec 1, 2026. For information only, not investment advice. Not affiliated with Taiwan Semiconductor Manufacturing Company Limited.",
+  "zh": "基本面数据截至 2026年12月1日。仅供参考，不构成投资建议。与台湾积体电路制造股份有限公司无关联。"
  },
  "quarters": [
-  [
-   "Q3 2021",
-   "Sep 2021",
-   14880,
-   51.3,
-   41.24,
-   1.08
-  ],
   [
    "Q4 2021",
    "Dec 2021",
@@ -425,27 +418,28 @@
    67.72,
    60.34,
    4.31
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   46720,
+   66.41,
+   58.65,
+   4.6
   ]
  ],
  "guide": [
-  "Q3 2026e",
-  46710,
-  "Sep 2026 · from monthly sales; results Oct 15",
-  "2026年9月 · 依月度营收；10月15日公布业绩"
+  "Q4 2026e",
+  53300,
+  "Dec 2026 · guidance midpoint",
+  "2026年12月 · 指引中值"
  ],
  "fcf": {
   "sub": {
-   "en": "Free cash flow is operating cash flow minus capital spending, converted from NT$ to US$ millions at each quarter's rate, for the 20 quarters from Q3 2021 to Q2 2026. Shaded bars and italic rows are estimates.",
-   "zh": "自由现金流 = 经营现金流 − 资本开支，按各季汇率由新台币换算为百万美元，涵盖 2021 Q3 至 2026 Q2 共 20 个季度。浅色柱与斜体行为估算。"
+   "en": "Free cash flow is operating cash flow minus capital spending, converted from NT$ to US$ millions at each quarter's rate, for the 20 quarters from Q4 2021 to Q3 2026. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，按各季汇率由新台币换算为百万美元，涵盖 2021 Q4 至 2026 Q3 共 20 个季度。浅色柱与斜体行为估算。"
   },
   "hist": [
-   [
-    "Q3 2021",
-    "Sep 2021",
-    11436,
-    6769,
-    4667
-   ],
    [
     "Q4 2021",
     "Dec 2021",
@@ -578,57 +572,64 @@
     24789,
     15696,
     9093
+   ],
+   [
+    "Q3 2026",
+    "Sep 2026",
+    29758,
+    13808,
+    15950
    ]
   ],
   "est": [
    [
-    "Q3 2026",
-    "Sep 2026",
-    25000,
-    17000,
-    8000
-   ],
-   [
     "Q4 2026",
     "Dec 2026",
-    31000,
-    18500,
-    12500
+    32000,
+    21400,
+    10600
    ],
    [
     "Q1 2027",
     "Mar 2027",
-    32000,
-    19000,
-    13000
+    33000,
+    22000,
+    11000
    ],
    [
     "Q2 2027",
     "Jun 2027",
-    30000,
-    20000,
+    33000,
+    23000,
     10000
+   ],
+   [
+    "Q3 2027",
+    "Sep 2027",
+    35000,
+    24000,
+    11000
    ]
   ],
   "cash": {
    "k": {
-    "en": "Cash & securities",
-    "zh": "现金及有价证券"
+    "en": "Cash",
+    "zh": "现金"
    },
-   "v": "~$111B",
+   "v": "~$114B",
    "s": {
-    "en": "NT$3.52T · Jun 30, 2026",
-    "zh": "3.52 万亿新台币 · 2026年6月30日"
+    "en": "NT$3.64T · Sep 30, 2026",
+    "zh": "3.64 万亿新台币 · 2026年9月30日"
    }
   },
   "read": [
    {
-    "en": "TSMC turns roughly 45–65% of revenue into operating cash, then spends a large share of it on fabs. Free cash flow dipped below zero only once in five years (Q2 2023) and has run between about $4B and $12B a quarter since 2025, even as capex climbed to a record $15.7B in Q2 2026.",
-    "zh": "台积电约 45–65% 的营收转化为经营现金流，再将其中大部分投入建厂。五年间自由现金流仅一次转负（2023 Q2），2025 年以来每季约 40 亿至 120 亿美元，即便 2026 Q2 资本开支创下 157 亿美元纪录。"
+    "en": "TSMC turns roughly 45–65% of revenue into operating cash, then spends a large share of it on fabs. Q3 2026 was a record: about $29.8B of operating cash and $13.8B of capex left $16.0B of free cash flow.",
+    "zh": "台积电约将营收的 45–65% 转化为经营现金，再将其中很大部分投入晶圆厂。2026 年第三季创纪录：约 298 亿美元经营现金减去 138 亿资本开支，自由现金流 160 亿美元。"
    },
    {
-    "en": "My base case takes Q3 revenue from the monthly sales (~$46.7B), assumes operating cash at about 55–60% of revenue (I assume a softer Q3, as in 2025), and capex of $17–20B a quarter as the raised $60–64B budget and a higher 2027 plan come through. That gives about $44B of free cash flow over four quarters. Capex is the swing factor: management will not cap it, and each extra $5B a year comes straight out of this number.",
-    "zh": "我的基准情景以月度营收推算 Q3 营收（约 467 亿美元），假设经营现金流约为营收的 55–60%（假设 Q3 偏弱，与 2025 年相同），资本开支每季 170–200 亿美元（反映上调后的 600–640 亿预算及更高的 2027 计划），四季自由现金流约 440 亿。资本开支是最大变数：管理层不设上限，每年每多 50 亿美元都直接从这里扣除。"
+    "en": "With $40.6B spent in the first nine months, the $60–64B budget implies about $21B of capex in Q4, and management says 2026–2028 spending will be well above the last three years. I assume $22–24B a quarter in 2027 against operating cash of about 60% of revenue, which gives about $43B of free cash flow over four quarters. Capex is the swing factor.",
+    "zh": "前九个月已投入 406 亿美元，600–640 亿的预算意味第四季约 210 亿，管理层表示 2026–2028 年支出将显著高于前三年。我假设 2027 年每季 220–240 亿资本开支、经营现金约为营收的 60%，未来四季自由现金流约 430 亿美元。资本开支是关键变量。"
    }
   ],
   "out": [
@@ -698,29 +699,29 @@
   "bridge": [
    [
     {
-     "en": "Cash & securities, Jun 2026",
-     "zh": "2026年6月现金及有价证券"
+     "en": "Cash, Sep 2026",
+     "zh": "2026年9月现金"
     },
-    111300
+    113800
    ],
    [
     {
      "en": "Free cash flow, 4 quarters (est.)",
-     "zh": "4季自由现金流（估）"
+     "zh": "未来四季自由现金流（估）"
     },
-    43500
+    42600
    ],
    [
     {
      "en": "Dividends (est.)",
      "zh": "股息（估）"
     },
-    -21000
+    -19600
    ]
   ],
   "bridgeEnd": {
-   "en": "Cash & securities, Jun 2027 (est.)",
-   "zh": "2027年6月现金及有价证券（估）"
+   "en": "Cash, Sep 2027 (est.)",
+   "zh": "2027年9月现金（估）"
   },
   "bridgeNote": {
    "en": "TSMC's net cash was about NT$2.49T (~$79B) at the end of June. The NT$/US$ rate alone can move these dollar figures by several billion.",

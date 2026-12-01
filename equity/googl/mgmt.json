@@ -1,31 +1,31 @@
 {
  "ticker": "GOOGL",
- "asof": "2026-10-11",
+ "asof": "2026-12-02",
  "quarter": {
-  "en": "Q2 2026",
-  "zh": "2026年第二季"
+  "en": "Q3 2026",
+  "zh": "2026年第三季"
  },
- "reported": "2026-07-22",
+ "reported": "2026-10-28",
  "timing": "amc",
- "pre_close": 342.09,
+ "pre_close": 324.89,
  "react": {
-  "date": "2026-07-23",
-  "close": 317.69,
-  "pct": -7.1
+  "date": "2026-10-29",
+  "close": 283.82,
+  "pct": -12.6
  },
  "since": {
-  "date": "2026-10-09",
-  "close": 351.66,
-  "pct": 2.8
+  "date": "2026-12-01",
+  "close": 299.96,
+  "pct": -7.7
  },
  "review": {
   "en": [
-   "Revenue rose 24% to $119.8B, ahead of forecasts, and operating income grew 30% to $40.8B. Google Cloud was the standout: revenue up 82% to $24.8B with a 35.6% operating margin. Headline EPS was inflated by about $98B of unrealized gains on equity stakes. Capex hit $44.9B in the quarter and the 2026 plan was raised again, to $195–205B from $180–190B, pushing free cash flow slightly negative. CFO Anat Ashkenazi said Alphabet is still supply-constrained, with strong demand from cloud customers and internal teams.",
-   "Shares fell 3.5% after hours and closed down 7.1% the next day, as the capex increase and negative free cash flow overshadowed the cloud beat. The selloff reversed quickly: by Aug 4 the stock was 10% above the pre-report close as investors warmed to cloud growth and margins and peers' results eased AI-spending worries. It then drifted back into the $340–350 range."
+   "Revenue rose 25% to $127.6B, roughly in line, and operating income grew 30% to $40.6B. Google Cloud more than doubled to $30.7B with an $11.1B operating profit, and the Gemini app passed one billion users. EPS of $2.12 missed the ~$3.02 consensus because of an $8.7B loss on equity stakes. Capex was $51.4B and free cash flow −$9.1B; CFO Anat Ashkenazi kept the 2026 capex guide at $195–205B and said 2027 will be significantly higher, with near-term cloud margin pressure from renting third-party compute.",
+   "The stock fell about 10% after hours and closed down 12.6% the next day, wiping out roughly $280B of market value, as the cash-flow drain outweighed the cloud beat. It kept sliding with the AI sell-off in November, to $265 on Nov 20, before recovering to about $300 by Dec 1."
   ],
   "zh": [
-   "营收增长 24% 至 1,198 亿美元，高于预期，营业利润增长 30% 至 408 亿美元。谷歌云表现最突出：营收增长 82% 至 248 亿美元，营业利润率 35.6%。每股收益因约 980 亿美元股权投资未实现收益而被抬高。本季资本开支 449 亿美元，2026 年计划再次上调至 1,950–2,050 亿美元（原为 1,800–1,900 亿），自由现金流转为小幅负值。CFO 阿纳特·阿什肯纳齐表示公司仍受产能制约，云客户与内部需求都很强。",
-   "盘后下跌 3.5%，次日收跌 7.1%，资本开支上调与负自由现金流盖过了云业务亮眼表现。抛售很快逆转：至 8 月 4 日股价已较财报前收盘高 10%，投资者认可云业务的增长和利润率，同业财报也缓解了 AI 开支担忧。之后股价回落至 340–350 美元区间。"
+   "营收增长 25% 至 1,276 亿美元，大致符合预期；营业利润增长 30% 至 406 亿美元。谷歌云翻倍至 307 亿美元，营业利润 111 亿美元；Gemini 应用用户突破 10 亿。每股收益 $2.12，因股权投资 87 亿美元亏损而低于约 $3.02 的一致预期。资本开支 514 亿美元，自由现金流 −91 亿美元；CFO Anat Ashkenazi 维持 2026 年 1,950–2,050 亿美元资本开支指引，并表示 2027 年将显著更高，且租用第三方算力将在短期内压低云利润率。",
+   "股价盘后跌约 10%，次日收跌 12.6%，市值蒸发约 2,800 亿美元——现金流压力盖过了云业务的亮眼表现。11 月随 AI 板块抛售继续下滑，11 月 20 日跌至 $265，12 月 1 日回升至约 $300。"
   ]
  },
  "ceo": {
@@ -51,6 +51,14 @@
   }
  },
  "sources": [
+  {
+   "t": "Q3 2026 earnings call transcript (Investing.com)",
+   "u": "https://uk.investing.com/news/stock-market-news/earnings-call-transcript-alphabet-q3-2026-profit-miss-sparks-10-afterhours-drop-93CH-4939407"
+  },
+  {
+   "t": "Q3 2026: cloud doubles, cash flow red (Fortune)",
+   "u": "https://fortune.com/2026/10/28/alphabet-google-stock-drops-cloud-revenue-doubles-free-cash-flow-negative"
+  },
   {
    "t": "Q2 2026 live coverage (CNBC)",
    "u": "https://www.cnbc.com/2026/07/22/google-earnings-q2-goog-live-updates.html"

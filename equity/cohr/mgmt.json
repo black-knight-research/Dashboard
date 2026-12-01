@@ -1,31 +1,31 @@
 {
  "ticker": "COHR",
- "asof": "2026-10-11",
+ "asof": "2026-12-02",
  "quarter": {
-  "en": "Q4 FY2026 (June quarter)",
-  "zh": "2026 财年第四季（6 月季度）"
+  "en": "Q1 FY2027 (September quarter)",
+  "zh": "FY2027 第一季（9月季度）"
  },
- "reported": "2026-08-12",
+ "reported": "2026-11-04",
  "timing": "amc",
- "pre_close": 355.64,
+ "pre_close": 195.09,
  "react": {
-  "date": "2026-08-13",
-  "close": 327.23,
-  "pct": -8.0
+  "date": "2026-11-05",
+  "close": 169.76,
+  "pct": -13.0
  },
  "since": {
-  "date": "2026-10-09",
-  "close": 312.62,
-  "pct": -12.1
+  "date": "2026-12-01",
+  "close": 265.8,
+  "pct": 36.2
  },
  "review": {
   "en": [
-   "Record revenue of $2.05B (+34%) beat the ~$1.98B forecast and non-GAAP EPS of $1.74 beat comfortably; gross margin rose to 40.2%. Fiscal 2026 revenue reached $7.12B with EPS up 59%, and debt leverage fell to 0.7x from 2x. CEO Jim Anderson said AI data-center demand remains robust and gave an upbeat outlook. CFO Sherri Luther said operating expenses are already below the 18%-of-sales target, so more of the growth should reach the bottom line.",
-   "The stock rose 8.2% on report day after a sharp run-up, slipped 3% after hours and fell 8.0% the next session: the margin beat was small while lower-margin transceivers are ramping fast, and investors wanted more. It kept falling with optical stocks to $275 on Aug 24, 23% below the report-day close, and despite a partial rebound it still sits about 12% below that level."
+   "Revenue rose 50% to $2.37B (56% pro forma), with Datacenter & Communications at $1.95B, and non-GAAP EPS rose 80% to $2.09. Q2 was guided to $2.55–2.75B with non-GAAP EPS of $2.28–2.48. CEO Jim Anderson expects FY27 pro forma growth above 60%, a $3B quarter by the end of FY27, a $4B quarter in FY28 and a gross margin above 45% before the end of 2028. Operating cash flow was negative and capex was $776M.",
+   "The stock fell 13.0% the next day, in a week when optical names were hit by the AI sell-off and the Marvell–Lumentum deal reshaped the sector. It then rebounded strongly to $265.80 by Dec 1, 36% above the pre-report close."
   ],
   "zh": [
-   "营收创纪录达 20.5 亿美元（+34%），高于约 19.8 亿美元的预期，非 GAAP 每股收益 1.74 美元明显超预期；毛利率升至 40.2%。2026 财年营收 71.2 亿美元，每股收益增长 59%，杠杆率由 2 倍降至 0.7 倍。CEO 吉姆·安德森表示AI 数据中心需求依然强劲，并给出乐观展望。CFO 雪莉·卢瑟表示营运开支已低于营收 18% 的目标，增长将更多转化为利润。",
-   "财报前股价已急升，当天再涨 8.2%，盘后回落 3%，次日下跌 8.0%：毛利率仅小幅超预期，而低毛利光模块正快速放量，市场期望更高。此后随光通信股续跌，8 月 24 日跌至 275 美元，较财报日收盘低 23%；虽有部分反弹，目前仍低约 12%。"
+   "营收增长 50% 至 23.7 亿美元（备考 +56%），数据中心与通信 19.5 亿美元，非GAAP每股收益增长 80% 至 $2.09。第二季指引营收 25.5–27.5 亿美元、非GAAP每股收益 $2.28–2.48。CEO Jim Anderson 预计 FY27 备考增长超过 60%，FY27 结束前实现 30 亿美元季度营收，FY28 实现 40 亿季度，2028 年底前毛利率超过 45%。经营现金流为负，资本开支 7.76 亿美元。",
+   "次日股价下跌 13.0%，当周光通信股受 AI 抛售打击，迈威尔–Lumentum 交易亦重塑行业格局。此后强劲反弹，12 月 1 日收于 $265.80，较财报前高 36%。"
   ]
  },
  "ceo": {
@@ -51,6 +51,10 @@
   }
  },
  "sources": [
+  {
+   "t": "Q1 FY27 results",
+   "u": "https://ir.coherent.com/news-releases/news-release-details/coherent-corp-reports-first-quarter-fiscal-2027-results"
+  },
   {
    "t": "Q4 FY26 call transcript",
    "u": "https://investing.com/news/transcripts/earnings-call-transcript-coherent-tops-revenue-forecast-in-q4-2026-stock-swings-93CH-4856322"

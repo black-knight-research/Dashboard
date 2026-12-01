@@ -1,16 +1,9 @@
 window.FCF = {
  "sub": {
-  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q1 FY22 to Q4 FY26. Lumentum's fiscal year ends around July 1. Shaded bars and italic rows are estimates.",
-  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第一季至 FY26 第四季共 20 个季度。Lumentum 财年约在7月1日结束。浅色柱与斜体行为估算。"
+  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q2 FY22 to Q1 FY27. Lumentum's fiscal year ends around July 1. Shaded bars and italic rows are estimates.",
+  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第二季至 FY27 第一季共 20 个季度。Lumentum 财年约在7月1日结束。浅色柱与斜体行为估算。"
  },
  "hist": [
-  [
-   "Q1 FY22",
-   "Sep 2021",
-   61.9,
-   17.9,
-   44
-  ],
   [
    "Q2 FY22",
    "Dec 2021",
@@ -143,36 +136,43 @@ window.FCF = {
    363,
    166.8,
    196.2
+  ],
+  [
+   "Q1 FY27",
+   "Sep 2026",
+   268,
+   229.8,
+   38.2
   ]
  ],
  "est": [
   [
-   "Q1 FY27",
-   "Sep 2026",
-   420,
-   180,
-   240
-  ],
-  [
    "Q2 FY27",
    "Dec 2026",
-   470,
-   190,
-   280
+   450,
+   250,
+   200
   ],
   [
    "Q3 FY27",
    "Mar 2027",
-   520,
-   200,
-   320
+   550,
+   270,
+   280
   ],
   [
    "Q4 FY27",
    "Jun 2027",
-   560,
-   210,
-   350
+   620,
+   280,
+   340
+  ],
+  [
+   "Q1 FY28",
+   "Sep 2027",
+   680,
+   290,
+   390
   ]
  ],
  "cash": {
@@ -180,20 +180,20 @@ window.FCF = {
    "en": "Cash & ST investments",
    "zh": "现金及短期投资"
   },
-  "v": "$2.74B",
+  "v": "$1.98B",
   "s": {
-   "en": "Jun 2026 · ~$2B convertible debt left",
-   "zh": "2026年6月 · 剩余可转债约 20 亿"
+   "en": "Sep 2026 · down $759M in the quarter",
+   "zh": "2026年9月 · 本季减少 7.59 亿"
   }
  },
  "read": [
   {
-   "en": "Lumentum spent most of 2023 to 2025 near break-even on cash as telecom demand slumped and it invested in cloud products. AI optics turned it around: free cash flow went from −$18M in Q1 FY26 to +$196M in Q4 FY26, even as capex more than doubled.",
-   "zh": "2023 至 2025 年电信需求低迷、公司投入云产品，Lumentum 现金流大多在盈亏平衡附近。AI 光通信扭转局面：自由现金流由 FY26 第一季的 −1800 万美元升至第四季的 +1.96 亿，同期资本开支翻倍有余。"
+   "en": "AI optics turned Lumentum's cash flow around in FY26, but Q1 FY27 was thin: operating cash flow of about $268M less $230M of capex left only about $38M, as working capital absorbed about $300M. Cash and short-term investments fell $759M, mostly from debt and financing moves rather than operations.",
+   "zh": "AI 光通信令 Lumentum 现金流在 FY26 好转，但 FY27 第一季偏弱：经营现金流约 2.68 亿美元，减去 2.3 亿资本开支，仅剩约 3,800 万，营运资金占用约 3 亿。现金及短期投资减少 7.59 亿，主要来自债务与融资操作而非经营。"
   },
   {
-   "en": "Using Q1 FY27 guidance ($1.25B revenue at about 40% operating margin) and capex of about $180–210M a quarter, I estimate $240–350M of free cash flow a quarter, roughly $1.2B over four quarters. Cash fell $430M in Q4 because of the note conversion, not because of operations.",
-   "zh": "按 FY27 第一季指引（营收 12.5 亿美元、营业利润率约 40%）及每季约 1.8–2.1 亿美元资本开支，我估计每季自由现金流 2.4–3.5 亿美元，四季合计约 12 亿。第四季现金减少 4.3 亿是因可转债转换，而非经营所致。"
+   "en": "Using the Q2 guide (about $1.6B of revenue at a 45% operating margin) and capex rising toward $290M a quarter, I estimate free cash flow building from about $200M to $390M a quarter, roughly $1.2B over four quarters, assuming working capital stops growing as fast.",
+   "zh": "按第二季指引（营收约 16 亿美元、营业利润率 45%）及资本开支升至每季约 2.9 亿估算，自由现金流将由每季约 2 亿升至 3.9 亿，未来四季合计约 12 亿美元（假设营运资金增长放缓）。"
   }
  ],
  "out": [
@@ -253,26 +253,26 @@ window.FCF = {
  "bridge": [
   [
    {
-    "en": "Cash & ST investments, Jun 2026",
-    "zh": "2026年6月现金及短期投资"
+    "en": "Cash & ST investments, Sep 2026",
+    "zh": "2026年9月现金及短期投资"
    },
-   2740
+   1980
   ],
   [
    {
     "en": "Free cash flow, 4 quarters (est.)",
-    "zh": "4季自由现金流（估）"
+    "zh": "未来四季自由现金流（估）"
    },
-   1190
+   1210
   ]
  ],
  "bridgeEnd": {
-  "en": "Cash & ST investments, Jun 2027 (est.)",
-  "zh": "2027年6月现金及短期投资（估）"
+  "en": "Cash & ST investments, Sep 2027 (est.)",
+  "zh": "2027年9月现金及短期投资（估）"
  },
  "bridgeNote": {
-  "en": "Excludes further note conversions, debt repayment and buybacks.",
-  "zh": "未计入后续可转债转换、偿债及回购。"
+  "en": "Excludes note conversions, debt repayment, buybacks and any effects of the Marvell merger.",
+  "zh": "不含可转债转换、偿债、回购及迈威尔合并的影响。"
  },
  "extraNote": {
   "en": "",

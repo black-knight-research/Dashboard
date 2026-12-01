@@ -14,7 +14,7 @@
 <body>
 <header class="bar"><div class="bar-in">
   <span class="tick">NASDAQ: SPCX</span>
-  <span class="bar-px" id="barPx">$162.57</span>
+  <span class="bar-px" id="barPx">$137.49</span>
   <span class="chg" id="barChg"></span>
   <span class="live" id="barLive"><i class="dot"></i><span id="barTime">snapshot</span></span>
   <nav class="sec" aria-label="Sections">
@@ -38,11 +38,11 @@
     <div>
       <div data-i="eyebrow" class="eyebrow">Space Exploration Technologies Corp. · Class A · Starbase, Texas</div>
       <h1 data-ih="title">Starlink pays the bills, <em>AI eats the cash</em>.</h1>
-      <p data-i="lede" class="lede">SpaceX listed in June in the largest IPO ever, raising about $86B at $135 a share. Q2 revenue grew 92% to $7.8B. Starlink, with 12M subscribers, makes the profits; the AI segment (the former xAI) grows fastest and spent $15.8B on compute in one quarter. Elon Musk holds about 82% of the votes.</p>
+      <p data-i="lede" class="lede">SpaceX listed in June in the largest IPO ever. Q3 revenue grew 161% to $14.6B, well above the $12.7B expected, and the company turned an operating profit of $2.8B. The AI segment ("Super Intelligence", including the former xAI and now Cursor) was $7.6B of revenue; Starlink, with 13.6M subscribers, earned $2.4B. Capex was $19.6B in the quarter, and the CFO guided Q1 2027 revenue to $33–37B.</p>
     </div>
     <div class="pxbox">
-      <div class="eyebrow" id="pxLabel">Last close · Oct 9, 2026</div>
-      <div class="pxbig" id="pxBig">$162.57</div>
+      <div class="eyebrow" id="pxLabel">Last close · Dec 1, 2026</div>
+      <div class="pxbig" id="pxBig">$137.49</div>
       <div class="chg" id="pxChg"></div>
       <div class="pxnote" id="pxNote"></div>
       <div id="tv" style="margin-top:12px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>
@@ -50,12 +50,12 @@
   </div>
 
   <div class="cells" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px">
-    <div class="cell"><div class="k"><span data-i="k_mcap">Market cap</span></div><div class="v" id="mcap">$2.14T</div><div class="s"><span data-i="s_mcap">at current price</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_mcap">Market cap</span></div><div class="v" id="mcap">$1.81T</div><div class="s"><span data-i="s_mcap">at current price</span></div></div>
     <div class="cell"><div class="k"><span data-i="k_52">52-week range</span></div><div class="v" id="r52">$105–226</div><div class="s"><span data-i="s_52">closing low / high</span></div></div>
-    <div class="cell"><div class="k"><span data-i="k_val">Price / sales</span></div><div class="v">~93×</div><div class="s"><span data-i="s_val">on ~$23B trailing revenue</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_val">Price / sales</span></div><div class="v">~31×</div><div class="s"><span data-i="s_val">on Q3 revenue annualized ($58B)</span></div></div>
     <div class="cell"><div class="k"><span data-i="k_ttm">Revenue TTM</span></div><div class="v" id="ttmV"></div><div class="s" id="ttmS"></div></div>
-    <div class="cell"><div class="k"><span data-i="k_an">IPO price</span></div><div class="v">$135</div><div class="s"><span data-i="s_an">Jun 11, 2026 · first close $160.95</span></div></div>
-    <div class="cell"><div class="k"><span data-i="k_er">Next earnings</span></div><div class="v">Early Nov</div><div class="s"><span data-i="s_er">Q3 2026 · date not yet announced</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_an">Analyst target</span></div><div class="v">$255</div><div class="s"><span data-i="s_an">consensus of 38 · range $70–800</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_er">Next earnings</span></div><div class="v">Late Jan</div><div class="s"><span data-i="s_er">Q4 2026 · date not yet announced</span></div></div>
   </div>
 
   <section id="price">
@@ -89,13 +89,13 @@
 
   <section id="revenue">
     <h2><span data-i="h_rev">Revenue and margins, by quarter</span></h2>
-    <p data-i="sub_rev" class="sub">Revenue in US$ millions, with gross margin on the right axis. SpaceX has published quarterly results only for the first two quarters of 2025 and 2026 (in its IPO filing and first 10-Q); full-year 2025 revenue was $18.7B. There is no guidance bar yet.</p>
+    <p data-i="sub_rev" class="sub">Revenue in US$ millions, with gross margin on the right axis. SpaceX has published quarterly results only for Q1–Q2 2025 and Q1–Q3 2026; full-year 2025 revenue was $18.7B. Q3 2026 includes $608M from Cursor after it was acquired on Aug 14. There is no guidance bar for Q4.</p>
     <div class="grid">
       <div class="panel">
         <div class="legend"><span><i class="sw" style="background:var(--accent)"></i><span data-i="l_rev">Revenue</span></span><span><i class="sw" style="background:var(--copper);height:3px;vertical-align:3px"></i><span data-i="l_gm">Gross margin (right axis)</span></span><span><i class="sw" style="background:var(--line)"></i><span data-i="l_g">Guidance</span></span></div>
         <div class="chart rev"><canvas id="cRev" aria-label="Quarterly revenue and gross margin"></canvas></div>
       </div>
-      <div class="cells"><div class="cell"><div class="k"><span data-i="kc0">Q2 2026</span></div><div class="v">$7.81B</div><div class="s"><span data-i="sc0">+92% YoY · first public report</span></div></div><div class="cell"><div class="k"><span data-i="kc1">Starlink</span></div><div class="v">$4.29B</div><div class="s"><span data-i="sc1">+66% · $1.66B operating income</span></div></div><div class="cell"><div class="k"><span data-i="kc2">AI</span></div><div class="v">$2.56B</div><div class="s"><span data-i="sc2">+247% · −$1.26B operating loss</span></div></div><div class="cell"><div class="k"><span data-i="kc3">Space</span></div><div class="v">$962M</div><div class="s"><span data-i="sc3">+29% · −$542M operating loss</span></div></div><div class="cell"><div class="k"><span data-i="kc4">Adj. EBITDA</span></div><div class="v">$3.54B</div><div class="s"><span data-i="sc4">+191% YoY · 45% margin</span></div></div><div class="cell"><div class="k"><span data-i="kc5">Subscribers</span></div><div class="v">12.0M</div><div class="s"><span data-i="sc5">Starlink, 2× YoY · +1.7M in Q2</span></div></div></div>
+      <div class="cells"><div class="cell"><div class="k"><span data-i="kc0">Q3 2026</span></div><div class="v">$14.6B</div><div class="s"><span data-i="sc0">+161% YoY · beat ~$12.7B</span></div></div><div class="cell"><div class="k"><span data-i="kc1">Super Intelligence (AI)</span></div><div class="v">$7.56B</div><div class="s"><span data-i="sc1">$431M operating income · incl. Cursor</span></div></div><div class="cell"><div class="k"><span data-i="kc2">Connectivity (Starlink)</span></div><div class="v">$5.25B</div><div class="s"><span data-i="sc2">$2.37B operating income</span></div></div><div class="cell"><div class="k"><span data-i="kc3">Space</span></div><div class="v">$1.77B</div><div class="s"><span data-i="sc3">−$7M operating loss</span></div></div><div class="cell"><div class="k"><span data-i="kc4">Adj. EBITDA</span></div><div class="v">$8.81B</div><div class="s"><span data-i="sc4">60% margin · op. income $2.79B</span></div></div><div class="cell"><div class="k"><span data-i="kc5">Subscribers</span></div><div class="v">13.6M</div><div class="s"><span data-i="sc5">Starlink consumer · +1.6M in Q3</span></div></div></div>
     </div>
     <div class="panel tbl" style="margin-top:16px">
       <table>
@@ -109,42 +109,41 @@
 
   <section id="holders" aria-label="Top shareholders"></section>
 
-  <section id="unlocks" aria-label="Share unlock schedule"></section>
-
   <section id="analysts" aria-label="Analyst ratings"></section>
 
   <section id="watch">
     <h2><span data-i="h_watch">Watch list</span></h2>
     <p data-i="sub_watch" class="sub">What moves the thesis, sorted by direction.</p>
-    <div class="wl"><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w0h">Starlink</h3><p data-i="w0p">Subscribers doubled to 12M with ARPU steady at about $66 a month. Connectivity earns $1.66B a quarter and funds the rest of the company.</p></div></div><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w1h">Compute leasing</h3><p data-i="w1p">AI revenue jumped 247% on compute deals with Anthropic and Google, with another $6.7B of cloud revenue under contract over six months from October. Management targets a $100B annualized revenue run rate by December.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w2h">Capex</h3><p data-i="w2p">Capex was $18.4B in Q2, 2.4× revenue, and the CFO expects similar spending for two more quarters. He says AI compute pays back in under a year; the AI segment still lost $1.26B.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w3h">Governance</h3><p data-i="w3p">Musk owns about 42% of the shares but controls about 82% of the votes through super-voting stock. SpaceX is not in the S&P 500.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w4h">Launch still loses money</h3><p data-i="w4p">Space revenue of $962M came with a $542M operating loss. Starship progress drives both costs and the long-term story.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w5h">Valuation and volatility</h3><p data-i="w5p">About $2.1T of market value on roughly $23B of trailing revenue. The stock has traded between about $105 and $226 since June, so position sizing matters.</p></div></div></div>
+    <div class="wl"><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w0h">AI revenue ramp</h3><p data-i="w0p">Super Intelligence revenue tripled from $2.6B in Q2 to $7.6B and turned profitable. The CFO guided Q1 2027 revenue to $33–37B, and Musk talked of $500B–1T of annual recurring revenue by end-2027.</p></div></div><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w1h">Starlink</h3><p data-i="w1p">13.6M consumer subscribers and $2.4B of quarterly operating income. SpaceX agreed on Oct 8 to buy a nationwide 800 MHz spectrum portfolio for direct-to-phone service.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w2h">Capex</h3><p data-i="w2p">Capex was $19.6B in Q3 ($16.4B of it for AI compute) and $48.1B in the first nine months, against $13.1B of operating cash flow.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w3h">Deals and governance</h3><p data-i="w3p">SpaceX bought Cursor at a $60B implied value in August and its 10-Q says it is evaluating a potential combination with Tesla. Musk controls about 82% of the votes.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w4h">Launch still loses money</h3><p data-i="w4p">Space revenue of $1.77B came with a small operating loss. Starship progress drives both costs and the long-term story; a new Louisiana launch site targets 2029.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w5h">Valuation and volatility</h3><p data-i="w5p">About $1.8T of market value. The stock has traded between about $105 and $226 since June, so position sizing matters.</p></div></div></div>
   </section>
 
   <section id="news" data-src="../data/news.json" data-tickers="SPCX" aria-label="Latest news"></section>
 
   <section id="calendar">
     <h2><span data-i="h_cal">Calendar</span></h2>
-    <div class="cal"><div class="item"><div><div class="date">Early Nov 2026</div><h3 data-i="c0h">Q3 2026 earnings</h3><p data-i="c0p">Date not yet announced; Q2 was reported on Aug 4.</p></div></div><div class="item"><div><div class="date">Oct 2026–Mar 2027</div><h3 data-i="c1h">$6.7B cloud contract</h3><p data-i="c1p">Six months of contracted cloud services revenue, starting in October.</p></div></div><div class="item"><div><div class="date">Dec 2026</div><h3 data-i="c2h">$100B run-rate target</h3><p data-i="c2p">Management's goal for annualized revenue run rate by December.</p></div></div></div>
+    <div class="cal"><div class="item"><div><div class="date">Late Jan 2027</div><h3 data-i="c0h">Q4 2026 earnings</h3><p data-i="c0p">Date not yet announced; Q3 was reported on Oct 20.</p></div></div><div class="item"><div><div class="date">Q1 2027</div><h3 data-i="c1h">Revenue guide $33–37B</h3><p data-i="c1p">CFO Bret Johnsen's outlook on the Q3 call.</p></div></div><div class="item"><div><div class="date">1H 2027</div><h3 data-i="c2h">Spectrum deal closes</h3><p data-i="c2p">Nationwide 800 MHz licenses for Starlink direct-to-cell.</p></div></div></div>
   </section>
 
   <section id="sources">
     <h2><span data-i="h_src">Sources</span></h2>
-    <ol class="src"><li><a href="https://spaceodysseyhub.com/time-machine/moment/2026-06-12-spacex-ipo" target="_blank" rel="noopener">SpaceX IPO: listing details</a></li><li><a href="https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX" target="_blank" rel="noopener">Initial public offering of SpaceX (Wikipedia)</a></li><li><a href="https://kurums.com/spacex-first-earnings-report-analysis" target="_blank" rel="noopener">Q2 2026 results and segments</a></li><li><a href="https://tradune.com/earnings/spacex-q2-2026" target="_blank" rel="noopener">Q2 2026 capex and cash</a></li><li><a href="https://www.nextgcomm.com/spacex-q2-earnings/" target="_blank" rel="noopener">Q2 2026 call: capex outlook</a></li><li><a href="https://spaceq.ca/spacex-reports-first-earnings-since-going-public-makes-big-bet-on-ai" target="_blank" rel="noopener">Q2 2026 Starlink and AI detail</a></li><li><a href="https://stockanalysis.com/stocks/spcx/financials/?p=quarterly" target="_blank" rel="noopener">Quarterly income statement (Stock Analysis)</a></li><li><a href="https://finance.yahoo.com/quote/SPCX" target="_blank" rel="noopener">Price and market cap: Yahoo Finance and Financial Modeling Prep, as of Oct 9, 2026</a></li></ol>
+    <ol class="src"><li><a href="https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf" target="_blank" rel="noopener">SpaceX Q3 2026 results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/0001181412/000162828026066880/spcx-20260930.htm" target="_blank" rel="noopener">Q3 2026 Form 10-Q</a></li><li><a href="https://www.cnbc.com/2026/10/20/spacex-spcx-earnings-live-updates-q3-2026html.html" target="_blank" rel="noopener">Q3 2026 live coverage (CNBC)</a></li><li><a href="https://spaceodysseyhub.com/time-machine/moment/2026-06-12-spacex-ipo" target="_blank" rel="noopener">SpaceX IPO: listing details</a></li><li><a href="https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX" target="_blank" rel="noopener">Initial public offering of SpaceX (Wikipedia)</a></li><li><a href="https://kurums.com/spacex-first-earnings-report-analysis" target="_blank" rel="noopener">Q2 2026 results and segments</a></li><li><a href="https://tradune.com/earnings/spacex-q2-2026" target="_blank" rel="noopener">Q2 2026 capex and cash</a></li><li><a href="https://www.nextgcomm.com/spacex-q2-earnings/" target="_blank" rel="noopener">Q2 2026 call: capex outlook</a></li><li><a href="https://spaceq.ca/spacex-reports-first-earnings-since-going-public-makes-big-bet-on-ai" target="_blank" rel="noopener">Q2 2026 Starlink and AI detail</a></li><li><a href="https://stockanalysis.com/stocks/spcx/financials/?p=quarterly" target="_blank" rel="noopener">Quarterly income statement (Stock Analysis)</a></li><li><a href="https://finance.yahoo.com/quote/SPCX" target="_blank" rel="noopener">Price and market cap: Yahoo Finance and Financial Modeling Prep, as of Oct 9, 2026</a></li></ol>
   </section>
 
-  <footer><span id="footTime"></span> <span data-i="foot">Fundamentals as of Oct 9, 2026. For information only, not investment advice. Not affiliated with Space Exploration Technologies Corp..</span></footer>
+  <footer><span id="footTime"></span> <span data-i="foot">Fundamentals as of Dec 1, 2026. For information only, not investment advice. Not affiliated with Space Exploration Technologies Corp..</span></footer>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 const KEY = "spcx", SHARES = 13182000000.0, TV = "NASDAQ:SPCX";
 // [quarter, ended, revenue US$M, gross margin %, operating margin %, GAAP EPS]  oldest first
-const Q = [["Q1 2025", "Mar 2025", 4067, 51.76, 1.35, null], ["Q2 2025", "Jun 2025", 4071, 43.95, -19.04, null], ["Q1 2026", "Mar 2026", 4694, 49.13, -41.63, null], ["Q2 2026", "Jun 2026", 7814, 55.27, -1.8, -0.09]];
+const Q = [["Q1 2025", "Mar 2025", 4067, 51.76, 1.35, null], ["Q2 2025", "Jun 2025", 4071, 43.95, -19.04, null], ["Q1 2026", "Mar 2026", 4694, 49.13, -41.63, null], ["Q2 2026", "Jun 2026", 7814, 55.27, -1.8, -0.09], ["Q3 2026", "Sep 2026", 14575, 62.41, 19.15, 0.35]];
 // guidance or consensus for the next quarter: [label, revenue US$M, note en, note zh] or null
 const G = null;
 // optional fixed TTM revenue cell when quarters are not consecutive
 const TTM = {"v": "~$23.0B", "en": "FY25 $18.7B + 1H26 growth", "zh": "FY25 187 亿 + 2026 上半年增量"};
+window.CUR_SYM = "$";
 let P = {d:[],c:[]};
-const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "2026 Q2", "sc0": "同比 +92% · 上市后首份财报", "kc1": "星链", "sc1": "+66% · 营业利润 16.6 亿", "kc2": "AI", "sc2": "+247% · 营业亏损 12.6 亿", "kc3": "航天", "sc3": "+29% · 营业亏损 5.42 亿", "kc4": "调整后EBITDA", "sc4": "同比 +191% · 利润率 45%", "kc5": "用户数", "sc5": "星链，同比翻倍 · Q2 新增 170 万", "w0h": "星链", "w0p": "用户翻倍至 1200 万，每用户月均收入稳定在约 $66。连接业务每季营业利润 16.6 亿美元，支撑公司其他业务。", "w1h": "算力租赁", "w1p": "AI 收入因与 Anthropic、Google 的算力合约增长 247%，另有自10月起六个月 67 亿美元云服务收入已签约。管理层目标在12月前达到 1000 亿美元年化收入。", "w2h": "资本开支", "w2p": "第二季资本开支 184 亿美元，为营收 2.4 倍，CFO 预计未来两季相近。他称 AI 算力回本不到一年，但 AI 板块仍亏损 12.6 亿。", "w3h": "公司治理", "w3p": "马斯克持股约 42%，通过超级投票权控制约 82% 投票权。SpaceX 未纳入标普500。", "w4h": "发射业务仍亏损", "w4p": "航天收入 9.62 亿美元，营业亏损 5.42 亿。星舰进展同时决定成本与长期故事。", "w5h": "估值与波动", "w5p": "市值约 2.1 万亿美元，近12月营收约 230 亿。自6月以来股价在约 $105 至 $226 间波动，仓位控制很重要。", "c0h": "2026 第三季财报", "c0p": "日期未公布；第二季财报于8月4日发布。", "c1h": "67 亿美元云合约", "c1p": "自10月起六个月的已签约云服务收入。", "c2h": "1000 亿年化目标", "c2p": "管理层目标：12月前年化收入达 1000 亿美元。", "eyebrow": "SpaceX · A类股 · 德州星港", "title": "星链负责赚钱，<em>AI 负责花钱</em>。", "lede": "SpaceX 于6月以史上最大 IPO 上市，以每股 $135 募资约 860 亿美元。第二季营收增 92% 至 78 亿美元。拥有 1200 万用户的星链贡献利润；AI 板块（原 xAI）增长最快，单季算力投入 158 亿美元。马斯克持有约 82% 投票权。", "k_val": "市销率", "s_val": "按近12月约 230 亿营收", "k_an": "IPO 价格", "s_an": "2026年6月11日 · 首日收盘 $160.95", "s_er": "2026 第三季 · 日期未公布", "sub_price": "自6月12日上市以来的每日收盘价与50日均线。一年期与200日数据将随历史累积补齐。", "sub_rev": "营收单位为百万美元，右轴为毛利率。SpaceX 仅公布了 2025 与 2026 年前两季的季度业绩（来自上市申报及首份10-Q）；2025 全年营收 187 亿美元。暂无指引。", "foot": "基本面数据截至 2026年10月9日。仅供参考，不构成投资建议。与 Space Exploration Technologies Corp. 无关联。"}};
+const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "2026 第三季", "sc0": "同比 +161% · 高于约 127 亿预期", "kc1": "超级智能（AI）", "sc1": "营业利润 4.31 亿 · 含 Cursor", "kc2": "连接（星链）", "sc2": "营业利润 23.7 亿", "kc3": "航天", "sc3": "营业亏损 700 万", "kc4": "调整后 EBITDA", "sc4": "利润率 60% · 营业利润 27.9 亿", "kc5": "用户", "sc5": "星链消费用户 · 第三季 +160 万", "w0h": "AI 营收爬坡", "w0p": "超级智能营收由第二季 26 亿美元增至 76 亿，并实现盈利。CFO 给出 2027 年第一季 330–370 亿美元的营收指引，马斯克称 2027 年底年化经常性收入可达 5,000 亿至 1 万亿美元。", "w1h": "星链", "w1p": "消费用户 1,360 万，季度营业利润 24 亿美元。10 月 8 日同意收购全国性 800 MHz 频谱组合，用于直连手机服务。", "w2h": "资本开支", "w2p": "第三季资本开支 196 亿美元（其中 AI 算力 164 亿），前九个月 481 亿美元，而经营现金流为 131 亿。", "w3h": "交易与公司治理", "w3p": "SpaceX 8 月以 600 亿美元隐含估值收购 Cursor，10-Q 称正在评估与特斯拉合并的可能。马斯克掌握约 82% 投票权。", "w4h": "发射业务仍亏损", "w4p": "航天营收 17.7 亿美元，仍有小幅营业亏损。星舰进展决定成本与长期故事；路易斯安那新发射场目标 2029 年。", "w5h": "估值与波动", "w5p": "市值约 1.8 万亿美元。6 月以来股价在约 $105–226 间波动，需注意仓位。", "c0h": "2026 第四季财报", "c0p": "日期未公布；第三季于 10 月 20 日公布。", "c1h": "营收指引 330–370 亿", "c1p": "CFO Bret Johnsen 在第三季电话会上的展望。", "c2h": "频谱交易完成", "c2p": "全国性 800 MHz 牌照，用于星链直连手机。", "eyebrow": "SpaceX · A类股 · 德州星港", "title": "星链负责赚钱，<em>AI 负责花钱</em>。", "lede": "SpaceX 于 6 月完成史上最大 IPO。第三季营收增长 161% 至 146 亿美元，远高于 127 亿的预期，营业利润 28 亿美元。AI 板块（“超级智能”，含原 xAI 及新收购的 Cursor）营收 76 亿美元；星链用户 1,360 万，营业利润 24 亿美元。本季资本开支 196 亿美元，CFO 给出 2027 年第一季 330–370 亿美元营收指引。", "k_val": "市销率", "s_val": "按第三季年化营收（580 亿）", "k_an": "分析师目标价", "s_an": "38 位分析师一致预期 · 区间 $70–800", "s_er": "2026 第四季 · 日期未公布", "sub_price": "自6月12日上市以来的每日收盘价与50日均线。一年期与200日数据将随历史累积补齐。", "sub_rev": "营收单位为百万美元，右轴为毛利率。SpaceX 仅公布了 2025 年第一、二季与 2026 年前三季的季度业绩；2025 全年营收 187 亿美元。2026 年第三季含 8 月 14 日收购后 Cursor 贡献的 6.08 亿美元。第四季没有指引柱。", "foot": "基本面数据截至 2026年12月1日。仅供参考，不构成投资建议。与 Space Exploration Technologies Corp. 无关联。"}};
 </script>
 <script src="../assets/stock-page.js?v=1"></script>
 <script src="fcf-data.js?v=1"></script>
@@ -156,6 +155,5 @@ const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价"
 <script src="../assets/options.js?v=1"></script>
 <script src="../assets/analysts.js?v=1"></script>
 <script src="../assets/mgmt.js?v=1"></script>
-<script src="../assets/unlocks.js?v=2"></script>
 </body>
 </html>

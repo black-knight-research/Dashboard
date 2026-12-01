@@ -1,31 +1,31 @@
 {
  "ticker": "META",
- "asof": "2026-10-11",
+ "asof": "2026-12-02",
  "quarter": {
-  "en": "Q2 2026",
-  "zh": "2026年第二季"
+  "en": "Q3 2026",
+  "zh": "2026年第三季"
  },
- "reported": "2026-07-29",
+ "reported": "2026-10-21",
  "timing": "amc",
- "pre_close": 585.61,
+ "pre_close": 697.52,
  "react": {
-  "date": "2026-07-30",
-  "close": 539.03,
-  "pct": -8.0
+  "date": "2026-10-22",
+  "close": 648.85,
+  "pct": -7.0
  },
  "since": {
-  "date": "2026-10-09",
-  "close": 718.67,
-  "pct": 22.7
+  "date": "2026-12-01",
+  "close": 648.06,
+  "pct": -7.1
  },
  "review": {
   "en": [
-   "Revenue grew 28% to $60.8B, a beat, but EPS of $6.18 missed ~$7.2 after $3.58B of legal and severance charges; excluding them, operating income rose 9%. Capex of $31.1B ate nearly all operating cash flow, leaving free cash flow of $784M versus $8.55B a year earlier. The Q3 revenue guide of $61–64B was below consensus and 2026 capex was narrowed to $130–145B. Mark Zuckerberg hinted at renting out compute to other companies, and CFO Susan Li said industry capacity will stay tight for the foreseeable future.",
-   "Shares fell almost 10% after hours and closed down 8.0% the next day on the soft guide and the collapse in free cash flow. They recovered to about the pre-report price within a week, sagged again to $544 in mid-August, then re-rated after the Sep 8 launch of the Muse AI agent topped app-store charts; a Wells Fargo target increase added 11% on Sep 21. The stock now sits well above where it was before the report."
+   "Revenue rose 26% to $64.6B, ahead of the ~$63.4B consensus, on 10% more ad impressions and 14% higher prices. EPS of $3.83 was well below forecasts because of a $9.9B charge for the multistate attorneys-general settlement. Q4 revenue was guided to $73–76B, above expectations, while 2026 expenses were raised to $175–179B and the capex range narrowed to $135–145B. CFO Susan Li said 2027 revenue growth should stay strong, with Reality Labs losses narrowing to about $15B.",
+   "Shares rose about 2.5% after hours, then closed down 7.0% the next day as investors focused on costs and the warning that newer AI bets will take longer to pay off. The stock slid further in the November AI sell-off and was about 24% below its peak in late November; it closed at $648 on Dec 1."
   ],
   "zh": [
-   "营收增长 28% 至 608 亿美元，超出预期；但受 35.8 亿美元法律与裁员费用影响，每股收益 6.18 美元，低于约 7.2 美元的预期，剔除这些费用营业利润增长 9%。资本开支 311 亿美元，几乎耗尽经营现金流，自由现金流仅 7.84 亿美元（去年同期 85.5 亿）。第三季营收指引 610–640 亿美元低于预期，2026 年资本开支区间收窄至 1,300–1,450 亿美元。扎克伯格暗示将向外部出租算力，CFO Susan Li表示行业算力在可预见未来仍将紧张。",
-   "盘后下跌近 10%，次日因指引偏弱和自由现金流骤降收跌 8.0%。一周内回到财报前价位，8 月中旬再跌至 544 美元；9 月 8 日推出的 AI 智能体 Muse 登顶应用商店，带动重新估值，9 月 21 日富国银行上调目标价后大涨 11%。目前股价远高于财报前。"
+   "营收增长 26% 至 646 亿美元，高于约 634 亿的一致预期，广告展示量 +10%、单价 +14%。因多州总检察长和解计提 99 亿美元，每股收益 $3.83 远低于预期。第四季营收指引 730–760 亿美元，高于预期；2026 年费用指引上调至 1,750–1,790 亿美元，资本开支区间收窄至 1,350–1,450 亿美元。CFO Susan Li 表示 2027 年营收将保持强劲增长，Reality Labs 亏损收窄至约 150 亿美元。",
+   "股价盘后一度涨约 2.5%，次日却收跌 7.0%，投资者聚焦成本以及新 AI 项目回报期更长的提示。11 月 AI 板块抛售中继续下跌，月底较高点低约 24%；12 月 1 日收于 $648。"
   ]
  },
  "ceo": {
@@ -52,16 +52,20 @@
  },
  "sources": [
   {
+   "t": "Q3 2026 prepared remarks",
+   "u": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Prepared-Remarks.pdf"
+  },
+  {
+   "t": "Stock falls despite target raises (Yahoo Finance)",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/meta-stock-falls-despite-wall-195053217.html"
+  },
+  {
    "t": "Q2 2026 results (CNBC)",
    "u": "https://cnbc.com/2026/07/29/meta-q2-earnings-report-2026.html"
   },
   {
    "t": "Free cash flow (Fortune)",
    "u": "https://fortune.com/2026/07/29/meta-earnings-zuckerberg-hints-cloud-business-free-cash-flow-capex"
-  },
-  {
-   "t": "Sep 21 move",
-   "u": "https://markets.businessinsider.com/news/stocks/why-meta-stock-jumped-over-11-today-september-21-2026-1036562410"
   }
  ]
 }

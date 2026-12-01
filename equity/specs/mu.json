@@ -46,10 +46,10 @@
   }
  },
  "earnings": {
-  "v": "Mid-Dec",
+  "v": "Dec 17",
   "s": {
-   "en": "Q1 FY27 · date not yet announced",
-   "zh": "FY27 第一季 · 日期未公布"
+   "en": "Q1 FY27 · after the close · call 4:30pm ET",
+   "zh": "FY27 第一季 · 盘后 · 美东下午4:30电话会"
   }
  },
  "sub_price": {
@@ -198,7 +198,7 @@
  ],
  "calendar": [
   {
-   "date": "Mid-Dec 2026",
+   "date": "Dec 17, 2026",
    "h": {
     "en": "Q1 FY27 earnings",
     "zh": "FY27 第一季财报"

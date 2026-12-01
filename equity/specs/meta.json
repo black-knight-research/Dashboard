@@ -6,9 +6,9 @@
  "shares": 2547500000.0,
  "beta": "1.19",
  "snapshot": {
-  "price": "$718.67",
-  "date": "Oct 9, 2026",
-  "mcap": "$1.83T",
+  "price": "$648.06",
+  "date": "Dec 1, 2026",
+  "mcap": "$1.65T",
   "range": "$520–780"
  },
  "eyebrow": {
@@ -20,18 +20,18 @@
   "zh": "广告大卖，<em>AI 账单也来了</em>。"
  },
  "lede": {
-  "en": "Meta grew revenue 28% to $60.8B in Q2, but costs rose 55% and about $31B of capex ate almost all of its operating cash flow. 2026 capex is guided at $130–145B, Reality Labs still loses about $4.6B a quarter, and buybacks have slowed sharply.",
-  "zh": "Meta 第二季营收增 28% 至 608 亿美元，但成本增 55%，约 310 亿美元资本开支几乎吞掉全部经营现金流。2026 年资本开支指引 1300–1450 亿美元，Reality Labs 每季仍亏约 46 亿，回购大幅放缓。"
+  "en": "Meta grew revenue 26% to $64.6B in Q3 and guided Q4 to $73–76B, above expectations. But a $9.9B legal settlement cut the operating margin to 20%, capex of $34.9B (with leases) took free cash flow negative on Meta's own measure, and 2027 spending is the overhang: analysts expect capex of about $255B. In late November the stock was about 24% below its peak.",
+  "zh": "Meta 第三季营收增长 26% 至 646 亿美元，第四季指引 730–760 亿美元，高于预期。但 99 亿美元的法律和解费用将营业利润率压至 20%，含租赁的资本开支 349 亿美元使公司口径自由现金流转负，2027 年支出是最大压制：分析师预计资本开支约 2,550 亿美元。11 月下旬股价较高点低约 24%。"
  },
  "valuation": {
   "k": {
-   "en": "P/E",
-   "zh": "市盈率"
+   "en": "P/E (trailing)",
+   "zh": "市盈率（历史）"
   },
-  "v": "~27×",
+  "v": "~22×",
   "s": {
-   "en": "Q3 consensus EPS $6.77 × 4 · trailing GAAP ~27×",
-   "zh": "Q3 一致预期每股 $6.77 × 4 · GAAP 历史约 27 倍"
+   "en": "GAAP, last four quarters · Q3 includes a $9.9B legal charge",
+   "zh": "GAAP，近四季 · 第三季含 99 亿美元法律费用"
   }
  },
  "analysts": {
@@ -39,17 +39,17 @@
    "en": "Analyst target",
    "zh": "分析师目标价"
   },
-  "v": "$781",
+  "v": "$844",
   "s": {
-   "en": "consensus · range $595–1,000",
-   "zh": "一致预期 · 区间 $595–1,000"
+   "en": "consensus of 58 · range $685–1,050",
+   "zh": "58 位分析师一致预期 · 区间 $685–1,050"
   }
  },
  "earnings": {
-  "v": "Oct 28",
+  "v": "Late Jan",
   "s": {
-   "en": "Q3 2026 · expected, after close",
-   "zh": "2026 第三季 · 预计，盘后"
+   "en": "Q4 2026 · date not yet announced",
+   "zh": "2026 第四季 · 日期未公布"
   }
  },
  "sub_price": {
@@ -57,19 +57,19 @@
   "zh": "每日收盘价与50日均线。第二季财报后因资本开支与成本展望，股价下跌约 10%。"
  },
  "sub_rev": {
-  "en": "Revenue in US$ millions, with gross margin on the right axis. Q3 2025 GAAP EPS of $1.05 reflects a one-time tax charge. The last bar is the midpoint of Meta's Q3 2026 guidance of $61–64B.",
-  "zh": "营收单位为百万美元，右轴为毛利率。2025 第三季 GAAP 每股 $1.05 反映一次性税务费用。最后一根柱为 Meta 2026 第三季指引 610–640 亿美元的中值。"
+  "en": "Revenue in US$ millions, with gross margin on the right axis. Q3 2025 GAAP EPS of $1.05 reflects a one-time tax charge; Q3 2026's $3.83 includes a $9.9B legal charge. The last bar is the midpoint of Meta's Q4 2026 guidance of $73–76B.",
+  "zh": "营收单位为百万美元，右轴为毛利率。2025 年第三季 GAAP 每股收益 $1.05 反映一次性税项；2026 年第三季的 $3.83 含 99 亿美元法律费用。最后一根柱为 Meta 2026 年第四季 730–760 亿美元指引中值。"
  },
  "rev_cells": [
   {
    "k": {
-    "en": "Q2 2026",
-    "zh": "2026 Q2"
+    "en": "Q3 2026",
+    "zh": "2026 第三季"
    },
-   "v": "$60.8B",
+   "v": "$64.6B",
    "s": {
-    "en": "+28% YoY",
-    "zh": "同比 +28%"
+    "en": "+26% YoY · beat ~$63.4B",
+    "zh": "同比 +26% · 高于约 634 亿预期"
    }
   },
   {
@@ -77,51 +77,51 @@
     "en": "Op. margin",
     "zh": "营业利润率"
    },
-   "v": "34.8%",
+   "v": "20.1%",
    "s": {
-    "en": "43.0% a year ago",
-    "zh": "一年前 43.0%"
+    "en": "incl. $9.9B legal charge",
+    "zh": "含 99 亿美元法律费用"
    }
   },
   {
    "k": {
-    "en": "Costs & expenses",
-    "zh": "成本与费用"
+    "en": "Ads",
+    "zh": "广告"
    },
-   "v": "$42.0B",
+   "v": "$63.1B",
    "s": {
-    "en": "+55% · incl. $2.4B legal, $1.2B severance",
-    "zh": "+55% · 含 24 亿法律费用、12 亿遣散费"
+    "en": "impressions +10% · price per ad +14%",
+    "zh": "展示量 +10% · 单价 +14%"
    }
   },
   {
    "k": {
-    "en": "Reality Labs",
-    "zh": "Reality Labs"
+    "en": "Daily users",
+    "zh": "日活人数"
    },
-   "v": "−$4.62B",
+   "v": "3.64B",
    "s": {
-    "en": "operating loss on $431M revenue",
-    "zh": "营收 4.31 亿，营业亏损"
+    "en": "across Meta's apps",
+    "zh": "Meta 旗下应用合计"
    }
   },
   {
    "k": {
-    "en": "Q2 capex",
-    "zh": "Q2 资本开支"
+    "en": "Q3 capex",
+    "zh": "第三季资本开支"
    },
-   "v": "$31.1B",
+   "v": "$34.9B",
    "s": {
-    "en": "incl. finance leases · ~2× a year ago",
-    "zh": "含融资租赁 · 约为一年前两倍"
+    "en": "incl. finance leases · FY $135–145B",
+    "zh": "含融资租赁 · 全年 1,350–1,450 亿"
    }
   },
   {
    "k": {
-    "en": "Q3 guide",
-    "zh": "Q3 指引"
+    "en": "Q4 guide",
+    "zh": "第四季指引"
    },
-   "v": "$61–64B",
+   "v": "$73–76B",
    "s": {
     "en": "FX about a 1-point headwind",
     "zh": "汇率约 1 个百分点逆风"
@@ -136,8 +136,8 @@
     "zh": "广告引擎"
    },
    "p": {
-    "en": "Revenue grew 28% in Q2 and between 16% and 33% in each of the last ten quarters, as AI-driven ad targeting and ranking keep working.",
-    "zh": "第二季营收增 28%，过去十个季度每季增长 16% 至 33%，AI 驱动的广告定向与排序持续见效。"
+    "en": "Revenue grew 26% in Q3 on 10% more ad impressions and 14% higher prices, and the Q4 guide implies growth of roughly 23–28%. Management expects strong growth to continue through 2027.",
+    "zh": "第三季营收增长 26%，广告展示量 +10%、单价 +14%；第四季指引意味约 23–28% 增长。管理层预计 2027 年将维持强劲增长。"
    }
   },
   {
@@ -147,67 +147,56 @@
     "zh": "资本开支与成本"
    },
    "p": {
-    "en": "The 2026 guide is $130–145B of capex and $165–169B of total expenses. Q2 free cash flow was just $0.8B on Meta's own measure.",
-    "zh": "2026 年资本开支指引 1300–1450 亿美元，总费用 1650–1690 亿。按 Meta 自身口径，第二季自由现金流仅 8 亿美元。"
+    "en": "2026 capex is guided at $135–145B and total expenses at $175–179B. Free cash flow was −$2.1B in Q3 on Meta's own measure. JPMorgan expects 2027 expenses of about $222B (+25%) and capex of about $255B (+78%).",
+    "zh": "2026 年资本开支指引 1,350–1,450 亿美元，总费用 1,750–1,790 亿美元。按公司口径第三季自由现金流为 −21 亿美元。摩根大通预计 2027 年费用约 2,220 亿（+25%）、资本开支约 2,550 亿（+78%）。"
    }
   },
   {
    "kind": "watch",
    "h": {
-    "en": "Borrowing to build",
-    "zh": "举债建设"
+    "en": "Debt now exceeds cash",
+    "zh": "债务已超过现金"
    },
    "p": {
-    "en": "Meta issued about $55B of bonds over the last year. Total debt including leases (~$112B) now exceeds cash and securities (~$90B).",
-    "zh": "过去一年 Meta 发行约 550 亿美元债券。含租赁的总负债（约 1120 亿）已超过现金及证券（约 900 亿）。"
+    "en": "Total debt was $83.7B at the end of September against $82.4B of cash and securities, after heavy bond issuance over the past year.",
+    "zh": "经过过去一年的大规模发债，9 月底总债务 837 亿美元，超过 824 亿美元的现金及证券。"
    }
   },
   {
-   "kind": "watch",
+   "kind": "plus",
    "h": {
-    "en": "Growth slows in Q3",
-    "zh": "第三季增速放缓"
+    "en": "Reality Labs losses shrinking",
+    "zh": "Reality Labs 亏损收窄"
    },
    "p": {
-    "en": "The $61–64B Q3 guide implies growth of about 19–25%, down from 28%, and slightly below what analysts expected.",
-    "zh": "第三季 610–640 亿美元指引意味着增速约 19–25%，低于 28%，也略低于分析师预期。"
-   }
-  },
-  {
-   "kind": "risk",
-   "h": {
-    "en": "Reality Labs",
-    "zh": "Reality Labs"
-   },
-   "p": {
-    "en": "Lost $4.62B in Q2 and more than $80B since 2020. Zuckerberg says 2026 is the peak loss year.",
-    "zh": "第二季亏损 46.2 亿美元，2020 年以来累计逾 800 亿。扎克伯格称 2026 年是亏损最高的一年。"
+    "en": "Reality Labs losses are now guided at $18–19B for 2026, below 2025, and around $15B in 2027.",
+    "zh": "Reality Labs 2026 年亏损指引为 180–190 亿美元，低于 2025 年；2027 年约 150 亿。"
    }
   },
   {
    "kind": "risk",
    "h": {
-    "en": "Youth-safety trials",
-    "zh": "青少年安全诉讼"
+    "en": "Legal costs",
+    "zh": "法律成本"
    },
    "p": {
-    "en": "Several US trials over harms to young users are scheduled this year, and Meta warns they could result in a material loss.",
-    "zh": "今年美国有多起涉及青少年用户伤害的审判，Meta 警告可能导致重大损失。"
+    "en": "Q3 included a $9.9B charge for the August multistate attorneys-general settlement over youth harms. Other youth-safety trials are still pending.",
+    "zh": "第三季计入 8 月多州总检察长青少年伤害和解的 99 亿美元费用，其他青少年安全诉讼仍未了结。"
+   }
+  },
+  {
+   "kind": "risk",
+   "h": {
+    "en": "AI payback takes longer",
+    "zh": "AI 回报周期更长"
+   },
+   "p": {
+    "en": "Meta warned that returns on its newer AI initiatives will take longer than those from the core ad business.",
+    "zh": "Meta 提示新的 AI 项目回报周期将长于核心广告业务。"
    }
   }
  ],
  "calendar": [
-  {
-   "date": "Oct 28, 2026",
-   "h": {
-    "en": "Q3 2026 earnings (expected)",
-    "zh": "2026 第三季财报（预计）"
-   },
-   "p": {
-    "en": "After US close. Guide: revenue $61–64B; consensus EPS ~$6.77.",
-    "zh": "美股收盘后。指引：营收 610–640 亿美元；一致预期每股约 $6.77。"
-   }
-  },
   {
    "date": "Late Jan 2027",
    "h": {
@@ -215,23 +204,35 @@
     "zh": "第四季及 2026 全年业绩"
    },
    "p": {
-    "en": "Expected to include 2027 capex and expense outlooks.",
-    "zh": "预计将给出 2027 年资本开支与费用展望。"
+    "en": "Guide: revenue $73–76B. Expected to include 2027 capex and expense outlooks.",
+    "zh": "指引：营收 730–760 亿美元。预计给出 2027 年资本开支与费用展望。"
    }
   },
   {
    "date": "2026–2027",
    "h": {
-    "en": "Youth-safety trials",
-    "zh": "青少年安全审判"
+    "en": "Youth-safety litigation",
+    "zh": "青少年安全诉讼"
    },
    "p": {
-    "en": "Several US trials are scheduled; outcomes could lead to material losses.",
-    "zh": "美国多起审判排期中，结果可能导致重大损失。"
+    "en": "The multistate settlement is booked; other cases continue.",
+    "zh": "多州和解已入账，其他案件仍在进行。"
    }
   }
  ],
  "sources": [
+  [
+   "Meta Q3 2026 prepared remarks",
+   "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Prepared-Remarks.pdf"
+  ],
+  [
+   "Q3 2026 live coverage (CNBC)",
+   "https://cnbc.com/2026/10/21/meta-earnings-q3-2026-live-updates.html"
+  ],
+  [
+   "JPMorgan on 2027 spending (Yahoo Finance)",
+   "https://finance.yahoo.com/markets/stocks/articles/meta-stock-down-24-peak-120852628.html"
+  ],
   [
    "Q2 2026 results and outlook",
    "https://hustlers.digital/en/news/meta-second-quarter-2026-earnings-breakdown"
@@ -266,18 +267,10 @@
   ]
  ],
  "foot": {
-  "en": "Fundamentals as of Oct 9, 2026. For information only, not investment advice. Not affiliated with Meta Platforms, Inc..",
-  "zh": "基本面数据截至 2026年10月9日。仅供参考，不构成投资建议。与 Meta Platforms, Inc. 无关联。"
+  "en": "Fundamentals as of Dec 1, 2026. For information only, not investment advice. Not affiliated with Meta Platforms, Inc..",
+  "zh": "基本面数据截至 2026年12月1日。仅供参考，不构成投资建议。与 Meta Platforms, Inc. 无关联。"
  },
  "quarters": [
-  [
-   "Q3 2021",
-   "Sep 2021",
-   29010,
-   80.11,
-   35.93,
-   3.22
-  ],
   [
    "Q4 2021",
    "Dec 2021",
@@ -429,27 +422,28 @@
    81.36,
    34.83,
    6.18
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   64601,
+   79.31,
+   20.1,
+   3.83
   ]
  ],
  "guide": [
-  "Q3 2026e",
-  62500,
-  "Sep 2026 · guidance midpoint",
-  "2026年9月 · 指引中值"
+  "Q4 2026e",
+  74500,
+  "Dec 2026 · guidance midpoint",
+  "2026年12月 · 指引中值"
  ],
  "fcf": {
   "sub": {
-   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q3 2021 to Q2 2026. Shaded bars and italic rows are estimates.",
-   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 年第三季至 2026 年第二季共 20 个季度。浅色柱与斜体行为估算。"
+   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q4 2021 to Q3 2026. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 年第四季至 2026 年第三季共 20 个季度。浅色柱与斜体行为估算。"
   },
   "hist": [
-   [
-    "Q3 2021",
-    "Sep 2021",
-    14090,
-    4346,
-    9744
-   ],
    [
     "Q4 2021",
     "Dec 2021",
@@ -582,36 +576,43 @@
     31862,
     30116,
     1746
+   ],
+   [
+    "Q3 2026",
+    "Sep 2026",
+    32786,
+    33942,
+    -1156
    ]
   ],
   "est": [
    [
-    "Q3 2026",
-    "Sep 2026",
-    33000,
-    42000,
-    -9000
-   ],
-   [
     "Q4 2026",
     "Dec 2026",
-    36000,
-    45000,
-    -9000
+    38000,
+    53000,
+    -15000
    ],
    [
     "Q1 2027",
     "Mar 2027",
-    34000,
-    45000,
-    -11000
+    36000,
+    58000,
+    -22000
    ],
    [
     "Q2 2027",
     "Jun 2027",
-    33000,
-    47000,
-    -14000
+    36000,
+    62000,
+    -26000
+   ],
+   [
+    "Q3 2027",
+    "Sep 2027",
+    38000,
+    65000,
+    -27000
    ]
   ],
   "cash": {
@@ -619,20 +620,20 @@
     "en": "Cash & securities",
     "zh": "现金及有价证券"
    },
-   "v": "$90.3B",
+   "v": "$82.4B",
    "s": {
-    "en": "Jun 30, 2026",
-    "zh": "2026年6月30日"
+    "en": "Sep 30, 2026 · total debt $83.7B",
+    "zh": "2026年9月30日 · 总债务 837 亿"
    }
   },
   "read": [
    {
-    "en": "Meta generated $5–16B of free cash flow almost every quarter for five years, enough to fund large buybacks. Capex has more than tripled since early 2024, and in Q2 2026 it nearly matched operating cash flow: $31.9B in, $30.1B out, leaving $1.7B (Meta's own figure, which also deducts finance leases, was $0.8B).",
-    "zh": "过去五年 Meta 几乎每季产生 50–160 亿美元自由现金流，足以支撑大规模回购。自 2024 年初以来资本开支增至三倍以上，2026 年第二季几乎与经营现金流持平：流入 319 亿、流出 301 亿，剩余 17 亿（按 Meta 自身口径另扣融资租赁后为 8 亿）。"
+    "en": "Meta generated $5–16B of free cash flow almost every quarter for five years. Capex has since more than tripled: in Q3 2026 operating cash flow of $32.8B was fully absorbed by $33.9B of capex, for −$1.2B here (−$2.1B on Meta's own measure, which also deducts finance leases).",
+    "zh": "过去五年 Meta 几乎每季产生 50–160 亿美元自由现金流。此后资本开支增至三倍以上：2026 年第三季 328 亿美元经营现金流被 339 亿美元资本开支全部吸收，本表口径为 −12 亿美元（公司口径另扣融资租赁，为 −21 亿）。"
    },
    {
-    "en": "The $130–145B guide for 2026 implies about $87B of capex in the second half, so I expect free cash flow to turn negative, roughly −$9B a quarter, and to stay negative into 2027 if spending keeps rising. Meta is filling the gap with bonds, about $55B over the last year, and has slowed buybacks.",
-    "zh": "2026 年 1300–1450 亿美元的指引意味着下半年资本开支约 870 亿，因此我预计自由现金流将转负，每季约 −90 亿美元；若支出继续上升，2027 年仍将为负。Meta 以债券填补缺口（过去一年约 550 亿），并放缓了回购。"
+    "en": "The $135–145B guide implies about $54B of capex in Q4 including leases. For 2027 I use the roughly $255B analysts expect, which leaves free cash flow at about −$90B over the next four quarters. That has to be funded with more bonds, since cash and debt are now roughly equal.",
+    "zh": "1,350–1,450 亿美元的指引意味第四季含租赁资本开支约 540 亿。2027 年按分析师预期的约 2,550 亿估算，未来四季自由现金流约 −900 亿美元。由于现金与债务已大致相当，缺口需继续靠发债弥补。"
    }
   ],
   "out": [
@@ -702,29 +703,29 @@
   "bridge": [
    [
     {
-     "en": "Cash & securities, Jun 2026",
-     "zh": "2026年6月现金及证券"
+     "en": "Cash & securities, Sep 2026",
+     "zh": "2026年9月现金及证券"
     },
-    90260
+    82400
    ],
    [
     {
      "en": "Free cash flow, 4 quarters (est.)",
-     "zh": "4季自由现金流（估）"
+     "zh": "未来四季自由现金流（估）"
     },
-    -43000
+    -90000
    ],
    [
     {
-     "en": "Dividends (~$1.35B a quarter)",
-     "zh": "股息（每季约13.5亿）"
+     "en": "Dividends (~$1.36B a quarter)",
+     "zh": "股息（每季约 13.6 亿）"
     },
     -5400
    ]
   ],
   "bridgeEnd": {
-   "en": "Cash & securities, Jun 2027 (est.)",
-   "zh": "2027年6月现金及证券（估）"
+   "en": "Cash & securities before new debt, Sep 2027 (est.)",
+   "zh": "新增债务前现金及证券，2027年9月（估）"
   },
   "bridgeNote": {
    "en": "Before any new bonds or buybacks. Meta has been issuing debt roughly every other quarter.",

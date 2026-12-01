@@ -1,31 +1,31 @@
 {
  "ticker": "SNDK",
- "asof": "2026-10-11",
+ "asof": "2026-12-02",
  "quarter": {
-  "en": "Q4 FY2026 (June quarter)",
-  "zh": "2026 财年第四季（6 月季度）"
+  "en": "Q1 FY2027 (September quarter)",
+  "zh": "2027 财年第一季（9 月季度）"
  },
- "reported": "2026-08-05",
+ "reported": "2026-10-29",
  "timing": "amc",
- "pre_close": 1350.5,
+ "pre_close": 166.26,
  "react": {
-  "date": "2026-08-06",
-  "close": 1258.58,
-  "pct": -6.8
+  "date": "2026-10-30",
+  "close": 143.86,
+  "pct": -13.5
  },
  "since": {
-  "date": "2026-10-08",
-  "close": 1609.46,
-  "pct": 19.2
+  "date": "2026-12-01",
+  "close": 93.84,
+  "pct": -43.6
  },
  "review": {
   "en": [
-   "Revenue rose 372% to $8.97B at an 84.6% gross margin, and non-GAAP EPS of $39.25 beat the ~$34.6 consensus; data-center revenue roughly doubled from Q1 to $2.98B. The board added $14B to the buyback. The Q1 guide of $10.3–10.8B and $44–46 EPS was about in line, with margins of 83–85%. CFO Luis Visoso stressed new long-term deals with eight customers, covering over half of fiscal 2027 bits and about two-thirds of 2028, to make NAND less cyclical.",
-   "The stock had jumped 11% the day before and fell 5.4% on report day, then another 6.8% the next session, since the revenue guide sat slightly below consensus and margins looked to have peaked. It hit $1,212 on Aug 7, about 10% below the pre-report close. The Aug 13 investor day, which laid out the multi-year agreements, sent it up 13.7%, and it now trades well above the pre-report level."
+   "Revenue rose 23% from Q4 to $11.0B (+378% YoY), above the $10.7B consensus, with non-GAAP gross margin of 85.1% and EPS of $49.51 ($6.19 after the split) against $46.67 expected. Data center revenue jumped 61% sequentially to $4.8B. Sandisk bought back $5.0B of stock, guided Q2 to $12.2–12.6B and EPS of $55–57 pre-split, and announced an 8-for-1 split effective Nov 19. CEO David Goeckeler said demand is robust and growing, led by data centers.",
+   "Despite the beat, the stock fell 13.5% the next day (all prices here are split-adjusted), as investors worried the memory upcycle was peaking. It kept falling through the November AI and memory sell-off and closed at $93.84 on Dec 1, 44% below the pre-report close."
   ],
   "zh": [
-   "营收增长 372% 至 89.7 亿美元，毛利率 84.6%，非 GAAP 每股收益 39.25 美元，高于约 34.6 美元的预期；数据中心营收较上季约翻倍至 29.8 亿美元。董事会追加 140 亿美元回购。第一季指引营收 103–108 亿美元、每股收益 44–46 美元，基本符合预期，毛利率 83–85%。CFO 路易斯·维索索强调与八家客户签订的长期协议，覆盖 2027 财年过半、2028 财年约三分之二的出货量，以降低 NAND 的周期性。",
-   "股价前一天大涨 11%，财报当天跌 5.4%，次日再跌 6.8%：营收指引略低于预期，且毛利率似已见顶。8 月 7 日低见 1,212 美元，较财报前收盘低约 10%。8 月 13 日投资者日详细介绍多年期协议，股价大涨 13.7%，目前明显高于财报前水平。"
+   "营收环比增长 23% 至 110 亿美元（同比 +378%），高于 107 亿的一致预期；非GAAP毛利率 85.1%，每股收益 $49.51（拆股后 $6.19），预期为 $46.67。数据中心营收环比增长 61% 至 48 亿美元。Sandisk 回购 50 亿美元股票，给出第二季营收 122–126 亿美元、拆股前每股 $55–57 的指引，并宣布 11 月 19 日生效的 1 拆 8。CEO David Goeckeler 表示需求强劲且增长，由数据中心带动。",
+   "尽管超预期，次日股价仍下跌 13.5%（此处均为拆股调整后价格），投资者担心内存上行周期见顶。11 月 AI 与内存抛售中持续下跌，12 月 1 日收于 $93.84，较财报前低 44%。"
   ]
  },
  "ceo": {
@@ -52,12 +52,16 @@
  },
  "sources": [
   {
-   "t": "Q4 FY26 call transcript",
-   "u": "https://investing.com/news/transcripts/earnings-call-transcript-sandisk-beats-q4-2026-forecasts-shares-slide-93CH-4839552"
+   "t": "Q1 FY27 results (Sandisk)",
+   "u": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-first-quarter-2027-financial-results"
   },
   {
-   "t": "Q4 FY26 guidance read",
-   "u": "https://stockhub.kr/en/insights/sandisk-fy4q26-earnings-20260806"
+   "t": "Q1 FY27 earnings call highlights",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/sandisk-q1-earnings-call-highlights-021409872.html"
+  },
+  {
+   "t": "Q4 FY26 call transcript",
+   "u": "https://investing.com/news/transcripts/earnings-call-transcript-sandisk-beats-q4-2026-forecasts-shares-slide-93CH-4839552"
   }
  ]
 }

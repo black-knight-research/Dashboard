@@ -6,9 +6,9 @@
  "shares": 12102000000.0,
  "beta": "1.21",
  "snapshot": {
-  "price": "$351.66",
-  "date": "Oct 9, 2026",
-  "mcap": "$4.26T",
+  "price": "$299.96",
+  "date": "Dec 1, 2026",
+  "mcap": "$3.63T",
   "range": "$236–409"
  },
  "eyebrow": {
@@ -20,18 +20,18 @@
   "zh": "搜索仍在赚钱，<em>云业务一飞冲天</em>。"
  },
  "lede": {
-  "en": "Alphabet grew revenue 24% to $119.8B last quarter, its twelfth straight double-digit quarter, as Google Cloud jumped 82%. The cost is capex: guided to $195–205B this year and higher again in 2027, which turned free cash flow negative in Q2 for the first time in about two decades.",
-  "zh": "Alphabet 上季营收增 24% 至 1198 亿美元，连续第12个季度双位数增长，Google Cloud 大增 82%。代价是资本开支：今年指引 1950–2050 亿美元，2027 年还将更高，令第二季自由现金流约二十年来首次转负。"
+  "en": "Alphabet grew revenue 25% to $127.6B in Q3 as Google Cloud more than doubled to $30.7B. Investors focused on the other side: capex of $51.4B, a second straight quarter of negative free cash flow (−$9.1B), an EPS miss driven by an $8.7B loss on equity stakes, and a 2027 capex plan expected to top $300B. The stock fell 12.6% the next day.",
+  "zh": "Alphabet 第三季营收增长 25% 至 1,276 亿美元，谷歌云翻倍至 307 亿美元。但投资者关注的是另一面：资本开支 514 亿美元，自由现金流连续第二季为负（−91 亿美元），股权投资 87 亿美元的账面亏损令每股收益逊于预期，且 2027 年资本开支预计将超过 3,000 亿美元。次日股价下跌 12.6%。"
  },
  "valuation": {
   "k": {
-   "en": "P/E",
-   "zh": "市盈率"
+   "en": "P/E (trailing)",
+   "zh": "市盈率（历史）"
   },
-  "v": "~29×",
+  "v": "~16×",
   "s": {
-   "en": "Q3 consensus EPS $3.04 × 4 · trailing GAAP ~18× incl. investment gains",
-   "zh": "Q3 一致预期每股 $3.04 × 4 · 含投资收益的 GAAP 历史约 18 倍"
+   "en": "GAAP, last four quarters · includes large swings from equity-stake gains and losses",
+   "zh": "GAAP，近四季 · 含股权投资收益与亏损的大幅波动"
   }
  },
  "analysts": {
@@ -39,17 +39,17 @@
    "en": "Analyst target",
    "zh": "分析师目标价"
   },
-  "v": "$432",
+  "v": "$394",
   "s": {
-   "en": "consensus · range $350–485",
-   "zh": "一致预期 · 区间 $350–485"
+   "en": "consensus of 54 · range $300–500",
+   "zh": "54 位分析师一致预期 · 区间 $300–500"
   }
  },
  "earnings": {
-  "v": "Oct 28",
+  "v": "Early Feb",
   "s": {
-   "en": "Q3 2026 · expected, after close",
-   "zh": "2026 第三季 · 预计，盘后"
+   "en": "Q4 2026 · date not yet announced · 2027 capex outlook",
+   "zh": "2026 第四季 · 日期未公布 · 将给出 2027 年资本开支"
   }
  },
  "sub_price": {
@@ -57,30 +57,30 @@
   "zh": "每日收盘价与50日均线。过去一年股价在约 $236 至 $409 间。"
  },
  "sub_rev": {
-  "en": "Revenue in US$ millions, with gross margin on the right axis. Q2 2026 GAAP EPS of $9.11 includes about $99B of gains on stakes such as SpaceX and Anthropic. Alphabet gives no revenue guidance, so the last bar is analyst consensus for Q3 2026.",
-  "zh": "营收单位为百万美元，右轴为毛利率。2026 第二季 GAAP 每股 $9.11 含约 990 亿美元 SpaceX、Anthropic 等持股收益。Alphabet 不提供营收指引，最后一根柱为 2026 第三季分析师一致预期。"
+  "en": "Revenue in US$ millions, with gross margin on the right axis. Q2 2026 GAAP EPS of $9.11 includes about $99B of gains on stakes such as SpaceX and Anthropic; Q3's $2.12 includes an $8.7B loss on the same holdings. Alphabet gives no revenue guidance, so there is no guidance bar.",
+  "zh": "营收单位为百万美元，右轴为毛利率。2026 年第二季 GAAP 每股收益 $9.11 含约 990 亿美元的 SpaceX、Anthropic 等持股收益；第三季的 $2.12 则含同类持股 87 亿美元的亏损。Alphabet 不提供营收指引，因此没有指引柱。"
  },
  "rev_cells": [
   {
    "k": {
-    "en": "Q2 2026",
-    "zh": "2026 Q2"
+    "en": "Q3 2026",
+    "zh": "2026 第三季"
    },
-   "v": "$119.8B",
+   "v": "$127.6B",
    "s": {
-    "en": "+24% YoY · 12th double-digit quarter",
-    "zh": "同比 +24% · 连续12季双位数"
+    "en": "+25% YoY · 13th double-digit quarter",
+    "zh": "同比 +25% · 连续第13个双位数增长季度"
    }
   },
   {
    "k": {
     "en": "Google Cloud",
-    "zh": "Google Cloud"
+    "zh": "谷歌云"
    },
-   "v": "$24.8B",
+   "v": "$30.7B",
    "s": {
-    "en": "+82% · $8.8B operating income",
-    "zh": "+82% · 营业利润 88 亿"
+    "en": "+103% · $11.1B operating income",
+    "zh": "+103% · 营业利润 111 亿美元"
    }
   },
   {
@@ -88,10 +88,10 @@
     "en": "Search & other",
     "zh": "搜索及其他"
    },
-   "v": "$63.3B",
+   "v": "$63.4B",
    "s": {
-    "en": "+17% YoY",
-    "zh": "同比 +17%"
+    "en": "+12% YoY · flat QoQ",
+    "zh": "同比 +12% · 环比持平"
    }
   },
   {
@@ -99,21 +99,21 @@
     "en": "YouTube ads",
     "zh": "YouTube 广告"
    },
-   "v": "$11.1B",
+   "v": "$11.2B",
    "s": {
-    "en": "+13% YoY",
-    "zh": "同比 +13%"
+    "en": "+9% YoY",
+    "zh": "同比 +9%"
    }
   },
   {
    "k": {
-    "en": "Cloud backlog",
-    "zh": "云业务积压订单"
+    "en": "Q3 capex",
+    "zh": "第三季资本开支"
    },
-   "v": "$514B",
+   "v": "$51.4B",
    "s": {
-    "en": "up from $490B in Q1",
-    "zh": "Q1 为 4900 亿"
+    "en": "FCF −$9.1B · 2026 guide $195–205B",
+    "zh": "自由现金流 −91 亿 · 2026 指引 1,950–2,050 亿"
    }
   },
   {
@@ -121,10 +121,10 @@
     "en": "Op. margin",
     "zh": "营业利润率"
    },
-   "v": "34.0%",
+   "v": "31.8%",
    "s": {
-    "en": "32.4% a year ago",
-    "zh": "一年前 32.4%"
+    "en": "34.0% in Q2",
+    "zh": "第二季为 34.0%"
    }
   }
  ],
@@ -132,56 +132,56 @@
   {
    "kind": "plus",
    "h": {
-    "en": "Cloud acceleration",
-    "zh": "云业务加速"
+    "en": "Cloud doubles",
+    "zh": "云业务翻倍"
    },
    "p": {
-    "en": "Cloud growth sped up from 48% at the end of 2025 to 63% in Q1 and 82% in Q2, and its operating income tripled. Existing customers are exceeding their commitments by more than 50%.",
-    "zh": "云业务增速由 2025 年底的 48% 提升至 Q1 的 63%、Q2 的 82%，营业利润增至三倍。现有客户用量超出承诺逾 50%。"
+    "en": "Cloud revenue grew 103% to $30.7B with an $11.1B operating profit (36% margin). TPU system sales are scaling and management expects a more meaningful TPU revenue ramp in 2027.",
+    "zh": "云营收增长 103% 至 307 亿美元，营业利润 111 亿美元（利润率 36%）。TPU 系统销售正在放量，管理层预计 2027 年 TPU 营收将更显著增长。"
    }
   },
   {
    "kind": "plus",
    "h": {
-    "en": "Search holds up in the AI era",
-    "zh": "AI 时代搜索稳健"
+    "en": "Gemini reach",
+    "zh": "Gemini 覆盖面"
    },
    "p": {
-    "en": "Search revenue grew 17% as AI Overviews and AI Mode drew more queries. The Gemini app reached 950M monthly users.",
-    "zh": "AI 概览与 AI 模式带来更多查询，搜索收入增长 17%。Gemini 应用月活达 9.5 亿。"
+    "en": "The Gemini app passed one billion users. Search still grew 12% and remains the cash engine that funds the build-out.",
+    "zh": "Gemini 应用用户突破 10 亿。搜索仍增长 12%，依旧是支撑基建投入的现金来源。"
    }
   },
   {
    "kind": "watch",
    "h": {
-    "en": "Capex and funding",
-    "zh": "资本开支与融资"
+    "en": "Capex and cash flow",
+    "zh": "资本开支与现金流"
    },
    "p": {
-    "en": "The 2026 capex guide was raised twice, to $195–205B, and 2027 will be \"significantly\" higher. Alphabet stopped buybacks and raised about $106B in the first half through bonds, stock and a mandatory convertible.",
-    "zh": "2026 年资本开支指引两度上调至 1950–2050 亿美元，2027 年将\"显著\"更高。Alphabet 停止回购，上半年通过债券、股票和强制可转换优先股募资约 1060 亿美元。"
+    "en": "Capex was $51.4B in Q3 and free cash flow −$9.1B, the second negative quarter in a row. The 2026 guide of $195–205B implies about $68B in Q4, and 2027 is expected to rise significantly (analysts see $300B+).",
+    "zh": "第三季资本开支 514 亿美元，自由现金流 −91 亿美元，连续第二季为负。2026 年 1,950–2,050 亿的指引意味第四季约 680 亿；2027 年预计大幅上升（分析师预估逾 3,000 亿）。"
    }
   },
   {
    "kind": "watch",
    "h": {
-    "en": "Paper gains swing EPS",
-    "zh": "账面收益扰动每股收益"
+    "en": "Cloud margins and Q4 growth",
+    "zh": "云利润率与第四季增速"
    },
    "p": {
-    "en": "Q2 net income of $112B included about $99B of unrealized gains, mostly on the SpaceX stake. GAAP earnings will move with those holdings.",
-    "zh": "第二季净利润 1120 亿美元中约 990 亿为未实现收益，主要来自 SpaceX 持股。GAAP 盈利会随这些持股波动。"
+    "en": "Alphabet started renting third-party compute at the end of Q3 and expects near-term margin pressure from it. Q4 also faces a larger FX headwind and laps last year's Search acceleration.",
+    "zh": "Alphabet 自第三季末开始租用第三方算力，预计短期内拖累利润率。第四季还面临更大的汇率逆风，并将对比去年搜索加速的高基数。"
    }
   },
   {
    "kind": "risk",
    "h": {
-    "en": "Supply constraints",
-    "zh": "供给受限"
+    "en": "Paper gains swing EPS",
+    "zh": "账面损益扰动每股收益"
    },
    "p": {
-    "en": "Management says Alphabet is still supply-constrained; cloud growth depends on getting chips, power and data centers online.",
-    "zh": "管理层表示仍受供给限制；云业务增长取决于芯片、电力和数据中心能否到位。"
+    "en": "GAAP EPS went from $9.11 in Q2 (about $99B of gains) to $2.12 in Q3 (an $8.7B loss) on the same equity stakes. Headline EPS comparisons are unreliable.",
+    "zh": "同一批股权投资令 GAAP 每股收益从第二季的 $9.11（约 990 亿收益）变为第三季的 $2.12（87 亿亏损），表面每股收益难以比较。"
    }
   },
   {
@@ -192,22 +192,11 @@
    },
    "p": {
     "en": "US antitrust cases over search and ad tech remain an overhang on how Google distributes search and sells ads.",
-    "zh": "美国针对搜索与广告技术的反垄断案仍对 Google 的搜索分发与广告销售构成压力。"
+    "zh": "美国针对搜索与广告技术的反垄断案件仍是压制因素，可能影响谷歌的搜索分发与广告销售方式。"
    }
   }
  ],
  "calendar": [
-  {
-   "date": "Oct 28, 2026",
-   "h": {
-    "en": "Q3 2026 earnings (expected)",
-    "zh": "2026 第三季财报（预计）"
-   },
-   "p": {
-    "en": "After US close (Oct 29 morning SGT). Consensus: revenue ~$127.4B, EPS ~$3.04.",
-    "zh": "美股收盘后（新加坡时间10月29日早上）。一致预期：营收约 1274 亿美元，每股约 $3.04。"
-   }
-  },
   {
    "date": "Early Feb 2027",
    "h": {
@@ -215,8 +204,8 @@
     "zh": "第四季及 2026 全年业绩"
    },
    "p": {
-    "en": "Expected to include the 2027 capex outlook.",
-    "zh": "预计将给出 2027 年资本开支展望。"
+    "en": "Expected to include the 2027 capex outlook; analysts expect more than $300B.",
+    "zh": "预计公布 2027 年资本开支展望；分析师预期逾 3,000 亿美元。"
    }
   },
   {
@@ -232,6 +221,18 @@
   }
  ],
  "sources": [
+  [
+   "Alphabet Q3 2026 earnings release",
+   "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf"
+  ],
+  [
+   "Q3 2026: shares sink on cash flow and capex (CNBC)",
+   "https://cnbc.com/2026/10/28/alphabet-googl-earnings-q3-2026.html"
+  ],
+  [
+   "Q3 2026 call: Q4 outlook and cloud margins (Investing.com)",
+   "https://uk.investing.com/news/stock-market-news/earnings-call-transcript-alphabet-q3-2026-profit-miss-sparks-10-afterhours-drop-93CH-4939407"
+  ],
   [
    "Alphabet Q2 2026: Cloud +82%, capex raised",
    "https://howtheymake.money/en/blog/goog-q2-2026-cloud-82-capex-hike"
@@ -266,18 +267,10 @@
   ]
  ],
  "foot": {
-  "en": "Fundamentals as of Oct 9, 2026. For information only, not investment advice. Not affiliated with Alphabet Inc..",
-  "zh": "基本面数据截至 2026年10月9日。仅供参考，不构成投资建议。与 Alphabet Inc. 无关联。"
+  "en": "Fundamentals as of Dec 1, 2026. For information only, not investment advice. Not affiliated with Alphabet Inc..",
+  "zh": "基本面数据截至 2026年12月1日。仅供参考，不构成投资建议。与 Alphabet Inc. 无关联。"
  },
  "quarters": [
-  [
-   "Q3 2021",
-   "Sep 2021",
-   65118,
-   57.58,
-   32.3,
-   1.4
-  ],
   [
    "Q4 2021",
    "Dec 2021",
@@ -429,27 +422,23 @@
    61.65,
    34.03,
    9.11
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   127577,
+   59.7,
+   31.81,
+   2.12
   ]
  ],
- "guide": [
-  "Q3 2026e",
-  127353,
-  "Sep 2026 · analyst consensus",
-  "2026年9月 · 分析师一致预期"
- ],
+ "guide": null,
  "fcf": {
   "sub": {
-   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q3 2021 to Q2 2026. Shaded bars and italic rows are estimates.",
-   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 年第三季至 2026 年第二季共 20 个季度。浅色柱与斜体行为估算。"
+   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q4 2021 to Q3 2026. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 年第四季至 2026 年第三季共 20 个季度。浅色柱与斜体行为估算。"
   },
   "hist": [
-   [
-    "Q3 2021",
-    "Sep 2021",
-    25539,
-    6819,
-    18720
-   ],
    [
     "Q4 2021",
     "Dec 2021",
@@ -582,35 +571,42 @@
     39069,
     44924,
     -5855
+   ],
+   [
+    "Q3 2026",
+    "Sep 2026",
+    42290,
+    51355,
+    -9065
    ]
   ],
   "est": [
    [
-    "Q3 2026",
-    "Sep 2026",
-    48000,
-    57000,
-    -9000
-   ],
-   [
     "Q4 2026",
     "Dec 2026",
-    52000,
-    62000,
-    -10000
+    50000,
+    68000,
+    -18000
    ],
    [
     "Q1 2027",
     "Mar 2027",
     55000,
-    65000,
-    -10000
+    72000,
+    -17000
    ],
    [
     "Q2 2027",
     "Jun 2027",
-    50000,
-    70000,
+    55000,
+    75000,
+    -20000
+   ],
+   [
+    "Q3 2027",
+    "Sep 2027",
+    58000,
+    78000,
     -20000
    ]
   ],
@@ -619,20 +615,20 @@
     "en": "Cash & securities",
     "zh": "现金及有价证券"
    },
-   "v": "~$242B",
+   "v": "$265B",
    "s": {
-    "en": "Jun 30, 2026",
-    "zh": "2026年6月30日"
+    "en": "Sep 30, 2026 · long-term debt $125B",
+    "zh": "2026年9月30日 · 长期债务 1,251 亿"
    }
   },
   "read": [
    {
-    "en": "Alphabet has been one of the most reliable cash machines in the market: free cash flow of $13–25B in most quarters and about $317B over these five years, which paid for $13–16B of buybacks a quarter. That changed in 2026. Capex doubled to $44.9B in Q2 and free cash flow was −$5.9B.",
-    "zh": "Alphabet 一直是市场上最稳定的现金机器之一：多数季度自由现金流 130–250 亿美元，五年合计约 3170 亿，足以支撑每季 130–160 亿美元的回购。2026 年情况改变：第二季资本开支翻倍至 449 亿美元，自由现金流 −59 亿。"
+    "en": "Alphabet produced $13–25B of free cash flow in most quarters from 2021 to 2025, enough for $13–16B of buybacks a quarter. In 2026 that flipped: capex rose to $44.9B in Q2 and $51.4B in Q3, and free cash flow was −$5.9B and then −$9.1B. Buybacks have stopped.",
+    "zh": "2021–2025 年 Alphabet 多数季度产生 130–250 亿美元自由现金流，足以支持每季 130–160 亿美元的回购。2026 年情况逆转：资本开支在第二季升至 449 亿、第三季 514 亿美元，自由现金流先后为 −59 亿与 −91 亿美元，回购已暂停。"
    },
    {
-    "en": "With 2026 capex guided at $195–205B and $80.6B spent in the first half, the second half needs about $119B, roughly $57–62B a quarter, against $48–52B of operating cash flow. I expect about −$9 to −10B a quarter for the rest of 2026 and a bigger gap in 2027 as capex rises again, roughly −$49B over four quarters. Alphabet has pre-funded much of it: about $106B raised in the first half from bonds, stock and a mandatory convertible, plus a $20–25B bond sale in October.",
-    "zh": "2026 年资本开支指引 1950–2050 亿美元，上半年已花 806 亿，下半年需约 1190 亿，即每季 570–620 亿，而经营现金流约 480–520 亿。我预计 2026 年余下每季约 −90 至 −100 亿美元，2027 年随资本开支再升缺口扩大，四季合计约 −490 亿。Alphabet 已预先筹资：上半年通过债券、股票和强制可转换优先股募资约 1060 亿美元，10月再发 200–250 亿美元债券。"
+    "en": "With $132B spent in the first nine months, the $195–205B guide leaves about $68B for Q4. For 2027 I assume capex of roughly $300B (the level analysts expect) against $55–58B of operating cash flow a quarter, which gives about −$75B over the next four quarters. Alphabet has $265B of cash and securities and has been raising debt and equity to fund it.",
+    "zh": "前九个月已投入 1,320 亿美元，1,950–2,050 亿的全年指引意味第四季约 680 亿。2027 年我按分析师预期的约 3,000 亿美元资本开支、每季 550–580 亿美元经营现金流估算，未来四季自由现金流约 −750 亿美元。Alphabet 持有 2,650 亿美元现金及证券，并持续通过发债与股权融资补足。"
    }
   ],
   "out": [
@@ -702,24 +698,24 @@
   "bridge": [
    [
     {
-     "en": "Cash & securities, Jun 2026",
-     "zh": "2026年6月现金及证券"
+     "en": "Cash & securities, Sep 2026",
+     "zh": "2026年9月现金及证券"
     },
-    242500
+    265100
    ],
    [
     {
      "en": "Free cash flow, 4 quarters (est.)",
-     "zh": "4季自由现金流（估）"
+     "zh": "未来四季自由现金流（估）"
     },
-    -49000
+    -75000
    ],
    [
     {
-     "en": "Dividends (~$2.7B a quarter)",
-     "zh": "股息（每季约27亿）"
+     "en": "Dividends (~$2.9B a quarter)",
+     "zh": "股息（每季约 29 亿）"
     },
-    -10800
+    -11700
    ],
    [
     {
@@ -730,8 +726,8 @@
    ]
   ],
   "bridgeEnd": {
-   "en": "Cash & securities, Jun 2027 (est.)",
-   "zh": "2027年6月现金及证券（估）"
+   "en": "Cash & securities, Sep 2027 (est.)",
+   "zh": "2027年9月现金及证券（估）"
   },
   "bridgeNote": {
    "en": "Bond size is the midpoint of the reported $20–25B. Excludes any restart of buybacks or further capital raising.",

@@ -1,18 +1,18 @@
 window.FCF = {
  "sub": {
-  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions. SpaceX has published quarterly cash flows only for the first two quarters of 2025 and 2026, so this covers four quarters, not five years. Shaded bars and italic rows are estimates.",
-  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元。SpaceX 只公布了 2025 与 2026 年前两季的季度现金流，因此只有四个季度而非五年。浅色柱与斜体行为估算。"
+  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions. SpaceX has published quarterly cash flows only for Q1–Q2 2025 and Q1–Q3 2026 (Q3 is the nine-month figure less the first half), so this covers five quarters, not five years. Shaded bars and italic rows are estimates.",
+  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元。SpaceX 只公布了 2025 年第一、二季与 2026 年前三季的季度现金流（第三季为九个月数减上半年），因此只有五个季度而非五年。浅色柱与斜体行为估算。"
  },
  "noTtm": true,
  "ttmCell": {
   "k": {
-   "en": "FCF, first half 2026",
-   "zh": "2026 上半年自由现金流"
+   "en": "FCF, first nine months 2026",
+   "zh": "2026 前九个月自由现金流"
   },
-  "v": -25030,
+  "v": -34992,
   "s": {
-   "en": "Q1 + Q2 2026",
-   "zh": "2026 Q1 + Q2"
+   "en": "Q1 + Q2 + Q3 2026",
+   "zh": "2026 第一至第三季"
   }
  },
  "hist": [
@@ -43,57 +43,64 @@ window.FCF = {
    2419,
    18382,
    -15963
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   9631,
+   19593,
+   -9962
   ]
  ],
  "est": [
   [
-   "Q3 2026",
-   "Sep 2026",
-   3500,
-   18400,
-   -14900
-  ],
-  [
    "Q4 2026",
    "Dec 2026",
-   4500,
-   18400,
-   -13900
+   11000,
+   20000,
+   -9000
   ],
   [
    "Q1 2027",
    "Mar 2027",
-   5500,
-   16000,
-   -10500
+   14000,
+   20000,
+   -6000
   ],
   [
    "Q2 2027",
    "Jun 2027",
-   6500,
    16000,
-   -9500
+   20000,
+   -4000
+  ],
+  [
+   "Q3 2027",
+   "Sep 2027",
+   18000,
+   20000,
+   -2000
   ]
  ],
  "cash": {
   "k": {
    "en": "Cash & securities",
-   "zh": "现金及证券"
+   "zh": "现金及有价证券"
   },
-  "v": "~$100B",
+  "v": "~$90B",
   "s": {
-   "en": "Jun 30, 2026 · mostly IPO proceeds",
-   "zh": "2026年6月30日 · 主要为 IPO 所得"
+   "en": "Sep 30, 2026 · cash $51.3B + securities $38.6B",
+   "zh": "2026年9月30日 · 现金 513 亿 + 证券 386 亿"
   }
  },
  "read": [
   {
-   "en": "SpaceX is spending far more than it earns. First-half 2026 operating cash flow was $3.5B against $28.5B of capex, so free cash flow was about −$25B. Starlink alone is solidly profitable; the burn comes from AI compute.",
-   "zh": "SpaceX 的支出远超收入。2026 年上半年经营现金流 35 亿美元，资本开支 285 亿，自由现金流约 −250 亿。星链本身盈利稳健，烧钱来自 AI 算力。"
+   "en": "SpaceX is spending far more than it earns, but the gap is narrowing. Free cash flow was −$9.1B in Q1, −$16.0B in Q2 and about −$10.0B in Q3, when operating cash flow jumped to about $9.6B on AI compute revenue while capex held near $19.6B.",
+   "zh": "SpaceX 支出远超收入，但缺口在收窄。自由现金流第一季 −91 亿、第二季 −160 亿、第三季约 −100 亿美元；第三季 AI 算力收入推动经营现金流升至约 96 亿，资本开支维持约 196 亿。"
   },
   {
-   "en": "The CFO expects capex to stay near $18.4B for the next two quarters, nearly all of it AI compute. I assume operating cash flow keeps rising as compute leasing and Starlink grow, giving about −$15B in Q3 and −$14B in Q4, then a smaller burn in 2027 if capex eases. That would use about half of the ~$100B cash pile in a year, before any new debt or equity.",
-   "zh": "CFO 预计未来两季资本开支维持在约 184 亿美元，几乎全部用于 AI 算力。我假设随算力租赁与星链增长，经营现金流持续上升，第三季约 −150 亿、第四季约 −140 亿，若 2027 年资本开支放缓则烧钱减少。照此一年将用掉约 1000 亿现金中的一半，未计任何新债或新股。"
+   "en": "I assume capex stays near $20B a quarter and operating cash flow keeps rising as AI revenue grows, giving about −$21B over four quarters. If the $33–37B Q1 2027 revenue guide converts to cash, the burn could end sooner. About $90B of cash and securities covers it either way.",
+   "zh": "我假设资本开支维持每季约 200 亿美元、经营现金流随 AI 营收继续上升，未来四季自由现金流约 −210 亿美元。若 2027 年第一季 330–370 亿美元营收指引能转化为现金，烧钱期可能更早结束。约 900 亿美元现金及证券足以覆盖。"
   }
  ],
  "out": [
@@ -163,22 +170,22 @@ window.FCF = {
  "bridge": [
   [
    {
-    "en": "Cash & securities, Jun 2026",
-    "zh": "2026年6月现金及证券"
+    "en": "Cash & securities, Sep 2026",
+    "zh": "2026年9月现金及证券"
    },
-   100000
+   89855
   ],
   [
    {
     "en": "Free cash flow, 4 quarters (est.)",
-    "zh": "4季自由现金流（估）"
+    "zh": "未来四季自由现金流（估）"
    },
-   -48800
+   -21000
   ]
  ],
  "bridgeEnd": {
-  "en": "Cash & securities, Jun 2027 (est.)",
-  "zh": "2027年6月现金及证券（估）"
+  "en": "Cash & securities, Sep 2027 (est.)",
+  "zh": "2027年9月现金及证券（估）"
  },
  "bridgeNote": {
   "en": "Excludes new debt or equity and acquisitions. The cash figure is as reported in coverage of the Q2 release.",

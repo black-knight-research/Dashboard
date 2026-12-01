@@ -1,16 +1,9 @@
 window.FCF = {
  "sub": {
-  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q3 2021 to Q2 2026. Shaded bars and italic rows are estimates.",
-  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 年第三季至 2026 年第二季共 20 个季度。浅色柱与斜体行为估算。"
+  "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q4 2021 to Q3 2026. Shaded bars and italic rows are estimates.",
+  "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 年第四季至 2026 年第三季共 20 个季度。浅色柱与斜体行为估算。"
  },
  "hist": [
-  [
-   "Q3 2021",
-   "Sep 2021",
-   25539,
-   6819,
-   18720
-  ],
   [
    "Q4 2021",
    "Dec 2021",
@@ -143,35 +136,42 @@ window.FCF = {
    39069,
    44924,
    -5855
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   42290,
+   51355,
+   -9065
   ]
  ],
  "est": [
   [
-   "Q3 2026",
-   "Sep 2026",
-   48000,
-   57000,
-   -9000
-  ],
-  [
    "Q4 2026",
    "Dec 2026",
-   52000,
-   62000,
-   -10000
+   50000,
+   68000,
+   -18000
   ],
   [
    "Q1 2027",
    "Mar 2027",
    55000,
-   65000,
-   -10000
+   72000,
+   -17000
   ],
   [
    "Q2 2027",
    "Jun 2027",
-   50000,
-   70000,
+   55000,
+   75000,
+   -20000
+  ],
+  [
+   "Q3 2027",
+   "Sep 2027",
+   58000,
+   78000,
    -20000
   ]
  ],
@@ -180,20 +180,20 @@ window.FCF = {
    "en": "Cash & securities",
    "zh": "现金及有价证券"
   },
-  "v": "~$242B",
+  "v": "$265B",
   "s": {
-   "en": "Jun 30, 2026",
-   "zh": "2026年6月30日"
+   "en": "Sep 30, 2026 · long-term debt $125B",
+   "zh": "2026年9月30日 · 长期债务 1,251 亿"
   }
  },
  "read": [
   {
-   "en": "Alphabet has been one of the most reliable cash machines in the market: free cash flow of $13–25B in most quarters and about $317B over these five years, which paid for $13–16B of buybacks a quarter. That changed in 2026. Capex doubled to $44.9B in Q2 and free cash flow was −$5.9B.",
-   "zh": "Alphabet 一直是市场上最稳定的现金机器之一：多数季度自由现金流 130–250 亿美元，五年合计约 3170 亿，足以支撑每季 130–160 亿美元的回购。2026 年情况改变：第二季资本开支翻倍至 449 亿美元，自由现金流 −59 亿。"
+   "en": "Alphabet produced $13–25B of free cash flow in most quarters from 2021 to 2025, enough for $13–16B of buybacks a quarter. In 2026 that flipped: capex rose to $44.9B in Q2 and $51.4B in Q3, and free cash flow was −$5.9B and then −$9.1B. Buybacks have stopped.",
+   "zh": "2021–2025 年 Alphabet 多数季度产生 130–250 亿美元自由现金流，足以支持每季 130–160 亿美元的回购。2026 年情况逆转：资本开支在第二季升至 449 亿、第三季 514 亿美元，自由现金流先后为 −59 亿与 −91 亿美元，回购已暂停。"
   },
   {
-   "en": "With 2026 capex guided at $195–205B and $80.6B spent in the first half, the second half needs about $119B, roughly $57–62B a quarter, against $48–52B of operating cash flow. I expect about −$9 to −10B a quarter for the rest of 2026 and a bigger gap in 2027 as capex rises again, roughly −$49B over four quarters. Alphabet has pre-funded much of it: about $106B raised in the first half from bonds, stock and a mandatory convertible, plus a $20–25B bond sale in October.",
-   "zh": "2026 年资本开支指引 1950–2050 亿美元，上半年已花 806 亿，下半年需约 1190 亿，即每季 570–620 亿，而经营现金流约 480–520 亿。我预计 2026 年余下每季约 −90 至 −100 亿美元，2027 年随资本开支再升缺口扩大，四季合计约 −490 亿。Alphabet 已预先筹资：上半年通过债券、股票和强制可转换优先股募资约 1060 亿美元，10月再发 200–250 亿美元债券。"
+   "en": "With $132B spent in the first nine months, the $195–205B guide leaves about $68B for Q4. For 2027 I assume capex of roughly $300B (the level analysts expect) against $55–58B of operating cash flow a quarter, which gives about −$75B over the next four quarters. Alphabet has $265B of cash and securities and has been raising debt and equity to fund it.",
+   "zh": "前九个月已投入 1,320 亿美元，1,950–2,050 亿的全年指引意味第四季约 680 亿。2027 年我按分析师预期的约 3,000 亿美元资本开支、每季 550–580 亿美元经营现金流估算，未来四季自由现金流约 −750 亿美元。Alphabet 持有 2,650 亿美元现金及证券，并持续通过发债与股权融资补足。"
   }
  ],
  "out": [
@@ -263,24 +263,24 @@ window.FCF = {
  "bridge": [
   [
    {
-    "en": "Cash & securities, Jun 2026",
-    "zh": "2026年6月现金及证券"
+    "en": "Cash & securities, Sep 2026",
+    "zh": "2026年9月现金及证券"
    },
-   242500
+   265100
   ],
   [
    {
     "en": "Free cash flow, 4 quarters (est.)",
-    "zh": "4季自由现金流（估）"
+    "zh": "未来四季自由现金流（估）"
    },
-   -49000
+   -75000
   ],
   [
    {
-    "en": "Dividends (~$2.7B a quarter)",
-    "zh": "股息（每季约27亿）"
+    "en": "Dividends (~$2.9B a quarter)",
+    "zh": "股息（每季约 29 亿）"
    },
-   -10800
+   -11700
   ],
   [
    {
@@ -291,8 +291,8 @@ window.FCF = {
   ]
  ],
  "bridgeEnd": {
-  "en": "Cash & securities, Jun 2027 (est.)",
-  "zh": "2027年6月现金及证券（估）"
+  "en": "Cash & securities, Sep 2027 (est.)",
+  "zh": "2027年9月现金及证券（估）"
  },
  "bridgeNote": {
   "en": "Bond size is the midpoint of the reported $20–25B. Excludes any restart of buybacks or further capital raising.",

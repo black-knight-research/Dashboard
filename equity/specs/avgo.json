@@ -46,10 +46,10 @@
   }
  },
  "earnings": {
-  "v": "Mid-Dec",
+  "v": "Dec 9",
   "s": {
-   "en": "Q4 FY26 · date not yet announced",
-   "zh": "FY26 第四季 · 日期未公布"
+   "en": "Q4 FY26 · after the close · call 5pm ET",
+   "zh": "FY26 第四季 · 盘后 · 美东下午5点电话会"
   }
  },
  "sub_price": {
@@ -198,7 +198,7 @@
  ],
  "calendar": [
   {
-   "date": "Mid-Dec 2026",
+   "date": "Dec 9, 2026",
    "h": {
     "en": "Q4 FY26 earnings",
     "zh": "FY26 第四季财报"

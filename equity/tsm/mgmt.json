@@ -1,31 +1,31 @@
 {
  "ticker": "TSM",
- "asof": "2026-10-11",
+ "asof": "2026-12-02",
  "quarter": {
-  "en": "Q2 2026",
-  "zh": "2026年第二季"
+  "en": "Q3 2026",
+  "zh": "2026年第三季"
  },
- "reported": "2026-07-16",
+ "reported": "2026-10-15",
  "timing": "bmo",
- "pre_close": 419.48,
+ "pre_close": 430.0,
  "react": {
-  "date": "2026-07-16",
-  "close": 409.74,
-  "pct": -2.3
+  "date": "2026-10-15",
+  "close": 422.25,
+  "pct": -1.8
  },
  "since": {
-  "date": "2026-10-09",
-  "close": 453.31,
-  "pct": 8.1
+  "date": "2026-12-01",
+  "close": 378.01,
+  "pct": -12.1
  },
  "review": {
   "en": [
-   "Revenue of $40.2B (+34% in dollars) hit the top of guidance, and gross margin of 67.7% and operating margin of 60.3% both beat the guided ranges; net profit rose 77%, helped by a one-off gain on Vanguard shares. The Q3 guide is $44.6–45.8B, with gross margin easing to 65–67% as 2nm and overseas fabs ramp. TSMC raised its full-year growth outlook and lifted 2026 capex to $60–64B, and CFO Wendell Huang said capex over the next three years will be even more significantly higher than the past three.",
-   "The ADR fell 2.3% on the day and about 5% by the next close, as the bigger capex bill and softer Q3 margins outweighed the beat. Late-July's chip selloff took it to $375 on Jul 29, about 11% below the pre-report close. It then climbed steadily as AI demand held up, reaching a high near $486 in early October, and remains about 8% above the pre-report level."
+   "Revenue rose 16.2% sequentially to $46.7B, above the top of guidance, and net income grew 69% in NT$. Gross margin slipped 1.3 points to 66.4% on the 2nm ramp, while operating margin of 58.7% beat guidance. 2nm reached 8% of wafer revenue in its first quarter. CFO Wendell Huang guided Q4 to $52.3–54.3B with a 65–67% gross margin, and CEO C.C. Wei raised full-year growth to about 44% in US dollars.",
+   "The ADR slipped 1.8% on the day as margin guidance offset the beat. It then fell with the chip sector in November, from about $420 to a low near $340, before rebounding to $378 on Dec 1."
   ],
   "zh": [
-   "营收 402 亿美元（以美元计 +34%）达到指引上限，毛利率 67.7%、营业利润率 60.3% 均高于指引区间；净利润增长 77%，部分得益于出售世界先进股票的一次性收益。第三季指引营收 446–458 亿美元，毛利率因 2 纳米和海外晶圆厂爬坡降至 65–67%。台积电上调全年增长展望，并将 2026 年资本开支提高至 600–640 亿美元；CFO 黄仁昭表示未来三年资本开支将比过去三年「更显著」增加。",
-   "ADR 当天下跌 2.3%，次日收盘累计跌约 5%，资本开支上调和第三季毛利率走低盖过了亮眼业绩。7 月下旬芯片股抛售令其在 7 月 29 日跌至 375 美元，较财报前收盘低约 11%。之后随 AI 需求稳健稳步回升，10 月初升至约 486 美元的高位，目前仍较财报前高约 8%。"
+   "营收环比增长 16.2% 至 467 亿美元，高于指引上限，新台币净利润增长 69%。毛利率因 2 纳米爬坡下降 1.3 个百分点至 66.4%，营业利润率 58.7% 高于指引。2 纳米首季占晶圆营收 8%。CFO 黄仁昭给出第四季 523–543 亿美元、毛利率 65–67% 的指引，CEO 魏哲家将全年美元增长上调至约 44%。",
+   "ADR 当日下跌 1.8%，利润率指引抵消了业绩超预期。11 月随芯片板块下跌，由约 $420 跌至 $340 附近，12 月 1 日反弹至 $378。"
   ]
  },
  "ceo": {
@@ -51,6 +51,14 @@
   }
  },
  "sources": [
+  {
+   "t": "3Q26 earnings call transcript",
+   "u": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf"
+  },
+  {
+   "t": "Q3 2026 call: AI demand, capex and margins (Mazvantage)",
+   "u": "https://mazvantage.com/research/tsmc-q3-2026-earnings-call-ai-demand-higher-capex-and-margin-dilution"
+  },
   {
    "t": "Q2 2026 call transcript",
    "u": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-08/3e494f0c14dd0890f897aa044415e21d93486cc4/TSMC%202Q26%20Transcript.pdf"
