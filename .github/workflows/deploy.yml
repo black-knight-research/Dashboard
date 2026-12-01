@@ -94,6 +94,9 @@ jobs:
           mkdir -p _site/korea/data
           cp korea/index.html korea/*.js _site/korea/ 2>/dev/null || true
           cp korea/data/*.json _site/korea/data/ 2>/dev/null || true
+          mkdir -p _site/indonesia/data
+          cp indonesia/index.html indonesia/*.js _site/indonesia/ 2>/dev/null || true
+          cp indonesia/data/*.json _site/indonesia/data/ 2>/dev/null || true
           mkdir -p _site/macro/data
           cp macro/index.html macro/*.js _site/macro/ 2>/dev/null || true
           cp macro/data/*.json _site/macro/data/ 2>/dev/null || true

@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-01",
+  "updatedLabel": "Tue 1 Dec 2026, 16:55 SGT, covering the Mon 30 Nov PHEI close and Tue 1 Dec delayed quotes",
+  "headline": "INDOGBs closed November at the cheap end of the year. The 10Y benchmark ended at 7.785%, a one-year high, while the rupiah hit a record low. November CPI eased to 3.01%, so real yields now pay for the FX risk. We would buy the 10Y and leave the flat long end alone.",
+  "paras": [
+    "<b>Government curve: belly and 10Y led the month-end sell-off.</b> On PHEI's IGSYC curve for Mon 30 Nov, 5Y rose 4.0bp to 7.618% and 7Y 2.6bp to 7.725%. 10Y rose 1.2bp to 7.754%, and 15Y–30Y were all up 0.9bp at 7.756%. The front was mixed: 2Y −0.7bp to 7.054%, 3Y +1.8bp to 7.294%. 2s10s steepened 1.9bp to 70.0bp. The 10Y benchmark closed at 7.785% (+4.0bp), the highest close in our two years of daily history, with 1W and 1M rises of 7.3bp and 14.2bp. Bloomberg Technoz reported the liquid 5Y at 7.64%, the highest since 2019, with selling concentrated in 1–3Y.",
+    "<b>Why: the rupiah and the Fed, not local inflation.</b> The rupiah fell 0.55% to Rp18,385–18,390 on Monday (Refinitiv; Bareksa) and touched a record Rp18,397 today, as the dollar index rose to 104.4 on bets that the Fed hikes this month (Bloomberg Technoz). The same report cited worry about an MSCI reclassification. MSCI's rebalancing was executed at Monday's close, with Rp824bn of foreign net equity selling. The Jakarta Composite still rose 1.05% to 5,394. Bank Indonesia already hiked 25bp to 6.00% on 18 Nov, against a 5.75% consensus, to defend the rupiah.",
+    "<b>Today's data were benign.</b> BPS put November CPI at 3.01% y/y, down from 3.23%, with prices falling 0.04% m/m on cheaper food. A 10Y at 7.75–7.79% now carries a real yield near 4.7%. In TradingView's delayed quotes at 14:06–15:04 Jakarta time, 1Y +12.3bp to 7.197% and 5Y +7.3bp to 7.667%, but 10Y little changed at 7.786%, so today the pressure has moved to the front. The 15–30Y quotes had not moved.",
+    "<b>Supply and demand are holding.</b> The 24 Nov SUN auction drew Rp70.01trn of bids for a Rp35trn award, with the highest weighted-average yield 7.76% (DJPPR via Bisnis, CNBC Indonesia). Bids had fallen to Rp31trn on 27 Oct, so demand has come back. PHEI fair yields on the benchmarks: FR0109 (5Y) 7.579%, FR0108 (10Y) 7.752% (+6.0bp), FR0106 (15Y) 7.714% (−1.4bp), FR0107 (20Y) 7.736%. IDX bond futures fell, GB10 −0.11 to 93.06 and −0.71 on the month.",
+    "<b>Our read.</b> The 10Y has repriced to its one-year high and sits 175bp over a 6.00% BI rate with inflation inside target. That is enough term premium for a rupiah at record lows, as long as BI keeps defending it. The rotation signal is +0.32: Jakarta equities (+1.14 z) and the US 10Y trend (+0.40 z) support bonds, the rupiah (−0.49 z) does not. That is neutral, not a sell-off call. Over two years the signal's sell-off calls were right 62% of the time and its rally calls 57%. The long end is the weak spot: 10s30s is −2.7bp, 4th percentile of the year, so 20–30Y pays nothing extra for the duration. FX-implied rupiah rates (5.6–6.0% for 1M–1Y) sit well below IGSYC 0.1–1Y (5.95–6.80%). Onshore paper pays more than offshore hedging costs, which supports foreign demand for SBN carry."
+  ],
+  "data": [
+    { "date": "1 Dec", "name": "CPI, November (BPS)", "actual": "3.01% y/y; −0.04% m/m", "prior": "3.23% y/y (Oct)", "impact": "Lower inflation lifts real yields; leaves BI's December call to the rupiah, not prices" },
+    { "date": "1 Dec", "name": "Trade balance, PMI manufacturing", "actual": "Due today", "prior": "–", "impact": "A wider surplus would ease rupiah pressure" },
+    { "date": "30 Nov", "name": "MSCI rebalancing (effective at close)", "actual": "Rp824bn foreign net equity selling", "prior": "–", "impact": "One-off flow; worry about reclassification keeps a risk premium on IDR assets" },
+    { "date": "24 Nov", "name": "SUN auction, 9 series", "actual": "Rp35trn awarded, Rp70.01trn bids", "prior": "Rp31trn bids (27 Oct)", "impact": "Demand has recovered; top weighted-average yield 7.76% sets the clearing level" },
+    { "date": "18 Nov", "name": "BI-Rate decision", "actual": "+25bp to 6.00%", "prior": "Consensus 5.75%", "impact": "Defends the rupiah; flattens 2s10s if BI hikes again" }
+  ],
+  "trades": [
+    { "name": "Buy FR0108 (10Y benchmark).", "text": "The 10Y benchmark is at its one-year high (7.785%, 100th percentile) with inflation back to 3.01% and BI at 6.00%. Size it small while the rupiah is above Rp18,300.", "entry": "7.75% (PHEI fair)", "target": "7.45%", "stop": "8.00%" },
+    { "name": "Steepen 10s20s: long FR0108, short FR0107, duration-weighted.", "text": "The benchmark 10s20s is −4.9bp, 6th percentile of the year, and 10s30s −2.7bp (4th). The long end has lagged the sell-off and pays no term premium over 10Y.", "entry": "−4.9bp", "target": "+15bp", "stop": "−15bp" }
+  ],
+  "buckets": [
+    { "bucket": "Short end (1–3Y)", "view": "Fair", "text": "IGSYC 1Y 6.80%, 3Y 7.29%: 80–130bp over the 6.00% BI rate already prices another hike. Today's 1Y quote (+12.3bp) shows where the rupiah pressure is landing." },
+    { "bucket": "Belly (5Y)", "view": "Cheap", "text": "IGSYC 5Y 7.62% (+4.0bp); the liquid 5Y is at its highest since 2019. FR0109 fair 7.58%. Cheap if the rupiah steadies." },
+    { "bucket": "10Y", "view": "Cheap", "text": "Benchmark 7.785%, a one-year high. Our preferred entry: about 175bp over the BI rate and roughly 4.7% real." },
+    { "bucket": "Long end (15–30Y)", "view": "Rich", "text": "15–30Y sit at 7.69–7.76%, flat to 10Y: 10s30s −2.7bp is near the year's low. No reward for the extra duration." }
+  ]
+}

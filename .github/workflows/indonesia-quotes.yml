@@ -1,0 +1,50 @@
+name: Indonesia benchmark yields (intraday)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # every 15 minutes from 09:00 to 17:59 Jakarta (10:00-18:59 SGT), Mon-Fri
+    - cron: "*/15 2-10 * * 1-5"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: indonesia-quotes
+  cancel-in-progress: false
+
+jobs:
+  quotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch delayed INDOGB benchmark yields
+        env:
+          ONLY: quotes
+        run: node indonesia/scripts/fetch-indonesia.mjs indonesia/data
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git add indonesia/data/quotes.json
+          if git diff --cached --quiet; then
+            echo "No changes."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Indonesia: refresh delayed benchmark yields"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push && break; sleep 5; done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Redeploy the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
