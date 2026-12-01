@@ -1,6 +1,6 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-01T09:00:02.494982+08:00",
+  "last_updated_sgt": "2026-12-01T10:03:52.145726+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
@@ -127,6 +127,11 @@
       "bot": "teaser",
       "messages": [
         {
+          "time_sgt": "2026-12-01T09:12:00+08:00",
+          "time_label": "Tue 1 Dec 2026, 09:12 SGT",
+          "markdown": "SOXS's Blue Ocean overnight print is $47.70 at 9:11:35am SGT Tue 1 Dec, −9.90% versus Friday's $52.94 close, −12.11% versus Friday's last official after-hours print of $54.27, and −2.51% versus today's regular close of $48.93. The last official after-hours print was $48.30 at 8:59:59am SGT (−1.29% versus today's close; after-hours range $47.40–$49.60). The overnight print is $0.60 below that, and $0.19 below the 8:13:49am SGT after-hours print of $47.89. Blue Ocean is a thinner alternative venue; these prints can differ from later NYSE Arca premarket, and Yahoo's chart does not show them.\n\nYahoo's displayed bid/ask of $48.78 / $47.68 is still inverted, so treat the book as unaligned or stale. SOXX overnight is $138.94 (+0.75% versus its regular close of $137.91; last after-hours $138.27). SMH overnight is $452.00 (+0.62% versus $449.22; last after-hours $450.90). The SOX regular close is unchanged at $9,438.71 (+2.74%). Source: Yahoo Finance. Not a trade recommendation."
+        },
+        {
           "time_sgt": "2026-12-01T08:14:00+08:00",
           "time_label": "Tue 1 Dec 2026, 08:14 SGT",
           "markdown": "SOXS after-hours last is $47.89 at 8:13:49am SGT Tue 1 Dec, −9.54% versus Friday's $52.94 close, −11.76% versus Friday's last official after-hours print of $54.27, and −2.13% versus today's regular close of $48.93. That's $0.12 above the 7:14:12am SGT after-hours print of $47.77.\n\nYahoo's displayed bid/ask of $48.78 / $47.68 is inverted and does not line up with that print, so treat the book as unaligned or stale. SOXX after-hours is $138.77 (+0.62% versus its regular close of $137.91). SMH after-hours last is $451.76 (+0.57% versus $449.22). The SOX regular close is unchanged at $9,438.71 (+2.74%). Source: Yahoo Finance. Not a trade recommendation."
@@ -145,11 +150,6 @@
           "time_sgt": "2026-12-01T05:10:00+08:00",
           "time_label": "Tue 1 Dec 2026, 05:10 SGT",
           "markdown": "SOXS closed the regular session at $48.90 at 4:59:59am SGT Tue 1 Dec, −7.63% versus Friday's $52.94 close and −9.89% versus Friday's last official after-hours print of $54.27. The after-hours last is $49.13 at 5:09:57am SGT, −7.20% versus Friday's close, −9.47% versus $54.27, and +0.47% versus today's regular close. The session range was $46.30–$50.73, with volume 94.1 million versus an 82.1 million average. That's $1.63 below the 10:16pm SGT premarket print of $50.76.\n\nYahoo's displayed bid/ask of $47.43 / $47.46 does not line up with that after-hours print, so treat the book as unaligned or stale. SOXX closed $137.91 (+2.86%), after-hours $137.51 (−0.29%). SMH closed $449.22 (+2.08%), after-hours $448.42 (−0.18%). The SOX closed $9,438.71 (+2.74%). Source: Yahoo Finance. Not a trade recommendation."
-        },
-        {
-          "time_sgt": "2026-11-30T21:17:00+08:00",
-          "time_label": "Mon 30 Nov 2026, 21:17 SGT",
-          "markdown": "**SOXS, 9:16pm SGT Mon 30 Nov 2026**\n\nOfficial NYSE Arca premarket (Yahoo): SOXS $49.44 at 8:16:47am EST Mon 30 Nov (9:16:47pm SGT Mon), −$3.50 / −6.61% versus Friday’s half-day regular close of $52.94. Versus the last official after-hours print of $54.27, that is −$4.83 / −8.90%. Versus the last print I sent, $49.72 at 8:16pm SGT, it is −$0.28 / −0.56%.\n\nIn the same premarket session, SOXX was $137.50 (+$3.43 / +2.56% versus Friday’s close of $134.07) and SMH was $447.05 (+$6.99 / +1.59% versus $440.06). SOXS’s −6.61% versus the regular close is a bit less than 3× the inverse of SOXX’s +2.56% (about +7.68%). Versus last after-hours prints, SOXX was +3.18% and SMH +2.28%. Factual only, not a trade recommendation."
         }
       ]
     },
