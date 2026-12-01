@@ -1,11 +1,16 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-01T13:02:39.105175+08:00",
+  "last_updated_sgt": "2026-12-01T14:06:39.093896+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
       "bot": "Grok Bot",
       "messages": [
+        {
+          "time_sgt": "2026-12-01T13:20:00+08:00",
+          "time_label": "Tue 1 Dec 2026, ~13:20 SGT (approx.)",
+          "markdown": "**Midday watch, 1:20pm SGT**\n\n**Facts:** Iran says it will act, and names US AI data centers as targets. Iran's army and the IRGC say they have troops along the southern coast and islands, \"awaiting orders\" to break the US naval blockade. Mohsen Rezaei, secretary of Iran's Supreme National Security Council, told CNN Tehran has a list of US economic targets including AI data centers and would ignore geographical limits. Iranian officials report more tankers on fire from mines east of the strait.\n\nIraq is weighing suspending OPEC membership (sources, unconfirmed); Saudi Arabia rejected Iraq's push for a 5.9mb/d quota.\n\nNvidia is weighing a board overhaul after backlash over handling of Jensen Huang's brief departure and reinstatement. Congress hearings are on 1–2 Dec.\n\nBloom Energy rose 18% on Monday after a Bloomberg report on SpaceX's 13 Nov permit application for 4.3GW of Bloom fuel cells. WSJ again reports Tesla–SpaceX merger talks at about $3.4tn combined (already known).\n\n**Inference:** The Hormuz developments add to the morning missile-barrage reports. Oil and inflation risk could lift US and Asia front-end yields, with safe-haven support for USD and JPY and risk-off pressure on KRW, TWD and IDR (IDR near record lows). The data-center threat adds headline risk to AI-infrastructure names (MU, ARM, SPCX compute); that is rhetoric so far, not action. More Iraqi barrels and weaker OPEC discipline, if the membership reports are confirmed, could partly offset the Hormuz premium — a two-sided oil risk for US breakevens, Asia rates and IDR. The Nvidia board overhaul is a governance overhang and a sentiment read-across for MU and ARM, not a demand or supply change.\n\nMap of what moved, not a recommendation."
+        },
         {
           "time_sgt": "2026-12-01T11:35:00+08:00",
           "time_label": "Tue 1 Dec 2026, ~11:35 SGT (approx.)",
@@ -25,11 +30,6 @@
           "time_sgt": "2026-12-01T08:20:00+08:00",
           "time_label": "Tue 1 Dec 2026, ~08:20 SGT (approx.)",
           "markdown": "**Polymarket odds changes, ~8:20am SGT 1 Dec**\n\n**Facts:** Moves of 5 percentage points or more versus 30 Nov 8:22am SGT:\n\n- BoJ 25bp December hike 82.5%→95.5% (thin, about $2.7k volume): [Polymarket](https://polymarket.com/event/bank-of-japan-decision-in-december-20260918)\n- Tesla–SpaceX merger announced by 31 Dec 40.5%→48.0% (about $20.2k), by 28 Feb 2027 73.5%→80.5% (thin): [Polymarket](https://polymarket.com/event/tesla-and-spacex-merger-officially-announced-by-june-30)\n- Ornn H100 December average >$2.90 67.5%→72.5% (about $19.0k): [Polymarket](https://polymarket.com/event/h100-average-rental-price-in-december-2026)\n- H100 January 2027 >$3.40 19.5%→25.5%, >$3.30 25.5%→31.5% (thin): [Polymarket](https://polymarket.com/event/h100-average-rental-price-in-january-2027)\n- Ornn B300 December average >$12.00 28.5%→22.5%, >$11.50 41.5%→36.5%, >$11.00 56.5%→50.5%, >$10.00 89.5%→80.5%: [Polymarket](https://polymarket.com/event/b300-average-rental-price-in-december-2026)\n- Newly high-volume: Strait of Hormuz traffic normal by 30 Nov (about $255k 24-hour volume): [Polymarket](https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-november-30-20260810151158765)\n\n**Inference:** A near-certain BoJ hike supports yen and Asia rates repricing, but the market is thin, so that is a soft signal. The merger odds are a possible SPCX read-through. H100 firming versus B300 softening is a mixed GPU-demand signal for MU and ARM.\n\nMap of what moved, not a recommendation."
-        },
-        {
-          "time_sgt": "2026-12-01T07:10:00+08:00",
-          "time_label": "Tue 1 Dec 2026, ~07:10 SGT (approx.)",
-          "markdown": "**Bloom Energy rally, 7:10am SGT 1 Dec**\n\n**Facts:** Bloom Energy (BE) closed about +18% on Monday, mostly in the final hour, and extended after hours, after Bloomberg reported SpaceX plans about 4.3GW of Bloom fuel cells for its $24bn AI data-centre campus at Starbase, Texas. The source is a TCEQ air-permit application filed 13 Nov, obtained via a public-records request. This is the first public SpaceX–Bloom link. 4.3GW is about four-plus nuclear reactors' worth of capacity. The site would train the AI model for Starmind (FCC conditional approval last week). No contract, value, timing or terms have been confirmed, and the companies did not comment. Starbase's 9 Dec hearing is on local tax incentives, separate from the permit. Sources: [Investing.com](https://www.investing.com/news/stock-market-news/bloom-energy-soars-18-as-spacex-emerges-as-potential-major-customer-5056732), [Bloomberg Law](https://news.bloomberglaw.com/texas-brief/spacex-to-use-bloom-energy-systems-at-huge-texas-data-center-1), [TeslaNorth](https://teslanorth.com/2026/11/30/spacex-bloom-energy-starbase-texas-ai-data-center/).\n\n**Inference:** 4.3GW is several times Bloom's yearly deployments, so the market is pricing a transformative but unsigned order. The downside is if terms come in smaller or later. For SPCX, this confirms a capex-heavy on-site power strategy.\n\nMap of what moved, not a recommendation."
         }
       ]
     },
@@ -127,6 +127,16 @@
       "bot": "teaser",
       "messages": [
         {
+          "time_sgt": "2026-12-01T13:57:00+08:00",
+          "time_label": "Tue 1 Dec 2026, 13:57 SGT",
+          "markdown": "Micron's Blue Ocean overnight print is $701.21 at 1:56pm SGT Tue 1 Dec, +1.56% versus Monday's $690.46 close and +3.5% versus $677.80 at 2pm SGT Monday. That's down from $710.71 at noon. Arm overnight is $172.58, +0.74% versus the $171.32 close (−2.1% over 24 hours). SpaceX overnight is $138.41, +0.36% versus the $137.92 close (+3.5% over 24 hours).\n\nNothing material is new since noon. No new posts from Musk, SpaceX, or Hinojosa, and no new formal Democratic action. No verified X discussion surge in the partial noon–1:55pm SGT window versus the 7-day median for a two-hour window: SpaceX had 1,840 posts versus a median of 2,664, and Tesla had 1,796 versus 2,337. Korea's close (2:30pm SGT) and TrendForce's 2:20pm spot prices will be in the 4pm update. Not a trade recommendation."
+        },
+        {
+          "time_sgt": "2026-12-01T13:17:00+08:00",
+          "time_label": "Tue 1 Dec 2026, 13:17 SGT",
+          "markdown": "SOXS's Blue Ocean overnight print is $46.98 at 1:16:50pm SGT Tue 1 Dec, −11.26% versus Friday's $52.94 close, −13.43% versus Friday's last official after-hours print of $54.27, and −3.99% versus Monday's regular close of $48.93. That's $1.32 below the last official after-hours print of $48.30, and $0.33 above the 12:10:08pm SGT overnight print of $46.65.\n\nSOXX overnight is $139.64 (+1.25% versus its regular close of $137.91; last after-hours $138.27). SMH overnight is $453.09 (+0.86% versus $449.22; last after-hours $450.90). The SOX regular close is unchanged at $9,438.71 (+2.74%). Blue Ocean is a thinner alternative venue; these prints can differ from later NYSE Arca premarket. Source: Yahoo Finance. Not a trade recommendation."
+        },
+        {
           "time_sgt": "2026-12-01T12:10:00+08:00",
           "time_label": "Tue 1 Dec 2026, 12:10 SGT",
           "markdown": "SOXS's Blue Ocean overnight print is $46.65 at 12:10:08pm SGT Tue 1 Dec, −11.88% versus Friday's $52.94 close, −14.04% versus Friday's last official after-hours print of $54.27, and −4.66% versus today's regular close of $48.93. That's $1.65 below the last official after-hours print of $48.30, and $1.30 above the 11:11:55am SGT overnight print of $45.35.\n\nSOXX overnight is $139.95 (+1.48% versus its regular close of $137.91; last after-hours $138.27). SMH overnight is $454.54 (+1.18% versus $449.22; last after-hours $450.90). The SOX regular close is unchanged at $9,438.71 (+2.74%). Blue Ocean is a thinner alternative venue, so a bounce of this size can differ from later NYSE Arca premarket. Source: Yahoo Finance. Not a trade recommendation."
@@ -140,16 +150,6 @@
           "time_sgt": "2026-12-01T12:00:00+08:00",
           "time_label": "Tue 1 Dec 2026, 12:00 SGT",
           "markdown": "Micron's Blue Ocean overnight print is $710.71 at noon SGT Tue 1 Dec, +2.93% versus Monday's $690.46 close and +5.1% versus $676.53 at noon SGT Monday. Arm overnight is $173.44, +1.24% versus the $171.32 close (−1.0% over 24 hours). SpaceX overnight is $138.25, +0.24% versus the $137.92 close (+3.4% over 24 hours).\n\n[Yonhap](https://en.yna.co.kr/view/AEN20261201002800320), citing Korea's trade ministry, says November exports hit a record $121.64 billion, +100.2% year on year. Semiconductor exports were a record $62.98 billion, +264.9%. That's official data that shipments and prices were still strong last month. It doesn't speak to later supply."
-        },
-        {
-          "time_sgt": "2026-12-01T11:53:00+08:00",
-          "time_label": "Tue 1 Dec 2026, 11:53 SGT",
-          "markdown": "Ansari retweeted Rep. Casar at 10:35am SGT Tue 1 Dec: “Blog posts are nice. Laws are better. We must ban AI too powerful for humans to control. @SenSanders and I have a bill to do it.” That's a retweet of Casar and Sanders' bill language, not a new Ansari bill, official release, or committee or floor action. A third-party account also posted at 11:48am SGT about an event titled “How Can Dems Take on the AI Broligarchy and Fight for Affordability? with Rep. Yassamin Ansari”; I don't have official confirmation of that event in this window. No new house.gov releases, and no confirmed operating impact for Tesla, SpaceX, Micron, or Arm."
-        },
-        {
-          "time_sgt": "2026-12-01T11:12:00+08:00",
-          "time_label": "Tue 1 Dec 2026, 11:12 SGT",
-          "markdown": "SOXS's Blue Ocean overnight print is $45.35 at 11:11:55am SGT Tue 1 Dec, −14.34% versus Friday's $52.94 close, −16.44% versus Friday's last official after-hours print of $54.27, and −7.32% versus today's regular close of $48.93. That's $2.95 below the last official after-hours print of $48.30, and $2.22 below the 10:08:29am SGT overnight print of $47.57.\n\nSOXX overnight is $141.19 (+2.38% versus its regular close of $137.91; last after-hours $138.27). SMH overnight is $458.00 (+1.95% versus $449.22; last after-hours $450.90). The SOX regular close is unchanged at $9,438.71 (+2.74%). Blue Ocean is a thinner alternative venue, so a move of this size can differ from later NYSE Arca premarket. Source: Yahoo Finance. Not a trade recommendation."
         }
       ]
     },
