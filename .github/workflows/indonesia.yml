@@ -3,11 +3,10 @@ name: Indonesia bonds
 on:
   workflow_dispatch:
   schedule:
-    # 19:40 SGT (18:40 Jakarta) after PHEI publishes IGSYC and fair prices, Mon-Fri
-    - cron: "40 11 * * 1-5"
-    # 22:40 SGT, catches late PHEI postings
-    - cron: "40 14 * * 1-5"
-    # 08:40 SGT next morning
+    # 20:30 SGT (19:30 Jakarta), Mon-Fri: data for the daily 21:00 SGT page update
+    # (the Indonesia recap task also re-runs this job before writing the commentary)
+    - cron: "30 12 * * 1-5"
+    # 08:40 SGT next morning, catches late PHEI postings
     - cron: "40 0 * * 2-6"
 
 permissions:
