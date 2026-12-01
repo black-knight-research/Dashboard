@@ -104,14 +104,14 @@ async function curves() {
   try {
     const h = await phei("Data/HPW-dan-Imbal-Hasil"), T = tables(h);
     const d = idDate(/idIGSYC_tdTgl">\s*per\s*([^<]+)</.exec(h)?.[1]); if (!d) throw new Error("no IGSYC date");
-    const pts = (k) => (T[k] || []).slice(1).map((r) => [numId(r[0]), numId(r[1]), numId(r[2])]).filter((r) => r[0] != null && r[1] != null);
-    const all = [...pts("gvTenor1"), ...pts("gvTenor2")].sort((a, b) => a[0] - b[0]);
+    const pts = (k) => (T[k] || []).slice(1).map((r) => r.filter((c) => c !== "")).map((r) => [numId(r[0]), numId(r[1]), numId(r[2])]).filter((r) => r[0] != null && r[1] != null);
+    const all = [...pts("gvTenor1"), ...pts("gvTenor2")].filter((r) => r[0] <= 30).sort((a, b) => a[0] - b[0]);
     if (all.length < 20) throw new Error("IGSYC table short: " + all.length);
     const prevD = bmDates.filter((x) => x < d).at(-1) || addDays(d, -1);
     latest = { d, pts: all.map(([t, y]) => [t, r4(y)]), prev: { d: prevD, pts: all.map(([t, , y]) => [t, r4(y)]) } };
     maps.igs.set(d, KEY.map((t) => r4(interp(latest.pts, t))));
     if (!maps.igs.has(prevD)) maps.igs.set(prevD, KEY.map((t) => r4(interp(latest.prev.pts, t))));
-    const csm = (T.gvCSM || []).slice(1).map((r) => r.map(numId)).filter((r) => r[0] != null);
+    const csm = (T.gvCSM || []).slice(1).map((r) => r.filter((c) => c !== "").map(numId)).filter((r) => r.length >= 6 && r[0] != null);
     if (csm.length) {
       credit = { d, rows: csm.map((r) => ({ t: r[0], igs: r4(r[1]), aaa: r4(r[2]), aa: r4(r[3]), a: r4(r[4]), bbb: r4(r[5]) })) };
       for (const [j, k] of ["aaa", "aa", "a", "bbb"].entries()) { const p = csm.map((r) => [r[0], r[2 + j]]).filter((x) => x[1] != null); maps[k].set(d, KEY.map((t) => r4(interp(p, t)))); }
