@@ -7,7 +7,7 @@
 //   volatility 20% Nasdaq: VXN vs its 50-day average; chips: SMH 20-day realised volatility (high = fear)
 //   haven     20%  20-day return of stocks minus long Treasuries (TLT): money hiding in bonds = fear;
 //                  the 10-year yield change is reported alongside to show whether rates or risk drove it
-//   options   20%  from the options market (each reading a 5-day mean): put/call volume ratio, 30-day put IV minus call IV
+//   options   20%  from the options market (each reading a 5-day mean; ranked from 20 readings, shrunk toward 50 until a year exists): put/call volume ratio, 30-day put IV minus call IV
 //                  (a skew read that put-call parity ties to the cost of downside protection), and the
 //                  parity residual C − P − (S − K·e^(−rT)) at the money (puts rich vs calls = fear)
 // Days without an options reading reweight the other four components.
@@ -140,6 +140,16 @@ function prank(x, i, win = 252, invert = false) {
   const p = (below + 0.5 * eq) / w.length * 100;
   return invert ? 100 - p : p;
 }
+// options history is short (it builds day by day), so rank from 20 readings and shrink toward 50
+// in proportion to the history available (full weight at a year); no fixed bands, no jump at a threshold
+function orank(x, i, invert = true) {
+  if (x[i] == null) return null;
+  const lo = Math.max(0, i - 251), w = []; for (let k = lo; k <= i; k++) if (x[k] != null) w.push(x[k]);
+  if (w.length < 20) return null;
+  let below = 0, eq = 0; for (const v of w) { if (v < x[i]) below++; else if (v === x[i]) eq++; }
+  const p = (below + 0.5 * eq) / w.length * 100, q = invert ? 100 - p : p;
+  return 50 + (q - 50) * Math.min(1, w.length / 252);
+}
 const avg = (...v) => { const f = v.filter((x) => x != null); return f.length ? f.reduce((a, b) => a + b, 0) / f.length : null; };
 const label = (s) => s == null ? "" : s < 25 ? "Extreme fear" : s < 45 ? "Fear" : s <= 55 ? "Neutral" : s <= 75 ? "Greed" : "Extreme greed";
 const W = { momentum: 0.25, strength: 0.15, volatility: 0.20, haven: 0.20, options: 0.20 };
@@ -165,10 +175,10 @@ function build(dates, px, volIdx, tlt, tnx, opt, useRealisedVol) {
       strength: avg(rs[i] == null ? null : Math.max(0, Math.min(100, (rs[i] - 30) * 2.5)), prank(r20, i)),
       volatility: prank(vol, i, 252, true),
       haven: prank(havenRaw, i),
-      // options: readings are sparse at first, so use fixed bands until 60 days exist, then percentile
+      // options: percentile vs available history, shrunk toward 50 while the history is short (see orank)
       options: avg(
-        pcv[i] == null ? null : (prank(pcv, i, 252, true) ?? Math.max(0, Math.min(100, (1.6 - pcv[i]) / 1.0 * 100))),
-        sk[i] == null ? null : (prank(sk, i, 252, true) ?? Math.max(0, Math.min(100, (12 - sk[i]) / 12 * 100))),
+        orank(pcv, i),
+        orank(sk, i),
         par[i] == null ? null : Math.max(0, Math.min(100, 50 + par[i] * 2.5))),
     };
     let tot = 0, wt = 0; for (const k in W) if (c[k] != null) { tot += c[k] * W[k]; wt += W[k]; }
