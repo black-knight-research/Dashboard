@@ -1,0 +1,13 @@
+name: Probe KTB sources (temporary)
+on:
+  push:
+    branches: [probe-ktb-sources]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .github/probe/probe.mjs
