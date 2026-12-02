@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 25
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -124,5 +124,27 @@ jobs:
         with:
           path: _site
 
+      # GitHub sometimes can't find the just-uploaded artifact ("No artifacts
+      # named github-pages"). Retry the deploy twice before giving up.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before retrying deploy
+        if: steps.deployment.outcome == 'failure'
+        working-directory: .
+        run: sleep 30
+
+      - id: deploy2
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before final deploy attempt
+        if: steps.deployment.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        working-directory: .
+        run: sleep 60
+
+      - id: deploy3
+        if: steps.deployment.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
