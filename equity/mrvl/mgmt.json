@@ -7,14 +7,25 @@
  },
  "reported": "2026-12-01",
  "timing": "amc",
+ "pre_close": 153.67,
+ "react": {
+  "date": "2026-12-02",
+  "close": 153.92,
+  "pct": 0.2
+ },
+ "since": {
+  "date": "2026-12-02",
+  "close": 153.92,
+  "pct": 0.2
+ },
  "review": {
   "en": [
-   "Revenue rose 52% to a record $3.155B, in line with guidance and a hair below the $3.157B consensus, with data center up 75% to $2.65B. Non-GAAP EPS of $1.11 beat by a cent or two; GAAP EPS was $0.75. Q4 is guided to $3.9B ±5%, above the ~$3.75B consensus, with non-GAAP EPS of $1.47 ±$0.09. CEO Matt Murphy said AI bookings remain exceptionally strong, raised the FY28 outlook again, and set a combined-company FY31 EPS target above $35 including Lumentum.",
-   "The stock closed at $153.83 before the release and fell about 4% after hours to roughly $147–148, as a merely in-line quarter outweighed the strong guide. It had fallen from $218 on Oct 29 to $171 on Nov 2 when the Lumentum deal was announced, and to a low of $122 on Nov 20."
+   "Revenue rose 52% to a record $3.155B, in line with guidance and a hair below the $3.157B consensus, with data center up 75% to $2.65B. Non-GAAP EPS of $1.11 beat by a cent or two; GAAP EPS was $0.75. Q4 is guided to $3.9B ±5%, above the ~$3.75B consensus, with non-GAAP EPS of $1.47 ±$0.09. CEO Matt Murphy said AI bookings remain exceptionally strong, raised the FY28 revenue outlook to more than $22B from $20B, moved the expected Lumentum close forward to the end of 2027, and set a combined-company FY31 EPS target above $35 including Lumentum.",
+   "The stock closed at $153.67 before the release and fell about 4% after hours as a merely in-line quarter outweighed the strong guide. On Dec 2 it traded about 6% lower before the open, then recovered to close up 0.2% at $153.92, even as BofA (to $180), Needham ($215), Wells Fargo ($220) and Jefferies ($250) cut targets over doubts about the Lumentum deal's synergy assumptions. It had fallen from $218 on Oct 29 to $171 on Nov 2 when the deal was announced, and to a low of $122 on Nov 20."
   ],
   "zh": [
-   "营收增长 52% 至创纪录的 31.55 亿美元，符合指引、略低于 31.57 亿的一致预期；数据中心增长 75% 至 26.5 亿。非GAAP每股收益 $1.11，高出预期 1–2 美分；GAAP 每股收益 $0.75。第四季指引 39 亿美元 ±5%，高于约 37.5 亿的一致预期，非GAAP每股收益 $1.47 ±$0.09。CEO Matt Murphy 表示 AI 订单依旧异常强劲，再次上调 FY28 展望，并给出含 Lumentum 的 FY31 合并每股收益超过 $35 的目标。",
-   "公布前收盘价 $153.83，盘后下跌约 4% 至约 $147–148，仅符合预期的季度业绩盖过了强劲指引。此前 10 月 29 日股价为 $218，11 月 2 日宣布收购 Lumentum 后跌至 $171，11 月 20 日低见 $122。"
+   "营收增长 52% 至创纪录的 31.55 亿美元，符合指引、略低于 31.57 亿的一致预期；数据中心增长 75% 至 26.5 亿。非GAAP每股收益 $1.11，高出预期 1–2 美分；GAAP 每股收益 $0.75。第四季指引 39 亿美元 ±5%，高于约 37.5 亿的一致预期，非GAAP每股收益 $1.47 ±$0.09。CEO Matt Murphy 表示 AI 订单依旧异常强劲，将 FY28 营收展望由 200 亿美元上调至超过 220 亿美元，并将 Lumentum 交易预计完成时间提前至 2027 年底，并给出含 Lumentum 的 FY31 合并每股收益超过 $35 的目标。",
+   "公布前收盘价 $153.67，盘后下跌约 4%，仅符合预期的季度业绩盖过了强劲指引。12 月 2 日盘前一度下跌约 6%，随后收复失地，收涨 0.2% 至 $153.92；同期美银（至 $180）、Needham（$215）、富国银行（$220）与 Jefferies（$250）因质疑 Lumentum 交易的协同假设而下调目标价。此前 10 月 29 日股价为 $218，11 月 2 日宣布交易后跌至 $171，11 月 20 日低见 $122。"
   ]
  },
  "ceo": {
@@ -41,8 +52,16 @@
  },
  "sources": [
   {
+   "t": "Q3 FY27 release and Lumentum update (Marvell)",
+   "u": "https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction"
+  },
+  {
    "t": "Q3 FY27 results and Q4 guide (Morningstar / Dow Jones)",
    "u": "https://morningstar.com/news/dow-jones/202612018594/marvell-reports-higher-3q-revenue-on-strong-data-center-demand"
+  },
+  {
+   "t": "Dec 2 reaction and target cuts (InsiderFinance)",
+   "u": "https://insiderfinance.io/news/marvell-shares-slip-as-analysts-cut-price-targets"
   },
   {
    "t": "Q3 FY27 after-hours reaction (Chip Dispatch)",

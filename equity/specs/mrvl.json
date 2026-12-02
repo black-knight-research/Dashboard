@@ -6,9 +6,9 @@
  "shares": 903752775,
  "beta": "2.33",
  "snapshot": {
-  "price": "$153.83",
-  "date": "Dec 1, 2026",
-  "mcap": "$139.0B",
+  "price": "$153.92",
+  "date": "Dec 2, 2026",
+  "mcap": "$139.1B",
   "range": "$70.69–329.88"
  },
  "eyebrow": {
@@ -20,8 +20,8 @@
   "zh": "为云巨头打造定制 AI 芯片与光通信，<em>股价却写满怀疑</em>。"
  },
  "lede": {
-  "en": "Marvell designs custom AI accelerators and the optical and switching chips that link AI clusters, and on Nov 2 agreed to buy Lumentum in a $115B all-stock deal. Q3 FY27 revenue rose 52% to a record $3.16B with data center up 75%, and Q4 is guided to $3.9B, with data center more than doubling. The stock slipped about 4% after hours on Dec 1.",
-  "zh": "迈威尔设计定制 AI 加速器以及连接 AI 集群的光与交换芯片，并于 11 月 2 日同意以 1,150 亿美元全股票交易收购 Lumentum。FY27 第三季营收增长 52% 至创纪录的 31.6 亿美元，数据中心 +75%；第四季指引 39 亿美元，数据中心将翻倍以上。12 月 1 日盘后股价下跌约 4%。"
+  "en": "Marvell designs custom AI accelerators and the optical and switching chips that link AI clusters, and on Nov 2 agreed to buy Lumentum in a $115B all-stock deal. Q3 FY27 revenue rose 52% to a record $3.16B with data center up 75%, and Q4 is guided to $3.9B, with data center more than doubling. The stock slipped about 4% after hours on Dec 1, then recovered to close 0.2% higher at $153.92 on Dec 2 as analysts cut targets over the Lumentum deal.",
+  "zh": "迈威尔设计定制 AI 加速器以及连接 AI 集群的光与交换芯片，并于 11 月 2 日同意以 1,150 亿美元全股票交易收购 Lumentum。FY27 第三季营收增长 52% 至创纪录的 31.6 亿美元，数据中心 +75%；第四季指引 39 亿美元，数据中心将翻倍以上。12 月 1 日盘后股价下跌约 4%，但 12 月 2 日收复跌幅，收涨 0.2% 至 $153.92，同时分析师因 Lumentum 交易下调目标价。"
  },
  "valuation": {
   "k": {
@@ -53,8 +53,8 @@
   }
  },
  "sub_price": {
-  "en": "Daily closes with the 50-day average. The shares fell after the August report despite a raised outlook, and are about 58% below their 52-week high.",
-  "zh": "每日收盘价与50日均线。尽管 8 月财报上调展望，股价仍下跌，目前较 52 周高点低约 58%。"
+  "en": "Daily closes with the 50-day average. The shares closed 0.2% higher the day after the Q3 report despite a round of target cuts, and are about 53% below their 52-week high.",
+  "zh": "每日收盘价与50日均线。第三季财报次日，尽管多家机构下调目标价，股价仍收涨 0.2%，目前较 52 周高点低约 53%。"
  },
  "sub_rev": {
   "en": "Revenue in US$ millions, with GAAP gross margin on the right axis. Marvell's fiscal year ends around January 31. The last bar is company guidance at the midpoint.",
@@ -136,8 +136,8 @@
     "zh": "增长加速"
    },
    "p": {
-    "en": "Data center revenue grew 75% in Q3 and is expected to more than double in Q4. AI bookings remain \"exceptionally strong\", and the FY28 outlook was raised again, though without a new number.",
-    "zh": "第三季数据中心营收增长 75%，预计第四季翻倍以上。AI 订单“异常强劲”，FY28 展望再度上调，但未给出新数字。"
+    "en": "Data center revenue grew 75% in Q3 and is expected to more than double in Q4. AI bookings remain \"exceptionally strong\", and the FY28 revenue outlook was raised to more than $22B from $20B, roughly 80% growth.",
+    "zh": "第三季数据中心营收增长 75%，预计第四季翻倍以上。AI 订单“异常强劲”，FY28 营收展望由 200 亿美元上调至超过 220 亿美元，增长约 80%。"
    }
   },
   {
@@ -158,8 +158,8 @@
     "zh": "Lumentum 交易"
    },
    "p": {
-    "en": "Marvell will issue 4.5 shares per Lumentum share, giving Lumentum holders about 33% of the combined company. Management targets combined non-GAAP EPS above $35 by fiscal 2031. Closing is expected in the first half of 2028.",
-    "zh": "迈威尔将按每股 Lumentum 发行 4.5 股，Lumentum 股东合并后持股约 33%。管理层目标 2031 财年合并非GAAP每股收益超过 $35。预计 2028 年上半年完成。"
+    "en": "Marvell will issue 4.5 shares per Lumentum share, giving Lumentum holders about 33% of the combined company. Management targets combined non-GAAP EPS above $35 by fiscal 2031. Closing is now targeted by the end of calendar 2027, earlier than the first-half 2028 date first given.",
+    "zh": "迈威尔将按每股 Lumentum 发行 4.5 股，Lumentum 股东合并后持股约 33%。管理层目标 2031 财年合并非GAAP每股收益超过 $35。目前目标在 2027 年底前完成，早于最初给出的 2028 年上半年。"
    }
   },
   {
@@ -169,8 +169,8 @@
     "zh": "第三季仅符合预期"
    },
    "p": {
-    "en": "Revenue of $3.155B narrowly missed the $3.157B consensus while EPS beat by a cent or two; the stock fell about 4% after hours despite the strong Q4 guide.",
-    "zh": "营收 31.55 亿美元略低于 31.57 亿的一致预期，每股收益仅高出 1–2 美分；尽管第四季指引强劲，盘后仍跌约 4%。"
+    "en": "Revenue of $3.155B narrowly missed the $3.157B consensus while EPS beat by a cent or two; the stock fell about 4% after hours despite the strong Q4 guide, then closed 0.2% higher on Dec 2 as BofA, Needham, Wells Fargo and others cut targets.",
+    "zh": "营收 31.55 亿美元略低于 31.57 亿的一致预期，每股收益仅高出 1–2 美分；尽管第四季指引强劲，盘后仍跌约 4%；12 月 2 日收涨 0.2%，美银、Needham、富国银行等下调目标价。"
    }
   },
   {
@@ -220,7 +220,7 @@
    }
   },
   {
-   "date": "1H 2028",
+   "date": "End-2027",
    "h": {
     "en": "Lumentum deal close",
     "zh": "Lumentum 交易完成"
@@ -237,8 +237,16 @@
    "https://www.sec.gov/Archives/edgar/data/0001835632/000110465926133339/tm2630963d1_ex99-1.htm"
   ],
   [
+   "Q3 FY27 release and Lumentum update (Marvell)",
+   "https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction"
+  ],
+  [
    "Marvell and Lumentum to combine (press release)",
    "https://investor.marvell.com/_assets/_bc710563fb402b67d23d1ee89c2f36d9/marvell/news/2026-11-02_Marvell_and_Lumentum_to_Combine_Creating_a_1040.pdf"
+  ],
+  [
+   "Analyst target cuts after Q3 (Benzinga)",
+   "https://benzinga.com/trading-ideas/movers/26/12/63795072/marvell-stock-dips-after-mixed-q3-results"
   ],
   [
    "Q3 FY27 vs estimates (Reuters via Investing.com)",
@@ -265,13 +273,13 @@
    "https://stockanalysis.com/stocks/mrvl/financials/?p=quarterly"
   ],
   [
-   "Price and market data: Stocklake, Nov 27, 2026",
+   "Price and market data: Twelve Data / Yahoo Finance, Dec 2, 2026",
    "https://www.marvell.com"
   ]
  ],
  "foot": {
-  "en": "Fundamentals as of Dec 1, 2026. For research and education only, not investment advice. Not affiliated with Marvell Technology, Inc..",
-  "zh": "基本面数据截至 2026年12月1日。仅供研究与学习，不构成投资建议。与 Marvell Technology, Inc. 无关联。"
+  "en": "Fundamentals as of Dec 2, 2026. For research and education only, not investment advice. Not affiliated with Marvell Technology, Inc..",
+  "zh": "基本面数据截至 2026年12月2日。仅供研究与学习，不构成投资建议。与 Marvell Technology, Inc. 无关联。"
  },
  "quarters": [
   [
