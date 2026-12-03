@@ -57,9 +57,27 @@ try {
 } catch (e) { log("cnbc quotes:", e.message); }
 let tv = {};
 try {
-  const j = await get("https://scanner.tradingview.com/global/scan", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.tradingview.com" }, body: JSON.stringify({ symbols: { tickers: ITEMS.map((x) => x[6]) }, columns: ["close", "change_abs"] }) });
-  for (const x of j.data || []) tv[x.s] = { px: x.d[0], chg: x.d[1] };
+  const j = await get("https://scanner.tradingview.com/global/scan", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.tradingview.com" }, body: JSON.stringify({ symbols: { tickers: ITEMS.map((x) => x[6]) }, columns: ["close", "change_abs", "update_time"] }) });
+  for (const x of j.data || []) tv[x.s] = { px: x.d[0], chg: x.d[1], t: x.d[2] ? new Date(x.d[2] * 1000).toISOString() : null };
 } catch (e) { log("tradingview:", e.message); }
+
+// small file of delayed quotes for the left-hand panel; written every run, and alone when ONLY=quotes
+{
+  const oldQ = load("quotes.json", {}).q || {};
+  const q = {};
+  for (const [k, name, grp, unit, dp, cn, tvs] of ITEMS) {
+    const a = quotes[cn], t = tv[tvs];
+    // yields: TradingView (TVC) updates through Asian hours, CNBC often doesn't; take whichever quote is newer
+    if (unit === "%" && t?.px != null && t.t && (!a?.time || new Date(t.t) > new Date(a.time))) q[k] = { name, grp, unit, dp, px: t.px, chg: t.chg, prev: t.chg != null ? +(t.px - t.chg).toFixed(6) : null, time: t.t, src: "TradingView" };
+    else if (a?.px != null) q[k] = { name, grp, unit, dp, px: a.px, chg: a.chg, prev: a.prev ?? (a.chg != null ? +(a.px - a.chg).toFixed(6) : null), time: a.time ? new Date(a.time).toISOString() : null, src: "CNBC" };
+    else if (t?.px != null) q[k] = { name, grp, unit, dp, px: t.px, chg: t.chg, prev: t.chg != null ? +(t.px - t.chg).toFixed(6) : null, time: t.t, src: "TradingView" };
+    else if (oldQ[k]) q[k] = { ...oldQ[k], stale: true };
+  }
+  const n = Object.values(q).filter((x) => !x.stale).length;
+  if (n) writeFileSync(`${OUT}/quotes.json`, JSON.stringify({ updated: new Date().toISOString(), source: "CNBC delayed quotes (TradingView fallback); change is vs the previous session close", q }));
+  log(`quotes: ${n}/${ITEMS.length} fresh`);
+  if (process.env.ONLY === "quotes") process.exit(0);
+}
 
 for (const [k, name, grp, unit, dp, cn, tvs] of ITEMS) {
   const old = byK[k]?.hist || { d: [], o: [], h: [], l: [], c: [] };

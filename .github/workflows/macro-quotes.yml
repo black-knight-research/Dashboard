@@ -1,0 +1,62 @@
+name: Macro delayed quotes (intraday)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Hourly backup starts; one run loops for up to ~5h50m, refreshing every 15 minutes.
+    # Window: Mon 06:00 SGT (Sun 22:00 UTC) to Sat 06:00 SGT (Fri 22:00 UTC).
+    - cron: "5 * * * 1-5"
+    - cron: "5 22,23 * * 0"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: macro-quotes
+  cancel-in-progress: false
+
+jobs:
+  quotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch delayed quotes every 15 minutes while markets are open
+        env:
+          ONLY: quotes
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          open_now() {  # Sun 22:00 UTC through Fri 22:00 UTC
+            dow=$(date -u +%u); h=$(date -u +%H)
+            case $dow in
+              7) [ "$h" -ge 22 ] ;;
+              5) [ "$h" -lt 22 ] ;;
+              6) false ;;
+              *) true ;;
+            esac
+          }
+          start=$(date +%s)
+          while true; do
+            git pull -q --rebase origin main || true
+            node macro/scripts/fetch-macro.mjs macro/data || echo "fetch failed, will retry"
+            git add macro/data/quotes.json 2>/dev/null || true
+            if git diff --cached --quiet; then
+              echo "$(date -u +%H:%M) no change"
+            else
+              git commit -q -m "Macro: refresh delayed quotes"
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+              gh workflow run deploy.yml --ref main || true
+              echo "$(date -u +%H:%M) updated and redeployed"
+            fi
+            open_now || break
+            [ $(( $(date +%s) - start )) -gt 20400 ] && break   # hand over to the next run before the 355-min limit
+            sleep 900
+          done

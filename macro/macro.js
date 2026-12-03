@@ -202,12 +202,47 @@ function techRead() {
 
 // ---------------------------------------------------------------- boot
 function palette() { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#b7791f", green: "#2f855a", violet: "#7b4fa8" }; }
-Promise.all([get("macro.json"), get("commentary.json")]).then(([d, c]) => {
+// ---------------------------------------------------------------- live (delayed) quotes panel
+function liveQuotes(Q) {
+  const body = $("#lq-body"); if (!body) return;
+  let q = Q?.q, upd = Q?.updated;
+  if (!q) { // fall back to the quotes stored with the hourly build
+    q = {}; for (const x of D.items) if (x.live?.px != null) q[x.k] = { ...x, px: x.live.px, chg: x.live.chg, prev: x.live.chg != null ? x.live.px - x.live.chg : null, time: x.live.time ? new Date(x.live.time).toISOString() : null };
+    upd = D.updated;
+  }
+  const sg = (t, o) => new Date(t).toLocaleString("en-GB", { timeZone: "Asia/Singapore", ...o });
+  const rows = GROUPS.map(([g, gn]) => {
+    const xs = Object.entries(q).filter(([, x]) => x.grp === g); if (!xs.length) return "";
+    return `<tr class="g"><th colspan="3">${esc(gn)}</th></tr>` + xs.map(([k, x]) => {
+      const y = x.unit === "%";
+      // previous session close from the daily history, dated before the quote's local trading day
+      const tz = { jp: "Asia/Tokyo", de: "Europe/Berlin", fr: "Europe/Paris" }[g] || "America/New_York";
+      const day = x.time ? new Date(x.time).toLocaleDateString("en-CA", { timeZone: tz }) : null;
+      const h = IT[k]?.hist; let pc = null;
+      if (h && day) { let i = h.d.length - 1; while (i >= 0 && h.d[i] >= day) i--; if (i >= 0) pc = h.c[i]; }
+      let d = null;
+      if (y) d = pc != null ? (x.px - pc) * 100 : x.chg != null ? x.chg * 100 : null;
+      else if (x.chg != null && x.prev) d = (x.chg / x.prev) * 100;
+      else if (pc) { d = (x.px / pc - 1) * 100; x.chg = x.px - pc; }
+      const c = cls(x, d);
+      const t = x.time ? (Date.now() - new Date(x.time) > 12 * 36e5 ? sg(x.time, { day: "numeric", month: "short" }) + " " : "") + sg(x.time, { hour: "2-digit", minute: "2-digit" }) : "";
+      const sub = y ? `${t ? t + " SGT" : ""}` : `${x.chg != null ? (x.chg > 0 ? "+" : x.chg < 0 ? "−" : "") + "$" + f(Math.abs(x.chg), x.dp) : ""}${t ? " · " + t : ""}`;
+      return `<tr data-k="${k}"><td>${esc(x.name)}${x.stale ? " <small>stale</small>" : sub ? `<small>${esc(sub)}</small>` : ""}</td><td class="r">${y ? f(x.px, 3) + "%" : (x.unit.startsWith("$") ? "$" : "") + f(x.px, x.dp)}</td><td class="r ${c}">${d == null ? "–" : sgn(d, y ? 1 : 2) + (y ? "bp" : "%")}</td></tr>`;
+    }).join("");
+  }).join("");
+  body.innerHTML = rows || `<tr><td colspan="3">Quotes not available yet.</td></tr>`;
+  const ts = Object.values(q).map((x) => x.time).filter(Boolean).sort().at(-1);
+  $("#lq-when").innerHTML = `<b>As of ${ts ? sg(ts, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "–"} SGT</b> · refreshed ${upd ? sg(upd, { hour: "2-digit", minute: "2-digit" }) : "–"} SGT`;
+  body.onclick = (e) => { const r = e.target.closest("tr[data-k]"); if (!r || !IT[r.dataset.k]) return; const sel = $("#ch-sel"); if (sel) sel.value = r.dataset.k; pick(r.dataset.k); $("#chart")?.scrollIntoView({ behavior: "smooth" }); };
+}
+
+Promise.all([get("macro.json"), get("commentary.json"), get("quotes.json")]).then(([d, c, lq]) => {
   if (!d) { $("#recap-when").textContent = "Data not available yet."; return; }
   // defensive bad-tick filter for yields (same rule as the data job)
   for (const x of d.items) if (x.unit === "%") { const h = x.hist; for (let i = 0; i < h.d.length; i++) { const top = Math.max(h.o[i], h.c[i]), bot = Math.min(h.o[i], h.c[i]); if (h.h[i] - top > 0.25) h.h[i] = top; if (bot - h.l[i] > 0.25) h.l[i] = bot; } }
   D = d; CM = c; IT = Object.fromEntries(d.items.map((x) => [x.k, x]));
   palette(); recap(); board(); spreads();
+  try { liveQuotes(lq); } catch (e) { console.error(e); }
   const opts = GROUPS.map(([g, gn]) => `<optgroup label="${gn}">${d.items.filter((x) => x.grp === g).map((x) => `<option value="${x.k}">${esc(x.name)}</option>`).join("")}</optgroup>`).join("") + `<optgroup label="Spreads and ratios">${SPREADS.map((s) => `<option value="sp:${s[0]}">${esc(s[1])}</option>`).join("")}</optgroup>`;
   $("#ch-sel").innerHTML = opts; $("#ch-sel").onchange = (e) => pick(e.target.value);
   seg($("#ch-range"), Object.keys(RANGES), range, (k) => { range = k; draw.setRange && draw.setRange(); });
