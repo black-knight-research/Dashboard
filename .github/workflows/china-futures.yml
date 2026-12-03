@@ -19,7 +19,10 @@ concurrency:
 jobs:
   quotes:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # One run can stay up for the whole CFFEX session, because GitHub often
+    # skips the */15 scheduled runs. Extra scheduled runs queue behind it and
+    # exit quickly once the session is over.
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -27,26 +30,30 @@ jobs:
         with:
           node-version: 20
 
-      - name: Fetch delayed quotes for the listed CGB futures contracts
+      - name: Fetch delayed quotes through the session, every 10 minutes
         env:
           ONLY: contracts
-        run: node china/scripts/fetch-china.mjs china/data
-
-      - name: Commit if changed
-        id: commit
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git add china/data/futlive.json
-          if git diff --cached --quiet; then
-            echo "No changes."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "China: refresh CGB futures contract quotes"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push && break; sleep 5; done
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      - name: Redeploy the site
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy.yml --ref main
+          # Beijing time = UTC+8. Keep looping until 15:25 Beijing on weekdays.
+          in_session() {
+            dow=$(TZ=Asia/Shanghai date +%u); hm=$(TZ=Asia/Shanghai date +%H%M)
+            [ "$dow" -le 5 ] && [ "$hm" -ge 0925 ] && [ "$hm" -le 1525 ]
+          }
+          while true; do
+            git pull -q --rebase origin main || true
+            node china/scripts/fetch-china.mjs china/data || echo "fetch failed, will retry"
+            git add china/data/futlive.json
+            if git diff --cached --quiet; then
+              echo "$(date -u +%H:%M) no change"
+            else
+              git commit -q -m "China: refresh CGB futures contract quotes"
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+              gh workflow run deploy.yml --ref main || true
+              echo "$(date -u +%H:%M) updated and redeployed"
+            fi
+            in_session || break
+            sleep 600
+          done
