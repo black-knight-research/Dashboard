@@ -93,6 +93,11 @@ function recap() {
   if (!RC) { el.innerHTML = "<p class='mute'>Commentary not available yet.</p>"; return; }
   { const bx = $("#rc-buckets"); if (bx) { bx.innerHTML = RC.buckets?.length ? `<h3>Curve buckets: rich or cheap <small>1Y range</small></h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b><span class="tag ${/^(Rich|Bearish)/.test(b.view) ? "neg" : /^(Cheap|Bullish)/.test(b.view) ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p>${bucketRanges(b.bucket)}</div>`).join("")}</div><p class="fq-note">Bars show each measure's 1-year low–high from KOFIA curves; the dot is today. Left is rich (lower yield or tighter spread), right is cheap. Pctile is the share of the past year's closes below today.</p>`  : ""; bx.hidden = !RC.buckets?.length; } }
   $("#recap-when").innerHTML = `<b>Last updated: ${esc(RC.updatedLabel || RC.updated)}</b>`;
+  { // repeat the timestamp right above the commentary headline (it sits far below #recap-when on phones)
+    const h = $("#recap-head"); let s = document.getElementById("recap-stamp");
+    if (h && !s) { s = document.createElement("p"); s.id = "recap-stamp"; s.className = "when"; s.style.margin = "0 0 6px"; h.parentNode.insertBefore(s, h); }
+    if (s) s.innerHTML = $("#recap-when").innerHTML;
+  }
   $("#recap-head").textContent = RC.headline || "Korea bond market recap";
   el.innerHTML = (RC.paras || []).map((p) => `<p>${p}</p>`).join("") +
     (RC.data?.length ? `<h3 class="sub">Data releases and policy</h3><div class="scroll"><table class="mini"><thead><tr><th>Date</th><th>Release</th><th>Actual</th><th>Prior / consensus</th><th>Read-across for bonds</th></tr></thead><tbody>${RC.data.map((r) => `<tr><td>${esc(r.date)}</td><td class="w">${esc(r.name)}</td><td class="w2">${esc(r.actual)}</td><td class="w2">${esc(r.prior)}</td><td class="n">${esc(r.impact)}</td></tr>`).join("")}</tbody></table></div>` : "") +

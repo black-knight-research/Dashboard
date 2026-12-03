@@ -66,6 +66,11 @@ function recap() {
   $("#data-when").innerHTML = `Closes as of <b>${fmtD(asof)}</b>, refreshed ${ts.toLocaleString("en-GB", { timeZone: "Asia/Singapore", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} SGT.`;
   if (!CM) { $("#recap-when").textContent = "Commentary not available."; return; }
   $("#recap-when").innerHTML = `<b>${esc(CM.session)}</b> · written ${esc(CM.written)}`;
+  { // repeat the timestamp right above the commentary headline (it sits far below #recap-when on phones)
+    const h = $("#recap-head"); let s = document.getElementById("recap-stamp");
+    if (h && !s) { s = document.createElement("p"); s.id = "recap-stamp"; s.className = "when"; s.style.margin = "0 0 6px"; h.parentNode.insertBefore(s, h); }
+    if (s) s.innerHTML = $("#recap-when").innerHTML;
+  }
   $("#recap-head").textContent = CM.headline;
   $("#recap-body").innerHTML = (CM.sections || []).map((s) => `${s.h ? `<h4>${esc(s.h)}</h4>` : ""}${(s.p || []).map((x) => `<p>${x}</p>`).join("")}${s.list ? `<ul class="trades">${s.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`).join("");
 }
