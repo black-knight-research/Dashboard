@@ -42,7 +42,7 @@ jobs:
 
       - name: Build holders.json for every stock
         env:
-          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'stock-dashboard/1.0 (github.com/black-knight-research)' }}
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'black-knight-research dashboard rex.dashboard.research@gmail.com' }}
         run: |
           set -o pipefail
           # stderr also goes to annotations so the result shows on the run summary

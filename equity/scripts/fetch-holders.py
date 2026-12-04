@@ -20,7 +20,7 @@ import csv, io, json, os, re, sys, time, zipfile, datetime as dt, pathlib, urlli
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = pathlib.Path(os.environ.get("HOLDERS_CACHE", ROOT / ".cache" / "13f"))
-UA = os.environ.get("SEC_USER_AGENT") or "stock-dashboard/1.0 (github.com/black-knight-research)"
+UA = os.environ.get("SEC_USER_AGENT") or "black-knight-research dashboard rex.dashboard.research@gmail.com"
 INDEX = "https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets"
 TOP = 20
 csv.field_size_limit(10**9)
