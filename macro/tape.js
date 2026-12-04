@@ -11,14 +11,14 @@
     ["us2y", /^(ust|us|treasury)\b.*(2-year|\b2y\b)/i], ["us10y", /^(ust|us|treasury)\b.*(10-year|\b10y\b)/i], ["us30y", /^(ust|us|treasury)\b.*(30-year|\b30y\b)/i], ["curve", /2s10s/i],
     ["dxy", /dollar index|dxy/i], ["usdjpy", /usd\s*\/\s*jpy/i], ["eurusd", /eur\s*\/\s*usd/i],
     ["gold", /^gold/i], ["copper", /^copper/i],
-    ["usdcnh", /usd\s*\/\s*cnh/i], ["usdtwd", /usd\s*\/\s*twd/i], ["usdkrw", /usd\s*\/\s*krw/i], ["usdidr", /usd\s*\/\s*idr/i], ["usdinr", /usd\s*\/\s*inr/i], ["usdsgd", /usd\s*\/\s*sgd/i],
+    ["usdcnh", /usd\s*\/\s*cnh/i], ["usdtwd", /usd\s*\/\s*twd/i], ["usdkrw", /usd\s*\/\s*krw/i], ["usdidr", /usd\s*\/\s*idr/i], ["usdinr", /usd\s*\/\s*inr/i], ["usdsgd", /usd\s*\/\s*sgd/i], ["usdmyr", /usd\s*\/\s*myr/i], ["usdhkd", /usd\s*\/\s*hkd/i], ["usdthb", /usd\s*\/\s*thb/i],
     ["de2y", /bund.*\b2/i], ["de5y", /bund.*\b5/i], ["de10y", /bund.*\b10/i], ["fr2y", /oat.*\b2/i], ["fr5y", /oat.*\b5/i], ["fr10y", /oat.*\b10/i],
     ["jp2y", /jgb.*\b2/i], ["jp5y", /jgb.*\b5/i], ["jp10y", /jgb.*\b10/i],
     ["wti", /^wti/i], ["brent", /^brent/i], ["silver", /^silver/i]
   ];
   // rows the page adds below the commentary's table when the commentary does not already have them
   var EXTRA = [
-    ["Asian FX", ["usdcnh", "usdtwd", "usdkrw", "usdidr", "usdinr", "usdsgd"]],
+    ["Asian FX", ["usdcnh", "usdtwd", "usdkrw", "usdidr", "usdinr", "usdsgd", "usdmyr", "usdhkd", "usdthb"]],
     ["Bunds, OATs and JGBs", ["de2y", "de5y", "de10y", "fr2y", "fr5y", "fr10y", "jp2y", "jp5y", "jp10y"]],
     ["Energy and metals", ["wti", "brent", "silver", "gold"]]
   ];
