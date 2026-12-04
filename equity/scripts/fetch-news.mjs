@@ -23,9 +23,9 @@ const STOCKS = [
   { t: "MRVL", q: 'Marvell (stock OR shares OR MRVL OR earnings OR "custom silicon" OR optics)', m: /Marvell|MRVL/i },
   { t: "ROK", q: '"Rockwell Automation" OR "NYSE:ROK"', m: /Rockwell Automation|\bROK\b/ },
   { t: "AMAT", q: '"Applied Materials" OR "NASDAQ:AMAT"', m: /Applied Materials|AMAT/ },
-  { t: "ASML", q: 'ASML (stock OR shares OR earnings OR EUV OR lithography OR orders)', m: /ASML|\bEUV\b/ },
+  { t: "CRWD", q: 'CrowdStrike (stock OR shares OR CRWD OR earnings OR Falcon OR Kurtz OR Zscaler)', m: /CrowdStrike|\bCRWD\b/ },
   { t: "ANT", q: 'Anthropic (stock OR shares OR ANT OR IPO OR Claude OR earnings)', m: /Anthropic|\bANT\b|Claude/ },
-  { t: "GLW", q: '"Corning Inc" OR "Corning stock" OR "Corning shares" OR (Corning (earnings OR "optical fiber" OR glass))', m: /Corning|\bGLW\b/ },
+  { t: "ZS", q: 'Zscaler (stock OR shares OR earnings OR "zero trust" OR CrowdStrike OR Chaudhry)', m: /Zscaler|\bZS\b/ },
   { t: "BRK-B", q: '"Berkshire Hathaway" (stock OR shares OR earnings OR Buffett OR Abel OR buyback OR cash)', m: /Berkshire|Buffett|Greg Abel|BRK/ },
 ];
 const OUT = "data/news.json";

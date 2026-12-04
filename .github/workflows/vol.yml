@@ -2,6 +2,9 @@ name: Record implied volatility
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["equity/scripts/fetch-options.mjs"]
   schedule:
     # Once a day after the US close (21:50 UTC = 5:50pm EDT / 4:50pm EST), Mon–Fri
     - cron: "50 21 * * 1-5"

@@ -1,0 +1,52 @@
+{
+ "ticker": "ZS",
+ "asof": "2026-12-04",
+ "quarter": {
+  "en": "Q1 FY27 (October quarter)",
+  "zh": "FY27 第一季（10 月季度）"
+ },
+ "reported": "2026-11-23",
+ "timing": "bmo",
+ "review": {
+  "en": [
+   "Revenue rose 20% to $949M, above Zscaler's own guide, ARR grew 21% to $3.88B and RPO 23% to $7.29B. Operating cash flow was a record $541M and free cash flow $416M. GAAP gross margin improved to 77.1% (80.8% non-GAAP) and non-GAAP operating margin to 24.3%.",
+   "Zscaler released the quarter alongside its agreement to be acquired by CrowdStrike for 1.135 CRWD shares per share, a 34% premium. It cancelled the earnings call and withdrew guidance. The shares rose 18% that day and now trade close to the deal value."
+  ],
+  "zh": [
+   "营收增长 20% 至 9.49 亿美元，高于公司指引；ARR 增长 21% 至 38.8 亿，剩余履约义务增长 23% 至 72.9 亿。经营现金流创纪录达 5.41 亿，自由现金流 4.16 亿。GAAP 毛利率升至 77.1%（非 GAAP 80.8%），非 GAAP 营业利润率升至 24.3%。",
+   "Zscaler 在公布业绩的同时宣布被 CrowdStrike 以每股 1.135 股 CRWD 收购，溢价 34%。公司取消电话会并撤回指引。当日股价上涨 18%，目前接近交易价值。"
+  ]
+ },
+ "ceo": {
+  "name": {
+   "en": "Jay Chaudhry",
+   "zh": "Jay Chaudhry"
+  },
+  "since": "2007",
+  "bio": {
+   "en": "Founder, chairman and CEO; previously founded SecureIT, CipherTrust and AirDefense. Will keep running Zscaler and join CrowdStrike's board after the deal.",
+   "zh": "创始人、董事长兼 CEO；此前创办 SecureIT、CipherTrust 与 AirDefense。交易后将继续领导 Zscaler 并加入 CrowdStrike 董事会。"
+  }
+ },
+ "cfo": {
+  "name": {
+   "en": "Kevin Rubin",
+   "zh": "Kevin Rubin"
+  },
+  "since": "2024",
+  "bio": {
+   "en": "CFO; previously CFO of Alteryx and earlier finance roles at enterprise software companies.",
+   "zh": "CFO；此前任 Alteryx CFO，并曾在多家企业软件公司担任财务职务。"
+  }
+ },
+ "sources": [
+  {
+   "t": "Q1 FY27 results (Zscaler press release)",
+   "u": "https://finviz.com/news/425987/zscaler-announces-first-quarter-fiscal-year-2027-financial-results"
+  },
+  {
+   "t": "CrowdStrike to acquire Zscaler (press release)",
+   "u": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-acquire-zscaler-bringing-network-security-and-zero"
+  }
+ ]
+}

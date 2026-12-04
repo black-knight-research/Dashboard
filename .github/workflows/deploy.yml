@@ -57,9 +57,9 @@ jobs:
           node scripts/fetch-quote.mjs MRVL mrvl/data 2y
           node scripts/fetch-quote.mjs ROK rok/data 2y
           node scripts/fetch-quote.mjs AMAT amat/data 2y
-          node scripts/fetch-quote.mjs ASML asml/data 2y
           node scripts/fetch-quote.mjs ANT ant/data 2y
-          node scripts/fetch-quote.mjs GLW glw/data 2y
+          node scripts/fetch-quote.mjs CRWD crwd/data 2y
+          node scripts/fetch-quote.mjs ZS zs/data 2y
           node scripts/fetch-quote.mjs BRK-B brk/data 2y
 
       - name: Rebuild the quant ranking from the latest prices
@@ -85,7 +85,7 @@ jobs:
           cp equity/index.html _site/equity/
           cp equity/data/*.json _site/equity/data/ 2>/dev/null || true
           cp equity/assets/*.js equity/assets/*.css _site/equity/assets/
-          for d in arm tesla sndk spcx mu lite cohr googl meta skhy tsm avgo pltr mrvl rok amat asml ant glw brk; do
+          for d in arm tesla sndk spcx mu lite cohr googl meta skhy tsm avgo pltr mrvl rok amat crwd ant zs brk; do
             [ -d equity/$d ] || continue
             mkdir -p _site/equity/$d
             cp equity/$d/index.html _site/equity/$d/

@@ -1,0 +1,52 @@
+{
+ "ticker": "CRWD",
+ "asof": "2026-12-04",
+ "quarter": {
+  "en": "Q3 FY27 (October quarter)",
+  "zh": "FY27 第三季（10 月季度）"
+ },
+ "reported": "2026-11-23",
+ "timing": "bmo",
+ "review": {
+  "en": [
+   "Revenue rose 28% to $1.58B, about $54M above the top of guidance, and ending ARR grew 27% to $6.26B, the fifth quarter in a row of faster growth. Net new ARR was a record $419M, up 58% and more than $70M above the high end of guidance. Non-GAAP EPS was $0.34 and free cash flow a record $474M. Management raised the FY27 net new ARR growth guide to 45% and guided Q4 revenue to $1.64B.",
+   "The results came with the $43.9B all-stock purchase of Zscaler, CrowdStrike's entry into network security. Investors focused on the dilution and the roughly 11× ARR price, and the shares fell 9% on the day despite the beat."
+  ],
+  "zh": [
+   "营收增长 28% 至 15.8 亿美元，高出指引上限约 5,400 万；期末 ARR 增长 27% 至 62.6 亿，连续第五季加速。净新增 ARR 创纪录达 4.19 亿，增长 58%，超出指引上限逾 7,000 万。非 GAAP 每股收益 $0.34，自由现金流创纪录达 4.74 亿。管理层将 FY27 净新增 ARR 增长指引上调至 45%，Q4 营收指引 16.4 亿美元。",
+   "业绩同时公布以 439 亿美元全股票收购 Zscaler，进军网络安全。投资者关注摊薄及约 11 倍 ARR 的收购价，尽管业绩超预期，当日股价仍下跌 9%。"
+  ]
+ },
+ "ceo": {
+  "name": {
+   "en": "George Kurtz",
+   "zh": "George Kurtz"
+  },
+  "since": "2011",
+  "bio": {
+   "en": "Co-founder, president and CEO. Previously CTO of McAfee and founder of Foundstone; will lead the combined company after the Zscaler deal.",
+   "zh": "联合创始人、总裁兼 CEO。曾任 McAfee 首席技术官并创办 Foundstone；Zscaler 交易后将领导合并后的公司。"
+  }
+ },
+ "cfo": {
+  "name": {
+   "en": "Burt Podbere",
+   "zh": "Burt Podbere"
+  },
+  "since": "2015",
+  "bio": {
+   "en": "CFO since before the 2019 IPO; previously held senior finance roles at Macmillan Learning and Opera Solutions.",
+   "zh": "自 2019 年上市前起任 CFO；此前曾在 Macmillan Learning 与 Opera Solutions 担任高级财务职务。"
+  }
+ },
+ "sources": [
+  {
+   "t": "Q3 FY27 results (CrowdStrike 8-K, SEC)",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000035/crwd-20261123xex991.htm"
+  },
+  {
+   "t": "Why CrowdStrike stock was down (Motley Fool)",
+   "u": "https://fool.com/investing/2026/11/23/why-crowdstrike-stock-was-down-today"
+  }
+ ]
+}

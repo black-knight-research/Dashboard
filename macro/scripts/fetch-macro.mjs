@@ -103,10 +103,10 @@ const TAPE = [
 ];
 // key (equity page folder), CNBC symbol, TradingView name; alphabetical by ticker
 const STOCKS = [
-  ["amat", "AMAT", "AMAT"], ["ant", "ANT", "ANT"], ["arm", "ARM", "ARM"], ["asml", "ASML", "ASML"], ["avgo", "AVGO", "AVGO"],
-  ["brk", "BRK.B", "BRK.B"], ["cohr", "COHR", "COHR"], ["glw", "GLW", "GLW"], ["googl", "GOOGL", "GOOGL"], ["lite", "LITE", "LITE"],
+  ["amat", "AMAT", "AMAT"], ["ant", "ANT", "ANT"], ["arm", "ARM", "ARM"], ["avgo", "AVGO", "AVGO"],
+  ["brk", "BRK.B", "BRK.B"], ["cohr", "COHR", "COHR"], ["crwd", "CRWD", "CRWD"], ["googl", "GOOGL", "GOOGL"], ["lite", "LITE", "LITE"],
   ["meta", "META", "META"], ["mrvl", "MRVL", "MRVL"], ["mu", "MU", "MU"], ["pltr", "PLTR", "PLTR"], ["rok", "ROK", "ROK"],
-  ["skhy", "SKHY", "SKHY"], ["sndk", "SNDK", "SNDK"], ["spcx", "SPCX", "SPCX"], ["tesla", "TSLA", "TSLA"], ["tsm", "TSM", "TSM"],
+  ["skhy", "SKHY", "SKHY"], ["sndk", "SNDK", "SNDK"], ["spcx", "SPCX", "SPCX"], ["tesla", "TSLA", "TSLA"], ["tsm", "TSM", "TSM"], ["zs", "ZS", "ZS"],
 ];
 async function tape() {
   const cnSyms = TAPE.flatMap((x) => [x[4][0], x[5]?.[0]]).filter(Boolean);

@@ -6,7 +6,7 @@ diluted EPS, operating cash flow and capex (PP&E + capitalised software). Year-t
 Usage: python3 scripts/sec-quarters.py CRWD:1535527 ZS:1713683"""
 import json, os, sys, urllib.request, datetime as dt
 UA = os.environ.get("SEC_USER_AGENT") or "stock-dashboard/1.0 (github.com/black-knight-research)"
-C = {"rev": ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues"], "gp": ["GrossProfit"],
+C = {"rev": ["RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax"], "gp": ["GrossProfit"],
      "op": ["OperatingIncomeLoss"], "ni": ["NetIncomeLoss"], "eps": ["EarningsPerShareDiluted"],
      "ocf": ["NetCashProvidedByUsedInOperatingActivities"], "ppe": ["PaymentsToAcquirePropertyPlantAndEquipment"],
      "sw": ["PaymentsToDevelopSoftware", "PaymentsForSoftware"], "sbc": ["ShareBasedCompensation"]}

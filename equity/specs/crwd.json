@@ -1,0 +1,676 @@
+{
+ "dir": "crwd",
+ "ticker": "CRWD",
+ "exchange": "NASDAQ",
+ "name": "CrowdStrike",
+ "shares": 1032915000,
+ "beta": "1.17",
+ "snapshot": {
+  "price": "$266.71",
+  "date": "Dec 4, 2026",
+  "mcap": "$275B",
+  "range": "$85.68–286.99"
+ },
+ "eyebrow": {
+  "en": "CrowdStrike Holdings, Inc. · Class A common stock · Austin, Texas",
+  "zh": "CrowdStrike 控股 · A 类普通股 · 德州奥斯汀"
+ },
+ "title": {
+  "en": "The Falcon platform is accelerating, <em>and it is buying Zscaler to own the network too</em>.",
+  "zh": "Falcon 平台增长加速，<em>并收购 Zscaler 把网络安全也收入囊中</em>。"
+ },
+ "lede": {
+  "en": "CrowdStrike sells endpoint, cloud, identity and SIEM security as subscription modules on its Falcon platform. Q3 FY27 revenue rose 28% to $1.58B, ending ARR grew 27% to $6.26B (the fifth straight quarter of faster growth) and net new ARR hit a record $419M, up 58%. The same day it agreed to buy Zscaler for $43.9B in stock; the shares fell 9% on the dilution.",
+  "zh": "CrowdStrike 以订阅模块形式在 Falcon 平台上销售终端、云、身份与 SIEM 安全产品。FY27 第三季营收增长 28% 至 15.8 亿美元，期末 ARR 增长 27% 至 62.6 亿（连续第五个季度加速），净新增 ARR 创纪录达 4.19 亿，增长 58%。同日宣布以 439 亿美元全股票收购 Zscaler，股价因摊薄担忧下跌 9%。"
+ },
+ "valuation": {
+  "k": {
+   "en": "P/E (forward)",
+   "zh": "市盈率（预期）"
+  },
+  "v": "~160×",
+  "s": {
+   "en": "non-GAAP, next fiscal year consensus · GAAP profit is near break-even",
+   "zh": "非 GAAP，下一财年一致预期 · GAAP 利润接近盈亏平衡"
+  }
+ },
+ "analysts": {
+  "k": {
+   "en": "Q4 FY27 guide",
+   "zh": "FY27 Q4 指引"
+  },
+  "v": "$1.64B",
+  "s": {
+   "en": "+26% YoY · non-GAAP EPS $0.36",
+   "zh": "同比 +26% · 非 GAAP 每股 $0.36"
+  }
+ },
+ "earnings": {
+  "v": "Mar 2",
+  "s": {
+   "en": "Q4 FY27 · date estimated",
+   "zh": "FY27 第四季 · 日期为估计"
+  }
+ },
+ "sub_price": {
+  "en": "Daily closes with the 50-day average, adjusted for the 4-for-1 split on 2 July 2026. The shares fell 9% on the Zscaler deal but have since recovered to near their high.",
+  "zh": "每日收盘价与50日均线，已按 2026 年 7 月 2 日的一拆四调整。股价因 Zscaler 交易下跌 9%，其后已回升至接近高点。"
+ },
+ "sub_rev": {
+  "en": "GAAP revenue in US$ millions, with GAAP gross margin on the right axis. CrowdStrike's fiscal year ends January 31, so Q3 FY27 is the quarter to October 2026. EPS is split-adjusted. The last bar is the Q4 guide midpoint.",
+  "zh": "GAAP 营收单位为百万美元，右轴为 GAAP 毛利率。CrowdStrike 财年于1月31日结束，FY27 第三季即截至 2026 年 10 月的季度。每股收益已按拆股调整。最后一根柱为 Q4 指引中值。"
+ },
+ "rev_cells": [
+  {
+   "k": {
+    "en": "Q3 FY27 revenue",
+    "zh": "FY27 Q3 营收"
+   },
+   "v": "$1.58B",
+   "s": {
+    "en": "+28% YoY · subscription $1.50B, +29%",
+    "zh": "同比 +28% · 订阅 15.0 亿，+29%"
+   }
+  },
+  {
+   "k": {
+    "en": "Ending ARR",
+    "zh": "期末 ARR"
+   },
+   "v": "$6.26B",
+   "s": {
+    "en": "+27% YoY · 5th quarter of acceleration",
+    "zh": "同比 +27% · 连续第五季加速"
+   }
+  },
+  {
+   "k": {
+    "en": "Net new ARR",
+    "zh": "净新增 ARR"
+   },
+   "v": "$419M",
+   "s": {
+    "en": "record · +58% YoY",
+    "zh": "创纪录 · 同比 +58%"
+   }
+  },
+  {
+   "k": {
+    "en": "Falcon Flex ARR",
+    "zh": "Falcon Flex ARR"
+   },
+   "v": "$2.79B",
+   "s": {
+    "en": "+100% YoY",
+    "zh": "同比 +100%"
+   }
+  },
+  {
+   "k": {
+    "en": "Non-GAAP op. margin",
+    "zh": "非 GAAP 营业利润率"
+   },
+   "v": "25.6%",
+   "s": {
+    "en": "$405.5M · GAAP about 0%",
+    "zh": "4.06 亿美元 · GAAP 约 0%"
+   }
+  },
+  {
+   "k": {
+    "en": "Free cash flow",
+    "zh": "自由现金流"
+   },
+   "v": "$474M",
+   "s": {
+    "en": "record · 30% of revenue",
+    "zh": "创纪录 · 占营收 30%"
+   }
+  }
+ ],
+ "watch": [
+  {
+   "kind": "plus",
+   "h": {
+    "en": "ARR re-acceleration",
+    "zh": "ARR 再加速"
+   },
+   "p": {
+    "en": "Net new ARR beat the top of guidance by more than $70M and the FY27 net new ARR growth guide rose to 45% from 34%.",
+    "zh": "净新增 ARR 超出指引上限逾 7,000 万美元，FY27 净新增 ARR 增长指引由 34% 上调至 45%。"
+   }
+  },
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Flex and AI security",
+    "zh": "Flex 与 AI 安全"
+   },
+   "p": {
+    "en": "Falcon Flex ARR doubled to $2.79B, and Falcon Guardian, its AI-agent security product, passed $100M ARR in its first year.",
+    "zh": "Falcon Flex ARR 翻倍至 27.9 亿美元；AI 智能体安全产品 Falcon Guardian 首年 ARR 突破 1 亿美元。"
+   }
+  },
+  {
+   "kind": "watch",
+   "h": {
+    "en": "Zscaler deal",
+    "zh": "收购 Zscaler"
+   },
+   "p": {
+    "en": "$43.9B all-stock, 1.135 CRWD shares per ZS share; Zscaler holders end with about 16%. Close expected in the second half of FY28 after regulatory and shareholder approval.",
+    "zh": "439 亿美元全股票交易，每股 ZS 换 1.135 股 CRWD；Zscaler 股东将持有约 16%。预计于 FY28 下半年在监管与股东批准后完成。"
+   }
+  },
+  {
+   "kind": "risk",
+   "h": {
+    "en": "Valuation",
+    "zh": "估值"
+   },
+   "p": {
+    "en": "About 160× forward non-GAAP earnings and roughly break-even on a GAAP basis, after heavy stock-based pay; the deal adds dilution.",
+    "zh": "预期非 GAAP 市盈率约 160 倍，GAAP 口径因大额股权激励接近盈亏平衡；收购将进一步摊薄。"
+   }
+  }
+ ],
+ "calendar": [
+  {
+   "date": "Mar 2, 2027",
+   "h": {
+    "en": "Q4 FY27 earnings (est.)",
+    "zh": "FY27 第四季财报（估）"
+   },
+   "p": {
+    "en": "Guide: revenue $1,638–1,644M, non-GAAP EPS $0.36; FY27 revenue $6,078–6,084M.",
+    "zh": "指引：营收 16.38–16.44 亿美元，非 GAAP 每股 $0.36；FY27 营收 60.78–60.84 亿。"
+   }
+  },
+  {
+   "date": "H2 FY28",
+   "h": {
+    "en": "Zscaler deal close",
+    "zh": "Zscaler 交易完成"
+   },
+   "p": {
+    "en": "Expected between August 2027 and January 2028, subject to approvals.",
+    "zh": "预计于 2027 年 8 月至 2028 年 1 月之间完成，须获批准。"
+   }
+  }
+ ],
+ "sources": [
+  [
+   "Q3 FY27 results (CrowdStrike 8-K, SEC)",
+   "https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000035/crwd-20261123xex991.htm"
+  ],
+  [
+   "Q3 FY27 10-Q (SEC)",
+   "https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000038/crwd-20261031.htm"
+  ],
+  [
+   "CrowdStrike to acquire Zscaler (press release)",
+   "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-acquire-zscaler-bringing-network-security-and-zero"
+  ],
+  [
+   "4-for-1 stock split (CrowdStrike 8-K, SEC)",
+   "https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000022/crwd-20260603xex991.htm"
+  ],
+  [
+   "Quarterly figures: SEC XBRL company facts",
+   "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json"
+  ],
+  [
+   "Price and market data: Stocklake, Dec 4, 2026",
+   "https://www.crowdstrike.com"
+  ]
+ ],
+ "foot": {
+  "en": "Fundamentals as of Dec 4, 2026. For research and education only, not investment advice. Not affiliated with CrowdStrike Holdings, Inc.",
+  "zh": "基本面数据截至 2026年12月4日。仅供研究与学习，不构成投资建议。与 CrowdStrike Holdings, Inc. 无关联。"
+ },
+ "quarters": [
+  [
+   "Q4 FY22",
+   "Jan 2022",
+   431.0,
+   73.87,
+   -5.46,
+   -0.05
+  ],
+  [
+   "Q1 FY23",
+   "Apr 2022",
+   487.8,
+   74.0,
+   -4.9,
+   -0.04
+  ],
+  [
+   "Q2 FY23",
+   "Jul 2022",
+   535.2,
+   73.73,
+   -9.03,
+   -0.05
+  ],
+  [
+   "Q3 FY23",
+   "Oct 2022",
+   580.9,
+   72.76,
+   -9.71,
+   -0.06
+  ],
+  [
+   "Q4 FY23",
+   "Jan 2023",
+   637.4,
+   72.45,
+   -9.65,
+   -0.05
+  ],
+  [
+   "Q1 FY24",
+   "Apr 2023",
+   692.6,
+   75.57,
+   -2.81,
+   0.0
+  ],
+  [
+   "Q2 FY24",
+   "Jul 2023",
+   731.6,
+   75.0,
+   -2.1,
+   0.01
+  ],
+  [
+   "Q3 FY24",
+   "Oct 2023",
+   786.0,
+   75.19,
+   0.4,
+   0.03
+  ],
+  [
+   "Q4 FY24",
+   "Jan 2024",
+   845.3,
+   74.95,
+   1.48,
+   0.04
+  ],
+  [
+   "Q1 FY25",
+   "Apr 2024",
+   921.0,
+   75.57,
+   0.75,
+   0.04
+  ],
+  [
+   "Q2 FY25",
+   "Jul 2024",
+   963.9,
+   75.37,
+   1.42,
+   0.05
+  ],
+  [
+   "Q3 FY25",
+   "Oct 2024",
+   1010.2,
+   74.75,
+   -5.52,
+   -0.02
+  ],
+  [
+   "Q4 FY25",
+   "Jan 2025",
+   1058.5,
+   74.24,
+   -7.68,
+   -0.09
+  ],
+  [
+   "Q1 FY26",
+   "Apr 2025",
+   1103.4,
+   73.91,
+   -10.76,
+   -0.1
+  ],
+  [
+   "Q2 FY26",
+   "Jul 2025",
+   1169.0,
+   73.6,
+   -9.02,
+   -0.07
+  ],
+  [
+   "Q3 FY26",
+   "Oct 2025",
+   1234.2,
+   75.16,
+   -5.04,
+   -0.03
+  ],
+  [
+   "Q4 FY26",
+   "Jan 2026",
+   1305.4,
+   75.8,
+   -0.53,
+   0.04
+  ],
+  [
+   "Q1 FY27",
+   "Apr 2026",
+   1385.6,
+   75.3,
+   -2.21,
+   0.03
+  ],
+  [
+   "Q2 FY27",
+   "Jul 2026",
+   1470.9,
+   74.57,
+   -2.26,
+   0.01
+  ],
+  [
+   "Q3 FY27",
+   "Oct 2026",
+   1583.4,
+   75.92,
+   -0.05,
+   0.02
+  ]
+ ],
+ "guide": [
+  "Q4 FY27e",
+  1641.1,
+  "Jan 2027 · revenue guide midpoint",
+  "2027年1月 · 营收指引中值"
+ ],
+ "fcf": {
+  "sub": {
+   "en": "Free cash flow is operating cash flow minus capital spending and capitalised software, in US$ millions, for the 20 quarters from Q4 FY22 to Q3 FY27. Fiscal Q4 (January) is usually the strongest for billings. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支与资本化软件，单位百万美元，涵盖 FY22 第四季至 FY27 第三季共 20 个季度。财年第四季（1月）通常账单最强。浅色柱与斜体行为估算。"
+  },
+  "hist": [
+   [
+    "Q4 FY22",
+    "Jan 2022",
+    160,
+    32,
+    127
+   ],
+   [
+    "Q1 FY23",
+    "Apr 2022",
+    215,
+    57,
+    158
+   ],
+   [
+    "Q2 FY23",
+    "Jul 2022",
+    210,
+    74,
+    136
+   ],
+   [
+    "Q3 FY23",
+    "Oct 2022",
+    243,
+    69,
+    174
+   ],
+   [
+    "Q4 FY23",
+    "Jan 2023",
+    273,
+    64,
+    210
+   ],
+   [
+    "Q1 FY24",
+    "Apr 2023",
+    301,
+    73,
+    228
+   ],
+   [
+    "Q2 FY24",
+    "Jul 2023",
+    245,
+    55,
+    189
+   ],
+   [
+    "Q3 FY24",
+    "Oct 2023",
+    274,
+    34,
+    240
+   ],
+   [
+    "Q4 FY24",
+    "Jan 2024",
+    347,
+    63,
+    284
+   ],
+   [
+    "Q1 FY25",
+    "Apr 2024",
+    383,
+    60,
+    323
+   ],
+   [
+    "Q2 FY25",
+    "Jul 2024",
+    327,
+    54,
+    273
+   ],
+   [
+    "Q3 FY25",
+    "Oct 2024",
+    326,
+    95,
+    231
+   ],
+   [
+    "Q4 FY25",
+    "Jan 2025",
+    346,
+    105,
+    241
+   ],
+   [
+    "Q1 FY26",
+    "Apr 2025",
+    384,
+    103,
+    281
+   ],
+   [
+    "Q2 FY26",
+    "Jul 2025",
+    333,
+    48,
+    285
+   ],
+   [
+    "Q3 FY26",
+    "Oct 2025",
+    398,
+    100,
+    297
+   ],
+   [
+    "Q4 FY26",
+    "Jan 2026",
+    498,
+    120,
+    378
+   ],
+   [
+    "Q1 FY27",
+    "Apr 2026",
+    591,
+    120,
+    471
+   ],
+   [
+    "Q2 FY27",
+    "Jul 2026",
+    530,
+    151,
+    379
+   ],
+   [
+    "Q3 FY27",
+    "Oct 2026",
+    665,
+    189,
+    476
+   ]
+  ],
+  "est": [
+   [
+    "Q4 FY27",
+    "Jan 2027",
+    620,
+    150,
+    470
+   ],
+   [
+    "Q1 FY28",
+    "Apr 2027",
+    720,
+    150,
+    570
+   ],
+   [
+    "Q2 FY28",
+    "Jul 2027",
+    650,
+    160,
+    490
+   ],
+   [
+    "Q3 FY28",
+    "Oct 2027",
+    820,
+    180,
+    640
+   ]
+  ],
+  "cash": {
+   "k": {
+    "en": "Q3 operating cash",
+    "zh": "Q3 经营现金流"
+   },
+   "v": "$665M",
+   "s": {
+    "en": "FCF $474M, 30% margin",
+    "zh": "自由现金流 4.74 亿，利润率 30%"
+   }
+  },
+  "read": [
+   {
+    "en": "Cash generation is far stronger than GAAP profit suggests: stock-based pay is large and non-cash, and customers prepay annual subscriptions, so operating cash runs at 40% of revenue.",
+    "zh": "现金创造远强于 GAAP 利润所示：股权激励金额大且为非现金，客户预付年度订阅，经营现金流约占营收 40%。"
+   },
+   {
+    "en": "My base case has about $2.2B of free cash flow over the next four quarters, with capex rising for data centres and AI compute.",
+    "zh": "我的基准情形假设未来四季自由现金流约 22 亿美元，资本开支因数据中心与 AI 算力投入而上升。"
+   }
+  ],
+  "out": [
+   {
+    "h": {
+     "en": "Capex and software",
+     "zh": "资本开支与软件"
+    },
+    "p": {
+     "en": "About $190M in Q3, rising with cloud and AI infrastructure.",
+     "zh": "Q3 约 1.9 亿美元，随云与 AI 基础设施投入上升。"
+    }
+   },
+   {
+    "h": {
+     "en": "Acquisitions",
+     "zh": "收购"
+    },
+    "p": {
+     "en": "Dreadnode closed in November for $75M cash; the Zscaler deal is paid in stock.",
+     "zh": "Dreadnode 于 11 月以 7,500 万美元现金完成收购；Zscaler 交易以股票支付。"
+    }
+   }
+  ],
+  "in": [
+   {
+    "h": {
+     "en": "Subscriptions",
+     "zh": "订阅"
+    },
+    "p": {
+     "en": "$1.50B in Q3, up 29%.",
+     "zh": "Q3 为 15.0 亿美元，增长 29%。"
+    }
+   },
+   {
+    "h": {
+     "en": "Falcon Flex",
+     "zh": "Falcon Flex"
+    },
+    "p": {
+     "en": "$2.79B of ending ARR, doubled in a year.",
+     "zh": "期末 ARR 27.9 亿美元，一年翻倍。"
+    }
+   }
+  ],
+  "bridge": [
+   [
+    {
+     "en": "Free cash flow, 4 quarters (est.)",
+     "zh": "4季自由现金流（估）"
+    },
+    2170
+   ],
+   [
+    {
+     "en": "Dreadnode acquisition",
+     "zh": "收购 Dreadnode"
+    },
+    -75
+   ]
+  ],
+  "bridgeEnd": {
+   "en": "Cash added, Oct 2027 (est.)",
+   "zh": "新增现金，2027年10月（估）"
+  },
+  "bridgeNote": {
+   "en": "Starts from zero to show the next year's cash generation only.",
+   "zh": "由零起算，仅显示未来一年的现金创造。"
+  },
+  "src": [
+   [
+    "Quarterly cash flow: SEC XBRL company facts",
+    "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json"
+   ],
+   [
+    "Q3 FY27 results (CrowdStrike 8-K, SEC)",
+    "https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000035/crwd-20261123xex991.htm"
+   ]
+  ]
+ }
+}

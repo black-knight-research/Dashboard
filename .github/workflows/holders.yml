@@ -2,6 +2,9 @@ name: Refresh top shareholders (13F)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["equity/scripts/fetch-holders.py"]
   schedule:
     # Weekly, Monday 02:15 UTC. The SEC posts a new 13F data set each quarter;
     # weeks with nothing new end without a commit.

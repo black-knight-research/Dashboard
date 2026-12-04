@@ -43,9 +43,9 @@ STOCKS = [
     ("mrvl", "MRVL", "573874104", r"^MARVELL TECH"),
     ("rok", "ROK", "773903109", r"^ROCKWELL AUTOMATION"),
     ("amat", "AMAT", "038222105", r"^APPLIED MATL|^APPLIED MATERIALS"),
-    ("asml", "ASML", "N07059210", r"^ASML HOLDING"),
+    ("crwd", "CRWD", "22788C105", r"^CROWDSTRIKE"),
     ("ant", "ANT", None, r"^ANTHROPIC"),
-    ("glw", "GLW", "219350105", r"^CORNING INC"),
+    ("zs", "ZS", "98980G102", r"^ZSCALER"),
     ("brk", "BRK-B", "084670702", r"^BERKSHIRE HATHAWAY INC DEL.*CL B|^BERKSHIRE HATHAWAY"),
 ]
 

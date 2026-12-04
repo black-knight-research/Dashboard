@@ -6,11 +6,11 @@
   var tb = document.querySelector("#stk-t tbody");
   if (!tb) return;
   var NAMES = {
-    amat: ["AMAT", "Applied Materials"], ant: ["ANT", "Anthropic"], arm: ["ARM", "Arm"], asml: ["ASML", "ASML"],
-    avgo: ["AVGO", "Broadcom"], brk: ["BRK-B", "Berkshire"], cohr: ["COHR", "Coherent"], glw: ["GLW", "Corning"],
+    amat: ["AMAT", "Applied Materials"], ant: ["ANT", "Anthropic"], arm: ["ARM", "Arm"],
+    avgo: ["AVGO", "Broadcom"], brk: ["BRK-B", "Berkshire"], cohr: ["COHR", "Coherent"], crwd: ["CRWD", "CrowdStrike"],
     googl: ["GOOGL", "Alphabet"], lite: ["LITE", "Lumentum"], meta: ["META", "Meta"], mrvl: ["MRVL", "Marvell"],
     mu: ["MU", "Micron"], pltr: ["PLTR", "Palantir"], rok: ["ROK", "Rockwell"], skhy: ["SKHY", "SK hynix"],
-    sndk: ["SNDK", "Sandisk"], spcx: ["SPCX", "SpaceX"], tesla: ["TSLA", "Tesla"], tsm: ["TSM", "TSMC"]
+    sndk: ["SNDK", "Sandisk"], spcx: ["SPCX", "SpaceX"], tesla: ["TSLA", "Tesla"], tsm: ["TSM", "TSMC"], zs: ["ZS", "Zscaler"]
   };
   var TAG = { PRE_MKT: "Pre-market", POST_MKT: "After hours", REG_MKT: "Regular" };
 

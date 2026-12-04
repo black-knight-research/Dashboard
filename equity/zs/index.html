@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zscaler ZS Dashboard</title>
+<meta name="description" content="Zscaler (NASDAQ: ZS) investor dashboard: price, quarterly revenue and margins, free cash flow, watch list, news and calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/stock.css?v=2">
+<style>.chart.rev{height:320px} tr.guide td{color:var(--muted);font-style:italic}</style>
+<link rel="stylesheet" href="../assets/theme.css?v=3">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <span class="tick">NASDAQ: ZS</span>
+  <span class="bar-px" id="barPx">$296.95</span>
+  <span class="chg" id="barChg"></span>
+  <span class="live" id="barLive"><i class="dot"></i><span id="barTime">snapshot</span></span>
+  <nav class="sec" aria-label="Sections">
+    <a href="../" data-i="n_home">All stocks</a>
+    <a href="#overview" data-i="n_over">Overview</a>
+    <a href="#price" data-i="n_price">Price</a>
+    <a href="#revenue" data-i="n_rev">Revenue</a>
+    <a href="#cashflow" data-i="n_fcf">Cash flow</a>
+    <a href="#watch" data-i="n_watch">Watch list</a>
+    <a href="#news" data-i="n_news">News</a>
+    <a href="#sources" data-i="n_src">Sources</a>
+  </nav>
+  <div class="tools">
+    <button class="tg" id="langBtn" type="button" aria-label="Switch language">中文</button>
+    <button class="tg" id="themeBtn" type="button" aria-label="Switch theme">◐ Auto</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero" id="overview">
+    <div>
+      <div data-i="eyebrow" class="eyebrow">Zscaler, Inc. · Common stock · Santa Clara, California</div>
+      <h1 data-ih="title">The zero-trust network leader, <em>now trading on CrowdStrike's offer</em>.</h1>
+      <p data-i="lede" class="lede">Zscaler runs a cloud security exchange that sits between users, AI agents and applications, replacing firewalls and VPNs. Q1 FY27 revenue rose 20% to $949M, ARR grew 21% to $3.88B and free cash flow was a record $416M. On 23 November it agreed to be bought by CrowdStrike for 1.135 CRWD shares per share, so ZS now tracks CRWD's price, less a small deal spread. It withdrew guidance and cancelled its call.</p>
+    </div>
+    <div class="pxbox">
+      <div class="eyebrow" id="pxLabel">Last close · Dec 4, 2026</div>
+      <div class="pxbig" id="pxBig">$296.95</div>
+      <div class="chg" id="pxChg"></div>
+      <div class="pxnote" id="pxNote"></div>
+      <div id="tv" style="margin-top:12px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>
+    </div>
+  </div>
+
+  <div class="cells" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px">
+    <div class="cell"><div class="k"><span data-i="k_mcap">Market cap</span></div><div class="v" id="mcap">$48.7B</div><div class="s"><span data-i="s_mcap">at current price</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_52">52-week range</span></div><div class="v" id="r52">$114.63–309.58</div><div class="s"><span data-i="s_52">closing low / high</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_val">Deal value per share</span></div><div class="v">$302.72</div><div class="s"><span data-i="s_val">1.135 × CRWD $266.71, Dec 4 · ZS $296.95, spread ~1.9%</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_ttm">Revenue TTM</span></div><div class="v" id="ttmV"></div><div class="s" id="ttmS"></div></div>
+    <div class="cell"><div class="k"><span data-i="k_an">Deal terms</span></div><div class="v">1.135 CRWD</div><div class="s"><span data-i="s_an">all-stock · 34% premium at announcement · $43.9B</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_er">Next earnings</span></div><div class="v">Late Feb</div><div class="s"><span data-i="s_er">Q2 FY27 · no call while the deal is pending</span></div></div>
+  </div>
+
+  <section id="price">
+    <h2><span data-i="h_price">Price, last 12 months</span></h2>
+    <p data-i="sub_price" class="sub">Daily closes with the 50-day average. The shares jumped 18% on 23 November when CrowdStrike's offer was announced, and now move with CrowdStrike's stock.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="range" role="group" aria-label="Range">
+          <button type="button" data-r="66" aria-pressed="false">3M</button>
+          <button type="button" data-r="128" aria-pressed="false">6M</button>
+          <button type="button" data-r="0" aria-pressed="true">1Y</button>
+        </div>
+        <div class="chart"><canvas id="cPrice" aria-label="ZS daily close price chart"></canvas></div>
+      </div>
+      <div class="cells">
+        <div class="cell"><div class="k"><span data-i="k_hi">1Y closing high</span></div><div class="v" id="hiV">—</div><div class="s" id="hiS"></div></div>
+        <div class="cell"><div class="k"><span data-i="k_lo">1Y closing low</span></div><div class="v" id="loV">—</div><div class="s" id="loS"></div></div>
+        <div class="cell"><div class="k">SMA 50</div><div class="v" id="s50V">—</div><div class="s" id="s50S"></div></div>
+        <div class="cell"><div class="k">SMA 200</div><div class="v" id="s200V">—</div><div class="s" id="s200S"></div></div>
+        <div class="cell"><div class="k">RSI 14</div><div class="v" id="rsiV">—</div><div class="s" id="rsiS"></div></div>
+        <div class="cell"><div class="k"><span data-i="k_move">Avg daily move</span></div><div class="v" id="mvV">—</div><div class="s"><span data-i="s_move">last 20 sessions</span></div></div>
+        <div class="cell"><div class="k">Beta</div><div class="v">0.80</div><div class="s"><span data-i="s_beta">vs. S&P 500</span></div></div>
+        <div class="cell"><div class="k"><span data-i="k_dd">From peak</span></div><div class="v" id="ddv">—</div><div class="s" id="ddS"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="technicals" aria-label="Technical analysis"></section>
+
+  <section id="options" aria-label="Options"></section>
+
+  <section id="revenue">
+    <h2><span data-i="h_rev">Revenue and margins, by quarter</span></h2>
+    <p data-i="sub_rev" class="sub">GAAP revenue in US$ millions, with GAAP gross margin on the right axis. Zscaler's fiscal year ends July 31, so Q1 FY27 is the quarter to October 2026. Guidance was withdrawn with the deal, so there is no guide bar.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="legend"><span><i class="sw" style="background:var(--accent)"></i><span data-i="l_rev">Revenue</span></span><span><i class="sw" style="background:var(--copper);height:3px;vertical-align:3px"></i><span data-i="l_gm">Gross margin (right axis)</span></span><span><i class="sw" style="background:var(--line)"></i><span data-i="l_g">Guidance</span></span></div>
+        <div class="chart rev"><canvas id="cRev" aria-label="Quarterly revenue and gross margin"></canvas></div>
+      </div>
+      <div class="cells"><div class="cell"><div class="k"><span data-i="kc0">Q1 FY27 revenue</span></div><div class="v">$949M</div><div class="s"><span data-i="sc0">+20% YoY · above its own guide</span></div></div><div class="cell"><div class="k"><span data-i="kc1">ARR</span></div><div class="v">$3.88B</div><div class="s"><span data-i="sc1">+21% YoY · net new $111M</span></div></div><div class="cell"><div class="k"><span data-i="kc2">RPO</span></div><div class="v">$7.29B</div><div class="s"><span data-i="sc2">+23% YoY</span></div></div><div class="cell"><div class="k"><span data-i="kc3">$1M+ ARR customers</span></div><div class="v">803</div><div class="s"><span data-i="sc3">+15% YoY</span></div></div><div class="cell"><div class="k"><span data-i="kc4">Non-GAAP op. margin</span></div><div class="v">24.3%</div><div class="s"><span data-i="sc4">$230M · GAAP −3.5%</span></div></div><div class="cell"><div class="k"><span data-i="kc5">Free cash flow</span></div><div class="v">$416M</div><div class="s"><span data-i="sc5">record · 44% of revenue</span></div></div></div>
+    </div>
+    <div class="panel tbl" style="margin-top:16px">
+      <table>
+        <thead><tr><th><span data-i="t_q">Quarter</span></th><th><span data-i="t_end">Ended</span></th><th><span data-i="t_rev">Revenue, US$M</span></th><th><span data-i="t_yoy">YoY</span></th><th><span data-i="t_gm">Gross margin</span></th><th><span data-i="t_om">Op. margin</span></th><th><span data-i="t_eps">EPS (GAAP)</span></th></tr></thead>
+        <tbody id="qBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cashflow" aria-label="Free cash flow"></section>
+
+  <section id="holders" aria-label="Top shareholders"></section>
+
+  <section id="analysts" aria-label="Analyst ratings"></section>
+
+  <section id="watch">
+    <h2><span data-i="h_watch">Watch list</span></h2>
+    <p data-i="sub_watch" class="sub">What moves the thesis, sorted by direction.</p>
+    <div class="wl"><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w0h">Zscaler deal</h3><p data-i="w0p">Each ZS share becomes 1.135 CRWD shares. The value moves with CRWD, so ZS is effectively a CRWD position plus a small spread that closes if the deal completes.</p></div></div><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w1h">Founder lock-up</h3><p data-i="w1p">Jay Chaudhry and affiliates, about 34% of the vote, have agreed to support the deal; he will keep running Zscaler and join CrowdStrike's board.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w2h">Regulatory review</h3><p data-i="w2p">The largest cybersecurity deal on record needs antitrust clearance; closing is not expected before August 2027. A break would send ZS back toward its pre-deal price near $195.</p></div></div><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w3h">Business still growing</h3><p data-i="w3p">Revenue +20% and record cash flow; four of its five largest Security for AI deals came in Q1.</p></div></div></div>
+  </section>
+
+  <section id="news" data-src="../data/news.json" data-tickers="ZS" aria-label="Latest news"></section>
+
+  <section id="calendar">
+    <h2><span data-i="h_cal">Calendar</span></h2>
+    <div class="cal"><div class="item"><div><div class="date">Late Feb 2027</div><h3 data-i="c0h">Q2 FY27 results (est.)</h3><p data-i="c0p">Press release only; guidance withdrawn.</p></div></div><div class="item"><div><div class="date">TBA</div><h3 data-i="c1h">Zscaler shareholder vote</h3><p data-i="c1p">Date set once the proxy statement is filed.</p></div></div><div class="item"><div><div class="date">H2 CRWD FY28</div><h3 data-i="c2h">Expected close</h3><p data-i="c2p">Between August 2027 and January 2028, subject to approvals.</p></div></div></div>
+  </section>
+
+  <section id="sources">
+    <h2><span data-i="h_src">Sources</span></h2>
+    <ol class="src"><li><a href="https://finviz.com/news/425987/zscaler-announces-first-quarter-fiscal-year-2027-financial-results" target="_blank" rel="noopener">Q1 FY27 results (Zscaler press release)</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/0001713683/000119312526470946/d255961d425.htm" target="_blank" rel="noopener">Q1 FY27 results and deal communication (Zscaler 425, SEC)</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000038/crwd-20261031.htm" target="_blank" rel="noopener">Merger terms (CrowdStrike 10-Q, SEC)</a></li><li><a href="https://quartr.com/events/zscaler-inc-zs-q1-2027_332H3IZX" target="_blank" rel="noopener">Q1 FY27 summary (Quartr)</a></li><li><a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json" target="_blank" rel="noopener">Quarterly figures: SEC XBRL company facts</a></li><li><a href="https://www.zscaler.com" target="_blank" rel="noopener">Price and market data: Stocklake, Dec 4, 2026</a></li></ol>
+  </section>
+
+  <footer><span id="footTime"></span> <span data-i="foot">Fundamentals as of Dec 4, 2026. For research and education only, not investment advice. Not affiliated with Zscaler, Inc.</span></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const KEY = "zs", SHARES = 164123000, TV = "NASDAQ:ZS";
+// [quarter, ended, revenue US$M, gross margin %, operating margin %, GAAP EPS]  oldest first
+const Q = [["Q2 FY22", "Jan 2022", 255.6, 77.39, -32.84, -0.71], ["Q3 FY22", "Apr 2022", 286.8, 77.68, -30.19, -0.72], ["Q4 FY22", "Jul 2022", 318.1, 78.52, -25.95, -0.69], ["Q1 FY23", "Oct 2022", 355.5, 78.43, -19.43, -0.48], ["Q2 FY23", "Jan 2023", 387.6, 77.4, -16.83, -0.4], ["Q3 FY23", "Apr 2023", 418.8, 77.11, -13.31, -0.32], ["Q4 FY23", "Jul 2023", 455.0, 77.43, -9.79, -0.2], ["Q1 FY24", "Oct 2023", 496.7, 77.57, -9.27, -0.23], ["Q2 FY24", "Jan 2024", 525.0, 77.68, -8.66, -0.19], ["Q3 FY24", "Apr 2024", 553.2, 78.61, -0.54, 0.12], ["Q4 FY24", "Jul 2024", 592.9, 78.04, -4.55, -0.09], ["Q1 FY25", "Oct 2024", 628.0, 77.47, -4.88, -0.08], ["Q2 FY25", "Jan 2025", 647.9, 77.08, -6.2, -0.05], ["Q3 FY25", "Apr 2025", 678.0, 77.0, -3.75, -0.03], ["Q4 FY25", "Jul 2025", 719.2, 76.05, -4.48, -0.11], ["Q1 FY26", "Oct 2025", 788.1, 76.56, -4.61, -0.07], ["Q2 FY26", "Jan 2026", 815.8, 76.55, -6.35, -0.21], ["Q3 FY26", "Apr 2026", 850.5, 77.35, -3.49, -0.09], ["Q4 FY26", "Jul 2026", 898.2, 76.73, -1.72, -0.02], ["Q1 FY27", "Oct 2026", 949.3, 77.08, -3.5, -0.17]];
+// guidance or consensus for the next quarter: [label, revenue US$M, note en, note zh] or null
+const G = null;
+// optional fixed TTM revenue cell when quarters are not consecutive
+const TTM = null;
+window.CUR_SYM = "$";
+let P = {d:[],c:[]};
+const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "FY27 Q1 营收", "sc0": "同比 +20% · 高于公司指引", "kc1": "ARR", "sc1": "同比 +21% · 净新增 1.11 亿", "kc2": "剩余履约义务", "sc2": "同比 +23%", "kc3": "ARR 超百万客户", "sc3": "同比 +15%", "kc4": "非 GAAP 营业利润率", "sc4": "2.30 亿美元 · GAAP −3.5%", "kc5": "自由现金流", "sc5": "创纪录 · 占营收 44%", "w0h": "收购 Zscaler", "w0p": "每股 ZS 将换成 1.135 股 CRWD。交易价值随 CRWD 变动，ZS 实际上等同于持有 CRWD 加上一小段价差，交易完成时价差收敛。", "w1h": "创始人锁定", "w1p": "Jay Chaudhry 及关联方（约 34% 投票权）同意支持交易；他将继续领导 Zscaler 并加入 CrowdStrike 董事会。", "w2h": "监管审查", "w2p": "史上最大网络安全交易需反垄断审批，预计 2027 年 8 月前不会完成。若交易破裂，ZS 可能回落至交易前约 195 美元。", "w3h": "业务仍在增长", "w3p": "营收增长 20%，现金流创纪录；五大 AI 安全订单中有四笔在 Q1 签下。", "c0h": "FY27 第二季业绩（估）", "c0p": "仅发布新闻稿；指引已撤回。", "c1h": "Zscaler 股东投票", "c1p": "委托书提交后确定日期。", "c2h": "预计完成", "c2p": "2027 年 8 月至 2028 年 1 月之间，须获批准。", "eyebrow": "Zscaler · 普通股 · 加州圣克拉拉", "title": "零信任网络安全龙头，<em>股价已由 CrowdStrike 收购条款主导</em>。", "lede": "Zscaler 运营位于用户、AI 智能体与应用之间的云安全交换平台，取代防火墙与 VPN。FY27 第一季营收增长 20% 至 9.49 亿美元，ARR 增长 21% 至 38.8 亿，自由现金流创纪录达 4.16 亿。11 月 23 日同意被 CrowdStrike 收购，每股换 1.135 股 CRWD，因此 ZS 股价现跟随 CRWD，仅差少量交易价差。公司已撤回指引并取消电话会。", "k_val": "每股交易价值", "s_val": "1.135 × CRWD $266.71（12月4日）· ZS $296.95，价差约 1.9%", "k_an": "交易条款", "s_an": "全股票 · 宣布时溢价 34% · 439 亿美元", "s_er": "FY27 第二季 · 交易期间不召开电话会", "sub_price": "每日收盘价与50日均线。11 月 23 日 CrowdStrike 宣布收购当天股价跳升 18%，此后随 CrowdStrike 股价波动。", "sub_rev": "GAAP 营收单位为百万美元，右轴为 GAAP 毛利率。Zscaler 财年于7月31日结束，FY27 第一季即截至 2026 年 10 月的季度。因交易已撤回指引，故无指引柱。", "foot": "基本面数据截至 2026年12月4日。仅供研究与学习，不构成投资建议。与 Zscaler, Inc. 无关联。"}};
+</script>
+<script src="../assets/stock-page.js?v=1"></script>
+<script src="fcf-data.js?v=1"></script>
+<script src="../assets/fcf.js?v=4"></script>
+<script src="../assets/news.js?v=2"></script>
+<script src="../assets/technicals.js?v=1"></script>
+<script src="../assets/holders.js?v=3"></script>
+<script src="../assets/insiders.js?v=1"></script>
+<script src="../assets/options.js?v=1"></script>
+<script src="../assets/analysts.js?v=1"></script>
+<script src="../assets/mgmt.js?v=1"></script>
+</body>
+</html>

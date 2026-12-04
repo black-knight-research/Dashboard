@@ -9,7 +9,7 @@ const STOCKS = [
   ["mu", "Micron", "美光"], ["lite", "Lumentum", "Lumentum"], ["cohr", "Coherent", "Coherent"], ["googl", "Alphabet", "Alphabet"],
   ["meta", "Meta", "Meta"], ["skhy", "SK hynix", "SK 海力士"], ["tsm", "TSMC", "台积电"], ["avgo", "Broadcom", "博通"],
   ["pltr", "Palantir", "Palantir"], ["mrvl", "Marvell", "迈威尔"], ["rok", "Rockwell", "罗克韦尔"], ["amat", "Applied Materials", "应用材料"],
-  ["asml", "ASML", "阿斯麦"], ["ant", "Anthropic", "Anthropic"], ["glw", "Corning", "康宁"], ["brk", "Berkshire", "伯克希尔"],
+  ["crwd", "CrowdStrike", "CrowdStrike"], ["ant", "Anthropic", "Anthropic"], ["zs", "Zscaler", "Zscaler"], ["brk", "Berkshire", "伯克希尔"],
 ];
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

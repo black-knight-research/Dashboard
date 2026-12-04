@@ -2,6 +2,9 @@ name: Refresh analyst ratings and insider trades
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["equity/scripts/fetch-analysts.mjs"]
   schedule:
     # Before the US open and after the close, Mon–Fri (UTC)
     - cron: "40 12 * * 1-5"

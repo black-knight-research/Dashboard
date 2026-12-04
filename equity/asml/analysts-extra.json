@@ -1,7 +1,0 @@
-{
-  "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
-  "actions": [
-    ["2026-10-16", "DBS", "Buy", "Buy", "main", 2314, 1523, "Raises"],
-    ["2026-10-16", "Bernstein", "Outperform", "Outperform", "main", 2713, 2713, "Maintains"]
-  ]
-}

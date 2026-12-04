@@ -1,0 +1,681 @@
+{
+ "dir": "zs",
+ "ticker": "ZS",
+ "exchange": "NASDAQ",
+ "name": "Zscaler",
+ "shares": 164123000,
+ "beta": "0.80",
+ "snapshot": {
+  "price": "$296.95",
+  "date": "Dec 4, 2026",
+  "mcap": "$48.7B",
+  "range": "$114.63–309.58"
+ },
+ "eyebrow": {
+  "en": "Zscaler, Inc. · Common stock · Santa Clara, California",
+  "zh": "Zscaler · 普通股 · 加州圣克拉拉"
+ },
+ "title": {
+  "en": "The zero-trust network leader, <em>now trading on CrowdStrike's offer</em>.",
+  "zh": "零信任网络安全龙头，<em>股价已由 CrowdStrike 收购条款主导</em>。"
+ },
+ "lede": {
+  "en": "Zscaler runs a cloud security exchange that sits between users, AI agents and applications, replacing firewalls and VPNs. Q1 FY27 revenue rose 20% to $949M, ARR grew 21% to $3.88B and free cash flow was a record $416M. On 23 November it agreed to be bought by CrowdStrike for 1.135 CRWD shares per share, so ZS now tracks CRWD's price, less a small deal spread. It withdrew guidance and cancelled its call.",
+  "zh": "Zscaler 运营位于用户、AI 智能体与应用之间的云安全交换平台，取代防火墙与 VPN。FY27 第一季营收增长 20% 至 9.49 亿美元，ARR 增长 21% 至 38.8 亿，自由现金流创纪录达 4.16 亿。11 月 23 日同意被 CrowdStrike 收购，每股换 1.135 股 CRWD，因此 ZS 股价现跟随 CRWD，仅差少量交易价差。公司已撤回指引并取消电话会。"
+ },
+ "valuation": {
+  "k": {
+   "en": "Deal value per share",
+   "zh": "每股交易价值"
+  },
+  "v": "$302.72",
+  "s": {
+   "en": "1.135 × CRWD $266.71, Dec 4 · ZS $296.95, spread ~1.9%",
+   "zh": "1.135 × CRWD $266.71（12月4日）· ZS $296.95，价差约 1.9%"
+  }
+ },
+ "analysts": {
+  "k": {
+   "en": "Deal terms",
+   "zh": "交易条款"
+  },
+  "v": "1.135 CRWD",
+  "s": {
+   "en": "all-stock · 34% premium at announcement · $43.9B",
+   "zh": "全股票 · 宣布时溢价 34% · 439 亿美元"
+  }
+ },
+ "earnings": {
+  "v": "Late Feb",
+  "s": {
+   "en": "Q2 FY27 · no call while the deal is pending",
+   "zh": "FY27 第二季 · 交易期间不召开电话会"
+  }
+ },
+ "sub_price": {
+  "en": "Daily closes with the 50-day average. The shares jumped 18% on 23 November when CrowdStrike's offer was announced, and now move with CrowdStrike's stock.",
+  "zh": "每日收盘价与50日均线。11 月 23 日 CrowdStrike 宣布收购当天股价跳升 18%，此后随 CrowdStrike 股价波动。"
+ },
+ "sub_rev": {
+  "en": "GAAP revenue in US$ millions, with GAAP gross margin on the right axis. Zscaler's fiscal year ends July 31, so Q1 FY27 is the quarter to October 2026. Guidance was withdrawn with the deal, so there is no guide bar.",
+  "zh": "GAAP 营收单位为百万美元，右轴为 GAAP 毛利率。Zscaler 财年于7月31日结束，FY27 第一季即截至 2026 年 10 月的季度。因交易已撤回指引，故无指引柱。"
+ },
+ "rev_cells": [
+  {
+   "k": {
+    "en": "Q1 FY27 revenue",
+    "zh": "FY27 Q1 营收"
+   },
+   "v": "$949M",
+   "s": {
+    "en": "+20% YoY · above its own guide",
+    "zh": "同比 +20% · 高于公司指引"
+   }
+  },
+  {
+   "k": {
+    "en": "ARR",
+    "zh": "ARR"
+   },
+   "v": "$3.88B",
+   "s": {
+    "en": "+21% YoY · net new $111M",
+    "zh": "同比 +21% · 净新增 1.11 亿"
+   }
+  },
+  {
+   "k": {
+    "en": "RPO",
+    "zh": "剩余履约义务"
+   },
+   "v": "$7.29B",
+   "s": {
+    "en": "+23% YoY",
+    "zh": "同比 +23%"
+   }
+  },
+  {
+   "k": {
+    "en": "$1M+ ARR customers",
+    "zh": "ARR 超百万客户"
+   },
+   "v": "803",
+   "s": {
+    "en": "+15% YoY",
+    "zh": "同比 +15%"
+   }
+  },
+  {
+   "k": {
+    "en": "Non-GAAP op. margin",
+    "zh": "非 GAAP 营业利润率"
+   },
+   "v": "24.3%",
+   "s": {
+    "en": "$230M · GAAP −3.5%",
+    "zh": "2.30 亿美元 · GAAP −3.5%"
+   }
+  },
+  {
+   "k": {
+    "en": "Free cash flow",
+    "zh": "自由现金流"
+   },
+   "v": "$416M",
+   "s": {
+    "en": "record · 44% of revenue",
+    "zh": "创纪录 · 占营收 44%"
+   }
+  }
+ ],
+ "watch": [
+  {
+   "kind": "watch",
+   "h": {
+    "en": "Zscaler deal",
+    "zh": "收购 Zscaler"
+   },
+   "p": {
+    "en": "Each ZS share becomes 1.135 CRWD shares. The value moves with CRWD, so ZS is effectively a CRWD position plus a small spread that closes if the deal completes.",
+    "zh": "每股 ZS 将换成 1.135 股 CRWD。交易价值随 CRWD 变动，ZS 实际上等同于持有 CRWD 加上一小段价差，交易完成时价差收敛。"
+   }
+  },
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Founder lock-up",
+    "zh": "创始人锁定"
+   },
+   "p": {
+    "en": "Jay Chaudhry and affiliates, about 34% of the vote, have agreed to support the deal; he will keep running Zscaler and join CrowdStrike's board.",
+    "zh": "Jay Chaudhry 及关联方（约 34% 投票权）同意支持交易；他将继续领导 Zscaler 并加入 CrowdStrike 董事会。"
+   }
+  },
+  {
+   "kind": "risk",
+   "h": {
+    "en": "Regulatory review",
+    "zh": "监管审查"
+   },
+   "p": {
+    "en": "The largest cybersecurity deal on record needs antitrust clearance; closing is not expected before August 2027. A break would send ZS back toward its pre-deal price near $195.",
+    "zh": "史上最大网络安全交易需反垄断审批，预计 2027 年 8 月前不会完成。若交易破裂，ZS 可能回落至交易前约 195 美元。"
+   }
+  },
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Business still growing",
+    "zh": "业务仍在增长"
+   },
+   "p": {
+    "en": "Revenue +20% and record cash flow; four of its five largest Security for AI deals came in Q1.",
+    "zh": "营收增长 20%，现金流创纪录；五大 AI 安全订单中有四笔在 Q1 签下。"
+   }
+  }
+ ],
+ "calendar": [
+  {
+   "date": "Late Feb 2027",
+   "h": {
+    "en": "Q2 FY27 results (est.)",
+    "zh": "FY27 第二季业绩（估）"
+   },
+   "p": {
+    "en": "Press release only; guidance withdrawn.",
+    "zh": "仅发布新闻稿；指引已撤回。"
+   }
+  },
+  {
+   "date": "TBA",
+   "h": {
+    "en": "Zscaler shareholder vote",
+    "zh": "Zscaler 股东投票"
+   },
+   "p": {
+    "en": "Date set once the proxy statement is filed.",
+    "zh": "委托书提交后确定日期。"
+   }
+  },
+  {
+   "date": "H2 CRWD FY28",
+   "h": {
+    "en": "Expected close",
+    "zh": "预计完成"
+   },
+   "p": {
+    "en": "Between August 2027 and January 2028, subject to approvals.",
+    "zh": "2027 年 8 月至 2028 年 1 月之间，须获批准。"
+   }
+  }
+ ],
+ "sources": [
+  [
+   "Q1 FY27 results (Zscaler press release)",
+   "https://finviz.com/news/425987/zscaler-announces-first-quarter-fiscal-year-2027-financial-results"
+  ],
+  [
+   "Q1 FY27 results and deal communication (Zscaler 425, SEC)",
+   "https://www.sec.gov/Archives/edgar/data/0001713683/000119312526470946/d255961d425.htm"
+  ],
+  [
+   "Merger terms (CrowdStrike 10-Q, SEC)",
+   "https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000038/crwd-20261031.htm"
+  ],
+  [
+   "Q1 FY27 summary (Quartr)",
+   "https://quartr.com/events/zscaler-inc-zs-q1-2027_332H3IZX"
+  ],
+  [
+   "Quarterly figures: SEC XBRL company facts",
+   "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json"
+  ],
+  [
+   "Price and market data: Stocklake, Dec 4, 2026",
+   "https://www.zscaler.com"
+  ]
+ ],
+ "foot": {
+  "en": "Fundamentals as of Dec 4, 2026. For research and education only, not investment advice. Not affiliated with Zscaler, Inc.",
+  "zh": "基本面数据截至 2026年12月4日。仅供研究与学习，不构成投资建议。与 Zscaler, Inc. 无关联。"
+ },
+ "quarters": [
+  [
+   "Q2 FY22",
+   "Jan 2022",
+   255.6,
+   77.39,
+   -32.84,
+   -0.71
+  ],
+  [
+   "Q3 FY22",
+   "Apr 2022",
+   286.8,
+   77.68,
+   -30.19,
+   -0.72
+  ],
+  [
+   "Q4 FY22",
+   "Jul 2022",
+   318.1,
+   78.52,
+   -25.95,
+   -0.69
+  ],
+  [
+   "Q1 FY23",
+   "Oct 2022",
+   355.5,
+   78.43,
+   -19.43,
+   -0.48
+  ],
+  [
+   "Q2 FY23",
+   "Jan 2023",
+   387.6,
+   77.4,
+   -16.83,
+   -0.4
+  ],
+  [
+   "Q3 FY23",
+   "Apr 2023",
+   418.8,
+   77.11,
+   -13.31,
+   -0.32
+  ],
+  [
+   "Q4 FY23",
+   "Jul 2023",
+   455.0,
+   77.43,
+   -9.79,
+   -0.2
+  ],
+  [
+   "Q1 FY24",
+   "Oct 2023",
+   496.7,
+   77.57,
+   -9.27,
+   -0.23
+  ],
+  [
+   "Q2 FY24",
+   "Jan 2024",
+   525.0,
+   77.68,
+   -8.66,
+   -0.19
+  ],
+  [
+   "Q3 FY24",
+   "Apr 2024",
+   553.2,
+   78.61,
+   -0.54,
+   0.12
+  ],
+  [
+   "Q4 FY24",
+   "Jul 2024",
+   592.9,
+   78.04,
+   -4.55,
+   -0.09
+  ],
+  [
+   "Q1 FY25",
+   "Oct 2024",
+   628.0,
+   77.47,
+   -4.88,
+   -0.08
+  ],
+  [
+   "Q2 FY25",
+   "Jan 2025",
+   647.9,
+   77.08,
+   -6.2,
+   -0.05
+  ],
+  [
+   "Q3 FY25",
+   "Apr 2025",
+   678.0,
+   77.0,
+   -3.75,
+   -0.03
+  ],
+  [
+   "Q4 FY25",
+   "Jul 2025",
+   719.2,
+   76.05,
+   -4.48,
+   -0.11
+  ],
+  [
+   "Q1 FY26",
+   "Oct 2025",
+   788.1,
+   76.56,
+   -4.61,
+   -0.07
+  ],
+  [
+   "Q2 FY26",
+   "Jan 2026",
+   815.8,
+   76.55,
+   -6.35,
+   -0.21
+  ],
+  [
+   "Q3 FY26",
+   "Apr 2026",
+   850.5,
+   77.35,
+   -3.49,
+   -0.09
+  ],
+  [
+   "Q4 FY26",
+   "Jul 2026",
+   898.2,
+   76.73,
+   -1.72,
+   -0.02
+  ],
+  [
+   "Q1 FY27",
+   "Oct 2026",
+   949.3,
+   77.08,
+   -3.5,
+   -0.17
+  ]
+ ],
+ "fcf": {
+  "sub": {
+   "en": "Free cash flow is operating cash flow minus capital spending and capitalised software, in US$ millions, for the 20 quarters from Q2 FY22 to Q1 FY27. Fiscal Q1 (October) is seasonally the strongest because of annual billings. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支与资本化软件，单位百万美元，涵盖 FY22 第二季至 FY27 第一季共 20 个季度。财年第一季（10月）因年度账单季节性最强。浅色柱与斜体行为估算。"
+  },
+  "hist": [
+   [
+    "Q2 FY22",
+    "Jan 2022",
+    48,
+    19,
+    29
+   ],
+   [
+    "Q3 FY22",
+    "Apr 2022",
+    77,
+    33,
+    44
+   ],
+   [
+    "Q4 FY22",
+    "Jul 2022",
+    103,
+    28,
+    75
+   ],
+   [
+    "Q1 FY23",
+    "Oct 2022",
+    128,
+    33,
+    96
+   ],
+   [
+    "Q2 FY23",
+    "Jan 2023",
+    89,
+    27,
+    63
+   ],
+   [
+    "Q3 FY23",
+    "Apr 2023",
+    108,
+    35,
+    74
+   ],
+   [
+    "Q4 FY23",
+    "Jul 2023",
+    136,
+    35,
+    101
+   ],
+   [
+    "Q1 FY24",
+    "Oct 2023",
+    261,
+    36,
+    225
+   ],
+   [
+    "Q2 FY24",
+    "Jan 2024",
+    142,
+    41,
+    101
+   ],
+   [
+    "Q3 FY24",
+    "Apr 2024",
+    173,
+    50,
+    123
+   ],
+   [
+    "Q4 FY24",
+    "Jul 2024",
+    204,
+    67,
+    136
+   ],
+   [
+    "Q1 FY25",
+    "Oct 2024",
+    331,
+    39,
+    292
+   ],
+   [
+    "Q2 FY25",
+    "Jan 2025",
+    179,
+    36,
+    143
+   ],
+   [
+    "Q3 FY25",
+    "Apr 2025",
+    211,
+    92,
+    119
+   ],
+   [
+    "Q4 FY25",
+    "Jul 2025",
+    251,
+    79,
+    172
+   ],
+   [
+    "Q1 FY26",
+    "Oct 2025",
+    448,
+    35,
+    413
+   ],
+   [
+    "Q2 FY26",
+    "Jan 2026",
+    204,
+    35,
+    169
+   ],
+   [
+    "Q3 FY26",
+    "Apr 2026",
+    198,
+    62,
+    136
+   ],
+   [
+    "Q4 FY26",
+    "Jul 2026",
+    279,
+    219,
+    61
+   ],
+   [
+    "Q1 FY27",
+    "Oct 2026",
+    541,
+    125,
+    416
+   ]
+  ],
+  "est": [
+   [
+    "Q2 FY27",
+    "Jan 2027",
+    230,
+    60,
+    170
+   ],
+   [
+    "Q3 FY27",
+    "Apr 2027",
+    240,
+    60,
+    180
+   ],
+   [
+    "Q4 FY27",
+    "Jul 2027",
+    330,
+    120,
+    210
+   ],
+   [
+    "Q1 FY28",
+    "Oct 2027",
+    620,
+    120,
+    500
+   ]
+  ],
+  "cash": {
+   "k": {
+    "en": "Q1 operating cash",
+    "zh": "Q1 经营现金流"
+   },
+   "v": "$541M",
+   "s": {
+    "en": "FCF $416M, 44% margin",
+    "zh": "自由现金流 4.16 亿，利润率 44%"
+   }
+  },
+  "read": [
+   {
+    "en": "Cash flow is lumpy: the October quarter carries the year's biggest billings, and data-centre capex comes in bursts, as in Q4 FY26 when it reached $200M.",
+    "zh": "现金流波动较大：10 月季度承载全年最大账单，数据中心资本开支呈阶段性，例如 FY26 第四季达 2 亿美元。"
+   },
+   {
+    "en": "My base case has about $1.06B of free cash flow over the next four quarters, before deal costs. Zscaler holds $3.89B of cash and investments against about $1.7B of debt.",
+    "zh": "我的基准情形假设未来四季自由现金流约 10.6 亿美元（未计交易成本）。Zscaler 持有 38.9 亿美元现金与投资，负债约 17 亿。"
+   }
+  ],
+  "out": [
+   {
+    "h": {
+     "en": "Data-centre capex",
+     "zh": "数据中心资本开支"
+    },
+    "p": {
+     "en": "About $125M in Q1 including capitalised software.",
+     "zh": "Q1 约 1.25 亿美元（含资本化软件）。"
+    }
+   },
+   {
+    "h": {
+     "en": "Deal costs",
+     "zh": "交易成本"
+    },
+    "p": {
+     "en": "Advisory and legal fees until closing.",
+     "zh": "交易完成前的顾问与法律费用。"
+    }
+   }
+  ],
+  "in": [
+   {
+    "h": {
+     "en": "Annual billings",
+     "zh": "年度账单"
+    },
+    "p": {
+     "en": "RPO of $7.29B, up 23%, underpins collections.",
+     "zh": "剩余履约义务 72.9 亿美元，增长 23%，支撑回款。"
+    }
+   },
+   {
+    "h": {
+     "en": "Platform growth",
+     "zh": "平台增长"
+    },
+    "p": {
+     "en": "ARR $3.88B, up 21%.",
+     "zh": "ARR 38.8 亿美元，增长 21%。"
+    }
+   }
+  ],
+  "bridge": [
+   [
+    {
+     "en": "Free cash flow, 4 quarters (est.)",
+     "zh": "4季自由现金流（估）"
+    },
+    1060
+   ],
+   [
+    {
+     "en": "Deal costs (est.)",
+     "zh": "交易成本（估）"
+    },
+    -100
+   ]
+  ],
+  "bridgeEnd": {
+   "en": "Cash added, Oct 2027 (est.)",
+   "zh": "新增现金，2027年10月（估）"
+  },
+  "bridgeNote": {
+   "en": "Starts from zero to show the next year's cash generation only.",
+   "zh": "由零起算，仅显示未来一年的现金创造。"
+  },
+  "src": [
+   [
+    "Quarterly cash flow: SEC XBRL company facts",
+    "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json"
+   ],
+   [
+    "Q1 FY27 results (Zscaler press release)",
+    "https://finviz.com/news/425987/zscaler-announces-first-quarter-fiscal-year-2027-financial-results"
+   ]
+  ]
+ }
+}

@@ -44,7 +44,7 @@
       more: (n) => `显示全部 ${n} 笔`, less: "收起",
     },
   };
-  const FOREIGN = { SKHY: 1, ASML: 1, TSM: 1, ARM: 1 };
+  const FOREIGN = { SKHY: 1, TSM: 1, ARM: 1 };
   const lang = () => (document.documentElement.lang || "en").startsWith("zh") ? "zh" : "en";
   const t = (k) => L[lang()][k];
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
