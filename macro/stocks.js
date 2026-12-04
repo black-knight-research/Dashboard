@@ -32,6 +32,13 @@
   var sg = function (t, o) { return new Date(t).toLocaleString("en-GB", Object.assign({ timeZone: "Asia/Singapore" }, o)); };
   var nyDay = function (d) { return d ? new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : ""; };
 
+  // trading session of a trade time, by New York clock
+  function session(t) {
+    var p = new Date(t).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }).split(":");
+    var m = +p[0] * 60 + +p[1];
+    return m >= 240 && m < 570 ? "Pre-market" : m >= 570 && m < 960 ? "Regular" : m >= 960 && m < 1200 ? "After hours" : "Overnight";
+  }
+
   function row(k, x) {
     var n = NAMES[k], link = '<a href="equity/' + k + '/">' + n[0] + "</a><small>" + n[1] + "</small>";
     if (!x || !x.reg) return "<tr><td>" + link + '</td><td class="r">–</td><td class="r lv">–</td></tr>';
@@ -42,7 +49,12 @@
       now = "<b>" + fmt(r.px) + "</b><small>" + pct(r.chg, r.prev) + " · Regular</small>";
     } else {
       close = "<b>" + fmt(r.px) + "</b><small>" + pct(r.chg, r.prev) + (r.day ? " · " + nyDay(r.day) : "") + "</small>";
-      if (e && e.px != null) {
+      var h = x.h24;
+      if (h && h.px != null) {
+        // 24-hour last trade (covers overnight); change against the last regular close shown beside it
+        var ses = h.time ? session(h.time) : "24h";
+        now = "<b>" + fmt(h.px) + "</b><small>" + pct(h.px - r.px, r.px) + " · " + ses + (h.time ? " " + sg(h.time, { hour: "2-digit", minute: "2-digit", hour12: false }) : "") + "</small>";
+      } else if (e && e.px != null) {
         var tag = TAG[e.type] || "Extended";
         if (e.type === "POST_MKT" && st === "PRE_MKT") tag = "After hours, " + nyDay(e.day); // no pre-market trade yet
         now = "<b>" + fmt(e.px) + "</b><small>" + pct(e.chg, e.px - e.chg) + " · " + tag + "</small>";
@@ -57,7 +69,7 @@
     tb.innerHTML = Object.keys(NAMES).map(function (k) { return row(k, S[k]); }).join("");
     document.getElementById("stk-when").textContent = T.updated ? "as of " + sg(T.updated, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) + " SGT" : "";
     document.getElementById("stk-note").textContent =
-      "Delayed about 15 minutes. Now is the latest trade in the open session: pre-market (04:00–09:30 New York time, 17:00–22:30 SGT in winter), regular hours, or after hours (16:00–20:00 New York, 05:00–09:00 SGT). Its change is against the last regular close. Our feeds do not carry the overnight session (20:00–04:00 New York, 09:00–17:00 SGT), so during Asian hours Now holds the after-hours close. Prices refresh Mon 06:00 to Sat 06:00 SGT. Tap a ticker for its research page.";
+      "Now is the last trade in any session, 24 hours a day on weekdays: pre-market (04:00\u201309:30 New York, 17:00\u201322:30 SGT in winter), regular hours, after hours (16:00\u201320:00 New York, 05:00\u201309:00 SGT) and overnight on Blue Ocean (20:00\u201304:00 New York, 09:00\u201317:00 SGT), with its time in SGT. Its change is against the last regular close. Overnight volumes are thin, so prices can gap at the open. Sources: Robinhood 24-hour quotes (Yahoo as backup), CNBC for closes, refreshed every 15 minutes Mon 06:00 to Sat 06:00 SGT. Tap a ticker for its research page.";
   }
 
   function load() {

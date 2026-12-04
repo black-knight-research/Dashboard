@@ -141,6 +141,29 @@ async function tape() {
       }
     }
   } catch (e) { log("stocks tradingview:", e.message); }
+  // 24-hour last trade, including the overnight session (Blue Ocean ATS, 20:00-04:00 New York) that CNBC
+  // and TradingView do not carry: Robinhood's public quote with bounds=24_5, else Yahoo's chart fulldayPrice
+  const rhSym = (c) => c; // CNBC symbols match Robinhood's (BRK.B)
+  try {
+    const j = await get(`https://api.robinhood.com/marketdata/quotes/?symbols=${encodeURIComponent(STOCKS.map((x) => rhSym(x[1])).join(","))}&bounds=24_5&include_inactive=true`);
+    for (const x of j.results || []) {
+      if (!x) continue;
+      const st = STOCKS.find((y) => rhSym(y[1]) === x.symbol); if (!st || !s[st[0]]) continue;
+      const px = num(x.last_non_reg_trade_price), t = x.venue_last_non_reg_trade_time;
+      if (px == null || !t) continue;
+      s[st[0]].h24 = { px, time: new Date(t).toISOString(), venue: x.last_non_reg_trade_price_source || null, prevClose: num(x.previous_close), bid: num(x.bid_price), ask: num(x.ask_price), src: "Robinhood" };
+    }
+  } catch (e) { log("stocks robinhood:", e.message); }
+  for (const [k, cn] of STOCKS) {
+    if (!s[k] || s[k].h24) continue;
+    try {
+      const j = await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(cn.replace(".", "-"))}?range=1d&interval=1d`);
+      const m = j?.chart?.result?.[0]?.meta;
+      if (m?.fulldayPrice != null) s[k].h24 = { px: m.fulldayPrice, time: null, venue: null, prevClose: m.regularMarketPrice ?? null, src: "Yahoo" };
+    } catch (e) { log(`stocks yahoo ${cn}:`, e.message); }
+    await sleep(150);
+  }
+  log(`stocks 24h: ${Object.values(s).filter((x) => x.h24?.src === "Robinhood").length} Robinhood, ${Object.values(s).filter((x) => x.h24?.src === "Yahoo").length} Yahoo, of ${STOCKS.length}`);
   for (const [k] of STOCKS) if (!s[k] && oldS[k]) s[k] = { ...oldS[k], stale: true };
   log(`stocks: ${Object.values(s).filter((x) => !x.stale).length}/${STOCKS.length} fresh, ${Object.values(s).filter((x) => x.ext).length} with extended-hours quotes`);
   log(`tape: ${n}/${TAPE.length} fresh; cnbc ${Object.keys(cn).length}/${cnSyms.length}, tradingview ${Object.keys(tvq).length}/${tvSyms.length}; missing cnbc: ${cnSyms.filter((s) => !cn[s]).join(",") || "none"}; missing tv: ${tvSyms.filter((s) => !tvq[s]).join(",") || "none"}`);
