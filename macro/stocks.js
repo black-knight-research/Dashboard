@@ -69,7 +69,7 @@
     tb.innerHTML = Object.keys(NAMES).map(function (k) { return row(k, S[k]); }).join("");
     document.getElementById("stk-when").textContent = T.updated ? "as of " + sg(T.updated, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) + " SGT" : "";
     document.getElementById("stk-note").textContent =
-      "Now is the last trade in any session, 24 hours a day on weekdays: pre-market (04:00\u201309:30 New York, 17:00\u201322:30 SGT in winter), regular hours, after hours (16:00\u201320:00 New York, 05:00\u201309:00 SGT) and overnight on Blue Ocean (20:00\u201304:00 New York, 09:00\u201317:00 SGT), with its time in SGT. Its change is against the last regular close. Overnight volumes are thin, so prices can gap at the open. Sources: Robinhood 24-hour quotes (Yahoo as backup), CNBC for closes, refreshed every 15 minutes Mon 06:00 to Sat 06:00 SGT. Tap a ticker for its research page.";
+      "Now is the last trade in any session, 24 hours a day on weekdays: pre-market (04:00\u201309:30 New York, 17:00\u201322:30 SGT in winter), regular hours, after hours (16:00\u201320:00 New York, 05:00\u201309:00 SGT) and overnight on the Blue Ocean and Bruce venues (20:00\u201304:00 New York, 09:00\u201317:00 SGT), with its time in SGT. Its change is against the last regular close. Overnight volumes are thin, so prices can gap at the open. Sources: Robinhood 24-hour quotes (Yahoo as backup), CNBC for closes, refreshed every 15 minutes Mon 06:00 to Sat 06:00 SGT. Tap a ticker for its research page.";
   }
 
   function load() {
