@@ -1,0 +1,10 @@
+FRED NOEDFSA066MSFRBPHI failed: HTTP Error 404: Not Found
+FRED NEDFSA066MSFRBNY failed: HTTP Error 404: Not Found
+national: 16 series, 2008-01-01..2026-11-28; missing: ['NOEDFSA066MSFRBPHI', 'NEDFSA066MSFRBNY']
+state_iclaims: 51 series, 1984-06-09..2026-11-28; missing: []
+state_cclaims: 51 series, 1984-06-02..2026-11-21; missing: []
+state_payrolls: 51 series, 1990-01-01..2026-10-01; missing: []
+ALFRED probe: observation_date,PAYEMS_20241206 | 2009-01-01,134066 | 2009-02-01,133314 | 2009-03-01,132494 | 2009-04-01,131825 | 2009-05-01,131470 | 2009-06-01,131003 | 2009-07-01,130661 | 2009-08-01,130480 | 2009-09-01,130241 | 2009-
+Philadelphia Fed iles/xlsx/employMvMonthly.xlsx failed: Excel file format cannot be determined, you must specify an engine manually.
+Philadelphia Fed iles/xlsx/employmvmonthly.xlsx failed: Excel file format cannot be determined, you must specify an engine manually.
+BLS CES: 35 rows, latest ('2026-11-01', '159209')
