@@ -2,6 +2,9 @@ name: Inflation model (bottom-up CPI)
 
 on:
   workflow_dispatch:
+  schedule:
+    # Weekly, Tuesday 09:17 SGT: after EIA's Monday pump-price release (Mon ~17:00 ET)
+    - cron: "17 1 * * 2"
   push:
     branches: [main]
     paths: ["cpi/fetch.py", "cpi/model.py", "cpi/export.py", ".github/workflows/inflation.yml"]
