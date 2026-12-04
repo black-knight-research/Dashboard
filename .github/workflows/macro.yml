@@ -27,6 +27,8 @@ jobs:
           node-version: 20
 
       - name: Fetch crude, metals and 2Y/5Y/10Y yields
+        env:
+          TAPE_DEBUG: "1"
         run: node macro/scripts/fetch-macro.mjs macro/data
 
       - name: Commit if changed

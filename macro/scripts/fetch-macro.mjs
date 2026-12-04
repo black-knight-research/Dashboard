@@ -79,6 +79,13 @@ const TAPE = [
   ["gold", "Gold", "$", 1, ["@GC.1", "COMEX:GC1!"]],
   ["copper", "Copper", "$", 3, ["@HG.1", "COMEX:HG1!"]],
 ];
+// key (equity page folder), CNBC symbol, TradingView name; alphabetical by ticker
+const STOCKS = [
+  ["amat", "AMAT", "AMAT"], ["ant", "ANT", "ANT"], ["arm", "ARM", "ARM"], ["asml", "ASML", "ASML"], ["avgo", "AVGO", "AVGO"],
+  ["brk", "BRK.B", "BRK.B"], ["cohr", "COHR", "COHR"], ["glw", "GLW", "GLW"], ["googl", "GOOGL", "GOOGL"], ["lite", "LITE", "LITE"],
+  ["meta", "META", "META"], ["mrvl", "MRVL", "MRVL"], ["mu", "MU", "MU"], ["pltr", "PLTR", "PLTR"], ["rok", "ROK", "ROK"],
+  ["skhy", "SKHY", "SKHY"], ["sndk", "SNDK", "SNDK"], ["spcx", "SPCX", "SPCX"], ["tesla", "TSLA", "TSLA"], ["tsm", "TSM", "TSM"],
+];
 async function tape() {
   const cnSyms = TAPE.flatMap((x) => [x[4][0], x[5]?.[0]]).filter(Boolean);
   const tvSyms = TAPE.flatMap((x) => [x[4][1], x[5]?.[1]]).filter(Boolean);
@@ -103,8 +110,38 @@ async function tape() {
     if (c || f) n++;
     q[k] = { name, unit, dp, cash: c || (old[k]?.cash ? { ...old[k].cash, stale: true } : null), fut: fut ? (f ? { ...f, label: fut[2] } : old[k]?.fut ? { ...old[k].fut, stale: true } : null) : undefined };
   }
+  // the 20 equity-research stocks: regular close plus the latest extended-hours trade (pre, post, overnight)
+  const s = {}, oldS = load("tape.json", {}).s || {};
+  try {
+    const j = await get(`https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=${encodeURIComponent(STOCKS.map((x) => x[1]).join("|"))}&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1`);
+    for (const q of j?.FormattedQuoteResult?.FormattedQuote || []) {
+      const st = STOCKS.find((x) => x[1] === q.symbol); if (!st) continue;
+      const px = num(q.last); if (px == null) continue;
+      const e = q.ExtendedMktQuote || null;
+      if (process.env.TAPE_DEBUG && e) log("ext", q.symbol, JSON.stringify(e).slice(0, 300));
+      s[st[0]] = {
+        reg: { px, chg: num(q.change), prev: num(q.previous_day_closing), time: q.last_time ? new Date(q.last_time).toISOString() : null, state: q.curmktstatus || null },
+        ext: e && num(e.last) != null ? { px: num(e.last), chg: num(e.change), time: e.last_time ? new Date(e.last_time).toISOString() : null, type: e.type || null } : null,
+        src: "CNBC",
+      };
+    }
+  } catch (e) { log("stocks cnbc:", e.message); }
+  // TradingView fallback for regular prices, plus its pre/post-market columns when CNBC has none
+  try {
+    const j = await get("https://scanner.tradingview.com/america/scan", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.tradingview.com" }, body: JSON.stringify({ filter: [{ left: "name", operation: "in_range", right: STOCKS.map((x) => x[2]) }, { left: "is_primary", operation: "equal", right: true }], columns: ["name", "close", "change_abs", "update_time", "premarket_close", "premarket_change_abs", "postmarket_close", "postmarket_change_abs"], range: [0, 60] }) });
+    for (const x of j.data || []) {
+      const st = STOCKS.find((y) => y[2] === x.d[0]); if (!st) continue;
+      const [, px, chg, ut, pre, preC, post, postC] = x.d;
+      if (process.env.TAPE_DEBUG) log("tv", x.s, JSON.stringify(x.d));
+      if (!s[st[0]] && px != null) s[st[0]] = { reg: { px, chg, prev: chg != null ? +(px - chg).toFixed(4) : null, time: ut ? new Date(ut * 1000).toISOString() : null }, ext: null, src: "TradingView" };
+      const cur = s[st[0]];
+      if (cur && !cur.ext && (post != null || pre != null)) cur.tvExt = { pre, preC, post, postC };
+    }
+  } catch (e) { log("stocks tradingview:", e.message); }
+  for (const [k] of STOCKS) if (!s[k] && oldS[k]) s[k] = { ...oldS[k], stale: true };
+  log(`stocks: ${Object.values(s).filter((x) => !x.stale).length}/${STOCKS.length} fresh, ${Object.values(s).filter((x) => x.ext).length} with extended-hours quotes`);
   log(`tape: ${n}/${TAPE.length} fresh; cnbc ${Object.keys(cn).length}/${cnSyms.length}, tradingview ${Object.keys(tvq).length}/${tvSyms.length}; missing cnbc: ${cnSyms.filter((s) => !cn[s]).join(",") || "none"}; missing tv: ${tvSyms.filter((s) => !tvq[s]).join(",") || "none"}`);
-  if (n) writeFileSync(`${OUT}/tape.json`, JSON.stringify({ updated: new Date().toISOString(), source: "CNBC delayed quotes (TradingView fallback, newer wins); change is vs each instrument's previous close or settlement", q }));
+  if (n) writeFileSync(`${OUT}/tape.json`, JSON.stringify({ updated: new Date().toISOString(), source: "CNBC delayed quotes (TradingView fallback, newer wins); change is vs each instrument's previous close or settlement", q, s }));
 }
 try { await tape(); } catch (e) { log("tape:", e.message); }
 
