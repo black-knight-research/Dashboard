@@ -61,23 +61,53 @@ fred_many([f"{s}ICLAIMS" for s in STATES], "state_iclaims")
 fred_many([f"{s}CCLAIMS" for s in STATES], "state_cclaims")
 fred_many([f"{s}NA" for s in STATES], "state_payrolls")
 
-# ---------------- real-time payroll vintages
-ok = False
-try:   # ALFRED: one column per vintage date
-    url = "https://alfred.stlouisfed.org/graph/alfredgraph.csv?" + urllib.parse.urlencode({"id": "PAYEMS", "cosd": "2009-01-01", "vintage_date": "2024-12-06"})
-    t = get(url); log.append("ALFRED probe: " + t[:200].replace("\n", " | "))
-except Exception as e:
-    log.append(f"ALFRED probe failed: {e}")
-for url in ["https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/employMvMonthly.xlsx",
-            "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/employmvmonthly.xlsx"]:
-    try:
-        b = get(url, binary=True)
-        df = pd.read_excel(io.BytesIO(b))
-        df.to_csv(f"{OUT}/payems_vintages.csv", index=False)
-        log.append(f"Philadelphia Fed vintages: {df.shape}, first cols {list(df.columns[:3])}, last {list(df.columns[-3:])}")
-        ok = True; break
-    except Exception as e:
-        log.append(f"Philadelphia Fed {url[-30:]} failed: {e}")
+# ---------------- real-time vintages from ALFRED (no key needed): the data exactly as known on a given day
+def release_rule(m):
+    """Employment Situation for month m: the third Friday after the week containing the 12th (Sun-Sat)."""
+    d12 = pd.Timestamp(m.year, m.month, 12); sat = d12 + pd.Timedelta(days=(5 - d12.weekday()) % 7)
+    return sat + pd.Timedelta(days=20)
+
+def alfred(sid, dates, start="2008-01-01"):
+    out = {}
+    for i in range(0, len(dates), 8):
+        chunk = dates[i:i + 8]
+        try:
+            t = get("https://alfred.stlouisfed.org/graph/alfredgraph.csv?" + urllib.parse.urlencode(
+                {"id": sid, "cosd": start, "vintage_date": ",".join(chunk)}))
+            df = pd.read_csv(io.StringIO(t)); df = df.rename(columns={df.columns[0]: "date"}).set_index("date")
+            for c in df.columns: out[c.split("_")[-1]] = pd.to_numeric(df[c], errors="coerce")
+        except Exception as e:
+            log.append(f"ALFRED {sid} {chunk[0]}..: {e}")
+        time.sleep(0.6)
+    return pd.DataFrame(out)
+
+months = pd.date_range("2010-01-01", pd.Timestamp.today().normalize() - pd.offsets.MonthBegin(1), freq="MS")
+rule = {m: release_rule(m) for m in months}
+# payrolls: vintage on each rule date, then probe forward for months whose report slipped (2025 shutdown etc.)
+dates = sorted({d.strftime("%Y-%m-%d") for d in rule.values() if d <= pd.Timestamp.today()})
+V = alfred("PAYEMS", dates)
+log.append(f"ALFRED PAYEMS: {V.shape[1]} vintages")
+rel = {}
+for m, d in rule.items():
+    k = m.strftime("%Y-%m-%d"); cand = d
+    for step in range(0, 70):
+        ds = cand.strftime("%Y%m%d")
+        if ds not in V.columns:
+            if cand > pd.Timestamp.today(): break
+            extra = alfred("PAYEMS", [cand.strftime("%Y-%m-%d")])
+            for c in extra.columns: V[c] = extra[c]
+        if ds in V.columns and k in V.index and pd.notna(V.at[k, ds]):
+            rel[k] = cand.strftime("%Y-%m-%d"); break
+        cand = cand + pd.Timedelta(days=1)
+    if k not in rel: log.append(f"no first print found for {k}")
+V = V.reindex(sorted(V.columns), axis=1); V.to_csv(f"{OUT}/vint_payems.csv")
+json.dump(rel, open(f"{OUT}/release_dates.json", "w"), indent=0)
+odd = {k: v for k, v in rel.items() if v != rule[pd.Timestamp(k)].strftime("%Y-%m-%d")}
+log.append(f"release dates found {len(rel)}; off-rule: {odd}")
+# ADP and JOLTS as known the day before each payroll release (ADP comes out on the Wednesday before)
+day_before = sorted({(pd.Timestamp(v) - pd.Timedelta(days=1)).strftime("%Y-%m-%d") for v in rel.values()})
+for sid in ["NPPTTL", "JTSHIL", "JTSLDL"]:
+    A = alfred(sid, day_before); A.to_csv(f"{OUT}/vint_{sid.lower()}.csv"); log.append(f"ALFRED {sid}: {A.shape}")
 
 # BLS public API (no key): official first-release style check of latest prints + national hires context
 try:
