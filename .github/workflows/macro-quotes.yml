@@ -47,7 +47,7 @@ jobs:
           while true; do
             git pull -q --rebase origin main || true
             node macro/scripts/fetch-macro.mjs macro/data || echo "fetch failed, will retry"
-            git add macro/data/quotes.json 2>/dev/null || true
+            for f in macro/data/quotes.json macro/data/tape.json; do [ -f "$f" ] && git add "$f"; done
             if git diff --cached --quiet; then
               echo "$(date -u +%H:%M) no change"
             else

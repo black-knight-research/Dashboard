@@ -61,6 +61,53 @@ try {
   for (const x of j.data || []) tv[x.s] = { px: x.d[0], chg: x.d[1], t: x.d[2] ? new Date(x.d[2] * 1000).toISOString() : null };
 } catch (e) { log("tradingview:", e.message); }
 
+// Home-page Plate 1 tape: delayed quotes for every row of the overnight table, written to tape.json.
+// Each row has a cash/spot quote and, for equity indices and VIX, a futures quote that trades
+// nearly 24h; the page shows the cash quote while it is updating and the futures quote otherwise.
+// k, label, unit, decimals, cash [CNBC, TradingView], futures [CNBC, TradingView, short label]
+const TAPE = [
+  ["spx", "S&P 500", "idx", 2, [".SPX", "SP:SPX"], ["@SP.1", "CME_MINI:ES1!", "ES fut"]],
+  ["ixic", "Nasdaq Composite", "idx", 2, [".IXIC", "NASDAQ:IXIC"], ["@ND.1", "CME_MINI:NQ1!", "NQ fut"]],
+  ["dji", "Dow Jones", "idx", 2, [".DJI", "DJ:DJI"], ["@DJ.1", "CBOT_MINI:YM1!", "YM fut"]],
+  ["vix", "VIX", "pts", 2, [".VIX", "TVC:VIX"], ["@VX.1", "CBOE:VX1!", "VX fut"]],
+  ["us2y", "UST 2-year", "%", 3, ["US2Y", "TVC:US02Y"]],
+  ["us10y", "UST 10-year", "%", 3, ["US10Y", "TVC:US10Y"]],
+  ["us30y", "UST 30-year", "%", 3, ["US30Y", "TVC:US30Y"]],
+  ["dxy", "Dollar index (DXY)", "idx", 2, [".DXY", "TVC:DXY"]],
+  ["usdjpy", "USD/JPY", "fx", 2, ["JPY=", "FX_IDC:USDJPY"]],
+  ["eurusd", "EUR/USD", "fx", 4, ["EUR=", "FX_IDC:EURUSD"]],
+  ["gold", "Gold", "$", 1, ["@GC.1", "COMEX:GC1!"]],
+  ["copper", "Copper", "$", 3, ["@HG.1", "COMEX:HG1!"]],
+];
+async function tape() {
+  const cnSyms = TAPE.flatMap((x) => [x[4][0], x[5]?.[0]]).filter(Boolean);
+  const tvSyms = TAPE.flatMap((x) => [x[4][1], x[5]?.[1]]).filter(Boolean);
+  const cn = {}, tvq = {};
+  try {
+    const j = await get(`https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=${encodeURIComponent(cnSyms.join("|"))}&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1`);
+    for (const q of j?.FormattedQuoteResult?.FormattedQuote || []) {
+      const px = num(q.last); if (px == null) continue;
+      cn[q.symbol] = { px, chg: num(q.change), prev: num(q.previous_day_closing), time: q.last_time ? new Date(q.last_time).toISOString() : null, src: "CNBC" };
+    }
+  } catch (e) { log("tape cnbc:", e.message); }
+  try {
+    const j = await get("https://scanner.tradingview.com/global/scan", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.tradingview.com" }, body: JSON.stringify({ symbols: { tickers: tvSyms }, columns: ["close", "change_abs", "update_time"] }) });
+    for (const x of j.data || []) if (x.d?.[0] != null) tvq[x.s] = { px: x.d[0], chg: x.d[1], prev: x.d[1] != null ? +(x.d[0] - x.d[1]).toFixed(6) : null, time: x.d[2] ? new Date(x.d[2] * 1000).toISOString() : null, src: "TradingView" };
+  } catch (e) { log("tape tradingview:", e.message); }
+  // the newer of the two sources wins (CNBC on a tie or when a time is missing)
+  const pick = ([c, t]) => { const a = cn[c], b = tvq[t]; if (a && b) return b.time && (!a.time || b.time > a.time) ? b : a; return a || b || null; };
+  const old = load("tape.json", {}).q || {};
+  const q = {}; let n = 0;
+  for (const [k, name, unit, dp, cash, fut] of TAPE) {
+    const c = pick(cash), f = fut ? pick(fut) : null;
+    if (c || f) n++;
+    q[k] = { name, unit, dp, cash: c || (old[k]?.cash ? { ...old[k].cash, stale: true } : null), fut: fut ? (f ? { ...f, label: fut[2] } : old[k]?.fut ? { ...old[k].fut, stale: true } : null) : undefined };
+  }
+  log(`tape: ${n}/${TAPE.length} fresh; cnbc ${Object.keys(cn).length}/${cnSyms.length}, tradingview ${Object.keys(tvq).length}/${tvSyms.length}; missing cnbc: ${cnSyms.filter((s) => !cn[s]).join(",") || "none"}; missing tv: ${tvSyms.filter((s) => !tvq[s]).join(",") || "none"}`);
+  if (n) writeFileSync(`${OUT}/tape.json`, JSON.stringify({ updated: new Date().toISOString(), source: "CNBC delayed quotes (TradingView fallback, newer wins); change is vs each instrument's previous close or settlement", q }));
+}
+try { await tape(); } catch (e) { log("tape:", e.message); }
+
 // small file of delayed quotes for the left-hand panel; written every run, and alone when ONLY=quotes
 {
   const oldQ = load("quotes.json", {}).q || {};
