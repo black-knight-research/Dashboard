@@ -1,0 +1,32 @@
+name: SEC quarterly fundamentals (for new stock specs)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["equity/scripts/sec-quarters.py", ".github/workflows/sec-quarters.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  sec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: equity
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/sec-quarters.py CRWD:1535527 ZS:1713683
+      - name: Commit
+        run: |
+          git add data/sec
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "SEC quarterly fundamentals for CRWD and ZS"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push && break; sleep $((i * 7)); done
