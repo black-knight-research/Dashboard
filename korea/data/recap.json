@@ -1,39 +1,164 @@
 {
-  "updated": "2026-12-03",
-  "updatedLabel": "Thu 03 Dec 2026, 18:05 SGT, covering the 03 Dec KOFIA close",
-  "headline": "Foreigners sell 20,245 KTB3 futures, the most since 11 September, as the KOSPI jumps 3.2%; the 3Y moves above 50bp over the base rate, and 10s30s widens to 11.7bp, filling our flattener re-entry",
+  "updated": "2026-12-04",
+  "updatedLabel": "Fri 04 Dec 2026, 18:05 SGT, covering the 04 Dec KOFIA close",
+  "headline": "An OpenAI revenue scare knocks the KOSPI down 5.0% and KTBs rally from morning highs, led by the ultra-long end (30Y −5.0bp); foreigners still sell 2,422 KTB3 futures, and 10s30s narrows to 9.4bp, putting our flattener 1.6bp in the money",
   "paras": [
-    "There was no BoK news today, and the market kept adding to hike pricing. The KTB 3Y closed 51.6bp over the 3.25% base rate, up from 48.9bp. That is above 50bp for the first time since the November hike and back to where the spread stood just before it. The 3Y at 3.766% is its highest close since 29 October. The 91-day MSB (3.357%) and 1Y MSB (3.723%) set new one-year highs again, and KORIBOR 3M rose 2bp to 3.67%. The domestic news did not argue for easing. The National Assembly passed the 2027 budget late on 2 December: 825.0 trillion won, 4.1 trillion more than the government's draft, with the increase paid for from the Future Response Fund rather than new bonds. Net KTB issuance is cut by 17.5 trillion won in total, 5 trillion more than the draft, and the fund can now repay KTBs. The managed fiscal deficit widens to 7.8 trillion won from 3.1 trillion in the draft, and national debt falls to 48.0% of GDP from 48.3%. Today's household finance survey showed average household debt of 96.79 million won at end-March, up 1.5% y/y, but up 7.7% for households headed by people aged 39 or younger and 8.1% for the self-employed. These are financial stability points that support the BoK's hiking bias.",
-    "KTBs sold off for a third day, led again by the ultra-long end. Closes: 1Y 3.722% (+0.9bp), 2Y 3.782% (+2.8bp), 3Y 3.766% (+2.7bp), 5Y 3.838% (+3.2bp), 10Y 3.956% (+2.6bp), 20Y 4.108% (+6.0bp), 30Y 4.073% (+5.8bp), 50Y 4.046% (+5.2bp). The 20Y is at its highest since 2 November, and the 30Y and 50Y at their highest since 13 November. The front end moved because of futures selling. Foreigners sold 20,245 KTB3 contracts, the most since 11 September (23,103), and securities firms bought 13,929. KTB3 futures fell 14 ticks to 103.37 (≈3.80%), 10 ticks below the 103.47 theoretical price, so the contract is about 3.5bp cheap to cash. In KTB10, foreigners bought 2,686 contracts, while banks sold 1,782 and securities firms 1,595. The contract fell 31 ticks to 108.52 (≈3.96%), about 3 ticks below its 108.554 fair value. KTB30 futures fell 132 ticks to 115.48. Our quotes show no night session yet. Dealers said the ultra-long move was an unwind of 30s10s flatteners bet on year-end supply scarcity. Risk appetite worked against bonds as well: the KOSPI rose 3.17% to 5,518.27, its sixth straight gain, helped by hopes for a stock-market stabilisation fund. The won rose 4.9 won to 1,321.3 and traded in the 1,310s intraday for the first time in two years and two months.",
-    "Quant read: the steepening is in the long end only. 3s10s was flat at 19.0bp and 2s10s at 17.4bp, both still at the 3rd percentile of the past year. 10s30s widened 3.2bp to 11.7bp (70th percentile), its widest since 26 November (13.7bp), while 20s30s (−3.5bp) and 30s50s (−2.7bp) stayed inverted. Over three months the 10Y is still down 41.5bp and the 30Y down 55.4bp, while the 1Y is up 26.4bp, so the curve has given back only a small part of its flattening. Outright levels are mid-range: 3Y at the 66th percentile, 10Y at the 50th, 30Y at the 53rd. The 1Y KTB (97th) and the MSBs (100th) carry the hike pricing. Our rotation signal fell to −0.16 from +0.20, its sixth straight decline. It is still inside the neutral band but closer to the sell-off threshold (−0.5) as the KOSPI keeps rising. Since March 2025, rally calls have been right 75.6% of the time over 10 days (41 calls) and sell-off calls 65.6% (192 calls). The long-short rule has made +193bp, against −112bp for buy-and-hold. Our US Treasury feed has now dropped out entirely, so we have no fresh beta or 20-day split. The overnight US 10Y rose a little over 2bp to 5.082%. On the last available 60-day beta of 0.41, that implies about +1bp for the KTB 10Y against an actual +2.6bp. Most of today's move was domestic: equities and foreign futures selling.",
-    "Funding and FX: the forward-point feed is updating again, but the USD leg has been missing since 1 December, so the implied-yield series in the file is not usable. The 3M points at −5.9 are essentially unchanged from −5.95 on 30 November. On the 30 November USD bill rate they give a KRW implied yield of about 2.52%, so the 91-day MSB earns about 84bp FX-hedged. The 1Y points have printed −17 for two days, against −23.2 on 30 November, which looks stale. We keep the 30 November 1Y implied yield of 2.87%, which puts the hedged pickup on the 1Y MSB at about 85bp. Foreigners bought equities while selling bond futures: on our data they bought 703.9 billion won of KOSPI stocks, institutions 699.1 billion, and retail sold 2,338.1 billion. Foreigners have bought on each of the past five sessions. Credit tracked governments: AA− 3Y 4.431% (+2.8bp), 66.5bp over KTBs (59th percentile); BBB− 3Y 10.262% (+2.6bp); KDB 1Y +23.7bp; NHB 5Y +20.5bp. CD slipped 1bp to 3.41%, only 5.3bp over the 91-day MSB (2nd percentile), while KORIBOR 3M is 31.3bp over and CP 3M is 3.95%. The call rate eased to 3.239% and KOFR to 3.289% on 2 December.",
-    "Calendar: US November payrolls on 4 Dec, the October balance of payments on 8 Dec, Q3 GDP preliminary on 9 Dec, and the FOMC on 9 Dec (US time), with a 25bp hike priced. The 200 billion won buyback of 2/3/5Y off-the-runs is on 16 Dec, with November jobs the same day, and CPI rebasing on 18 Dec. The 2027 annual issuance plan, due this month, is now the main event for the long end. The local press notes that gross 2027 KTB issuance is still likely to exceed this year's despite the net cut, and brokers are asking for a smaller ultra-long share because insurance demand has slowed. Trade review: the KTB3 futures short was unfilled for a second day (entry 103.65–103.70; high 103.53) while futures fell to 103.37, 7 ticks from the 103.30 target. We move the entry to today's opening range rather than drop the trade. The 30s10s flattener re-entry filled: 10s30s traded through the 10–11bp entry zone and closed at 11.7bp, so it is open at −0.7bp from an 11bp fill, with the stop at 15bp. The FX-hedged 1Y MSB stays open at about 85bp of pickup."
+    "There was no BoK news today, and the rally came from equities, not from any change in the policy outlook. The KTB 3Y closed 49.1bp over the 3.25% base rate, back below 50bp after 51.6bp yesterday, so the market still prices roughly one more hike toward the 3.50% median of the K-dot. The money market did not ease: KORIBOR 3M rose 1bp to 3.68%, CP 3M rose 1bp to 3.96%, and both are at one-year highs; the 91-day MSB held at 3.357% and the 1Y MSB eased 0.7bp to 3.716%, still at the top of their one-year ranges. On supply, the Finance Ministry put total 2027 KTB issuance at 219.8 trillion won after the budget vote: 91.3 trillion of net issuance, 110.7 trillion of refinancing and 17.8 trillion for market-making. That is 5.9 trillion won less than this year's plan but about 5.8 trillion more than this year's estimated actual issuance. The tenor mix is still to come: the ministry says details will be given at the 8 December KTB conference and in the annual plan at the end of the month.",
+    "KTBs reversed a morning sell-off. In the morning the 3Y traded up to 3.797% (+3.1bp) as the KOSPI opened higher. The turn came after a Wall Street Journal report that OpenAI's annualised revenue had stalled at about $50bn, roughly 20% below its internal target. The KOSPI fell 5.01% to 5,241.55, ending a six-day rally, and sell-side sidecars were triggered on both the KOSPI and KOSDAQ. Closes: 1Y 3.714% (−0.8bp), 2Y 3.764% (−1.8bp), 3Y 3.741% (−2.5bp), 5Y 3.816% (−2.2bp), 10Y 3.929% (−2.7bp), 20Y 4.057% (−5.1bp), 30Y 4.023% (−5.0bp), 50Y 3.998% (−4.8bp). The ultra-long end recovered about a third of its 16–18bp two-day sell-off. KTB3 futures rose 8 ticks to 103.45 (≈3.77%) and KTB10 31 ticks to 108.83 (≈3.92%). Foreigners still sold both, 2,422 KTB3 and 3,364 KTB10 contracts, so the rally was domestic safe-haven buying rather than foreign short-covering. KTB3 is 9 ticks below its 103.542 theoretical price (about 3bp cheap to cash), while KTB10 is about 4 ticks above its 108.786 fair value. Our delayed KTB30 quote is 116.50, against a 116.934 fair value. The night session is quiet: KTB3 103.43, KTB10 108.87. A Shinhan Securities strategist said bonds are trading in step with stocks, and named equities, foreign futures flows and global rates as next week's drivers.",
+    "Quant read: the bull move flattened the long end, not the front. 3s10s narrowed 0.2bp to 18.8bp and 2s10s 0.9bp to 16.5bp, both still at the 3rd percentile of the past year. 10s30s narrowed 2.3bp to 9.4bp (62nd percentile), and 20s30s (−3.4bp) and 30s50s (−2.5bp) stay inverted. Over three months the 10Y is down 48.9bp and the 30Y down 63.4bp, while the 1Y is up 23.9bp. Outright levels are mid-range: 3Y at the 58th percentile, 10Y at the 47th, 30Y at the 51st, while the 1Y KTB (96th) and 91-day and 1Y MSBs (100th) hold the hike pricing. Our rotation signal fell for a sixth straight session to −0.39 from −0.26, still inside the neutral band, so the model did not call today's rally. On today's rebuilt history (since March 2025), rally calls have been right 72.5% of the time over 10 days (40 calls) and sell-off calls 55.9% (195 calls). The long-short rule has made +136bp, against −109bp for buy-and-hold and +113bp hedged. The US feed is back. The KTB 10Y beta to the prior US 10Y move is 0.46 over one year (R² 0.17) and 0.43 over 60 days (R² 0.28). The US 10Y rose about 1bp overnight to 5.08%, which implies +0.5bp for the KTB 10Y, against an actual −2.7bp: a local, equity-driven move. Over 20 days the KTB 10Y is up 7.6bp while the US 10Y rose 24bp; the US accounts for about 11.1bp of the move and local factors for −3.5bp.",
+    "Funding and FX: the USD leg is back in our FX-swap file (3 December bill rates). The 3M points at −5.7 give a KRW implied yield of 2.65% against a 4.34% USD bill, so the 91-day MSB earns about 70bp FX-hedged, down from about 84bp yesterday on a higher USD rate and slightly smaller points. The 1Y points have printed −16.8 to −17 for three days, smaller than the 9M points (−17.3), which is not plausible, so we do not use the 1Y implied yield of 3.45% in the file. The 9M implied yield of 2.87% matches the 30 November 1Y figure we have been using, and on either basis the 1Y MSB earns about 85bp hedged. Foreigners turned sellers of stocks: on our data they sold 1,001.0 billion won of KOSPI shares, ending five days of buying, while institutions bought 465.6 billion and retail sold 405.9 billion. In KOSPI200 futures, foreigners bought 1.564 trillion won. The won weakened only 1.4 won to 1,322.7. Credit followed governments: AA− 3Y 4.405% (−2.6bp), 66.4bp over KTBs (57th percentile); BBB− 3Y 10.236% (−2.6bp); KDB 1Y +23.6bp; NHB 5Y +19.8bp. CD was unchanged at 3.41%, only 5.3bp over the 91-day MSB (2nd percentile), while KORIBOR 3M is 32.3bp over (87th). The call rate rose to 3.273% and KOFR eased to 3.264% on 3 December.",
+    "Calendar: US November payrolls tonight (consensus about 90,000, unemployment 4.1%), with the US 10Y just above 5.08%. Next week: the KTB international conference and the October balance of payments on 8 Dec, where the ministry is expected to outline the 2027 tenor mix; Q3 GDP and the FOMC on 9 Dec (US time), with a 25bp hike priced; US CPI on 10 Dec; US 3/10/30Y auctions on 7, 8 and 10 Dec. The December KTB3 and KTB10 contracts expire on 15 Dec, so the roll will dominate futures flows next week. The 200 billion won buyback of 2/3/5Y off-the-runs and November jobs are on 16 Dec, CPI rebasing on 18 Dec. Hana Securities argues the long-bond share of 2027 issuance should fall to 30% to cap ultra-long spreads; that number decides 10s30s. Trade review: the KTB3 futures short is unfilled for a third day (entry 103.50–103.55; high 103.49 on our feed). We keep the levels rather than chase: foreigners are still selling, and the rally came from equities. The 30s10s flattener is open at 9.4bp, +1.6bp from the 11bp fill. The FX-hedged 1Y MSB stays open at about 85bp of pickup."
   ],
   "data": [
-    {"date": "2026-11-26", "name": "BoK base rate", "actual": "3.25%", "prior": "3.00%", "impact": "Hawkish: third hike of 2026, K-dot median 3.50%"},
-    {"date": "2026-11-26", "name": "December KTB issuance (competitive)", "actual": "2.2tn won", "prior": "12.0tn won (Nov)", "impact": "9.8tn won less than November; the 30Y gets the largest line (600bn won)"},
-    {"date": "2026-12-01", "name": "November exports", "actual": "+100.2% y/y ($121.6bn)", "prior": "+93.7% y/y (Oct)", "impact": "Record month; chips $63.0bn, 51.8% of the total"},
-    {"date": "2026-12-02", "name": "November CPI", "actual": "2.7% y/y (core ex food & energy 2.9%)", "prior": "2.8% (core 2.8%)", "impact": "Headline below the 2.82% poll, but core up 0.1pp keeps the 3.50% terminal rate in play"},
-    {"date": "2026-12-02", "name": "BoK potential growth re-estimate", "actual": "2.4% (2026–28)", "prior": "2.3% (2021–25)", "impact": "First rebound since 2000; output gap positive in H2 2026, supporting a higher neutral rate"},
-    {"date": "2026-12-02", "name": "2027 budget passed (plenary)", "actual": "825.0tn won; net KTB issuance cut 17.5tn", "prior": "820.9tn won; cut 12.5tn (draft)", "impact": "Managed deficit 7.8tn won (draft 3.1tn); debt 48.0% of GDP; fund may repay KTBs. Positive for the long end, but gross 2027 supply is still seen above 2026"},
-    {"date": "2026-12-03", "name": "Household finance survey", "actual": "Avg debt 96.79m won (+1.5% y/y)", "prior": "–", "impact": "Debt of under-40 households +7.7% and of the self-employed +8.1%; financial stability case for hikes"},
-    {"date": "2026-12-03", "name": "KTB 3Y close / foreign KTB3 futures", "actual": "3.766% (+2.7bp); −20,245 contracts", "prior": "3.739%; −12,957", "impact": "Largest foreign selling since 11 September; 3Y–base rate spread above 50bp (51.6bp)"},
-    {"date": "2026-12-04", "name": "US November payrolls", "actual": "–", "prior": "–", "impact": "Last big US print before the FOMC; US 10Y at 5.082%"},
-    {"date": "2026-12-08", "name": "October balance of payments", "actual": "–", "prior": "–", "impact": "Chip-led surplus; the BoK sees a $500bn current-account surplus this year"},
-    {"date": "2026-12-09", "name": "Q3 GDP (preliminary)", "actual": "–", "prior": "–", "impact": "Check on the BoK's 3.9% growth forecast for 2026"},
-    {"date": "2026-12-09", "name": "FOMC decision", "actual": "–", "prior": "–", "impact": "A 25bp hike is priced; the main external risk for the belly"},
-    {"date": "2026-12-16", "name": "KTB buyback (2/3/5Y off-the-runs)", "actual": "200bn won", "prior": "–", "impact": "Small; supports the front end and belly at the margin"},
-    {"date": "2026-12", "name": "2027 KTB annual issuance plan", "actual": "–", "prior": "–", "impact": "Built on a 17.5tn won net cut; the ultra-long share decides 10s30s"}
+    {
+      "date": "2026-11-26",
+      "name": "BoK base rate",
+      "actual": "3.25%",
+      "prior": "3.00%",
+      "impact": "Hawkish: third hike of 2026, K-dot median 3.50%"
+    },
+    {
+      "date": "2026-11-26",
+      "name": "December KTB issuance (competitive)",
+      "actual": "2.2tn won",
+      "prior": "12.0tn won (Nov)",
+      "impact": "9.8tn won less than November; the 30Y gets the largest line (600bn won)"
+    },
+    {
+      "date": "2026-12-01",
+      "name": "November exports",
+      "actual": "+100.2% y/y ($121.6bn)",
+      "prior": "+93.7% y/y (Oct)",
+      "impact": "Record month; chips $63.0bn, 51.8% of the total"
+    },
+    {
+      "date": "2026-12-02",
+      "name": "November CPI",
+      "actual": "2.7% y/y (core ex food & energy 2.9%)",
+      "prior": "2.8% (core 2.8%)",
+      "impact": "Headline below the 2.82% poll, but core up 0.1pp keeps the 3.50% terminal rate in play"
+    },
+    {
+      "date": "2026-12-02",
+      "name": "2027 budget passed (plenary)",
+      "actual": "825.0tn won; net KTB issuance cut 17.5tn",
+      "prior": "820.9tn won; cut 12.5tn (draft)",
+      "impact": "Managed deficit 7.8tn won (draft 3.1tn); debt 48.0% of GDP; fund may repay KTBs"
+    },
+    {
+      "date": "2026-12-03",
+      "name": "2027 KTB issuance size",
+      "actual": "219.8tn won (net 91.3tn)",
+      "prior": "Plan 5.9tn larger (2026)",
+      "impact": "About 5.8tn won above 2026 estimated actual issuance; tenor mix due 8 Dec and at month end"
+    },
+    {
+      "date": "2026-12-03",
+      "name": "Household finance survey",
+      "actual": "Avg debt 96.79m won (+1.5% y/y)",
+      "prior": "–",
+      "impact": "Debt of under-40 households +7.7% and of the self-employed +8.1%; financial stability case for hikes"
+    },
+    {
+      "date": "2026-12-04",
+      "name": "KOSPI / KTB 3Y close",
+      "actual": "5,241.55 (−5.01%); 3.741% (−2.5bp)",
+      "prior": "5,518.27; 3.766%",
+      "impact": "OpenAI revenue scare; sidecars on both markets; foreigners still sold 2,422 KTB3 and 3,364 KTB10 futures"
+    },
+    {
+      "date": "2026-12-04",
+      "name": "US November payrolls",
+      "actual": "–",
+      "prior": "165k (Oct)",
+      "impact": "Consensus about 90k; last big US print before the FOMC; US 10Y about 5.08%"
+    },
+    {
+      "date": "2026-12-08",
+      "name": "KTB conference / October balance of payments",
+      "actual": "–",
+      "prior": "–",
+      "impact": "Ministry to outline the 2027 tenor mix; the ultra-long share decides 10s30s"
+    },
+    {
+      "date": "2026-12-09",
+      "name": "Q3 GDP (preliminary)",
+      "actual": "–",
+      "prior": "–",
+      "impact": "Check on the BoK's 3.9% growth forecast for 2026"
+    },
+    {
+      "date": "2026-12-09",
+      "name": "FOMC decision",
+      "actual": "–",
+      "prior": "–",
+      "impact": "A 25bp hike is priced; the main external risk for the belly"
+    },
+    {
+      "date": "2026-12-15",
+      "name": "KTB3/KTB10 December futures expiry",
+      "actual": "–",
+      "prior": "–",
+      "impact": "Roll into March contracts; watch whether foreigners roll their shorts"
+    },
+    {
+      "date": "2026-12-16",
+      "name": "KTB buyback (2/3/5Y off-the-runs)",
+      "actual": "200bn won",
+      "prior": "–",
+      "impact": "Small; supports the front end and belly at the margin"
+    },
+    {
+      "date": "2026-12",
+      "name": "2027 KTB annual issuance plan",
+      "actual": "–",
+      "prior": "–",
+      "impact": "219.8tn won total; brokers want the long-bond share cut to 30%"
+    }
   ],
   "buckets": [
-    {"bucket": "Front end (MSB, 1–3Y KTB)", "view": "Bearish", "text": "The 3Y is 51.6bp over the base rate and the MSBs are at one-year highs, so the market prices more than one further hike. That pricing has risen as foreigners turned into heavy sellers of KTB3 futures (−12,957 then −20,245 contracts). The contract sits 10 ticks below fair value, so futures are leading cash lower. Firm core CPI, a positive output gap and fast debt growth among younger households all keep the BoK on a hiking path. Sell bounces."},
-    {"bucket": "Belly (5–10Y)", "view": "Neutral", "text": "The 10Y rose only 2.6bp and foreigners bought KTB10 futures, so the belly was the most stable part of the curve today. It still depends on the US: the US 10Y holds above 5% ahead of payrolls and the FOMC. KTB10 futures are about 3 ticks below fair value, close to neutral."},
-    {"bucket": "Ultra-long (20–50Y)", "view": "Bullish", "text": "We stay bullish because the supply story has not changed: the passed budget cuts 2027 net issuance by 17.5 trillion won and lets the fund repay KTBs, and December supply is small. The 20Y–50Y rose 16–18bp in two days on US moves and an unwind of crowded 30s10s flatteners, not on new domestic supply. The risk is the annual issuance plan: gross supply may still exceed this year's, so the ultra-long share is the number to watch."},
-    {"bucket": "Credit and bank paper", "view": "Neutral", "text": "AA− 3Y at +66.5bp (59th percentile), KDB 1Y at +23.7bp and NHB 5Y at +20.5bp are fair, and credit tracked governments again. CD at only 5.3bp over the 91-day MSB (2nd percentile) still looks too low against KORIBOR 3M at 31.3bp over."}
+    {
+      "bucket": "Front end (MSB, 1–3Y KTB)",
+      "view": "Bearish",
+      "text": "Today's rally barely touched the front end: the 1Y fell 0.8bp and the 1Y MSB 0.7bp, against 5bp at the long end, and KORIBOR 3M and CP 3M set new one-year highs. The 3Y is still 49.1bp over the base rate, and foreigners sold KTB3 futures for a third day even as stocks fell 5%. The contract is 9 ticks below fair value, so futures are still leading cash. The BoK's hiking bias has not changed. Sell bounces."
+    },
+    {
+      "bucket": "Belly (5–10Y)",
+      "view": "Neutral",
+      "text": "The 10Y fell 2.7bp on equity risk-off, while US yields rose about 1bp, so the move was local. Over 20 days the US explains more than all of the 10Y's 7.6bp rise. Payrolls tonight and the FOMC on 9 December are the risks. KTB10 futures are about 4 ticks above fair value, close to neutral, and foreigners sold 3,364 contracts."
+    },
+    {
+      "bucket": "Ultra-long (20–50Y)",
+      "view": "Bullish",
+      "text": "The 20Y–50Y led the rally (−4.8 to −5.1bp), recovering about a third of the two-day sell-off, which supports our reading that it was a positioning unwind. Net 2027 issuance is cut by 17.5 trillion won and December supply is small. The risk is the tenor mix: total 2027 issuance of 219.8 trillion won is above this year's actual, so the ultra-long share announced from 8 December is the number to watch."
+    },
+    {
+      "bucket": "Credit and bank paper",
+      "view": "Neutral",
+      "text": "AA− 3Y at +66.4bp (57th percentile), KDB 1Y at +23.6bp and NHB 5Y at +19.8bp are fair, and credit tracked governments on a risk-off day without widening. CD at only 5.3bp over the 91-day MSB (2nd percentile) still looks too low against KORIBOR 3M at 32.3bp over, and CP at a one-year high of 3.96% shows short-term funding is tightening."
+    }
   ],
   "trades": [
-    {"name": "Short KTB 3Y futures on bounces", "text": "Unfilled for a second day: the 103.65–103.70 order never traded (high 103.53) while futures fell to 103.37, 7 ticks from the 103.30 target. The case has strengthened, with the heaviest foreign selling since September and the 3Y above 50bp over the base rate. We lower the entry to today's opening range and move the target and stop with it.", "entry": "103.50–103.55 (≈3.74–3.76%)", "target": "103.20 (≈3.86%)", "stop": "103.75 (≈3.67%)"},
-    {"name": "30s10s flattener (re-entered)", "text": "Filled. 10s30s widened from 8.5bp through the 10–11bp entry zone to close at 11.7bp, so the DV01-neutral long 30Y / short 10Y is on from 11bp and marked at −0.7bp. The selling was a positioning unwind rather than new supply, and the budget cut to net issuance stands. The issuance plan is the main risk; the stop stays at 15bp.", "entry": "11bp (filled; now 11.7bp)", "target": "3bp", "stop": "15bp"},
-    {"name": "FX-hedged MSB 1Y for USD money", "text": "Open. Buy MSB 1Y and sell KRW 1Y forward. The 1Y forward points look stale and the USD leg is missing from our feed, so we keep the 30 November implied KRW yield of 2.87%: against today's 3.723% MSB that is about 85bp of pickup, up from 83bp. The 91-day MSB earns about 84bp on today's 3M points. Exit if the pickup compresses below 30bp.", "entry": "≈76bp pickup", "target": "Hold to maturity", "stop": "<30bp pickup"}
+    {
+      "name": "Short KTB 3Y futures on bounces",
+      "text": "Unfilled for a third day: the 103.50–103.55 entry was not reached (high 103.49 on our feed) and futures closed at 103.45. We keep the levels rather than chase the equity-driven rally: foreigners sold KTB3 futures again and the front end barely rallied. The December contract expires on 15 December; roll the order into March if it is still open.",
+      "entry": "103.50–103.55 (≈3.74–3.76%)",
+      "target": "103.20 (≈3.86%)",
+      "stop": "103.75 (≈3.67%)"
+    },
+    {
+      "name": "30s10s flattener",
+      "text": "Open and in the money. 10s30s narrowed 2.3bp to 9.4bp, so the DV01-neutral long 30Y / short 10Y is +1.6bp from the 11bp fill. The ultra-long end led the rally, which supports the positioning-unwind reading. The 8 December tenor-mix guidance is the main risk.",
+      "entry": "11bp (filled; now 9.4bp)",
+      "target": "3bp",
+      "stop": "15bp"
+    },
+    {
+      "name": "FX-hedged MSB 1Y for USD money",
+      "text": "Open. Buy MSB 1Y and sell KRW 1Y forward. The 1Y forward points look stale (smaller than the 9M points), so we use the 9M implied KRW yield of 2.87%, which matches the 30 November 1Y figure: against today's 3.716% MSB that is about 85bp of pickup. The 91-day MSB earns about 70bp on today's 3M points. Exit if the pickup compresses below 30bp.",
+      "entry": "≈76bp pickup",
+      "target": "Hold to maturity",
+      "stop": "<30bp pickup"
+    }
   ]
 }
