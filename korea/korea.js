@@ -1,4 +1,4 @@
-/* Korea tab: KOFIA curves, tenor history, bonds by code/ISIN, KTB futures, KRW FX-swap implied yields, KOSPI <-> KTB rotation */
+/* Korea tab: KOFIA curves, tenor history, benchmark bonds by tenor, KTB futures, KRW FX-swap implied yields, KOSPI <-> KTB rotation */
 (() => {
 const V = "?v=" + Math.floor(Date.now() / 6e5);
 const get = (f) => fetch("data/" + f + V).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -172,42 +172,49 @@ function histInit() {
   histDraw();
 }
 
-// ---------------------------------------------------------------- bonds by code / ISIN
-const SECT = { all: [0, 99], "<2Y": [0, 2], "2–5Y": [2, 5], "5–10Y": [5, 10], "10–20Y": [10, 20], "20–30Y": [20, 30], "30–50Y": [30, 51] };
-const CATS = ["All", "KTB", "MSB", "KDB", "IBK", "KEXIM", "Housing", "Local gov", "Public corp", "Financial", "Corporate"];
-let bCat = "All", bSort = { k: "amt", dir: -1 }, bRows = [], bLim = 150;
-function bondsInit() {
-  if (!BD || BD.needsKey || !BD.reg || !Object.keys(BD.reg).length) {
-    $("#bonds-when").innerHTML = "<b>Waiting for the data key.</b> Korean bond-by-bond prices come from the Financial Services Commission's open API on data.go.kr, which needs a free service key. Once it is added to the repository as the secret DATA_GO_KR_KEY, the next data run fills this table with every KRX-listed bond by ISIN.";
-    document.querySelector("#bonds .filters")?.setAttribute("hidden", ""); document.querySelectorAll("#bonds .filters").forEach((x) => x.setAttribute("hidden", "")); $("#t-bonds").closest(".scroll").setAttribute("hidden", ""); return;
+// ---------------------------------------------------------------- benchmark bonds by tenor (KOFIA final quotes, no API key needed)
+const BM_GROUPS = [["All", null], ["KTB", ["ktb"]], ["MSB", ["msb"]], ["Bank & agency", ["kdb", "nhb"]], ["Corporate", ["aa", "bbb"]]];
+const BM_CURVES = ["ktb", "msb", "kdb", "nhb", "aa", "bbb"];
+let bmGroup = "All", bmSort = { k: "i", dir: 1 }, bmRows = [];
+function bmBuild() {
+  const rows = []; let i = 0;
+  for (const k of BM_CURVES) {
+    const c = CV?.curves?.[k]; if (!c) continue;
+    for (const t of c.tenors) {
+      const a = at(k, t); if (!a) continue;
+      const ref = k === "ktb" ? null : t < 1 ? null : curveAt("ktb", a.d, t);
+      const s = ser(k, t), win = s.v.slice(-260).filter((z) => z != null), lo = win.length ? Math.min(...win) : null, hi = win.length ? Math.max(...win) : null;
+      const ytdBase = (() => { const y0 = a.d.slice(0, 4) + "-01-01"; for (let j = 0; j < s.d.length; j++) if (s.d[j] >= y0 && s.v[j] != null) { for (let m = j - 1; m >= 0; m--) if (s.v[m] != null) return s.v[m]; return s.v[j]; } return null; })();
+      rows.push({ i: i++, k, name: c.name, full: c.full, t, ten: tenLab(t), d: a.d, y: a.v,
+        d1: chg(k, t, 1), w1: chg(k, t, 5), m1: chg(k, t, 21), m3: chg(k, t, 63), ytd: ytdBase != null ? (a.v - ytdBase) * 100 : null,
+        vs: ref != null ? (a.v - ref) * 100 : null, lo, hi, pct: win.length > 20 && hi > lo ? Math.round(((a.v - lo) / (hi - lo)) * 100) : null });
+    }
   }
-  $("#bonds-when").innerHTML = `<b>Last updated: ${fmtD(BD.asOf)}</b> · ${BD.traded.toLocaleString()} KRX-listed bonds priced`;
-  $("#b-cats").innerHTML = CATS.map((c) => `<button type="button" aria-pressed="${c === bCat}">${c}</button>`).join("");
-  $("#b-cats").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; bCat = b.textContent; $("#b-cats").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); bondsDraw(); };
-  $("#b-sect").innerHTML = Object.keys(SECT).map((k) => `<option value="${k}">${k === "all" ? "All maturities" : k}</option>`).join("");
-  ["#b-sect", "#b-q", "#b-today"].forEach((s) => ($(s).oninput = () => { bLim = 150; bondsDraw(); }));
-  $("#b-more").onclick = () => { bLim += 300; bondsDraw(); };
-  document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.onclick = () => { const k = b.dataset.k; bSort = { k, dir: bSort.k === k ? -bSort.dir : ["name", "code", "isin", "cat"].includes(k) ? 1 : -1 }; bondsDraw(); }));
+  return rows;
+}
+function bondsInit() {
+  if (!CV?.curves) { $("#bonds-when").textContent = "Curve data not available yet."; return; }
+  const all = bmBuild();
+  $("#bonds-when").innerHTML = `<b>Last updated: ${fmtD(CV.curves.ktb.latest.d)}</b>${CV.provisional ? " (provisional)" : ""} · ${all.length} benchmark points across ${BM_CURVES.length} curves`;
+  $("#b-cats").innerHTML = BM_GROUPS.map(([g]) => `<button type="button" aria-pressed="${g === bmGroup}">${g}</button>`).join("");
+  $("#b-cats").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; bmGroup = b.textContent; $("#b-cats").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); bondsDraw(); };
+  document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.onclick = () => { const k = b.dataset.k; bmSort = { k, dir: bmSort.k === k ? -bmSort.dir : ["i", "name"].includes(k) ? 1 : -1 }; bondsDraw(); }));
   $("#b-csv").onclick = () => {
-    const H = ["code", "name", "isin", "cat", "mat", "ttm", "y", "px", "chg", "vs", "amt", "date"];
-    const csv = [H.join(",")].concat(bRows.map((r) => H.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })); a.download = `korea-bonds-${BD.asOf}.csv`; a.click();
+    const H = ["name", "ten", "d", "y", "d1", "w1", "m1", "m3", "ytd", "vs", "lo", "hi", "pct"];
+    const csv = [H.join(",")].concat(bmRows.map((r) => H.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })); a.download = `korea-benchmarks-${CV.curves.ktb.latest.d}.csv`; a.click();
   };
   bondsDraw();
 }
 function bondsDraw() {
-  const [lo, hi] = SECT[$("#b-sect").value || "all"], q = $("#b-q").value.trim().toLowerCase(), today = $("#b-today").checked;
-  const now = Date.parse(BD.asOf);
-  bRows = Object.values(BD.reg).map((b) => ({ ...b, rt: b.mat ? (Date.parse(b.mat) - now) / 864e5 / 365.25 : b.ttm }))
-    .filter((b) => (bCat === "All" || b.cat === bCat) && (b.rt == null || (b.rt >= lo && b.rt < hi)) && (!today || b.date === BD.asOf)
-      && (!q || [b.code, b.name, b.isin].some((s) => String(s || "").toLowerCase().includes(q))));
-  const k = bSort.k, dir = bSort.dir;
-  bRows.sort((a, b) => { const x = k === "rt" ? a.rt : a[k], y = k === "rt" ? b.rt : b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
+  const g = BM_GROUPS.find(([n]) => n === bmGroup)[1];
+  bmRows = bmBuild().filter((r) => !g || g.includes(r.k));
+  const { k, dir } = bmSort;
+  bmRows.sort((a, b) => { const x = a[k], y = b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
   document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.dataset.k === k ? b.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending") : b.removeAttribute("aria-sort")));
-  const show = bRows.slice(0, bLim);
-  $("#t-bonds tbody").innerHTML = show.map((b) => `<tr><td>${esc(b.code)}</td><td class="nm">${esc(b.name)}</td><td>${esc(b.isin && b.isin !== "---" ? b.isin : "–")}</td><td>${esc(b.cat)}</td><td>${b.mat ? fmtD(b.mat) : "–"}</td><td class="r">${f2(b.rt, 2)}</td><td class="r">${f2(b.y, 3)}</td><td class="r">${f2(b.px, 2)}</td><td class="r ${cls(b.chg)}">${sgn(b.chg)}</td><td class="r ${b.vs > 0 ? "pos" : b.vs < 0 ? "neg" : ""}">${sgn(b.vs)}</td><td class="r">${b.amt != null ? f2(b.amt, 1) : "–"}</td><td>${b.date === BD.asOf ? "Today" : fmtD(b.date)}</td></tr>`).join("");
-  $("#bonds-note").textContent = `${bRows.length.toLocaleString()} bonds match${bRows.length > show.length ? `; showing ${show.length}. Filter, show more, or download the CSV for all.` : "."}`;
-  $("#b-more").hidden = bRows.length <= show.length;
+  const bp = (x) => `<td class="r ${cls(x)}">${sgn(x)}</td>`;
+  $("#t-bonds tbody").innerHTML = bmRows.map((r) => `<tr><td class="nm" title="${esc(r.full)}">${esc(r.name)}</td><td>${r.ten}</td><td class="r">${f2(r.y, 3)}</td>${bp(r.d1)}${bp(r.w1)}${bp(r.m1)}${bp(r.m3)}${bp(r.ytd)}<td class="r">${r.vs == null ? "–" : sgn(r.vs)}</td><td class="r">${f2(r.lo, 3)}–${f2(r.hi, 3)}</td><td class="r">${r.pct == null ? "–" : r.pct + "%"}</td><td>${fmtD(r.d)}</td></tr>`).join("");
+  $("#bonds-note").textContent = `${bmRows.length} benchmark points.`;
 }
 
 // ---------------------------------------------------------------- futures
@@ -434,7 +441,7 @@ function kcSetRange() { const c = kcCharts[0]; if (!c) return; const n = kcSerie
 
 // ---------------------------------------------------------------- boot
 async function boot() {
-  [CV, BD, FU, FX, RO, RC, FQ] = await Promise.all(["curves.json", "bonds.json", "futures.json", "fxswap.json", "rotation.json", "recap.json", "futlive.json"].map(get));
+  [CV, BD, FU, FX, RO, RC, FQ] = await Promise.all(["curves.json", null, "futures.json", "fxswap.json", "rotation.json", "recap.json", "futlive.json"].map((f) => f && get(f)));
   PAL = palette();
   if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
   const run = (f) => { try { f(); } catch (e) { console.error(f.name, e); } };

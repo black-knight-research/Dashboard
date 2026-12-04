@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Korea · Markets Research Dashboard</title>
-<meta name="description" content="Korea rates: KOFIA KTB, MSB, KDB and credit curves, bonds by ISIN, KTB futures, KRW FX-swap implied yields, KOSPI–KTB rotation and a daily recap.">
+<meta name="description" content="Korea rates: KOFIA KTB, MSB, KDB and credit curves, benchmark bonds by tenor, KTB futures, KRW FX-swap implied yields, KOSPI–KTB rotation and a daily recap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
@@ -383,30 +383,25 @@ table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hov
 
 <section class="band paper" id="bonds"><div class="wrap">
   <div class="head">
-    <h2>Bonds by code and ISIN</h2>
+    <h2>Benchmark bonds by tenor</h2>
     <p id="bonds-when">Loading…</p>
   </div>
   <div class="filters">
-    <span class="seg" id="b-cats" role="group" aria-label="Category"></span>
-  </div>
-  <div class="filters">
-    <label>Maturity sector <select id="b-sect"></select></label>
-    <label><input type="search" id="b-q" placeholder="Search code, name or ISIN" aria-label="Search bonds"></label>
-    <label><input type="checkbox" id="b-today"> Traded on the latest day only</label>
+    <span class="seg" id="b-cats" role="group" aria-label="Issuer group"></span>
     <button type="button" class="btn" id="b-csv">Download CSV</button>
   </div>
   <div class="scroll">
     <table id="t-bonds">
       <thead><tr>
-        <th><button data-k="code">Code</button></th><th><button data-k="name">Name</button></th><th><button data-k="isin">ISIN</button></th><th><button data-k="cat">Category</button></th><th><button data-k="mat">Maturity</button></th>
-        <th class="r"><button data-k="rt">Years</button></th><th class="r"><button data-k="y">Yield %</button></th><th class="r"><button data-k="px">Price</button></th><th class="r"><button data-k="chg">Chg bp</button></th><th class="r"><button data-k="vs">vs KTB bp</button></th><th class="r"><button data-k="amt" aria-sort="descending">Value KRW 100m</button></th><th><button data-k="date">Last traded</button></th>
+        <th><button data-k="i" aria-sort="ascending">Bond</button></th><th><button data-k="t">Tenor</button></th>
+        <th class="r"><button data-k="y">Yield %</button></th><th class="r"><button data-k="d1">1D bp</button></th><th class="r"><button data-k="w1">1W bp</button></th><th class="r"><button data-k="m1">1M bp</button></th><th class="r"><button data-k="m3">3M bp</button></th><th class="r"><button data-k="ytd">YTD bp</button></th>
+        <th class="r"><button data-k="vs">vs KTB bp</button></th><th class="r"><button data-k="lo">1Y low–high %</button></th><th class="r"><button data-k="pct">1Y range</button></th><th><button data-k="d">As of</button></th>
       </tr></thead>
       <tbody></tbody>
     </table>
   </div>
   <p class="tbl-cap" id="bonds-note"></p>
-  <p><button type="button" class="btn" id="b-more" hidden>Show 300 more</button></p>
-  <p class="tbl-cap">Source: KRX-listed bond closing prices by ISIN, published by the Financial Services Commission on data.go.kr. The list keeps every bond seen trading and drops it at maturity. <b>vs KTB</b> is the bond's yield minus the KTB curve at its remaining maturity: for KTBs, positive is cheap to the curve; for MSB, KDB, IBK, KEXIM, housing, local government and corporates it is the spread over government bonds. Maturities are read from the bond name where it carries one.</p>
+  <p class="tbl-cap">Source: KOFIA final quotes (15:30 KST) via Bank of Korea ECOS, the same feed as the curves above, so no API key is needed. Each row is a constant-maturity benchmark, not an individual ISIN. <b>vs KTB</b> is the yield minus the KTB curve at the same tenor (credit or agency spread); it is blank for KTBs and for points shorter than 1Y. <b>1Y range</b> shows where today's yield sits between its 1-year low (0%) and high (100%). Changes are in basis points; red means yields rose.</p>
 </div></section>
 
 <section class="band" id="futures"><div class="wrap">
@@ -489,7 +484,7 @@ table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hov
   <div><h2>Sources and timing</h2></div>
   <div class="wt">
     <div><b>Curves</b><em>16:40</em><span>KOFIA final quotes (15:30 KST) via Bank of Korea ECOS 817Y002: KTB 1–50Y, MSB 91-day/1Y/2Y, KDB 1Y, housing bonds 5Y, corporate AA− and BBB− 3Y, CD, CP, KORIBOR, call and KOFR. Same-day KTB closes from Naver Finance when ECOS has not posted yet (marked provisional). Refreshed again at 20:40 and 08:40 SGT.</span></div>
-    <div><b>Bonds</b><em>16:40</em><span>KRX-listed bond prices by ISIN from data.go.kr (needs the free API key added as a repository secret).</span></div>
+    <div><b>Bonds</b><em>16:40</em><span>Benchmark bonds by tenor, built from the KOFIA curve data (no key needed).</span></div>
     <div><b>Futures</b><em>16:40</em><span>KRX KTB futures via TradingView, delayed; theoretical prices from the KTB curve.</span></div>
     <div><b>FX swap</b><em>16:40</em><span>USD/KRW forward points from CNBC; US Treasury bill yields for the USD leg.</span></div>
     <div><b>Rotation</b><em>16:40</em><span>Yahoo Finance (KOSPI, USD/KRW, ETF turnover), US Treasury (10Y), Naver Finance (investor flows).</span></div>
@@ -505,7 +500,7 @@ table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hov
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="ta.js?v=1"></script>
-<script src="korea.js?v=2"></script>
+<script src="korea.js?v=3"></script>
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>
