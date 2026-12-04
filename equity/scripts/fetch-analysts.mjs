@@ -10,7 +10,7 @@
 //   consensus  mean / median / high / low target, number of analysts, mean rating (1 = strong buy, 5 = sell)
 //   trend      rating counts now and 1, 2, 3 months ago
 // Run by .github/workflows/analysts.yml, which commits the files. A failed stock keeps its old file.
-import { writeFileSync, appendFileSync } from "node:fs";
+import { writeFileSync, appendFileSync, existsSync, readFileSync } from "node:fs";
 
 const STOCKS = [
   ["arm", "ARM"], ["tesla", "TSLA"], ["sndk", "SNDK"], ["spcx", "SPCX"], ["mu", "MU"], ["lite", "LITE"], ["cohr", "COHR"], ["googl", "GOOGL"], ["meta", "META"], ["skhy", "SKHY"], ["tsm", "TSM"], ["avgo", "AVGO"], ["pltr", "PLTR"], ["mrvl", "MRVL"], ["rok", "ROK"], ["amat", "AMAT"], ["asml", "ASML"], ["ant", "ANT"], ["glw", "GLW"], ["brk", "BRK-B"],
@@ -99,6 +99,21 @@ function insiders(tick, res) {
   };
 }
 
+// Hand-added actions (<dir>/analysts-extra.json) for notes Yahoo's feed has not picked up.
+// An extra row is dropped once Yahoo carries the same firm within 3 days of it, so the file can be left in place.
+function mergeExtra(dir, out) {
+  const f = `${dir}/analysts-extra.json`;
+  if (!existsSync(f)) return 0;
+  let extra; try { extra = JSON.parse(readFileSync(f, "utf8")).actions || []; } catch { return 0; }
+  const cut = Date.now() - DAYS * 864e5, near = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) <= 3 * 864e5;
+  const add = extra.filter((x) => Date.parse(x[0]) >= cut && !out.actions.some((y) => y[1].toLowerCase() === x[1].toLowerCase() && near(y[0], x[0])));
+  if (!add.length) return 0;
+  out.actions = out.actions.concat(add).sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0));
+  out.feed_last = null;
+  out.source = "Yahoo Finance, plus hand-added notes";
+  return add.length;
+}
+
 const pick = process.argv.slice(2);
 const list = STOCKS.filter(([d, t]) => !pick.length || pick.includes(d) || pick.includes(t));
 let S;
@@ -109,9 +124,10 @@ for (const [dir, tick] of list) {
   try {
     const res = await fetchOne(S, tick);
     const out = build(tick, res);
+    const added = mergeExtra(dir, out);
     writeFileSync(`${dir}/analysts.json`, JSON.stringify(out) + "\n");
     try { writeFileSync(`${dir}/insiders.json`, JSON.stringify(insiders(tick, res)) + "\n"); } catch (e) { console.log(`${tick}: insiders skipped (${e.message})`); }
-    const msg = `${out.actions.length} actions, ${out.consensus.n ?? 0} analysts`;
+    const msg = `${out.actions.length} actions${added ? ` (${added} hand-added)` : ""}, ${out.consensus.n ?? 0} analysts`;
     console.log(`${tick}: ${msg}`); summary(`- ${tick}: ${msg}`); brief.push(`${tick} ${out.actions.length}/${out.consensus.n ?? 0}`);
   } catch (e) {
     console.log(`${tick}: skipped (${e.message})`); summary(`- ${tick}: skipped (${e.message})`); brief.push(`${tick} skipped`);
