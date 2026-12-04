@@ -51,9 +51,9 @@ def fred_many(ids, name, batch=10):
 NATIONAL = {
     "PAYEMS": "total nonfarm (latest vintage)", "USPRIV": "private", "CES9091000001": "federal government",
     "TEMPHELPS": "temporary help", "ICSA": "initial claims SA (weekly)", "CCSA": "continuing claims SA (weekly)",
-    "IC4WSA": "initial claims 4-wk avg", "NPPTTL": "ADP private payrolls", "JTSHIL": "JOLTS hires", "JTSLDL": "JOLTS layoffs",
+    "IC4WSA": "initial claims 4-wk avg", "JTSHIL": "JOLTS hires", "JTSLDL": "JOLTS layoffs",
     "JTSQUL": "JOLTS quits", "JTSJOL": "JOLTS openings", "IHLIDXUS": "Indeed postings (daily)", "UNRATE": "unemployment rate",
-    "NOEDFSA066MSFRBPHI": "Philadelphia Fed employees index", "NEDFSA066MSFRBNY": "Empire State employees index",
+    "ADPMNUSNERSA": "ADP private payrolls (current series)", "ADPWNUSNERSA": "ADP weekly pulse",
     "CES0500000003": "avg hourly earnings", "AWHAETP": "avg weekly hours",
 }
 fred_many(list(NATIONAL), "national")
@@ -67,19 +67,30 @@ def release_rule(m):
     d12 = pd.Timestamp(m.year, m.month, 12); sat = d12 + pd.Timedelta(days=(5 - d12.weekday()) % 7)
     return sat + pd.Timedelta(days=20)
 
+CACHE = {}
+def cached(sid):
+    if sid not in CACHE:
+        try: CACHE[sid] = pd.read_csv(f"{OUT}/vint_{sid.lower()}.csv", index_col=0, dtype={0: str})
+        except Exception: CACHE[sid] = pd.DataFrame()
+        CACHE[sid].columns = [str(c) for c in CACHE[sid].columns]
+    return CACHE[sid]
+
 def alfred(sid, dates, start="2008-01-01"):
-    out = {}
-    for i in range(0, len(dates), 8):
-        chunk = dates[i:i + 8]
+    """Vintages for the given days; past vintages never change, so ones already on disk are reused."""
+    C = cached(sid); have = {d: d.replace("-", "") for d in dates if d.replace("-", "") in C.columns and d < (pd.Timestamp.today() - pd.Timedelta(days=3)).strftime("%Y-%m-%d")}
+    out = {v: C[v] for v in have.values()}
+    dates = [d for d in dates if d not in have]
+    for i in range(0, len(dates), 1):          # ALFRED returns one vintage per request
+        chunk = dates[i:i + 1]
         try:
             t = get("https://alfred.stlouisfed.org/graph/alfredgraph.csv?" + urllib.parse.urlencode(
                 {"id": sid, "cosd": start, "vintage_date": ",".join(chunk)}))
             df = pd.read_csv(io.StringIO(t)); df = df.rename(columns={df.columns[0]: "date"}).set_index("date")
             for c in df.columns: out[c.split("_")[-1]] = pd.to_numeric(df[c], errors="coerce")
         except Exception as e:
-            log.append(f"ALFRED {sid} {chunk[0]}..: {e}")
-        time.sleep(0.6)
-    return pd.DataFrame(out)
+            log.append(f"ALFRED {sid} {chunk[0]}: {e}")
+        time.sleep(0.3)
+    return pd.concat(out, axis=1) if out else pd.DataFrame()
 
 months = pd.date_range("2010-01-01", pd.Timestamp.today().normalize() - pd.offsets.MonthBegin(1), freq="MS")
 rule = {m: release_rule(m) for m in months}
@@ -95,7 +106,7 @@ for m, d in rule.items():
         if ds not in V.columns:
             if cand > pd.Timestamp.today(): break
             extra = alfred("PAYEMS", [cand.strftime("%Y-%m-%d")])
-            for c in extra.columns: V[c] = extra[c]
+            if len(extra.columns): V = pd.concat([V, extra], axis=1)
         if ds in V.columns and k in V.index and pd.notna(V.at[k, ds]):
             rel[k] = cand.strftime("%Y-%m-%d"); break
         cand = cand + pd.Timedelta(days=1)
@@ -106,7 +117,7 @@ odd = {k: v for k, v in rel.items() if v != rule[pd.Timestamp(k)].strftime("%Y-%
 log.append(f"release dates found {len(rel)}; off-rule: {odd}")
 # ADP and JOLTS as known the day before each payroll release (ADP comes out on the Wednesday before)
 day_before = sorted({(pd.Timestamp(v) - pd.Timedelta(days=1)).strftime("%Y-%m-%d") for v in rel.values()})
-for sid in ["NPPTTL", "JTSHIL", "JTSLDL"]:
+for sid in ["ADPMNUSNERSA"]:
     A = alfred(sid, day_before); A.to_csv(f"{OUT}/vint_{sid.lower()}.csv"); log.append(f"ALFRED {sid}: {A.shape}")
 
 # BLS public API (no key): official first-release style check of latest prints + national hires context

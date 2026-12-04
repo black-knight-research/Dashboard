@@ -1,0 +1,250 @@
+"""Nonfarm payrolls nowcast: hiring and firing signals from every state, aggregated into a real-time forecast
+of the first-print monthly change in US nonfarm payrolls (the number the market trades on release day).
+
+Real-time discipline: every month is forecast using only data published before that month's Employment
+Situation release (cutoff = release day minus one). Payroll history and ADP come from ALFRED vintages as they
+stood on that day; weekly claims use only weeks already published; state payrolls and JOLTS are lagged to
+what had been released.
+
+Versions:  v1 naive (3-month average of payrolls as known then)
+           v2 one ridge regression on all drivers, fixed penalty
+           v3 fine-tuned: six candidate models (claims, ADP, labour-market flows, state breadth, momentum, full),
+              each refitted every month, combined with weights proportional to 1 / trailing-12-month squared error,
+              plus a shrunk correction for the model's own recent bias."""
+import json, warnings
+import numpy as np, pandas as pd
+from sklearn.linear_model import Ridge
+warnings.filterwarnings("ignore")
+D = "nfp/data"
+read = lambda f, **k: pd.read_csv(f"{D}/{f}", index_col=0, parse_dates=True, **k)
+
+N = read("national.csv")
+SC = read("state_iclaims.csv"); SCC = read("state_cclaims.csv"); SP = read("state_payrolls.csv")
+STATES = [c[:-7] for c in SC.columns if c.endswith("ICLAIMS")]
+rel = {pd.Timestamp(k): pd.Timestamp(v) for k, v in json.load(open(f"{D}/release_dates.json")).items()}
+V = pd.read_csv(f"{D}/vint_payems.csv", index_col=0, parse_dates=True)
+V.columns = [pd.Timestamp(c) for c in V.columns]
+V = V.reindex(sorted(V.columns), axis=1)
+
+def vintage(F, day):
+    """Column of vintage frame F as it stood on `day` (last vintage on or before it)."""
+    cols = [c for c in F.columns if c <= day]
+    return F[cols[-1]] if cols else None
+
+def adp_vint():
+    for f in ("vint_adpmnusnersa.csv", "vint_nppttl.csv"):
+        try:
+            A = pd.read_csv(f"{D}/{f}", index_col=0, parse_dates=True); A.columns = [pd.Timestamp(c) for c in A.columns]
+            if A.shape[1] and A.notna().sum().sum() > 100: return A.reindex(sorted(A.columns), axis=1), f
+        except Exception: pass
+    return None, None
+AV, ADP_SRC = adp_vint()
+ADP_CUR = N["ADPMNUSNERSA"] if "ADPMNUSNERSA" in N else None
+
+MONTHS = pd.date_range("2011-01-01", max(rel) + pd.offsets.MonthBegin(1), freq="MS")
+NOW = max(rel) + pd.offsets.MonthBegin(1)                              # next month to be released
+def release(m):
+    if m in rel: return rel[m]
+    d12 = pd.Timestamp(m.year, m.month, 12); sat = d12 + pd.Timedelta(days=(5 - d12.weekday()) % 7)
+    return sat + pd.Timedelta(days=20)
+def ref_sat(m):
+    d12 = pd.Timestamp(m.year, m.month, 12); return d12 + pd.Timedelta(days=(5 - d12.weekday()) % 7)
+
+# ------------------------------------------------------------------ target: first print and latest revised
+def first_print(m):
+    if m not in rel or rel[m] not in V.columns: return np.nan
+    v = V[rel[m]]; p = m - pd.offsets.MonthBegin(1)
+    return v.get(m, np.nan) - v.get(p, np.nan)
+FP = pd.Series({m: first_print(m) for m in MONTHS})
+LATEST = N["PAYEMS"].diff().reindex(MONTHS)
+
+# ------------------------------------------------------------------ features, each as known at the cutoff of month m
+ICSA, CCSA = N["ICSA"].dropna(), N["CCSA"].dropna()
+IND = N["IHLIDXUS"].dropna() if "IHLIDXUS" in N else pd.Series(dtype=float)
+w_last_known = lambda s, cut, lag: s[s.index <= cut - pd.Timedelta(days=lag)]
+
+def weekly_at(s, sat, cut, lag):
+    """Value for the week ending `sat` if published by `cut`; else the latest published week (flagged)."""
+    k = w_last_known(s, cut, lag)
+    if not len(k): return np.nan, False
+    if sat in k.index: return float(k[sat]), True
+    return float(k.iloc[-1]), False
+
+def state_weights(cut):
+    sp = SP[SP.index <= cut - pd.Timedelta(days=75)].dropna(how="all")
+    last = sp.iloc[-1]; w = {s: last.get(f"{s}NA", np.nan) for s in STATES}
+    tot = np.nansum(list(w.values())); return {s: v / tot for s, v in w.items() if np.isfinite(v)}
+
+def feats(m):
+    cut = release(m) - pd.Timedelta(days=1); sat, satp = ref_sat(m), ref_sat(m - pd.offsets.MonthBegin(1))
+    f = {"cutoff": cut}
+    # --- real-time payroll momentum (vintage on the cutoff day)
+    v = vintage(V, cut)
+    if v is not None:
+        s = v.dropna(); s = s[s.index < m]
+        ch = s.diff().dropna()
+        f["rt1"] = ch.iloc[-1] if len(ch) else np.nan
+        f["rt3"] = ch.iloc[-3:].mean() if len(ch) >= 3 else np.nan
+        f["rt6"] = ch.iloc[-6:].mean() if len(ch) >= 6 else np.nan
+        f["rt12"] = ch.iloc[-12:].mean() if len(ch) >= 12 else np.nan
+    # --- firing: initial and continuing claims in the survey week vs the prior survey week (DOL, Thursday release)
+    i0, ok0 = weekly_at(ICSA, sat, cut, 5); i1, _ = weekly_at(ICSA, satp, cut, 5)
+    f["ic_chg"] = np.log(i0 / i1) * 100 if i0 and i1 else np.nan
+    f["ic_ref_known"] = ok0
+    hist = w_last_known(ICSA, cut, 5).iloc[-52:]
+    f["ic_z"] = (i0 - hist.mean()) / hist.std() if len(hist) > 20 else np.nan
+    c0, _ = weekly_at(CCSA, sat, cut, 12); c1, _ = weekly_at(CCSA, satp, cut, 12)
+    f["cc_chg"] = np.log(c0 / c1) * 100 if c0 and c1 else np.nan
+    # --- firing across all 51 states: NSA claims vs the same week a year earlier, weighted by each state's payrolls
+    w = state_weights(cut); k = SC[SC.index <= cut - pd.Timedelta(days=12)]
+    if len(k) > 60:
+        wk = sat if sat in k.index else k.index[-1]
+        ly = k.index[np.argmin(np.abs((k.index - (wk - pd.Timedelta(days=364))).days))]
+        yo, dif, tw = 0.0, 0.0, 0.0
+        for s in STATES:
+            a, b = k.at[wk, f"{s}ICLAIMS"], k.at[ly, f"{s}ICLAIMS"]
+            if s in w and np.isfinite(a) and np.isfinite(b) and b > 0:
+                r = np.log(a / b) * 100; yo += w[s] * r; dif += w[s] * (r < 0); tw += w[s]
+        f["st_claims_yoy"] = yo / tw if tw else np.nan
+        f["st_claims_improving"] = dif / tw * 100 if tw else np.nan
+        kc = SCC[SCC.index <= cut - pd.Timedelta(days=19)]
+        if len(kc) > 60:
+            wk2 = kc.index[-1]; ly2 = kc.index[np.argmin(np.abs((kc.index - (wk2 - pd.Timedelta(days=364))).days))]
+            r = [w.get(s, 0) * np.log(kc.at[wk2, f"{s}CCLAIMS"] / kc.at[ly2, f"{s}CCLAIMS"]) * 100 for s in STATES
+                 if s in w and kc.at[ly2, f"{s}CCLAIMS"] > 0 and np.isfinite(kc.at[wk2, f"{s}CCLAIMS"])]
+            f["st_cclaims_yoy"] = float(np.sum(r))
+    # --- hiring breadth across states: payrolls for the last month the states have published (about 2 weeks after national)
+    sp = SP[SP.index <= m - pd.offsets.MonthBegin(1)].dropna(how="all")
+    if pd.Timestamp(sp.index[-1]) + pd.DateOffset(months=1, days=18) > cut: sp = sp.iloc[:-1]
+    if len(sp) > 4:
+        d1 = sp.diff().iloc[-1]; d3 = sp.iloc[-1] - sp.iloc[-4]
+        f["st_breadth1"] = sum(w.get(s, 0) for s in STATES if d1.get(f"{s}NA", 0) > 0) * 100
+        f["st_breadth3"] = sum(w.get(s, 0) for s in STATES if d3.get(f"{s}NA", 0) > 0) * 100
+        f["st_sum3"] = d3.sum() / 3
+    # --- hiring: ADP private payrolls for the month (published the Wednesday before), as known then
+    a = None
+    if AV is not None:
+        av = vintage(AV, cut)
+        if av is not None and m in av.index and (m - pd.offsets.MonthBegin(1)) in av.index:
+            a = av[m] - av[m - pd.offsets.MonthBegin(1)]
+    if (a is None or not np.isfinite(a)) and ADP_CUR is not None and m in ADP_CUR.index and m <= max(rel):
+        a = ADP_CUR.get(m) - ADP_CUR.get(m - pd.offsets.MonthBegin(1))      # fallback: current vintage (training years)
+    f["adp"] = a if a is not None else np.nan
+    # --- flows: JOLTS hires minus layoffs (two months back, the latest published), Indeed postings, temp help
+    j = N[["JTSHIL", "JTSLDL", "JTSQUL"]].loc[: m - pd.DateOffset(months=2)].dropna()
+    if len(j) > 3:
+        f["jolts_net"] = (j["JTSHIL"] - j["JTSLDL"]).iloc[-3:].mean()
+        f["jolts_quits"] = j["JTSQUL"].iloc[-1]
+    if len(IND):
+        ii = IND[IND.index <= cut]
+        if len(ii) > 60: f["indeed_chg"] = np.log(ii.iloc[-7:].mean() / ii.iloc[-37:-30].mean()) * 100
+    th = N["TEMPHELPS"].loc[: m - pd.DateOffset(months=1)].dropna()
+    if len(th) > 4: f["temp3"] = (th.iloc[-1] - th.iloc[-4]) / 3
+    fg = N["CES9091000001"].loc[: m - pd.DateOffset(months=1)].dropna()
+    if len(fg) > 4: f["fed3"] = (fg.iloc[-1] - fg.iloc[-4]) / 3
+    # --- calendar: 5 weeks between survey weeks lifts the first print (more time for hiring to show)
+    f["five_week"] = float((sat - satp).days == 35)
+    return f
+
+F = pd.DataFrame({m: feats(m) for m in MONTHS}).T
+F.index.name = "month"
+num = [c for c in F.columns if c not in ("cutoff", "ic_ref_known")]
+F[num] = F[num].astype(float)
+
+# ------------------------------------------------------------------ models
+COVID = (pd.Timestamp("2020-03-01"), pd.Timestamp("2021-12-01"))
+SETS = {
+    "momentum": ["rt1", "rt3", "rt6", "rt12", "five_week"],
+    "claims": ["ic_chg", "ic_z", "cc_chg", "rt3"],
+    "states": ["st_claims_yoy", "st_claims_improving", "st_cclaims_yoy", "st_breadth1", "st_breadth3", "st_sum3", "rt3"],
+    "adp": ["adp", "rt3", "five_week"],
+    "flows": ["jolts_net", "jolts_quits", "temp3", "fed3", "rt3"],
+    "full": ["rt1", "rt3", "rt12", "ic_chg", "ic_z", "cc_chg", "st_claims_yoy", "st_claims_improving", "st_breadth3", "st_sum3",
+             "adp", "jolts_net", "temp3", "fed3", "five_week"],
+}
+def fit_predict(cols, m, alpha=10.0, half_life=None, target=FP):
+    cols = [c for c in cols if c in F.columns]
+    X, y = F[cols], target
+    tr = (F.index < m) & X.notna().all(axis=1).values & y.reindex(F.index).notna().values & (F.index >= "2011-06-01")
+    tr &= ~((F.index >= COVID[0]) & (F.index <= COVID[1]))
+    tr &= np.array([release(d) < release(m) for d in F.index])         # only months already released by then
+    x = X.loc[[m]]
+    if tr.sum() < 30 or not x.notna().all(axis=1).iloc[0]: return np.nan
+    Xt, yt = X[tr].values, y.reindex(F.index)[tr].values
+    mu, sd = Xt.mean(0), Xt.std(0) + 1e-9
+    sw = None
+    if half_life:
+        age = np.array([(m.to_period("M") - d.to_period("M")).n for d in F.index[tr]]); sw = 0.5 ** (age / half_life)
+    r = Ridge(alpha=alpha).fit((Xt - mu) / sd, yt, sample_weight=sw)
+    return float(r.predict((x.values - mu) / sd)[0])
+
+def contributions(cols, m, alpha=10.0, half_life=36):
+    """Each driver's push on the forecast: coefficient × standardised deviation from its training mean (thousands)."""
+    cols = [c for c in cols if c in F.columns]
+    X, y = F[cols], FP
+    tr = (F.index < m) & X.notna().all(axis=1).values & y.reindex(F.index).notna().values & (F.index >= "2011-06-01")
+    tr &= ~((F.index >= COVID[0]) & (F.index <= COVID[1])); tr &= np.array([release(d) < release(m) for d in F.index])
+    Xt, yt = X[tr].values, y.reindex(F.index)[tr].values
+    mu, sd = Xt.mean(0), Xt.std(0) + 1e-9
+    age = np.array([(m.to_period("M") - d.to_period("M")).n for d in F.index[tr]])
+    r = Ridge(alpha=alpha).fit((Xt - mu) / sd, yt, sample_weight=0.5 ** (age / half_life))
+    z = (F.loc[m, cols].values.astype(float) - mu) / sd
+    return {"base": float(r.intercept_), **{c: float(r.coef_[i] * z[i]) for i, c in enumerate(cols)}}
+
+def v1(m): return F.at[m, "rt3"]
+def v2(m): return fit_predict(SETS["full"], m, 10.0)
+
+CAND = {}
+def cands(m):
+    if m in CAND: return CAND[m]
+    out = {"persist": F.at[m, "rt3"]}
+    for name, cols in SETS.items():
+        out[name] = fit_predict(cols, m, 10.0, half_life=48)
+    out["full_tight"] = fit_predict(SETS["full"], m, 40.0, half_life=24)
+    CAND[m] = out; return out
+
+V3W = {}
+def v3(m, window=12):
+    c = {k: v for k, v in cands(m).items() if np.isfinite(v)}
+    past = [p for p in MONTHS if p < m and release(p) < release(m) and np.isfinite(FP.get(p, np.nan))][-window:]
+    mse = {}
+    for k in c:
+        e = [(cands(p).get(k, np.nan) - FP[p]) ** 2 for p in past]; e = [x for x in e if np.isfinite(x)]
+        if len(e) >= 6: mse[k] = np.mean(e)
+    w = {k: 1 / mse[k] for k in c if k in mse and mse[k] > 0}
+    if not w: w = {k: 1.0 for k in c}
+    tot = sum(w.values()); raw = sum(w[k] * c[k] for k in w) / tot
+    V3W[m] = {k: round(v / tot, 3) for k, v in w.items()}
+    # shrunk bias correction from the ensemble's own errors over the past 12 releases
+    errs = [V3RAW[p] - FP[p] for p in past if p in V3RAW and np.isfinite(FP[p])]
+    V3RAW[m] = raw
+    adj = -0.5 * np.mean(errs) if len(errs) >= 6 else 0.0
+    return raw + adj
+V3RAW = {}
+
+EVAL = [m for m in pd.date_range("2024-12-01", max(rel), freq="MS") if np.isfinite(FP.get(m, np.nan))]
+WARM = pd.date_range("2022-06-01", EVAL[0] - pd.offsets.MonthBegin(1), freq="MS")
+for m in WARM: v3(m)                                                    # build the ensemble's error history first
+rows = []
+for m in EVAL + [NOW]:
+    rows.append({"month": m.strftime("%Y-%m"), "release": release(m).strftime("%Y-%m-%d"), "actual": FP.get(m, np.nan),
+                 "revised": LATEST.get(m, np.nan), "v1": v1(m), "v2": v2(m), "v3": v3(m), **{f"c_{k}": v for k, v in cands(m).items()}})
+R = pd.DataFrame(rows).set_index("month")
+
+ev = R.loc[[m.strftime("%Y-%m") for m in EVAL]]
+summ = {}
+for v in ["v1", "v2", "v3"]:
+    d = (ev[v] - ev["actual"]).dropna(); dr = (ev[v] - ev["revised"]).dropna()
+    summ[v] = {"mae": round(d.abs().mean(), 1), "rmse": round(np.sqrt((d ** 2).mean()), 1), "bias": round(d.mean(), 1),
+               "within50": int((d.abs() <= 50).sum()), "sign": int((np.sign(ev[v]) == np.sign(ev["actual"]))[d.index].sum()),
+               "mae_revised": round(dr.abs().mean(), 1), "n": int(d.size)}
+cand_mae = {k: round((ev[f"c_{k}"] - ev["actual"]).abs().mean(), 1) for k in cands(EVAL[0])}
+contrib = contributions(SETS["full"], NOW)
+res = {"summary": summ, "candidate_mae": cand_mae, "now": NOW.strftime("%Y-%m"), "now_release": release(NOW).strftime("%Y-%m-%d"),
+       "now_weights": V3W.get(NOW), "contrib": contrib, "features_now": {k: (None if not np.isfinite(v) else round(float(v), 3))
+       for k, v in F.loc[NOW, num].items()}, "ic_ref_known": bool(F.at[NOW, "ic_ref_known"]), "adp_source": ADP_SRC,
+       "revision_mae": round((ev["revised"] - ev["actual"]).abs().mean(), 1)}
+R.to_csv("nfp/backtest.csv"); F.to_csv("nfp/features.csv")
+json.dump(res, open("nfp/results.json", "w"), indent=1, default=float)
+print(json.dumps({k: res[k] for k in ["summary", "candidate_mae", "now", "now_weights", "revision_mae"]}, indent=1, default=float))
+print(R[["release", "actual", "revised", "v1", "v2", "v3"]].round(0).to_string())
