@@ -4,7 +4,16 @@ national: 16 series, 2008-01-01..2026-11-28; missing: ['NOEDFSA066MSFRBPHI', 'NE
 state_iclaims: 51 series, 1984-06-09..2026-11-28; missing: []
 state_cclaims: 51 series, 1984-06-02..2026-11-21; missing: []
 state_payrolls: 51 series, 1990-01-01..2026-10-01; missing: []
-ALFRED probe: observation_date,PAYEMS_20241206 | 2009-01-01,134066 | 2009-02-01,133314 | 2009-03-01,132494 | 2009-04-01,131825 | 2009-05-01,131470 | 2009-06-01,131003 | 2009-07-01,130661 | 2009-08-01,130480 | 2009-09-01,130241 | 2009-
-Philadelphia Fed iles/xlsx/employMvMonthly.xlsx failed: Excel file format cannot be determined, you must specify an engine manually.
-Philadelphia Fed iles/xlsx/employmvmonthly.xlsx failed: Excel file format cannot be determined, you must specify an engine manually.
+ALFRED PAYEMS: 26 vintages
+no first print found for 2026-10-01
+no first print found for 2026-11-01
+no first print found for 2026-12-01
+release dates found 201; off-rule: {'2013-09-01': '2013-10-22', '2013-10-01': '2013-11-08', '2013-12-01': '2014-01-10', '2014-12-01': '2015-01-09', '2015-12-01': '2016-01-08', '2019-12-01': '2020-01-10', '2020-12-01': '2021-01-08', '2024-12-01': '2025-01-10', '2025-09-01': '2025-11-20', '2025-10-01': '2025-12-16', '2025-11-01': '2025-12-16', '2025-12-01': '2026-01-09', '2026-01-01': '2026-02-11'}
+ALFRED NPPTTL 2010-02-04..: HTTP Error 404: Not Found
+ALFRED NPPTTL 2010-10-07..: HTTP Error 404: Not Found
+ALFRED NPPTTL: (173, 23)
+ALFRED JTSHIL 2010-02-04..: HTTP Error 404: Not Found
+ALFRED JTSHIL: (216, 24)
+ALFRED JTSLDL 2010-02-04..: HTTP Error 404: Not Found
+ALFRED JTSLDL: (216, 24)
 BLS CES: 35 rows, latest ('2026-11-01', '159209')
