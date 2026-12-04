@@ -47,9 +47,14 @@ for arg in sys.argv[1:]:
     t, cik = arg.split(":")
     req = urllib.request.Request(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json", headers={"User-Agent": UA, "Accept-Encoding": "identity", "Host": "data.sec.gov"})
     facts = json.load(urllib.request.urlopen(req, timeout=60))["facts"]
+    import re
+    keep = {ns: {n: v for n, v in facts.get(ns, {}).items() if re.search(r"Revenue|GrossProfit|OperatingIncome|NetIncomeLoss|EarningsPerShare|NetCashProvidedBy|PaymentsToAcquireProperty|Software|ShareBasedCompensation", n)} for ns in facts}
+    os.makedirs("data/sec", exist_ok=True)
+    json.dump(keep, open(f"data/sec/{t}-raw.json", "w"))
+    print(t, {ns: len(v) for ns, v in facts.items()}, sorted(keep.get("us-gaap", {}))[:40])
     cols = {k: (eps_q if k == "eps" else quarterly)(series(facts, v)) for k, v in C.items()}
     ends = sorted(set(cols["rev"]))[-24:]
     rows = [{"end": e, **{k: cols[k].get(e) for k in C}} for e in ends]
     os.makedirs("data/sec", exist_ok=True)
     json.dump({"ticker": t, "cik": cik, "rows": rows}, open(f"data/sec/{t}.json", "w"), indent=1)
-    print(t, len(rows), rows[-1])
+    print(t, len(rows), rows[-1] if rows else None)
