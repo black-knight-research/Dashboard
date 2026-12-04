@@ -262,12 +262,13 @@ footer .wrap{padding-top:10px}
     <div class="dateline"><span>Independent research</span><span>Singapore time</span><span>Refreshed daily</span></div>
     <h1>Equities, rates, FX and AI infrastructure in one research dashboard.</h1>
     <p class="lede">A multi-tab research site that brings stock analysis, macro and Asian bond markets, and AI data-centre research into one place. It refreshes on a schedule, so each day's view is ready before the market opens.</p>
-    <div class="links">
-      <a href="equity/">Open equity research</a>
-      <a href="#coverage">Read the coverage</a>
-      <a href="#overnight">Read the overnight commentary</a>
-      <a href="#schedule">See the update schedule</a>
-    </div>
+    <figure class="plate" style="margin:clamp(16px,2.2vw,28px) 0 0" id="stocks">
+      <figcaption><span>Plate 2. The 20 research stocks: 24-hour prices</span><span id="stk-when"></span></figcaption>
+      <div class="oc-scroll"><table class="oc-t" id="stk-t">
+        <thead><tr><th>Stock</th><th class="r">Last close</th><th class="r lv">Now</th></tr></thead>
+        <tbody><tr><td colspan="3">Loading delayed quotes…</td></tr></tbody></table></div>
+      <p class="oc-src" id="stk-note"></p>
+    </figure>
   </div>
   <figure class="plate oc" style="margin:0" id="tape">
     <figcaption><span>Plate 1. Overnight: US rates, FX and equities</span><span>Thu 3 Dec session · written Fri 4 Dec 2026, 06:00 SGT</span></figcaption>
@@ -489,6 +490,7 @@ footer .wrap{padding-top:10px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="inflation/inflation.js"></script>
 <script src="macro/tape.js"></script>
+<script src="macro/stocks.js"></script>
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>

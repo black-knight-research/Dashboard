@@ -118,10 +118,11 @@ async function tape() {
       const st = STOCKS.find((x) => x[1] === q.symbol); if (!st) continue;
       const px = num(q.last); if (px == null) continue;
       const e = q.ExtendedMktQuote || null;
-      if (process.env.TAPE_DEBUG && e) log("ext", q.symbol, JSON.stringify(e).slice(0, 300));
       s[st[0]] = {
-        reg: { px, chg: num(q.change), prev: num(q.previous_day_closing), time: q.last_time ? new Date(q.last_time).toISOString() : null, state: q.curmktstatus || null },
-        ext: e && num(e.last) != null ? { px: num(e.last), chg: num(e.change), time: e.last_time ? new Date(e.last_time).toISOString() : null, type: e.type || null } : null,
+        // CNBC's previous_day_closing is that day's close once the session ends, so the prior close is px - chg;
+        // last_time is a date only (New York trading day); "UNCH" reads as no change
+        reg: { px, chg: num(q.change) ?? 0, prev: +(px - (num(q.change) ?? 0)).toFixed(4), day: q.last_time ? String(q.last_time).slice(0, 10) : null, state: q.curmktstatus || null },
+        ext: e && num(e.last) != null ? { px: num(e.last), chg: num(e.change) ?? 0, day: e.last_time ? String(e.last_time).slice(0, 10) : null, type: e.type || null } : null,
         src: "CNBC",
       };
     }
@@ -132,10 +133,12 @@ async function tape() {
     for (const x of j.data || []) {
       const st = STOCKS.find((y) => y[2] === x.d[0]); if (!st) continue;
       const [, px, chg, ut, pre, preC, post, postC] = x.d;
-      if (process.env.TAPE_DEBUG) log("tv", x.s, JSON.stringify(x.d));
-      if (!s[st[0]] && px != null) s[st[0]] = { reg: { px, chg, prev: chg != null ? +(px - chg).toFixed(4) : null, time: ut ? new Date(ut * 1000).toISOString() : null }, ext: null, src: "TradingView" };
-      const cur = s[st[0]];
-      if (cur && !cur.ext && (post != null || pre != null)) cur.tvExt = { pre, preC, post, postC };
+      if (!s[st[0]] && px != null) {
+        // TradingView fallback: the regular close, plus the after-hours print, else the pre-market one
+        const e = post != null ? { px: post, chg: postC ?? 0, type: "POST_MKT" } : pre != null ? { px: pre, chg: preC ?? 0, type: "PRE_MKT" } : null;
+        const day = ut ? new Date(ut * 1000).toLocaleDateString("en-CA", { timeZone: "America/New_York" }) : null;
+        s[st[0]] = { reg: { px, chg: chg ?? 0, prev: +(px - (chg ?? 0)).toFixed(4), day, state: null }, ext: e ? { ...e, day } : null, src: "TradingView" };
+      }
     }
   } catch (e) { log("stocks tradingview:", e.message); }
   for (const [k] of STOCKS) if (!s[k] && oldS[k]) s[k] = { ...oldS[k], stale: true };
