@@ -1,19 +1,21 @@
-// Fear & greed index for the Nasdaq 100 and for chip stocks, written to data/feargreed.json.
+// Fear & greed index for the S&P 500, the Nasdaq 100 and chip stocks, written to data/feargreed.json.
 //
 // Five components, each scored 0 (extreme fear) to 100 (extreme greed) by where today's reading
-// ranks against the trailing year (percentile rank, so 50 = a typical day):
-//   momentum  25%  price vs its 125-day average                         (QQQ / SMH)
+// ranks against the trailing two years (percentile rank, so 50 = a typical day):
+//   momentum  25%  price vs its 125-day average                         (SPY / QQQ / SMH)
 //   strength  15%  RSI(14) and the 20-day return, averaged
-//   volatility 20% Nasdaq: VXN vs its 50-day average; chips: SMH 20-day realised volatility (high = fear)
-//   haven     20%  20-day return of stocks minus long Treasuries (TLT): money hiding in bonds = fear;
-//                  the 10-year yield change is reported alongside to show whether rates or risk drove it
+//   volatility 20% volatility relative to its own recent average, so a spike scores as fear and a
+//                  calming market recovers: S&P VIX vs 50-day; Nasdaq VXN vs 50-day; chips (no long
+//                  implied-vol index) SMH 20-day realised vol vs its 60-day average
+//   haven     20%  market-wide: 20-day S&P 500 return minus long Treasuries (TLT), the same for all three
+//                  gauges so a chip sell-off is not counted twice; 10-year yield change reported alongside
 //   options   20%  from the options market (each reading a 5-day mean; ranked from 20 readings, shrunk toward 50 until a year exists): put/call volume ratio, 30-day put IV minus call IV
 //                  (a skew read that put-call parity ties to the cost of downside protection), and the
 //                  parity residual C − P − (S − K·e^(−rT)) at the money (puts rich vs calls = fear)
 // Days without an options reading reweight the other four components.
 //
 // Prices: Yahoo daily closes (2 years). Volatility indexes fall back to Cboe's CSV history.
-// Options: Cboe delayed chain for QQQ / SMH today, plus alphaquery's ~3 months of 30-day put/call IV
+// Options: Cboe delayed chain for SPY / QQQ / SMH today, plus alphaquery's ~3 months of 30-day put/call IV
 // and put/call volume history where available; each day's reading is kept in data/fg-opts.json
 // (committed) so the options history keeps growing.
 // Usage: node scripts/fear-greed.mjs            (FG_MOCK=1 uses synthetic data for local testing)
@@ -44,7 +46,7 @@ async function yahooSession() {
   } catch (e) { log("yahoo crumb:", e.message); }
   return Y;
 }
-async function yahoo(sym, range = "2y") {
+async function yahoo(sym, range = "5y") {
   const S = await yahooSession(), q = S.crumb ? `&crumb=${encodeURIComponent(S.crumb)}` : "";
   let err;
   for (const host of ["query2.finance.yahoo.com", "query1.finance.yahoo.com"]) {
@@ -132,7 +134,7 @@ function rsi(c, n = 14) {
 }
 function rvol(c, n, i) { if (i < n) return null; const r = []; for (let k = i - n + 1; k <= i; k++) r.push(Math.log(c[k] / c[k - 1])); const m = r.reduce((a, b) => a + b, 0) / n; return Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1) * 252) * 100; }
 // percentile rank of x[i] within the trailing window (needs 60 readings); higher raw = higher score unless inverted
-function prank(x, i, win = 252, invert = false) {
+function prank(x, i, win = 504, invert = false) {
   if (x[i] == null) return null;
   const lo = Math.max(0, i - win + 1), w = []; for (let k = lo; k <= i; k++) if (x[k] != null) w.push(x[k]);
   if (w.length < 60) return null;
@@ -154,16 +156,21 @@ const avg = (...v) => { const f = v.filter((x) => x != null); return f.length ? 
 const label = (s) => s == null ? "" : s < 25 ? "Extreme fear" : s < 45 ? "Fear" : s <= 55 ? "Neutral" : s <= 75 ? "Greed" : "Extreme greed";
 const W = { momentum: 0.25, strength: 0.15, volatility: 0.20, haven: 0.20, options: 0.20 };
 
-function build(dates, px, volIdx, tlt, tnx, opt, useRealisedVol) {
-  const n = dates.length, ma125 = [], gap = [], r20 = [], rs = rsi(px), vol = [], havenRaw = [], tlt20 = [], tnx20 = [];
+function build(dates, px, volIdx, tlt, tnx, opt, useRealisedVol, mkt) {
+  const n = dates.length, ma125 = [], gap = [], r20 = [], rs = rsi(px), vol = [], rv = [], havenRaw = [], tlt20 = [], tnx20 = [];
   for (let i = 0; i < n; i++) {
     const m = sma(px, 125, i); ma125.push(m); gap.push(m ? (px[i] / m - 1) * 100 : null);
     r20.push(i >= 20 ? (px[i] / px[i - 20] - 1) * 100 : null);
     tlt20.push(i >= 20 && tlt[i] && tlt[i - 20] ? (tlt[i] / tlt[i - 20] - 1) * 100 : null);
     tnx20.push(i >= 20 && tnx[i] != null && tnx[i - 20] != null ? (tnx[i] - tnx[i - 20]) * 100 : null); // bp (^TNX is yield %)
-    havenRaw.push(r20[i] != null && tlt20[i] != null ? r20[i] - tlt20[i] : null);
-    if (useRealisedVol) vol.push(rvol(px, 20, i));
+    const m20 = i >= 20 && mkt[i] && mkt[i - 20] ? (mkt[i] / mkt[i - 20] - 1) * 100 : null;
+    havenRaw.push(m20 != null && tlt20[i] != null ? m20 - tlt20[i] : null);
+    if (useRealisedVol) rv.push(rvol(px, 20, i));
     else { const v50 = sma(volIdx.map((x) => x ?? 0), 50, i); vol.push(volIdx[i] != null && v50 ? volIdx[i] / v50 - 1 : null); }
+  }
+  if (useRealisedVol) for (let i = 0; i < n; i++) {   // realised vol vs its own 60-day average
+    const w = rv.slice(Math.max(0, i - 59), i + 1).filter((x) => x != null);
+    vol.push(rv[i] != null && w.length >= 40 ? rv[i] / (w.reduce((a, b) => a + b, 0) / w.length) - 1 : null);
   }
   // single-day option readings are noisy, so each one is a trailing 5-day mean of the readings available
   const smooth = (a) => a.map((_, i) => { const w = a.slice(Math.max(0, i - 4), i + 1).filter((x) => x != null); return a[i] == null || !w.length ? null : w.reduce((x, y) => x + y, 0) / w.length; });
@@ -185,18 +192,19 @@ function build(dates, px, volIdx, tlt, tnx, opt, useRealisedVol) {
     for (const k in W) S[k].push(c[k] == null ? null : Math.round(c[k]));
     S.score.push(wt >= 0.6 ? Math.round(tot / wt) : null);
   }
-  return { S, raw: { gap, r20, rsi: rs, vol, havenRaw, tlt20, tnx20, ma125 } };
+  return { S, raw: { gap, r20, rsi: rs, vol, rv, havenRaw, tlt20, tnx20, ma125 } };
 }
 
-function note(i, D, N, C, tnx, tlt, vxn, events) {
+function note(i, D, P, N, C, tnx, tlt, vxn, vix, events) {
   const p = (a, k = i) => (k > 0 && a[k] != null && a[k - 1] != null ? (a[k] / a[k - 1] - 1) * 100 : null);
   const sg = (x, d = 1) => x == null ? "n/a" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d);
-  const q = p(N.px), s = p(C.px), t = p(tlt);
+  const sp = p(P.px), q = p(N.px), s = p(C.px), t = p(tlt);
   const ybp = i > 0 && tnx[i] != null && tnx[i - 1] != null ? (tnx[i] - tnx[i - 1]) * 100 : null;
   const vx = vxn[i], vxc = i > 0 && vxn[i] != null && vxn[i - 1] != null ? vxn[i] - vxn[i - 1] : null;
   const parts = [];
-  if (q != null) parts.push(`Nasdaq 100 (QQQ) ${sg(q)}%, chips (SMH) ${sg(s)}%.`);
-  if (vx != null) parts.push(`VXN ${vx.toFixed(1)} (${sg(vxc)}).`);
+  if (q != null) parts.push(`S&P 500 (SPY) ${sg(sp)}%, Nasdaq 100 (QQQ) ${sg(q)}%, chips (SMH) ${sg(s)}%.`);
+  const vi = vix[i], vic = i > 0 && vix[i] != null && vix[i - 1] != null ? vix[i] - vix[i - 1] : null;
+  if (vi != null || vx != null) parts.push([vi != null ? `VIX ${vi.toFixed(1)} (${sg(vic)})` : null, vx != null ? `VXN ${vx.toFixed(1)} (${sg(vxc)})` : null].filter(Boolean).join(", ") + ".");
   if (tnx[i] != null) {
     const why = ybp == null ? "" : q != null && q < -0.5 && ybp < -2 ? " Money moved into Treasuries." : q != null && q < -0.5 && ybp > 2 ? " Higher yields added to the selling." : q != null && q > 0.5 && ybp > 2 ? " Bonds sold as risk appetite returned." : "";
     parts.push(`10-yr yield ${tnx[i].toFixed(2)}% (${sg(ybp, 0)} bp), TLT ${sg(t)}%.${why}`);
@@ -204,9 +212,9 @@ function note(i, D, N, C, tnx, tlt, vxn, events) {
   const on = N.opt[i], oc = C.opt[i];
   if (on?.pcVol != null) parts.push(`QQQ put/call ${on.pcVol.toFixed(2)}${on.skew != null ? `, put skew ${on.skew.toFixed(1)} vol pts` : ""}${oc?.pcVol != null ? `; SMH put/call ${oc.pcVol.toFixed(2)}` : ""}.`);
   const dn = (X) => i > 0 && X.S.score[i] != null && X.S.score[i - 1] != null ? X.S.score[i] - X.S.score[i - 1] : null;
-  if (N.S.score[i] != null) parts.push(`Index: Nasdaq ${N.S.score[i]} (${sg(dn(N), 0)}), ${label(N.S.score[i])}; chips ${C.S.score[i] ?? "n/a"} (${sg(dn(C), 0)}), ${label(C.S.score[i])}.`);
+  if (N.S.score[i] != null) parts.push(`Index: S&P ${P.S.score[i] ?? "n/a"} (${sg(dn(P), 0)}), ${label(P.S.score[i])}; Nasdaq ${N.S.score[i]} (${sg(dn(N), 0)}), ${label(N.S.score[i])}; chips ${C.S.score[i] ?? "n/a"} (${sg(dn(C), 0)}), ${label(C.S.score[i])}.`);
   const big = (X) => { let best = null; for (const k in W) { const a = X.S[k][i], b = X.S[k][i - 1]; if (a != null && b != null && (!best || Math.abs(a - b) > Math.abs(best[1]))) best = [k, a - b]; } return best; };
-  const bN = i > 0 ? big(N) : null;
+  const bN = i > 0 ? big(P) : null;
   const NAME = { momentum: "momentum", strength: "price strength", volatility: "volatility", haven: "safe-haven demand", options: "options positioning" };
   if (bN && Math.abs(bN[1]) >= 5) parts.push(`Biggest swing: ${NAME[bN[0]]} (${sg(bN[1], 0)}).`);
   const ev = events[D[i]];
@@ -216,17 +224,17 @@ function note(i, D, N, C, tnx, tlt, vxn, events) {
 // ------------------------------------------------------------------ main
 async function load() {
   if (process.env.FG_MOCK) return mock();
-  const [qqq, smh, vxn, tlt, tnx] = await Promise.all([series("QQQ"), series("SMH"), series("^VXN", "VXN"), series("TLT"), series("^TNX")]);
-  return { qqq, smh, vxn, tlt, tnx };
+  const [spy, qqq, smh, vix, vxn, tlt, tnx] = await Promise.all([series("SPY"), series("QQQ"), series("SMH"), series("^VIX", "VIX"), series("^VXN", "VXN"), series("TLT"), series("^TNX")]);
+  return { spy, qqq, smh, vix, vxn, tlt, tnx };
 }
 function mock() {
-  const m = () => new Map(); const o = { qqq: m(), smh: m(), vxn: m(), tlt: m(), tnx: m() };
-  let d = new Date("2024-11-27T12:00:00Z"), a = 500, b = 240, v = 20, t = 90, y = 4.3, seed = 7;
+  const m = () => new Map(); const o = { spy: m(), qqq: m(), smh: m(), vix: m(), vxn: m(), tlt: m(), tnx: m() };
+  let d = new Date("2021-11-27T12:00:00Z"), a = 500, b = 240, v = 20, t = 90, y = 4.3, seed = 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; };
   while (d <= new Date("2026-11-27T12:00:00Z")) {
     if (d.getUTCDay() % 6) {
       const sh = rnd() * 0.03; a *= 1 + sh * 0.6 + 0.0004; b *= 1 + sh + 0.0007; v = Math.max(12, v * (1 - sh * 3) + rnd()); t *= 1 - sh * 0.15 + rnd() * 0.004; y = Math.max(3, y + rnd() * 0.06);
-      const k = d.toISOString().slice(0, 10); o.qqq.set(k, a); o.smh.set(k, b); o.vxn.set(k, v); o.tlt.set(k, t); o.tnx.set(k, y);
+      const k = d.toISOString().slice(0, 10); o.spy.set(k, a * 0.8 + 100); o.vix.set(k, v * 0.85); o.qqq.set(k, a); o.smh.set(k, b); o.vxn.set(k, v); o.tlt.set(k, t); o.tnx.set(k, y);
     }
     d = new Date(d.getTime() + 864e5);
   }
@@ -234,17 +242,17 @@ function mock() {
 }
 
 const raw = await load();
-const D = [...raw.qqq.keys()].filter((k) => raw.smh.has(k)).sort();
+const D = [...raw.qqq.keys()].filter((k) => raw.smh.has(k) && raw.spy.has(k)).sort();
 const pick = (m) => { let last = null; return D.map((k) => { if (m.has(k)) last = m.get(k); return last; }); };
-const qqq = pick(raw.qqq), smh = pick(raw.smh), vxn = pick(raw.vxn), tlt = pick(raw.tlt), tnx = pick(raw.tnx);
+const spy = pick(raw.spy), qqq = pick(raw.qqq), smh = pick(raw.smh), vix = pick(raw.vix), vxn = pick(raw.vxn), tlt = pick(raw.tlt), tnx = pick(raw.tnx);
 
 // options history
-let OH = { qqq: {}, smh: {} };
+let OH = { spy: {}, qqq: {}, smh: {} };
 try { if (existsSync(OPTS)) OH = { ...OH, ...JSON.parse(readFileSync(OPTS, "utf8")) }; } catch (e) {}
 const msgs = [];
 if (!process.env.FG_MOCK) {
   const rate = (tnx.at(-1) ?? 4.5) / 100;
-  for (const [key, tick] of [["qqq", "QQQ"], ["smh", "SMH"]]) {
+  for (const [key, tick] of [["spy", "SPY"], ["qqq", "QQQ"], ["smh", "SMH"]]) {
     try { const r = optionRead(await cboeChain(tick), rate); OH[key][r.date] = { ...(OH[key][r.date] || {}), pcVol: r.pcVol, pcOI: r.pcOI, skew: r.skew, parity: r.parity, iv30: r.iv30, exp: r.exp }; msgs.push(`${tick} chain: P/C ${r.pcVol}, skew ${r.skew}, parity ${r.parity} bp`); }
     catch (e) { msgs.push(`${tick} chain failed: ${e.message}`); }
     // history backfill: put IV minus call IV and put/call volume, where alphaquery serves them
@@ -259,42 +267,50 @@ if (!process.env.FG_MOCK) {
   }
   writeFileSync(OPTS, JSON.stringify(OH) + "\n");
 }
-const optSeries = (key) => D.map((k) => { const o = OH[key]?.[k]; if (!o) return null; return { pcVol: o.pcVol ?? o.pcVolAQ ?? null, skew: o.skew ?? o.skewAQ ?? null, parity: o.parity ?? null }; });
-const nOpt = optSeries("qqq"), cOpt = optSeries("smh");
-const N = { px: qqq, opt: nOpt, ...build(D, qqq, vxn, tlt, tnx, nOpt, false) };
-const C = { px: smh, opt: cOpt, ...build(D, smh, vxn, tlt, tnx, cOpt, true) };
+// a missing day (alphaquery publishes a day late, the Cboe chain can fail) reuses the last reading from up to 3 sessions back
+const optSeries = (key) => { let last = null, age = 9; return D.map((k) => {
+  const o = OH[key]?.[k], r = o ? { pcVol: o.pcVol ?? o.pcVolAQ ?? null, skew: o.skew ?? o.skewAQ ?? null, parity: o.parity ?? null } : null;
+  if (r && (r.pcVol != null || r.skew != null || r.parity != null)) { last = r; age = 0; return r; }
+  age++; return age <= 3 && last ? { ...last, stale: true } : null; }); };
+const pOpt = optSeries("spy"), nOpt = optSeries("qqq"), cOpt = optSeries("smh");
+const P = { px: spy, opt: pOpt, ...build(D, spy, vix, tlt, tnx, pOpt, false, spy) };
+const N = { px: qqq, opt: nOpt, ...build(D, qqq, vxn, tlt, tnx, nOpt, false, spy) };
+const C = { px: smh, opt: cOpt, ...build(D, smh, vxn, tlt, tnx, cOpt, true, spy) };
 
 let events = {};
 try { if (existsSync(EVENTS)) events = JSON.parse(readFileSync(EVENTS, "utf8")); } catch (e) {}
 
 // keep the last year of scored days
-const first = Math.max(0, N.S.score.findIndex((x) => x != null), D.length - 260);
+const first = Math.max(0, N.S.score.findIndex((x) => x != null), P.S.score.findIndex((x) => x != null), D.length - 260);
 const idx = []; for (let i = first; i < D.length; i++) idx.push(i);
 const comp = (X) => Object.fromEntries(Object.keys(W).map((k) => [k, idx.map((i) => X.S[k][i])]));
 const i = D.length - 1;
-const latest = (X, isChips) => ({
+const latest = (X, kind) => ({
   score: X.S.score[i], label: label(X.S.score[i]),
   d1: X.S.score[i - 1] != null ? X.S.score[i] - X.S.score[i - 1] : null,
   w1: X.S.score[i - 5] != null ? X.S.score[i] - X.S.score[i - 5] : null,
   m1: X.S.score[i - 21] != null ? X.S.score[i] - X.S.score[i - 21] : null,
   components: [
-    { k: "momentum", name: "Momentum", w: W.momentum, score: X.S.momentum[i], raw: `${r1(X.raw.gap[i])}% vs 125-day average`, what: "Price relative to its 125-day average, ranked against the past year." },
+    { k: "momentum", name: "Momentum", w: W.momentum, score: X.S.momentum[i], raw: `${r1(X.raw.gap[i])}% vs 125-day average`, what: "Price relative to its 125-day average, ranked against the past two years." },
     { k: "strength", name: "Price strength", w: W.strength, score: X.S.strength[i], raw: `RSI ${r1(X.raw.rsi[i])} · 20-day ${r1(X.raw.r20[i])}%`, what: "14-day RSI and the 20-day return." },
-    { k: "volatility", name: "Volatility", w: W.volatility, score: X.S.volatility[i], raw: isChips ? `20-day realised vol ${r1(X.raw.vol[i])}%` : `VXN ${r1(vxn[i])} (${r1(X.raw.vol[i] * 100)}% vs 50-day)`, what: isChips ? "SMH's 20-day realised volatility; higher volatility scores as fear." : "The Nasdaq 100 volatility index (VXN) against its 50-day average; a spike scores as fear." },
-    { k: "haven", name: "Safe-haven demand", w: W.haven, score: X.S.haven[i], raw: `20-day: stocks ${r1(X.raw.r20[i])}% vs TLT ${r1(X.raw.tlt20[i])}% · 10-yr ${r1(X.raw.tnx20[i])} bp`, what: "Stocks' 20-day return minus long Treasuries (TLT). Bonds outperforming means money is hiding in safety." },
-    { k: "options", name: "Options positioning", w: W.options, score: X.S.options[i], raw: (() => { const o = X.opt[i]; if (!o) return "no reading today"; return [o.pcVol != null ? `put/call ${o.pcVol}` : null, o.skew != null ? `put skew ${o.skew} vol pts` : null, o.parity != null ? `parity residual ${o.parity} bp` : null].filter(Boolean).join(" · ") || "no reading today"; })(), what: "Put/call volume, 30-day put IV minus call IV, and the put-call parity residual at the money. Puts rich versus calls means traders are paying up for protection." },
+    { k: "volatility", name: "Volatility", w: W.volatility, score: X.S.volatility[i],
+      raw: kind === "chips" ? `20-day realised vol ${r1(X.raw.rv[i])}% (${r1(X.raw.vol[i] * 100)}% vs 60-day avg)` : kind === "spx" ? `VIX ${r1(vix[i])} (${r1(X.raw.vol[i] * 100)}% vs 50-day)` : `VXN ${r1(vxn[i])} (${r1(X.raw.vol[i] * 100)}% vs 50-day)`,
+      what: kind === "chips" ? "SMH's 20-day realised volatility against its own 60-day average: a fresh spike scores as fear, and the score recovers as swings calm." : kind === "spx" ? "The VIX against its 50-day average; a spike scores as fear." : "The Nasdaq 100 volatility index (VXN) against its 50-day average; a spike scores as fear." },
+    { k: "haven", name: "Safe-haven demand", w: W.haven, score: X.S.haven[i], raw: `20-day: S&P 500 ${r1(P.raw.r20[i])}% vs TLT ${r1(X.raw.tlt20[i])}% · 10-yr ${r1(X.raw.tnx20[i])} bp`, what: "Market-wide: the S&P 500's 20-day return minus long Treasuries (TLT), the same for all three gauges. Bonds outperforming means money is hiding in safety." },
+    { k: "options", name: "Options positioning", w: W.options, score: X.S.options[i], raw: (() => { const o = X.opt[i]; if (!o) return "no reading in the past 3 sessions"; return [o.stale ? "last reading" : null, o.pcVol != null ? `put/call ${o.pcVol}` : null, o.skew != null ? `put skew ${o.skew} vol pts` : null, o.parity != null ? `parity residual ${o.parity} bp` : null].filter(Boolean).join(" · ") || "no reading today"; })(), what: "Put/call volume, 30-day put IV minus call IV, and the put-call parity residual at the money. Puts rich versus calls means traders are paying up for protection." },
   ],
 });
 const out = {
   updated: new Date().toISOString(), asof: D[i], mock: !!process.env.FG_MOCK,
   weights: W, d: idx.map((k) => D[k]),
-  nasdaq: { score: idx.map((k) => N.S.score[k]), px: idx.map((k) => r2(qqq[k])), comp: comp(N), latest: latest(N, false) },
-  chips: { score: idx.map((k) => C.S.score[k]), px: idx.map((k) => r2(smh[k])), comp: comp(C), latest: latest(C, true) },
-  macro: { vxn: idx.map((k) => r1(vxn[k])), tnx: idx.map((k) => r2(tnx[k])), tlt: idx.map((k) => r2(tlt[k])) },
-  notes: idx.map((k) => note(k, D, N, C, tnx, tlt, vxn, events)),
-  sources: ["Yahoo Finance daily closes (QQQ, SMH, ^VXN, TLT, ^TNX)", "Cboe delayed option chains (QQQ, SMH)", "alphaquery 30-day put/call implied volatility history"],
+  spx: { score: idx.map((k) => P.S.score[k]), px: idx.map((k) => r2(spy[k])), comp: comp(P), latest: latest(P, "spx") },
+  nasdaq: { score: idx.map((k) => N.S.score[k]), px: idx.map((k) => r2(qqq[k])), comp: comp(N), latest: latest(N, "nasdaq") },
+  chips: { score: idx.map((k) => C.S.score[k]), px: idx.map((k) => r2(smh[k])), comp: comp(C), latest: latest(C, "chips") },
+  macro: { vix: idx.map((k) => r1(vix[k])), vxn: idx.map((k) => r1(vxn[k])), tnx: idx.map((k) => r2(tnx[k])), tlt: idx.map((k) => r2(tlt[k])) },
+  notes: idx.map((k) => note(k, D, P, N, C, tnx, tlt, vxn, vix, events)),
+  sources: ["Yahoo Finance daily closes (SPY, QQQ, SMH, ^VIX, ^VXN, TLT, ^TNX)", "Cboe delayed option chains (SPY, QQQ, SMH)", "alphaquery 30-day put/call implied volatility history"],
 };
 writeFileSync(OUT, JSON.stringify(out) + "\n");
-const line = `Fear & greed ${D[i]}: Nasdaq ${out.nasdaq.latest.score} (${out.nasdaq.latest.label}), chips ${out.chips.latest.score} (${out.chips.latest.label})`;
+const line = `Fear & greed ${D[i]}: S&P ${out.spx.latest.score} (${out.spx.latest.label}), Nasdaq ${out.nasdaq.latest.score} (${out.nasdaq.latest.label}), chips ${out.chips.latest.score} (${out.chips.latest.label})`;
 log(line); msgs.forEach((m) => log("  " + m));
 summary(`### ${line}\n` + msgs.map((m) => `- ${m}`).join("\n"));

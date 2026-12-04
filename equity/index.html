@@ -115,8 +115,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
 .brief li{padding:10px 0;border-bottom:1px solid var(--rule);position:relative;font-size:16.5px;line-height:1.5}
 .brief li b{font-weight:600}
 /* fear & greed */
-.fg-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
-.gauge{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 20px;align-items:center;padding:18px 20px;border:1px solid var(--rule);background:var(--bg)}
+.fg-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+@media (max-width:1100px){.fg-top{grid-template-columns:minmax(0,1fr)}.gauge{grid-template-columns:minmax(0,140px) minmax(0,1fr)}}
+.gauge{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:6px 16px;align-items:center;padding:14px 16px;min-width:0;border:1px solid var(--rule);background:var(--bg)}
 .gauge[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
 .gauge:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .gauge svg{width:100%;height:auto;display:block}
@@ -134,7 +135,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
 .fg-chart{position:relative;height:380px}
 .fg-tip{position:absolute;pointer-events:none;z-index:3;max-width:330px;background:var(--bg);border:1px solid var(--ink);padding:10px 12px;font-size:13.5px;line-height:1.5;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);opacity:0;transition:opacity .12s}
 .fg-tip b{display:block;font-size:14.5px;margin-bottom:2px}
-.fg-tip .sc{display:flex;gap:12px;margin:2px 0 6px;font-size:13.5px}
+.fg-tip .sc{display:flex;flex-wrap:wrap;gap:2px 12px;margin:2px 0 6px;font-size:13.5px}
 .fg-day{border-top:1px solid var(--rule);margin-top:8px;padding-top:10px;font-size:15px;min-height:3.2em}
 .fg-day b{font-weight:600}
 .fg-comp{margin-top:22px;border-top:1px solid var(--ink)}
@@ -278,23 +279,24 @@ footer .wrap{padding-top:10px}
 
 <section class="band" id="feargreed"><div class="wrap">
   <div class="head">
-    <h2>Fear &amp; greed: Nasdaq and chips</h2>
-    <p>A 0–100 gauge built from momentum, price strength, volatility, demand for Treasuries and options positioning (put/call volume, put skew and the put-call parity residual). Hover the chart for what happened each day; click a gauge for its components.</p>
+    <h2>Fear &amp; greed: S&amp;P 500, Nasdaq and chips</h2>
+    <p>A 0–100 gauge for each market, built from momentum, price strength, volatility, demand for Treasuries and options positioning. Click a gauge for its components; hover the chart for what happened each day.</p>
   </div>
   <div class="fg-top">
-    <button type="button" class="gauge" data-u="nasdaq" aria-pressed="true"><span class="g"></span><span><h3>Nasdaq 100</h3><span class="lab">Loading…</span><span class="chg"></span></span></button>
+    <button type="button" class="gauge" data-u="spx" aria-pressed="true"><span class="g"></span><span><h3>S&amp;P 500</h3><span class="lab">Loading…</span><span class="chg"></span></span></button>
+    <button type="button" class="gauge" data-u="nasdaq" aria-pressed="false"><span class="g"></span><span><h3>Nasdaq 100</h3><span class="lab">Loading…</span><span class="chg"></span></span></button>
     <button type="button" class="gauge" data-u="chips" aria-pressed="false"><span class="g"></span><span><h3>Chip stocks</h3><span class="lab">Loading…</span><span class="chg"></span></span></button>
   </div>
   <div class="fg-plate">
     <div class="fg-bar">
-      <div class="fg-key"><span><i style="background:var(--ink)"></i>Nasdaq 100 (QQQ)</span><span><i style="background:var(--red)"></i>Chips (SMH)</span><span id="fgAsof"></span></div>
+      <div class="fg-key"><span><i style="background:var(--blue)"></i>S&amp;P 500 (SPY)</span><span><i style="background:var(--ink)"></i>Nasdaq 100 (QQQ)</span><span><i style="background:var(--red)"></i>Chips (SMH)</span><span id="fgAsof"></span></div>
       <div class="rng" role="group" aria-label="Chart range"><button type="button" data-r="21">1M</button><button type="button" data-r="63" aria-pressed="true">3M</button><button type="button" data-r="126">6M</button><button type="button" data-r="260">1Y</button></div>
     </div>
-    <div class="fg-chart"><canvas id="fgc" aria-label="Fear and greed index history for the Nasdaq 100 and chip stocks"></canvas><div class="fg-tip" id="fgTip"></div></div>
+    <div class="fg-chart"><canvas id="fgc" aria-label="Fear and greed index history for the S&amp;P 500, the Nasdaq 100 and chip stocks"></canvas><div class="fg-tip" id="fgTip"></div></div>
     <div class="fg-day" id="fgDay">Hover or tap the chart to read what happened on that day.</div>
   </div>
   <div class="fg-comp" id="fgComp"></div>
-  <p class="fg-note">Each component is scored by where today's reading ranks against the past year (50 = a typical day). Bands: 0–25 extreme fear, 25–45 fear, 45–55 neutral, 55–75 greed, 75–100 extreme greed. Options readings come from Cboe's delayed QQQ and SMH chains and build up day by day; days without one use the other four components. Updated after each US close. Sources: Yahoo Finance, Cboe, alphaquery.</p>
+  <p class="fg-note">Each component is scored by where today's reading ranks against the past two years (50 = a typical day). Volatility is measured against its own recent average, so the score recovers as swings calm; safe-haven demand is the same market-wide reading (S&amp;P 500 vs Treasuries) for all three. Bands: 0–25 extreme fear, 25–45 fear, 45–55 neutral, 55–75 greed, 75–100 extreme greed. Options use Cboe's delayed SPY, QQQ and SMH chains and alphaquery's put/call implied volatility; a missing day reuses the last reading for up to three sessions. Updated after each US close. Sources: Yahoo Finance, Cboe, alphaquery.</p>
 </div></section>
 
 <section class="band hero" id="top"><div class="wrap">
@@ -470,19 +472,19 @@ fetch('data/brief.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r
 }).catch(()=>{});
 
 /* fear & greed */
-const FGU={nasdaq:'Nasdaq 100',chips:'Chip stocks'};
+const FGU={spx:'S&P 500',nasdaq:'Nasdaq 100',chips:'Chip stocks'};
 const cssProbe=document.createElement('i');cssProbe.style.display='none';document.body.appendChild(cssProbe);
 const css=v=>{cssProbe.style.color=`var(${v})`;return getComputedStyle(cssProbe).color};
 const fgLabel=s=>s==null?'':s<25?'Extreme fear':s<45?'Fear':s<=55?'Neutral':s<=75?'Greed':'Extreme greed';
 const fgCol=s=>s==null?'var(--mute)':s<25?'var(--red)':s<45?'color-mix(in srgb,var(--red) 60%,var(--mute))':s<=55?'var(--mute)':s<=75?'color-mix(in srgb,var(--blue) 65%,var(--mute))':'var(--blue)';
-let FG=null,fgU='nasdaq',fgN=63,fgChart=null;
+let FG=null,fgU='spx',fgN=63,fgChart=null;
 const gaugeSvg=s=>{const a=Math.PI*(1-(s??50)/100),cx=100,cy=100,R=80,x=cx+R*.78*Math.cos(a),y=cy-R*.78*Math.sin(a);
   const seg=(f,t,c)=>{const a1=Math.PI*(1-f/100),a2=Math.PI*(1-t/100);return `<path d="M${cx+R*Math.cos(a1)} ${cy-R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy-R*Math.sin(a2)}" stroke="${c}" stroke-width="14" fill="none"/>`};
   return `<svg viewBox="0 0 200 142" role="img" aria-label="Gauge ${s??'n/a'} of 100">${seg(0,24.5,'var(--red)')}${seg(25.5,44.5,'color-mix(in srgb,var(--red) 45%,var(--hair))')}${seg(45.5,54.5,'var(--rule)')}${seg(55.5,74.5,'color-mix(in srgb,var(--blue) 45%,var(--hair))')}${seg(75.5,100,'var(--blue)')}
   <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/>
   <text x="${cx}" y="${cy+38}" text-anchor="middle" font-size="30" font-weight="600" fill="var(--ink)">${s??'–'}</text></svg>`};
 const sg=x=>x==null?'–':(x>0?'+':x<0?'−':'')+Math.abs(x);
-function fgGauges(){document.querySelectorAll('.gauge').forEach(b=>{const L=FG[b.dataset.u].latest;b.setAttribute('aria-pressed',b.dataset.u===fgU);
+function fgGauges(){document.querySelectorAll('.gauge').forEach(b=>{if(!FG[b.dataset.u]){b.hidden=true;return}const L=FG[b.dataset.u].latest;b.setAttribute('aria-pressed',b.dataset.u===fgU);
   b.querySelector('.g').innerHTML=gaugeSvg(L.score);b.querySelector('.lab').textContent=L.label||'No reading';b.querySelector('.lab').style.color=fgCol(L.score);
   b.querySelector('.chg').innerHTML=`<span>1 day <b>${sg(L.d1)}</b></span><span>1 week <b>${sg(L.w1)}</b></span><span>1 month <b>${sg(L.m1)}</b></span>`})}
 function fgComp(){const L=FG[fgU].latest;document.getElementById('fgComp').innerHTML=`<div class="row" style="border-bottom:2px solid var(--ink);color:var(--mute);font-size:14px"><span>${esc(FGU[fgU])} components</span><span style="text-align:right">Score</span><span></span><span>Reading</span></div>`+
@@ -491,14 +493,15 @@ const zones={id:'zones',beforeDatasetsDraw(ch){const {ctx,chartArea:a,scales:{y}
   [[0,25,css('--red'),.10],[25,45,css('--red'),.04],[55,75,css('--blue'),.04],[75,100,css('--blue'),.10]].forEach(([f,t,c,o])=>{ctx.save();ctx.globalAlpha=o;ctx.fillStyle=c;ctx.fillRect(a.left,y.getPixelForValue(t),a.right-a.left,y.getPixelForValue(f)-y.getPixelForValue(t));ctx.restore()});
   ctx.save();ctx.fillStyle=css('--mute');ctx.font='12px Literata, Georgia, serif';ctx.textAlign='left';
   [['Extreme greed',88],['Greed',65],['Neutral',50],['Fear',35],['Extreme fear',12]].forEach(([l,v])=>ctx.fillText(l,a.left+6,y.getPixelForValue(v)+4));ctx.restore()}};
-const dayText=k=>{const d=FG.d[k],n=FG.nasdaq.score[k],c=FG.chips.score[k];return {d,n,c,txt:FG.notes[k]||''}};
+const dayText=k=>{const d=FG.d[k],p=FG.spx?FG.spx.score[k]:null,n=FG.nasdaq.score[k],c=FG.chips.score[k];return {d,p,n,c,txt:FG.notes[k]||''}};
 const fmtDay=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
-function showDay(k){const x=dayText(k);document.getElementById('fgDay').innerHTML=`<b>${esc(fmtDay(x.d))}</b> · Nasdaq ${x.n??'–'} (${esc(fgLabel(x.n))}) · Chips ${x.c??'–'} (${esc(fgLabel(x.c))})<br>${esc(x.txt)}`}
+function showDay(k){const x=dayText(k);document.getElementById('fgDay').innerHTML=`<b>${esc(fmtDay(x.d))}</b> · S&amp;P ${x.p??'–'} (${esc(fgLabel(x.p))}) · Nasdaq ${x.n??'–'} (${esc(fgLabel(x.n))}) · Chips ${x.c??'–'} (${esc(fgLabel(x.c))})<br>${esc(x.txt)}`}
 function fgDraw(){if(typeof Chart==='undefined'){document.querySelector('.fg-chart').innerHTML='<p class="mute" style="padding:20px">The chart library did not load. Refresh the page to try again.</p>';return}
   const N=FG.d.length,s=Math.max(0,N-fgN),lab=FG.d.slice(s),tip=document.getElementById('fgTip');
   if(fgChart)fgChart.destroy();
   fgChart=new Chart(document.getElementById('fgc'),{type:'line',plugins:[zones],
     data:{labels:lab,datasets:[
+      ...(FG.spx?[{label:'S&P 500',data:FG.spx.score.slice(s),borderColor:css('--blue'),backgroundColor:css('--blue'),borderWidth:2,pointRadius:0,pointHoverRadius:5,tension:.25,spanGaps:true}]:[]),
       {label:'Nasdaq 100',data:FG.nasdaq.score.slice(s),borderColor:css('--ink'),backgroundColor:css('--ink'),borderWidth:2,pointRadius:0,pointHoverRadius:5,tension:.25,spanGaps:true},
       {label:'Chips',data:FG.chips.score.slice(s),borderColor:css('--red'),backgroundColor:css('--red'),borderWidth:2,pointRadius:0,pointHoverRadius:5,tension:.25,spanGaps:true}]},
     options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
@@ -507,7 +510,7 @@ function fgDraw(){if(typeof Chart==='undefined'){document.querySelector('.fg-cha
       plugins:{legend:{display:false},tooltip:{enabled:false,external:({chart,tooltip:t})=>{
         if(!t.opacity||!t.dataPoints?.length){tip.style.opacity=0;return}
         const k=s+t.dataPoints[0].dataIndex,x=dayText(k);showDay(k);
-        tip.innerHTML=`<b>${esc(fmtDay(x.d))}</b><div class="sc"><span>Nasdaq <strong>${x.n??'–'}</strong> ${esc(fgLabel(x.n))}</span><span style="color:var(--red)">Chips <strong>${x.c??'–'}</strong> ${esc(fgLabel(x.c))}</span></div>${esc(x.txt)}`;
+        tip.innerHTML=`<b>${esc(fmtDay(x.d))}</b><div class="sc"><span style="color:var(--blue)">S&amp;P <strong>${x.p??'–'}</strong> ${esc(fgLabel(x.p))}</span><span>Nasdaq <strong>${x.n??'–'}</strong> ${esc(fgLabel(x.n))}</span><span style="color:var(--red)">Chips <strong>${x.c??'–'}</strong> ${esc(fgLabel(x.c))}</span></div>${esc(x.txt)}`;
         const W=chart.canvas.clientWidth,tw=Math.min(330,W-16);tip.style.maxWidth=tw+'px';
         let left=t.caretX+14;if(left+tw>W)left=Math.max(4,t.caretX-tw-14);
         tip.style.left=left+'px';tip.style.top=Math.max(4,Math.min(t.caretY-20,chart.canvas.clientHeight-170))+'px';tip.style.opacity=1}}}}});
@@ -515,7 +518,7 @@ function fgDraw(){if(typeof Chart==='undefined'){document.querySelector('.fg-cha
   showDay(N-1)}
 document.querySelectorAll('.gauge').forEach(b=>b.addEventListener('click',()=>{fgU=b.dataset.u;if(FG){fgGauges();fgComp()}}));
 document.querySelectorAll('.rng button').forEach(b=>b.addEventListener('click',()=>{fgN=+b.dataset.r;document.querySelectorAll('.rng button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(FG)fgDraw()}));
-fetch('data/feargreed.json?t='+Math.floor(Date.now()/36e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{FG=j;{const L=j.nasdaq&&j.nasdaq.latest;if(L&&L.score!=null){document.getElementById('kfg').textContent=L.score;document.getElementById('kfgl').textContent='Nasdaq 100 fear & greed ('+(L.label||fgLabel(L.score)).toLowerCase()+')'}}
+fetch('data/feargreed.json?t='+Math.floor(Date.now()/36e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{FG=j;{const u=j.spx?'spx':'nasdaq',L=j[u]&&j[u].latest;if(L&&L.score!=null){document.getElementById('kfg').textContent=L.score;document.getElementById('kfgl').textContent=(u==='spx'?'S&P 500':'Nasdaq 100')+' fear & greed ('+(L.label||fgLabel(L.score)).toLowerCase()+')'}}
   document.getElementById('fgAsof').textContent='As of '+fmtDay(j.asof)+(j.mock?' · TEST DATA':'');fgGauges();fgComp();fgDraw();
   new MutationObserver(()=>{fgGauges();fgComp();fgDraw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})})
  .catch(()=>{document.querySelectorAll('.gauge .lab').forEach(x=>x.textContent='Data not available yet');document.getElementById('fgDay').textContent='The fear & greed data is computed after each US close and will appear here once the first run finishes.'});
