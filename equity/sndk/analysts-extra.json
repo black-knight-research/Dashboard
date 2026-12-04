@@ -1,0 +1,13 @@
+{
+  "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
+  "actions": [
+    ["2026-12-03", "Goldman Sachs", "Buy", "Buy", "reit", 180, 250, "Lowers"],
+    ["2026-12-02", "Rosenblatt", "Buy", "Buy", "main", 300, 300, "Maintains"],
+    ["2026-11-30", "Morgan Stanley", "Overweight", "Overweight", "reit", 218, 218, "Maintains"],
+    ["2026-11-25", "Barclays", "Overweight", "Overweight", "main", 288, 288, "Maintains"],
+    ["2026-11-24", "Jefferies", "Buy", "Buy", "main", 219, 219, "Maintains"],
+    ["2026-11-24", "Evercore ISI Group", "Outperform", "Outperform", "main", 175, 200, "Lowers"],
+    ["2026-11-24", "Mizuho", "Outperform", "Outperform", "main", 238, 238, "Maintains"],
+    ["2026-11-23", "Citigroup", "Buy", "Buy", "main", 263, 263, "Maintains"]
+  ]
+}

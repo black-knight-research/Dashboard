@@ -1,5 +1,5 @@
 {
-  "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
+  "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
   "actions": [
     ["2026-12-03", "Goldman Sachs", "Buy", "Neutral", "up", 1100, 1250, "Lowers"],
     ["2026-12-03", "Bernstein", "Outperform", "Outperform", "main", 1300, 1300, "Maintains"],
@@ -7,6 +7,8 @@
     ["2026-11-24", "BNP Paribas Exane", "Neutral", "Outperform", "down", 775, 1700, "Lowers"],
     ["2026-11-23", "Citigroup", "Buy", "Buy", "reit", 1300, 1300, "Maintains"],
     ["2026-11-23", "Bernstein", "Outperform", "Outperform", "main", 1300, 1300, "Maintains"],
-    ["2026-11-18", "RBC Capital", "Outperform", "Outperform", "reit", 1500, 1500, "Maintains"]
+    ["2026-11-18", "RBC Capital", "Outperform", "Outperform", "reit", 1500, 1500, "Maintains"],
+    ["2026-11-09", "B of A Securities", "Buy", "Buy", "main", null, null, ""],
+    ["2026-10-23", "Wedbush", "Outperform", "Outperform", "main", 1400, 1400, "Maintains"]
   ]
 }

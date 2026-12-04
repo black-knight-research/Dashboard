@@ -1,0 +1,13 @@
+{
+  "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
+  "actions": [
+    ["2026-12-02", "Stifel", "Buy", "Buy", "reit", 240, 280, "Lowers"],
+    ["2026-12-02", "William Blair", "Buy", "Buy", "main", null, null, ""],
+    ["2026-12-02", "Raymond James", "Buy", "Buy", "main", 280, 295, "Lowers"],
+    ["2026-12-02", "B. Riley Securities", "Buy", "Buy", "main", 250, 250, "Maintains"],
+    ["2026-12-02", "Melius Research", "Buy", "Buy", "main", 190, 170, "Raises"],
+    ["2026-12-02", "TD Cowen", "Hold", "Hold", "main", 145, 175, "Lowers"],
+    ["2026-12-02", "BMO Capital", "Outperform", "Outperform", "reit", 325, 325, "Maintains"],
+    ["2026-12-02", "Roth Capital", "Buy", "Buy", "main", 250, 350, "Lowers"]
+  ]
+}

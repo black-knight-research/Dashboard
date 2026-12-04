@@ -1,0 +1,13 @@
+{
+  "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
+  "actions": [
+    ["2026-12-03", "Barclays", "Overweight", "Overweight", "main", 880, 880, "Maintains"],
+    ["2026-12-03", "Needham", "Hold", "Hold", "main", null, null, ""],
+    ["2026-12-02", "Wells Fargo", "Overweight", "Overweight", "main", 995, 995, "Maintains"],
+    ["2026-12-01", "Scotiabank", "Buy", "Sector Perform", "up", 750, 650, "Raises"],
+    ["2026-11-30", "Citizens", "Market Outperform", "Market Outperform", "reit", 885, 885, "Maintains"],
+    ["2026-11-30", "Evercore ISI Group", "Outperform", "Outperform", "main", 870, 870, "Maintains"],
+    ["2026-11-25", "Jefferies", "Buy", "Buy", "main", 875, 875, "Maintains"],
+    ["2026-11-24", "JP Morgan", "Overweight", "Overweight", "reit", 775, 940, "Lowers"]
+  ]
+}
