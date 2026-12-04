@@ -10,7 +10,7 @@ D = "cpi/data"
 # ------------------------------------------------------------------ load
 b = pd.read_csv(f"{D}/bls_monthly.csv", index_col=0, parse_dates=True).sort_index()
 b = b[b.index >= "2017-01-01"]
-idx = pd.date_range(b.index.min(), "2026-12-01", freq="MS")
+idx = pd.date_range(b.index.min(), (pd.Timestamp.today() + pd.DateOffset(months=2)).to_period("M").to_timestamp(), freq="MS")
 b = b.reindex(idx)
 lvl = b.interpolate(method="linear", limit=2, limit_area="inside")   # bridge the Oct-2025 shutdown gap for lags only
 mm = lambda s: (s / s.shift(1) - 1) * 100
@@ -214,8 +214,11 @@ def predict_v3(t, hist_err=None):
     return c
 
 # ------------------------------------------------------------------ real-time back-test
-EVAL = [m for m in pd.date_range("2024-09-01", "2026-10-01", freq="MS")]
-NOW = [pd.Timestamp("2026-11-01")]
+LAST_ACT = b["all_sa"].dropna().index.max()                      # latest published CPI print
+NOWT = LAST_ACT + pd.offsets.MonthBegin(1)                       # month being nowcast (not yet released)
+DECT = NOWT + pd.offsets.MonthBegin(1)                           # following month: scenario forecast
+EVAL = [m for m in pd.date_range("2024-09-01", LAST_ACT, freq="MS")]
+NOW = [NOWT]
 rows, hist_err = [], {}
 for t in pd.date_range("2023-06-01", "2024-08-01", freq="MS"): cand_preds(t)
 for t in EVAL + NOW:
@@ -242,19 +245,27 @@ for t in EVAL:
     if all(np.isfinite(list(c.values()))):
         agg_err.append(aggregate(t, c)[0] - A.at[t, "all"])
 
-# ------------------------------------------------------------------ December 2026 scenario forecast (gas held at latest weekly price)
+# ------------------------------------------------------------------ next-month scenario forecast (gas at alternative averages)
+def dec_to_date(series_csv):
+    """Average of the scenario month's daily/weekly prices published so far vs the nowcast month's average (log %)."""
+    v = pd.read_csv(f"{D}/{series_csv}", parse_dates=["date"]).set_index("date")["value"].astype(float)
+    a, n = v.loc[DECT:DECT + pd.offsets.MonthEnd(0)], v.loc[NOWT:NOWT + pd.offsets.MonthEnd(0)]
+    return (float(np.log(a.mean() / n.mean()) * 100), len(a)) if len(a) and len(n) else (0.0, 0)
+
+DEC_DRIVERS = {"diesel": dec_to_date("diesel_w.csv"), "brent": dec_to_date("brent_d.csv"),
+               "hh": dec_to_date("henryhub_d.csv"), "wti": dec_to_date("wti_d.csv")}
 def december(gas_dec):
-    t = pd.Timestamp("2026-12-01"); _cand.pop(t, None)
-    nov = R.loc["2026-11"]
+    t = DECT; _cand.pop(t, None)
+    nov = R.loc[NOWT.strftime("%Y-%m")]
     for k in ["all", "core", "food", "gas", "elec", "ugas", "shelter", "cxs", "oec", "ecomm"]:
-        if k in L: L.at[pd.Timestamp("2026-11-01"), k] = nov.get(f"v3_{k}", L.at[pd.Timestamp("2026-11-01"), k])
-    X.at[t, "pump"] = np.log(gas_dec / pump.at[pd.Timestamp("2026-11-01")]) * 100
-    for col in ("diesel", "brent", "hh", "wti"):
-        X.at[t, col] = 0.0     # assume flat vs November
-    for col in ("ppi_food", "zori"):   # November values not published yet: use the trailing 6-month average
-        if not np.isfinite(X.at[pd.Timestamp("2026-11-01"), col]):
-            X.at[pd.Timestamp("2026-11-01"), col] = X[col].loc[:"2026-10-01"].tail(6).mean()
-        if not np.isfinite(X.at[t, col]): X.at[t, col] = X[col].loc[:"2026-10-01"].tail(6).mean()
+        if k in L and f"v3_{k}" in nov and np.isfinite(nov[f"v3_{k}"]): L.at[NOWT, k] = nov[f"v3_{k}"]
+    X.at[t, "pump"] = np.log(gas_dec / pump.at[NOWT]) * 100
+    for col, (chg, n) in DEC_DRIVERS.items():
+        X.at[t, col] = chg          # month-to-date vs nowcast-month average; 0 (flat) if nothing published yet
+    for col in ("ppi_food", "zori"):   # not yet published: use the trailing 6-month average
+        last = X[col].loc[:LAST_ACT].tail(6).mean()
+        if not np.isfinite(X.at[NOWT, col]): X.at[NOWT, col] = last
+        if not np.isfinite(X.at[t, col]): X.at[t, col] = last
     c = predict_v3(t, hist_err); return aggregate(t, c), c
 
 ev = R.loc[[m.strftime("%Y-%m") for m in EVAL]]
@@ -266,27 +277,28 @@ for v in ["v1", "v2", "v3"]:
                   "mae_core": round(dc.abs().mean(), 3), "exact_0.1": f"{int(hit.sum())}/{int(hit.size)}", "n": int(d.size)}
 comp_mae = {k: {v: round((ev[f"{v}_{k}"] - ev[f"act_{k}"]).abs().mean(), 3) for v in ["v1", "v2", "v3"]}
             for k in ["gas", "food", "elec", "ugas", "shelter", "cxs", "oec"]}
-nov = R.loc["2026-11"]
-NOVT = pd.Timestamp("2026-11-01")
-pump_fw = float(np.mean(list(gasw.loc["2026-11-01":"2026-11-30"].values) + [3.58]))
-pump.at[NOVT] = pump_fw; X.at[NOVT, "pump"] = np.log(pump_fw / pump.at[pd.Timestamp("2026-10-01")]) * 100
-_cand.pop(NOVT, None)
-cnov = predict_v3(NOVT); hnov, cornov = aggregate(NOVT, cnov)
-nov_fw = {"all": round(hnov, 3), "core": round(cornov, 3), "gas": round(cnov["gas"], 2), "pump_avg": round(pump_fw, 3),
-          "components": {k: round(v, 3) for k, v in cnov.items()}, "weights": {k: round(v, 3) for k, v in weights(NOVT).items()}}
-R.loc["2026-11", ["v3_all", "v3_core"]] = [hnov, cornov]
+nov = R.loc[NOWT.strftime("%Y-%m")]
+cnov = {k: nov[f"v3_{k}"] for k in ["gas", "oec", "elec", "ugas", "food", "shelter", "cxs"]}
+nov_fw = {"all": round(float(nov["v3_all"]), 3), "core": round(float(nov["v3_core"]), 3), "gas": round(float(cnov["gas"]), 2),
+          "pump_avg": round(float(pump.at[NOWT]), 3), "pump_weeks": int(gasw.loc[NOWT:NOWT + pd.offsets.MonthEnd(0)].size),
+          "components": {k: round(float(v), 3) for k, v in cnov.items()}, "weights": {k: round(v, 3) for k, v in weights(NOWT).items()}}
+latest_gas = float(gasw.iloc[-1])
+base = round(latest_gas / 0.05) * 0.05
 decs = {}
-for g in (3.45, 3.60, 3.75):
+for g in (round(base - 0.15, 2), round(base, 2), round(base + 0.15, 2)):
     (h, core), c = december(g); decs[g] = {"all": round(h, 3), "core": round(core, 3), "gas": round(c["gas"], 2)}
 
 res = {"summary": summary, "component_mae": comp_mae, "aggregation_error_mae": round(float(np.mean(np.abs(agg_err))), 3),
        "nov2026": {k: (round(float(nov[k]), 3) if isinstance(nov[k], (float, int, np.floating)) and np.isfinite(nov[k]) else None)
                    for k in nov.index if k.startswith("v3_") or k.startswith("v2_") or k.startswith("v1_")},
-       "dec2026_scenarios": decs, "nov2026_final_week": nov_fw, "pump_nov": round(float(pump.at[pd.Timestamp("2026-11-01")]), 3),
-       "pump_oct": round(float(pump.at[pd.Timestamp("2026-10-01")]), 3), "gas_season_nov": round(gas_season(pd.Timestamp("2026-11-01")), 4),
-       "gas_season_dec": round(gas_season(pd.Timestamp("2026-12-01")), 4), "combo_weights_nov": {k[1]: v for k, v in COMBO_W.items() if k[0] == "2026-11"}}
+       "dec2026_scenarios": decs, "nov2026_final_week": nov_fw, "pump_nov": round(float(pump.at[NOWT]), 3),
+       "pump_oct": round(float(pump.at[LAST_ACT]), 3), "gas_season_nov": round(gas_season(NOWT), 4),
+       "gas_season_dec": round(gas_season(DECT), 4), "combo_weights_nov": {k[1]: v for k, v in COMBO_W.items() if k[0] == NOWT.strftime("%Y-%m")},
+       "now_month": NOWT.strftime("%Y-%m"), "next_month": DECT.strftime("%Y-%m"), "last_actual": LAST_ACT.strftime("%Y-%m"),
+       "latest_gas": {"week": gasw.index[-1].strftime("%Y-%m-%d"), "price": round(latest_gas, 3)},
+       "dec_drivers_mtd": {k: {"chg_pct": round(v[0], 2), "obs": v[1]} for k, v in DEC_DRIVERS.items()}}
 R.drop(columns=["weights"]).to_csv("cpi/backtest.csv")
 json.dump(res, open("cpi/results.json", "w"), indent=1, default=float)
 print(json.dumps({k: res[k] for k in ["summary", "component_mae", "aggregation_error_mae", "dec2026_scenarios", "pump_nov", "pump_oct", "gas_season_nov", "gas_season_dec"]}, indent=1, default=float))
-print("Nov 2026 v3:", {k: res["nov2026"][k] for k in res["nov2026"] if k.startswith("v3_")})
+print("Nowcast v3:", {k: res["nov2026"][k] for k in res["nov2026"] if k.startswith("v3_")})
 print(ev[["act_all", "v1_all", "v2_all", "v3_all", "act_core", "v3_core"]].round(2).to_string())

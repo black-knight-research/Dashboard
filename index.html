@@ -347,7 +347,7 @@ footer .wrap{padding-top:10px}
   <p class="lede" id="inf-lede" style="font-size:18px;max-width:80ch">Loading the inflation model…</p>
 
   <figure class="plate" style="margin:clamp(18px,2.5vw,32px) 0 0">
-    <figcaption><span><b>Model vs actual CPI</b>, headline m/m, seasonally adjusted</span><span>Sep 2024 to Nov 2026</span></figcaption>
+    <figcaption><span><b>Model vs actual CPI</b>, headline m/m, seasonally adjusted</span><span id="inf-range">Sep 2024 to Nov 2026</span></figcaption>
     <div class="inf-cv"><canvas id="inf-main" role="img" aria-label="Actual monthly CPI with three model forecasts"></canvas></div>
     <p class="inf-note">Bars are the published print; lines are each model version's real-time forecast. October and November 2025 have no print because of the government shutdown.</p>
   </figure>
@@ -359,7 +359,7 @@ footer .wrap{padding-top:10px}
       <div class="inf-scroll"><table class="inf-t" id="inf-acc"><thead><tr><th>Version</th><th class="r">Avg miss</th><th class="r">RMSE</th><th class="r">Bias</th><th class="r">Core miss</th><th class="r">Exact 0.1</th></tr></thead><tbody></tbody></table></div>
     </figure>
     <figure class="plate" style="margin:0">
-      <figcaption><span><b>November 2026 nowcast by component</b></span><span>contribution, pp</span></figcaption>
+      <figcaption><span><b id="inf-comp-h">November 2026 nowcast by component</b></span><span>contribution, pp</span></figcaption>
       <div class="inf-cv s"><canvas id="inf-comp" role="img" aria-label="Each component's contribution to the November CPI nowcast"></canvas></div>
       <div class="inf-scroll"><table class="inf-t" id="inf-comp-t"><thead><tr><th>Component</th><th class="r">Weight %</th><th class="r">m/m %</th><th class="r">Contribution</th></tr></thead><tbody></tbody></table></div>
     </figure>
@@ -368,9 +368,9 @@ footer .wrap{padding-top:10px}
       <div class="inf-cv s"><canvas id="inf-fuel" role="img" aria-label="Weekly US gasoline and diesel prices"></canvas></div>
     </figure>
     <figure class="plate" style="margin:0">
-      <figcaption><span><b>December 2026 scenarios</b></span><span>by average pump price</span></figcaption>
+      <figcaption><span><b id="inf-dec-h">December 2026 scenarios</b></span><span>by average pump price</span></figcaption>
       <div class="inf-scroll"><table class="inf-t" id="inf-dec"><thead><tr><th>Dec gasoline avg</th><th class="r">Gasoline CPI m/m %</th><th class="r">Headline m/m %</th><th class="r">Core m/m %</th></tr></thead><tbody></tbody></table></div>
-      <p class="inf-note">Assumes diesel, crude and natural gas flat at November levels, and November CPI at the model's nowcast.</p>
+      <p class="inf-note" id="inf-dec-note">Assumes diesel, crude and natural gas flat at November levels, and November CPI at the model's nowcast.</p>
     </figure>
   </div>
 
@@ -383,7 +383,7 @@ footer .wrap{padding-top:10px}
       <li><b>Shelter:</b> Zillow's market rent index over the past year (CPI rent lags market rents) and shelter's own trend.</li>
       <li><b>Core excluding shelter:</b> its own trend and Brent crude (airfares). It has no good weekly driver and causes most of the remaining error.</li>
       <li><b>Versions:</b> v1 uses the raw pump change and recent averages; v2 fits ridge regressions on the external drivers, refitted monthly; v3 weights five candidate models per component by their accuracy against actual CPI over the previous 12 months.</li>
-      <li><b>Data as of:</b> EIA prices to 23–24 Nov 2026, BLS CPI and Zillow rents to October 2026. November assumes the 30 Nov pump price at $3.58. November 2026 CPI is released on 10 December.</li>
+      <li id="inf-asof"><b>Data as of:</b> EIA prices to 23–24 Nov 2026, BLS CPI and Zillow rents to October 2026. November assumes the 30 Nov pump price at $3.58. November 2026 CPI is released on 10 December.</li>
     </ul>
   </details>
 </div></section>
