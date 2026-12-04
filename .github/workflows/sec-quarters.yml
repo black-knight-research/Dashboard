@@ -21,7 +21,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python scripts/sec-quarters.py CRWD:1535527 ZS:1713683
+      - env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'black-knight-research dashboard rex.dashboard.research@gmail.com' }}
+        run: python scripts/sec-quarters.py CRWD:1535527 ZS:1713683
       - name: Commit
         run: |
           git add data/sec

@@ -45,7 +45,7 @@ def eps_q(s):
 
 for arg in sys.argv[1:]:
     t, cik = arg.split(":")
-    req = urllib.request.Request(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json", headers={"User-Agent": UA})
+    req = urllib.request.Request(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json", headers={"User-Agent": UA, "Accept-Encoding": "identity", "Host": "data.sec.gov"})
     facts = json.load(urllib.request.urlopen(req, timeout=60))["facts"]
     cols = {k: (eps_q if k == "eps" else quarterly)(series(facts, v)) for k, v in C.items()}
     ends = sorted(set(cols["rev"]))[-24:]
