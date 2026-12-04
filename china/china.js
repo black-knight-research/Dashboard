@@ -219,7 +219,7 @@ function fqInit() {
   const yOf = (s, d, px) => { try { return CV && px ? futYield(s, d, px) : null; } catch { return null; } };
   const rows = [];
   for (const s of ["TS", "TF", "T", "TL"]) {
-    const L = (FQ.c[s] || []).filter((q) => q.role === "Active" || q.role === "Preceding" || q.role === "Next")
+    const L = (FQ.c[s] || []).filter((q) => q.role === "Active" || q.role === "Following")
       .sort((a, b) => a.code.localeCompare(b.code));
     if (!L.length) continue;
     rows.push(`<tr class="g"><th colspan="4" scope="rowgroup">${NM[s]}</th></tr>`);

@@ -222,7 +222,7 @@ async function futures() {
 
 // ---------------------------------------------------------------- CGB futures by contract (CFFEX via Sina, delayed quotes)
 // The three listed quarterly contracts per tenor; the active one is the highest open interest,
-// "preceding" is the listed contract just before it (or the next one out if the active is the front).
+// "following" is the next listed quarterly contract after it (none if the active is the last listed).
 const secondFriday = (y, m) => { const d = new Date(Date.UTC(y, m - 1, 1)); const f = 1 + ((5 - d.getUTCDay() + 7) % 7); return iso(new Date(Date.UTC(y, m - 1, f + 7))); };
 function listedMonths() {
   const today = iso(sgtNow()); const out = []; let y = sgtNow().getUTCFullYear(), m = sgtNow().getUTCMonth() + 1;
@@ -267,7 +267,7 @@ async function contracts() {
     const L = out.c[s]; if (!L?.length) { if (prevOut.c?.[s]) out.c[s] = prevOut.c[s]; continue; }
     const ai = L.reduce((b, q, i) => (q.oi > L[b].oi ? i : b), 0);
     L.forEach((q) => (q.role = null)); L[ai].role = "Active";
-    if (ai > 0) L[ai - 1].role = "Preceding"; else if (L[1]) L[1].role = "Next";
+    if (L[ai + 1]) L[ai + 1].role = "Following"; // the next quarterly contract after the active one
   }
   const stamps = Object.values(out.c).flat().filter((q) => q.date && q.time).map((q) => q.date + " " + q.time).sort();
   out.asOf = stamps.at(-1) || null;
