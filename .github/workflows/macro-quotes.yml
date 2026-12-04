@@ -45,14 +45,14 @@ jobs:
           }
           start=$(date +%s)
           while true; do
-            git pull -q --rebase origin main || true
+            git pull -q --rebase -X theirs origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
             node macro/scripts/fetch-macro.mjs macro/data || echo "fetch failed, will retry"
             for f in macro/data/quotes.json macro/data/tape.json; do [ -f "$f" ] && git add "$f"; done
             if git diff --cached --quiet; then
               echo "$(date -u +%H:%M) no change"
             else
               git commit -q -m "Macro: refresh delayed quotes"
-              for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+              for i in 1 2 3; do { git pull -q --rebase -X theirs origin main || { git rebase --abort 2>/dev/null; false; }; } && git push -q && break; sleep 5; done
               gh workflow run deploy.yml --ref main || true
               echo "$(date -u +%H:%M) updated and redeployed"
             fi
