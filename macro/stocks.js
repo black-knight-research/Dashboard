@@ -39,11 +39,20 @@
     return m >= 240 && m < 570 ? "Pre-market" : m >= 570 && m < 960 ? "Regular" : m >= 960 && m < 1200 ? "After hours" : "Overnight";
   }
 
+  function regularOpen(r) {
+    var now = new Date(), ny = now.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    var hm = now.toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }).split(":");
+    var m = +hm[0] * 60 + +hm[1], wd = new Date(ny + "T12:00:00Z").getUTCDay();
+    return wd >= 1 && wd <= 5 && m >= 570 && m < 960 && r.day === ny;
+  }
+
   function row(k, x) {
     var n = NAMES[k], link = '<a href="equity/' + k + '/">' + n[0] + "</a><small>" + n[1] + "</small>";
     if (!x || !x.reg) return "<tr><td>" + link + '</td><td class="r">–</td><td class="r lv">–</td></tr>';
     var r = x.reg, e = x.ext, st = r.state || null, close, now;
-    if (st === "REG_MKT") {
+    // Regular session by the New York clock, not CNBC's market-status flag (which can read REG_MKT
+    // hours before the open): weekday 09:30-16:00 ET and CNBC's regular quote dated today.
+    if (regularOpen(r)) {
       // regular session is open: the last close is the prior day's, Now is the live regular price
       close = "<b>" + fmt(r.prev) + "</b><small>Prior close</small>";
       now = "<b>" + fmt(r.px) + "</b><small>" + pct(r.chg, r.prev) + " · Regular</small>";
