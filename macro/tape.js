@@ -8,9 +8,19 @@
   if (!table) return;
   var ROWS = [
     ["spx", /^S&P 500/i], ["ixic", /nasdaq/i], ["dji", /^dow/i], ["vix", /^vix/i],
-    ["us2y", /2-year|\b2y\b/i], ["us10y", /10-year|\b10y\b/i], ["us30y", /30-year|\b30y\b/i], ["curve", /2s10s/i],
+    ["us2y", /^(ust|us|treasury)\b.*(2-year|\b2y\b)/i], ["us10y", /^(ust|us|treasury)\b.*(10-year|\b10y\b)/i], ["us30y", /^(ust|us|treasury)\b.*(30-year|\b30y\b)/i], ["curve", /2s10s/i],
     ["dxy", /dollar index|dxy/i], ["usdjpy", /usd\s*\/\s*jpy/i], ["eurusd", /eur\s*\/\s*usd/i],
-    ["gold", /^gold/i], ["copper", /^copper/i]
+    ["gold", /^gold/i], ["copper", /^copper/i],
+    ["usdcnh", /usd\s*\/\s*cnh/i], ["usdtwd", /usd\s*\/\s*twd/i], ["usdkrw", /usd\s*\/\s*krw/i], ["usdidr", /usd\s*\/\s*idr/i], ["usdinr", /usd\s*\/\s*inr/i], ["usdsgd", /usd\s*\/\s*sgd/i],
+    ["de2y", /bund.*\b2/i], ["de5y", /bund.*\b5/i], ["de10y", /bund.*\b10/i], ["fr2y", /oat.*\b2/i], ["fr5y", /oat.*\b5/i], ["fr10y", /oat.*\b10/i],
+    ["jp2y", /jgb.*\b2/i], ["jp5y", /jgb.*\b5/i], ["jp10y", /jgb.*\b10/i],
+    ["wti", /^wti/i], ["brent", /^brent/i], ["silver", /^silver/i]
+  ];
+  // rows the page adds below the commentary's table when the commentary does not already have them
+  var EXTRA = [
+    ["Asian FX", ["usdcnh", "usdtwd", "usdkrw", "usdidr", "usdinr", "usdsgd"]],
+    ["Bunds, OATs and JGBs", ["de2y", "de5y", "de10y", "fr2y", "fr5y", "fr10y", "jp2y", "jp5y", "jp10y"]],
+    ["Energy and metals", ["wti", "brent", "silver", "gold"]]
   ];
   var FRESH = 30 * 60e3; // a cash quote counts as live if it updated within 30 minutes of the refresh
 
@@ -18,7 +28,8 @@
   css.textContent = ".oc-t .lv{background:color-mix(in srgb,var(--blue) 5%,transparent)}" +
     ".oc-t td.lv b{font-weight:600}.oc-t td.lv small{display:block;font-size:11.5px;line-height:1.2;color:var(--mute)}" +
     ".oc-t td.lv small i{font-style:normal}.oc-t td.lv small i.up{color:var(--blue)}.oc-t td.lv small i.dn{color:var(--red)}" +
-    ".oc-t td.lv.st b{color:var(--mute);font-weight:500}";
+    ".oc-t td.lv.st b{color:var(--mute);font-weight:500}" +
+    ".oc-t tr.xr td.mut{color:var(--mute)}.oc-t tr.xr td:first-child small.gl{display:block;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:4px 0 2px}";
   document.head.appendChild(css);
 
   var hr = table.querySelector("thead tr");
@@ -32,6 +43,20 @@
     var td = document.createElement("td"); td.className = "r lv"; td.textContent = "–";
     tr.insertBefore(td, at(tr));
     if (k) cells[k] = td;
+  });
+  // append the extra groups; their Close cell is filled with the previous close from the feed
+  var tbody = table.querySelector("tbody"), prevCells = {};
+  EXTRA.forEach(function (g) {
+    var ks = g[1].filter(function (k) { return !cells[k]; });
+    if (!ks.length) return;
+    ks.forEach(function (k, i) {
+      var tr = document.createElement("tr"); tr.className = "xr" + (i === 0 ? " g" : "");
+      tr.innerHTML = "<td></td><td class=\"r\"></td><td class=\"r lv\">–</td><td class=\"r mut\">–</td><td class=\"r mut\">–</td>";
+      tr.cells[0].textContent = k; // replaced with the feed's name on render
+      if (i === 0) tr.setAttribute("data-grp", g[0]);
+      tbody.appendChild(tr);
+      cells[k] = tr.cells[2]; prevCells[k] = tr;
+    });
   });
   var note = document.createElement("p");
   note.className = "oc-src"; note.id = "tape-note";
@@ -79,6 +104,12 @@
           else if (x.unit === "pts") { if (q.chg != null) { d = sgn(q.chg, 2); cls = q.chg > 0 ? "up" : q.chg < 0 ? "dn" : ""; } }
           else if (q.chg != null && q.prev) { var p = q.chg / q.prev * 100; d = sgn(p, 2) + "%"; cls = p > 0 ? "up" : p < 0 ? "dn" : ""; }
           var px = y ? q.px.toFixed(3) + "%" : (x.unit === "$" ? "$" : "") + fmt(q.px, x.dp);
+          var xr = prevCells[k];
+          if (xr) {
+            xr.cells[0].innerHTML = (xr.getAttribute("data-grp") ? '<small class="gl">' + esc(xr.getAttribute("data-grp")) + "</small>" : "") + esc(x.name);
+            var pv = q.prev != null ? q.prev : q.chg != null ? q.px - q.chg : null;
+            xr.cells[1].textContent = pv == null ? "–" : y ? pv.toFixed(2) + "%" : (x.unit === "$" ? "$" : "") + fmt(pv, x.dp);
+          }
           var sub = [d ? '<i class="' + cls + '">' + d + "</i>" : "", esc(pick.tag), esc(when(q.time)), stale ? "stale" : ""].filter(Boolean).join(" · ");
           html = "<b>" + px + "</b><small>" + sub + "</small>";
         }
@@ -87,7 +118,7 @@
       td.classList.toggle("st", stale);
     });
     note.textContent = T && T.updated
-      ? "Now: delayed quotes, about 15 minutes, refreshed " + when(T.updated) + " SGT (Mon 06:00 to Sat 06:00 SGT). Change is against each instrument’s previous close or settlement. Equity indices and VIX show the cash index during US hours and front-month futures (ES, NQ for the Nasdaq 100, YM, VX) otherwise; the 2s10s uses the live 2-year and 10-year."
+      ? "Now: delayed quotes, about 15 minutes, refreshed " + when(T.updated) + " SGT (Mon 06:00 to Sat 06:00 SGT). Change is against each instrument’s previous close or settlement. Equity indices and VIX show the cash index during US hours and front-month futures (ES, NQ for the Nasdaq 100, YM, VX) otherwise; the 2s10s uses the live 2-year and 10-year. Rows from Asian FX down are added from the feed: their Close is the previous close or settlement, and Day and Week are not tracked."
       : "Now: delayed quotes are not available yet.";
   }
 

@@ -78,6 +78,25 @@ const TAPE = [
   ["eurusd", "EUR/USD", "fx", 4, ["EUR=", "FX_IDC:EURUSD"]],
   ["gold", "Gold", "$", 1, ["@GC.1", "COMEX:GC1!"]],
   ["copper", "Copper", "$", 3, ["@HG.1", "COMEX:HG1!"]],
+  // extra rows added to Plate 1 by the page: Asian FX, European and Japanese yields, energy and silver
+  ["usdcnh", "USD/CNH", "fx", 4, ["CNH=", "FX_IDC:USDCNH"]],
+  ["usdtwd", "USD/TWD", "fx", 3, ["TWD=", "FX_IDC:USDTWD"]],
+  ["usdkrw", "USD/KRW", "fx", 2, ["KRW=", "FX_IDC:USDKRW"]],
+  ["usdidr", "USD/IDR", "fx", 0, ["IDR=", "FX_IDC:USDIDR"]],
+  ["usdinr", "USD/INR", "fx", 3, ["INR=", "FX_IDC:USDINR"]],
+  ["usdsgd", "USD/SGD", "fx", 4, ["SGD=", "FX_IDC:USDSGD"]],
+  ["de2y", "Bund 2-year", "%", 3, ["DE2Y-DE", "TVC:DE02Y"]],
+  ["de5y", "Bund 5-year", "%", 3, ["DE5Y-DE", "TVC:DE05Y"]],
+  ["de10y", "Bund 10-year", "%", 3, ["DE10Y-DE", "TVC:DE10Y"]],
+  ["fr2y", "OAT 2-year", "%", 3, ["FR2Y-FR", "TVC:FR02Y"]],
+  ["fr5y", "OAT 5-year", "%", 3, ["FR5Y-FR", "TVC:FR05Y"]],
+  ["fr10y", "OAT 10-year", "%", 3, ["FR10Y-FR", "TVC:FR10Y"]],
+  ["jp2y", "JGB 2-year", "%", 3, ["JP2Y-JP", "TVC:JP02Y"]],
+  ["jp5y", "JGB 5-year", "%", 3, ["JP5Y-JP", "TVC:JP05Y"]],
+  ["jp10y", "JGB 10-year", "%", 3, ["JP10Y-JP", "TVC:JP10Y"]],
+  ["wti", "WTI crude", "$", 2, ["@CL.1", "NYMEX:CL1!"]],
+  ["brent", "Brent crude", "$", 2, ["@LCO.1", "ICEEUR:BRN1!"]],
+  ["silver", "Silver", "$", 3, ["@SI.1", "COMEX:SI1!"]],
 ];
 // key (equity page folder), CNBC symbol, TradingView name; alphabetical by ticker
 const STOCKS = [
