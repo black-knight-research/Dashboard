@@ -5,7 +5,8 @@ past days never change, so each run only asks for what is missing.
   TAIFEX USD/NTD reference rate;  Yahoo daily OHLC for USDTWD, TAIEX and 2330, plus 2330 dividends
   TWSE trading value by investor type (foreign investors' daily net buy/sell of listed stocks)
   TAIFEX foreign institutions' net open interest in TAIEX futures;  TAIFEX daily futures report (2330: CDF, QFF)
-  FRED US Treasury bill/note yields (to turn NDF forwards into implied TWD yields)"""
+  FRED US Treasury bill/note yields (to turn NDF forwards into implied TWD yields)
+  Google News RSS: the 5 latest Taiwan FX and rates headlines -> taiwan/data/news.json"""
 import io, json, os, re, time, datetime as dt, urllib.parse, urllib.request
 import pandas as pd
 
@@ -216,7 +217,41 @@ def fred():
     if frames:
         df = pd.concat(frames, axis=1).sort_index(); df.to_csv(f"{RAW}/us_rates.csv"); log.append(f"US rates {list(df.columns)} to {df.dropna(how='all').index.max()}")
 
-for f in (curves, lambda: [yahoo("TWD=X", "usdtwd"), yahoo("^TWII", "taiex"), yahoo("2330.TW", "tsmc")], tsmc_futures, fred, fxref, fini, fut_inst):
+# ---------------------------------------------------------------- Taiwan FX and rates headlines (Google News RSS), top 5
+def news():
+    import email.utils, html as H, xml.etree.ElementTree as ET
+    qs = ['"Taiwan dollar"', '"NT dollar" OR "New Taiwan dollar"', 'Taiwan central bank interest rate', 'Taiwan bond yields',
+          'Taiwan life insurers currency hedging', 'Taiwan forex OR currency intervention', 'Taiwan inflation central bank']
+    fx = re.compile(r"\b(dollar|currency|currencies|forex|fx|exchange rate|rate|rates|yield|yields|bond|bonds|central bank|cbc|interest|inflation|hedg\w*|swap|appreciat\w*|depreciat\w*|intervention|monetary)\b", re.I)
+    tw = re.compile(r"taiwan|nt dollar|\bntd\b|\btwd\b|\bnt\$", re.I)
+    junk = re.compile(r"revenue|earnings|sales|profit|tariff deal|chip|semiconductor|stocks? (close|end|open)", re.I)
+    items, seen, cut = [], set(), dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)
+    for q in qs:
+        try:
+            x = http("https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:7d", "hl": "en-SG", "gl": "SG", "ceid": "SG:en"}))
+            root = ET.fromstring(x)
+        except Exception as e:
+            log.append(f"news {q}: {e}"); continue
+        for it in root.iter("item"):
+            title = H.unescape(it.findtext("title") or ""); src = it.findtext("source") or ""
+            if src and title.endswith(" - " + src): title = title[: -len(src) - 3]
+            try: when = email.utils.parsedate_to_datetime(it.findtext("pubDate"))
+            except Exception: continue
+            if when < cut or not tw.search(title) or not fx.search(title) or junk.search(title): continue
+            key = re.sub(r"[^a-z0-9]", "", title.lower())[:60]
+            if key in seen: continue
+            seen.add(key)
+            items.append({"title": title.strip(), "source": src, "url": it.findtext("link"), "at": when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+                          "score": len(set(m.lower() for m in fx.findall(title)))})
+        time.sleep(1)
+    # most recent first; among the same day, the headline that hits more FX/rates terms
+    items.sort(key=lambda r: (r["at"][:10], r["score"], r["at"]), reverse=True)
+    top = [{k: v for k, v in r.items() if k != "score"} for r in items[:5]]
+    if top:
+        json.dump({"asof": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "items": top}, open("taiwan/data/news.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    log.append(f"news: {len(items)} relevant headlines, kept {len(top)}")
+
+for f in (curves, lambda: [yahoo("TWD=X", "usdtwd"), yahoo("^TWII", "taiex"), yahoo("2330.TW", "tsmc")], tsmc_futures, fred, fxref, fini, fut_inst, news):
     t0 = time.time()
     try: f()
     except Exception as e: log.append(f"{getattr(f, '__name__', 'step')} crashed: {e}")

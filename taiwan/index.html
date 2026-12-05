@@ -284,6 +284,7 @@ table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hov
 </style>
 <style>
 /* Taiwan tab */
+.tw-news{margin-top:22px;border-top:1px solid var(--ink);padding-top:10px}.tw-news h3{font-size:15px;font-weight:600;margin:0 0 4px}.tw-news ol{list-style:none;margin:0;padding:0}.tw-news li{padding:9px 0;border-bottom:1px solid var(--rule)}.tw-news a{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}.tw-news a:hover{text-decoration:underline}.tw-news small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}.tw-news-f{font-size:12px;color:var(--mute);margin-top:6px}
 .cv.cv-top{height:280px}.cv.cv-chg{height:150px}.cv-pickw{margin:4px 0 10px}.cv-chg-h{font-size:13px;color:var(--mute);margin:8px 0 2px;border-top:1px solid var(--rule);padding-top:6px}.sp-pick{display:grid;gap:8px;margin:4px 0 10px}.sp-pick .seg button{display:inline-flex;align-items:center;gap:6px}.sp-pick .sw{display:inline-block;width:14px;height:3px;background:var(--sw)}.sp-pick .seg button[aria-pressed=false] .sw{opacity:.35}.sp-pick .seg button[aria-pressed=true],.sp-pick .seg button[aria-pressed=true]:hover{background:transparent;color:var(--ink);border:2px solid var(--sw);font-weight:600}.sp-pick .seg button[aria-pressed=false]{opacity:.7}.sp-pick .sw{height:4px}.sp-pick .x{margin-left:2px;font-size:16px;line-height:1}.sp-add{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:var(--mute)}.sp-add select{font:inherit;font-size:14px;min-height:36px;padding:0 6px;background:transparent;color:var(--ink);border:1px solid var(--rule)}
 .sprd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin:12px 0}
 .sprd div{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);display:grid}.sprd div+div{padding-left:12px;border-left:1px solid var(--rule)}
@@ -323,6 +324,7 @@ td.b,.b{font-weight:600}
     <h1 style="font-size:clamp(30px,3.6vw,42px)">Taiwan</h1>
     <p class="when" id="asof">Loading…</p>
     <p class="mute" style="font-size:15px;margin-top:10px">Swaps, the dollar and foreign money. Taiwan's currency is driven by foreign investors in its stock market, so this page reads the TWD swap curve, the USDTWD forward curve and foreign equity flows together.</p>
+    <div class="tw-news" id="news" hidden><h3>Taiwan FX and rates news</h3><ol id="news-list"></ol><p class="tw-news-f" id="news-f"></p></div>
   </div>
   <div>
     <div class="figs4" id="figs"></div>

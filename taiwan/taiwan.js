@@ -37,6 +37,16 @@ function rangeBar(el, def, cb) {
 }
 let IRS, FX, FL, TS, SM;
 
+// ---------------------------------------------------------------- top-5 Taiwan FX and rates headlines (left column)
+function newsBox(N) {
+  if (!N || !N.items || !N.items.length) return;
+  const ago = (t) => { const h = (Date.now() - Date.parse(t)) / 36e5; return h < 1 ? "just now" : h < 24 ? Math.round(h) + "h ago" : Math.round(h / 24) + "d ago"; };
+  const safe = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
+  $("#news-list").innerHTML = N.items.slice(0, 5).map((r) => `<li><a href="${esc(safe(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><small>${esc(r.source)} · ${ago(r.at)}</small></li>`).join("");
+  $("#news-f").textContent = `Latest 5 headlines from the past week (Google News), refreshed with the data runs.`;
+  $("#news").hidden = false;
+}
+
 // ---------------------------------------------------------------- view (top of page)
 function view() {
   const t = Object.fromEntries(IRS.table.map((r) => [r.t, r])), fx = FX, fl = FL;
@@ -270,6 +280,7 @@ function tsmc() {
 
 // ---------------------------------------------------------------- boot
 async function boot() {
+  get("news.json").then(newsBox);
   [IRS, FX, FL, TS, SM] = await Promise.all(["irs.json", "fx.json", "flows.json", "tsmc.json", "summary.json"].map(get));
   palette();
   if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
