@@ -195,8 +195,17 @@ try:
         divs = sorted({(x.strftime("%Y-%m"), a): x for x, a in divs}.values())
         divs = sorted(set((pd.Timestamp(x.strftime("%Y-%m-15")), lastdiv) for x in divs))
     r3m = float(E["3M"].iloc[-1]) / 100
-    out = []
-    for r in rows:
+    out, spreads = [], []
+    def fair(ym):
+        ex = expiry(ym); n = (ex - pd.Timestamp(fd).date()).days
+        pvd = sum(a / (1 + r3m * (dd - pd.Timestamp(fd)).days / 365) for dd, a in divs if pd.Timestamp(fd) < dd <= pd.Timestamp(ex))
+        return (S0 - pvd) * (1 + r3m * n / 365)
+    for r in [x for x in rows if "/" in x["ContractMonth(Week)"]]:                           # calendar spreads: far minus near
+        a, b = r["ContractMonth(Week)"].split("/"); px = r["Last"] if r["Last"] not in ("-", "", "NULL") else None
+        spreads.append({"contract": r["Contract"], "near": a, "far": b, "session": "Regular" if r["TradingSession"] == "一般" else "After-hours",
+                        "last": r4(float(px), 1) if px else None, "theo": r4(fair(b) - fair(a), 1), "volume": int(r["Volume"]) if r["Volume"].isdigit() else None,
+                        "bid": r["BestBid"], "ask": r["BestAsk"]})
+    for r in [x for x in rows if "/" not in x["ContractMonth(Week)"]]:
         ym = r["ContractMonth(Week)"]; ex = expiry(ym); n = (ex - pd.Timestamp(fd).date()).days
         last_ = float(r["Last"]) if r["Last"] not in ("-", "", "NULL") else None
         sett = float(r["SettlementPrice"]) if r["SettlementPrice"] not in ("-", "", "NULL") else None
@@ -208,11 +217,11 @@ try:
                     "chg": r4(float(r["Change"]) if r["Change"] not in ("-", "") else None, 1), "chg_pct": r["%"],
                     "volume": int(r["Volume"]) if r["Volume"].isdigit() else None, "oi": int(r["OpenInterest"]) if r["OpenInterest"].isdigit() else None,
                     "bid": r["BestBid"], "ask": r["BestAsk"], "basis": r4(px - S0, 1) if px else None, "basis_pct": r4((px / S0 - 1) * 100, 2) if px else None,
-                    "carry_ann": r4((px / S0 - 1) * 365 / max(n, 1) * 100, 2) if px and n > 3 else None,
+                    "carry_ann": r4((px / (S0 - pvd) - 1) * 365 / max(n, 1) * 100, 2) if px and n > 3 and r["TradingSession"] == "一般" else None,      # ex-dividend carry, comparable with the TWD rate
                     "divs": r4(pvd, 2), "fair": r4(fv, 1), "rich": r4(px - fv, 1) if px else None, "rich_pct": r4((px / fv - 1) * 100, 2) if px else None})
     out.sort(key=lambda x: (x["contract"] != "CDF", x["session"] != "Regular", x["month"]))
     dump("tsmc", {"asof": fd, "spot": S0, "spot_date": sdate, "r3m": r4(r3m * 100, 3), "divs": [[d_.strftime("%Y-%m-%d"), a] for d_, a in divs],
-                  "rows": out, "spot_hist": {"d": list(T.index[-260:]), "c": lst(T["close"].iloc[-260:], 1)}})
+                  "rows": out, "spreads": spreads, "spot_hist": {"d": list(T.index[-260:]), "c": lst(T["close"].iloc[-260:], 1)}})
     summary["tsmc"] = {"spot": S0, "front": next((x for x in out if x["contract"] == "CDF" and x["session"] == "Regular"), None)}
 except Exception as e:
     print("tsmc failed", e)

@@ -8,6 +8,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const f = (x, d = 2) => (x == null || !isFinite(x) ? "–" : (+x).toFixed(d));
 const sg = (x, d = 1) => (x == null || !isFinite(x) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
 const num = (x, d = 0) => (x == null || !isFinite(x) ? "–" : (+x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }));
+const ord = (x) => { if (x == null || !isFinite(x)) return "–"; const n = Math.round(x), t = n % 100, u = n % 10; return n + (t >= 11 && t <= 13 ? "th" : u === 1 ? "st" : u === 2 ? "nd" : u === 3 ? "rd" : "th"); };
 const ycls = (x) => (x > 0 ? "neg" : x < 0 ? "pos" : "");      // yields up = red
 const fmtD = (s) => (!s ? "–" : new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }));
 const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
@@ -53,7 +54,7 @@ function view() {
   const P = [];
   P.push(`<p><b>Rates.</b> The 3M point, which sits on the 3M TAIBOR fixing, is ${f(fix.y, 3)}%. The curve then rises to ${f(one.y, 3)}% at 1Y, ${f(two.y, 3)}% at 2Y, ${f(five.y, 3)}% at 5Y and ${f(ten.y, 3)}% at 10Y, so 2s10s is ${sg(s210.now, 0)}bp (${sg(s210.m1, 0)}bp over the month, ${sg(s210.y1, 0)}bp over the year). ` +
     `Over the past month the 2Y moved ${sg(two.m1)}bp and the 10Y ${sg(ten.m1)}bp, so the curve has ${Math.abs(ten.m1) > Math.abs(two.m1) ? (ten.m1 > 0 ? "bear-steepened" : "bull-flattened") : (two.m1 > 0 ? "bear-flattened" : "bull-steepened")}. ` +
-    `The 2Y sits at the ${f(two.pct, 0)}th percentile of its 1-year range and the 10Y at the ${f(ten.pct, 0)}th. Level shifts explain ${f(IRS.pca.share[0], 0)}% of daily curve moves this year and slope ${f(IRS.pca.share[1], 0)}%, so the curve mostly moves in parallel.</p>`);
+    `The 2Y sits at the ${ord(two.pct)} percentile of its 1-year range and the 10Y at the ${ord(ten.pct)}. Level shifts explain ${f(IRS.pca.share[0], 0)}% of daily curve moves this year and slope ${f(IRS.pca.share[1], 0)}%, so the curve mostly moves in parallel.</p>`);
   P.push(`<p><b>The dollar.</b> USDTWD is ${f(fx.spot, 3)}. Forward points are ${imp3.pips < 0 ? "negative" : "positive"} along the whole curve (${sg(imp3.pips, 0)} pips at 3M), because TWD rates are below USD rates. Backing the NDF forwards out against US Treasury bills gives an implied TWD yield of ${f(imp3.implied, 2)}% at 3M, against ${f(imp3.irs, 2)}% for the onshore 3M rate. ` +
     `That ${sg(imp3.basis_bp, 0)}bp gap is the offshore–onshore basis: ${imp3.basis_bp < 0 ? "offshore TWD is cheaper to borrow than onshore, which usually means offshore demand for USD (hedging, outflows) is pushing forwards down" : "offshore TWD costs more than onshore, which usually means offshore demand for TWD"}. ` +
     `Holding USD against TWD earns about ${num(fl.carry_bp_yr, 0)}bp a year in carry.</p>`);
@@ -133,7 +134,7 @@ function candle(key, get, opts) {
     if (p.sar[k] != null) bits.push(`Parabolic SAR ${p.up[k] ? "below the price (uptrend)" : "above the price (downtrend)"}, stop ${fmt(p.sar[k])}`);
     if (m.hist[k] != null) bits.push(`MACD ${m.hist[k] > 0 ? "above" : "below"} its signal, histogram ${Math.abs(m.hist[k]) > Math.abs(m.hist[k - 1] ?? 0) ? "widening" : "narrowing"}`);
     const trend = (p.up[k] ? 1 : -1) + (m.hist[k] > 0 ? 1 : -1) + (m50[k] != null ? (last > m50[k] ? 1 : -1) : 0);
-    P("read").innerHTML = bits.join(" · ") + `. Technical score <b>${trend > 0 ? "+" : ""}${trend}</b> of ±3 (${trend >= 2 ? opts.upWord : trend <= -2 ? opts.dnWord : "mixed"}).` + (opts.note ? " " + opts.note(x) : "");
+    P("read").innerHTML = bits.join(" · ") + `. Technical score <b>${trend > 0 ? "+" : ""}${trend}</b> of ±3: ${trend >= 2 ? opts.upWord : trend <= -2 ? opts.dnWord : "mixed"}.` + (opts.note ? " " + opts.note(x) : "");
   }
   return draw;
 }
@@ -207,9 +208,10 @@ function tsmc() {
   if (!TS) return;
   $("#ts-spot").innerHTML = `2330 TSMC spot <b>NT$${num(TS.spot, 1)}</b> (TWSE close ${fmtD(TS.spot_date)}) · 3M TWD rate ${f(TS.r3m, 3)}% · expected dividends: ${TS.divs.length ? TS.divs.slice(0, 4).map(([d, a]) => `NT$${f(a, 2)} around ${fmtD(d)}`).join(", ") : "none on file"}`;
   const rows = TS.rows;
-  $("#t-ts tbody").innerHTML = rows.map((r) => `<tr class="${r.session === "Regular" ? "" : "ah"}"><td class="t">${r.contract} <small class="mute">${r.contract === "CDF" ? "2,000 sh" : "mini, 100 sh"}</small></td><td>${r.month.slice(0, 4)}-${r.month.slice(4)}</td><td>${r.session}</td><td class="r num">${fmtD(r.expiry)} <small class="mute">${r.days}d</small></td>` +
+  $("#t-ts tbody").innerHTML = rows.map((r) => `<tr class="${r.session === "Regular" ? "" : "ah"}"><td class="t">${r.contract} <small class="mute">${r.contract === "CDF" ? "2,000 sh" : "mini, 100 sh"}</small></td><td>${r.month.slice(0, 4)}-${r.month.slice(4)}</td><td>${r.session === "Regular" ? "Day" : "Night <small class=\"mute\">after spot close</small>"}</td><td class="r num">${fmtD(r.expiry)} <small class="mute">${r.days}d</small></td>` +
     `<td class="r num"><b>${num(r.settle ?? r.last, 1)}</b>${r.settle == null ? ' <small class="mute">last</small>' : ""}</td><td class="r num ${r.chg > 0 ? "pos" : r.chg < 0 ? "neg" : ""}">${sg(r.chg, 0)}</td><td class="r num">${sg(r.basis, 1)}</td><td class="r num">${sg(r.basis_pct, 2)}%</td><td class="r num">${r.carry_ann == null ? "–" : sg(r.carry_ann, 2) + "%"}</td>` +
     `<td class="r num">${num(r.fair, 1)}</td><td class="r num ${r.rich > 0 ? "neg" : "pos"}">${sg(r.rich, 1)}</td><td class="r num">${num(r.volume)}</td><td class="r num">${num(r.oi)}</td></tr>`).join("");
+  $("#t-tsp tbody").innerHTML = (TS.spreads || []).filter((r) => r.last != null).map((r) => `<tr><td class="t">${r.contract}</td><td>${r.near.slice(0, 4)}-${r.near.slice(4)} → ${r.far.slice(0, 4)}-${r.far.slice(4)}</td><td>${r.session === "Regular" ? "Day" : "Night"}</td><td class="r num"><b>${f(r.last, 1)}</b></td><td class="r num">${f(r.theo, 1)}</td><td class="r num ${r.last - r.theo > 0 ? "neg" : "pos"}">${sg(r.last - r.theo, 1)}</td><td class="r num">${num(r.volume)}</td></tr>`).join("");
   const reg = rows.filter((r) => r.contract === "CDF" && r.session === "Regular");
   chart("c-ts", { type: "line", data: { labels: reg.map((r) => `${r.month.slice(0, 4)}-${r.month.slice(4)}`), datasets: [
     { label: "CDF settlement", data: reg.map((r) => r.settle ?? r.last), borderColor: C.red, pointRadius: 4, borderWidth: 2 },
