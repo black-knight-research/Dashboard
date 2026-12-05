@@ -89,8 +89,11 @@ summary["fx"] = {"spot": float(spot[k0]), "imp3m": term[[r["t"] for r in term].i
 F = rd("fini"); TX = rd("taiex")
 df = pd.DataFrame({"usd": spot, "fini": F["foreign"] / 10 if F is not None else np.nan,     # NT$bn
                    "taiex": TX["close"]}).dropna()
-inst = rd("fut_inst_net")
-if inst is not None: df = df.join(inst["foreign_net_oi"], how="left")
+if os.path.exists(f"{RAW}/fut_inst_raw.csv"):                                             # TAIFEX: foreign institutions' net open interest in TAIEX futures
+    fi = pd.read_csv(f"{RAW}/fut_inst_raw.csv"); fi = fi[fi["身份別"].astype(str).str.contains("外資")]
+    fi["date"] = pd.to_datetime(fi["日期"]).dt.strftime("%Y-%m-%d")
+    net = fi.drop_duplicates("date", keep="last").set_index("date")["多空未平倉契約金額淨額(千元)"].astype(float) / 1e6      # NT$bn
+    df = df.join(net.rename("foreign_net_oi"), how="left"); df["foreign_net_oi"] = df["foreign_net_oi"].ffill(limit=3)
 df["r"] = np.log(df["usd"]).diff() * 1e4                                                    # USDTWD daily change, bp (+ = TWD weaker)
 df["eq"] = np.log(df["taiex"]).diff() * 100
 carry = pd.Series({k: (usd_rate(k, 91) - E.at[k, "3M"] / 100) if k in E.index else np.nan for k in df.index}).ffill()   # USD minus TWD 3M rate
@@ -162,7 +165,7 @@ exp5 = float(beta / 10 * 0)  # placeholder, contemporaneous beta is not a foreca
 # conditional history: what USDTWD did over the next 5 days when 5-day flows were as weak/strong as now
 q = S["flow5"].iloc[-1]; band = S["flow5"].between(q - 0.5, q + 0.5) & fwd[5].notna()
 cond = fwd[5][band]
-dump("flows", {"asof": k, "d": dates, "usd": lst(df["usd"], 4), "fini": lst(df["fini"], 2), "cum": lst(cum, 1), "taiex": lst(df["taiex"], 1),
+dump("flows", {"asof": k, "d": dates, "futoi": lst(df["foreign_net_oi"], 1) if "foreign_net_oi" in df else None, "usd": lst(df["usd"], 4), "fini": lst(df["fini"], 2), "cum": lst(cum, 1), "taiex": lst(df["taiex"], 1),
                "roll60": lst(roll, 3), "beta_bp_per_10bn": r4(beta, 2), "corr0": r4(corr0, 3), "eqcorr": r4(eqcorr, 3), "lags": lags, "ic": ic,
                "choice": choice, "results": res, "oos_start": dates[oos0], "current": cur, "pos": r4(cur_pos, 2), "pick": lastc,
                "fl5": r4(fl5, 1), "fl20": r4(fl20, 1), "cond": {"n": int(band.sum()), "mean_bp": r4(cond.mean(), 1), "up_pct": r4((cond > 0).mean() * 100, 0)},

@@ -15,7 +15,7 @@ START = dt.date(2023, 11, 1)                       # a little over 3 years of hi
 TODAY = dt.date.today()
 log = []
 
-def http(url, data=None, tries=4, binary=False, timeout=60):
+def http(url, data=None, tries=3, binary=False, timeout=30):
     err = None
     for i in range(tries):
         try:
@@ -54,6 +54,7 @@ def curves():
                 b = min(a + dt.timedelta(days=80), TODAY)
                 try:
                     d = taifex_curve(contract, k, a, b); frames.append(d)
+                    part = pd.concat(frames); part = part[~part.index.duplicated(keep="last")].sort_index(); part.to_csv(f"{RAW}/{name}_{k}.csv")
                 except Exception as e:
                     log.append(f"TAIFEX {name} {k} {a}: {e}")
                 a = b + dt.timedelta(days=1); time.sleep(1.2)
@@ -107,8 +108,11 @@ def fini():
         k = d.strftime("%Y-%m-%d")
         if d.weekday() < 5 and k not in have and k not in skip:
             try:
-                j = json.loads(http(f"https://www.twse.com.tw/rwd/en/fund/BFI82U?date={d:%Y%m%d}&type=day&response=json"))
-                if j.get("stat") == "OK" and j.get("data"):
+                j = json.loads(http(f"https://www.twse.com.tw/rwd/en/fund/BFI82U?type=day&dayDate={d:%Y%m%d}&date={d:%Y%m%d}&response=json"))
+                got = str(j.get("date") or (j.get("params") or {}).get("dayDate") or "")
+                if j.get("stat") == "OK" and j.get("data") and got != f"{d:%Y%m%d}":
+                    log.append(f"TWSE {k}: answered for {got}, ignored")        # never store another day's numbers under this date
+                elif j.get("stat") == "OK" and j.get("data"):
                     rec = {"date": k}
                     for item, buy, sell, diff in j["data"]:
                         key = ("foreign" if item.startswith("Foreign Investors") else "foreign_dealers" if item.startswith("Foreign Dealers") else
@@ -134,8 +138,8 @@ def save_fini(rows, new, skip):
 
 # ---------------------------------------------------------------- TAIFEX foreign institutions' TAIEX futures positioning
 def fut_inst():
-    old = load("fut_inst", index_col=0)
-    a = START if old is None or not len(old) else pd.Timestamp(old.index.max()).date() - dt.timedelta(days=7)
+    old = load("fut_inst_raw")
+    a = START if old is None or not len(old) else pd.Timestamp(pd.to_datetime(old["日期"]).max()).date() - dt.timedelta(days=7)
     frames = [] if old is None else [old]
     while a <= TODAY:
         b = min(a + dt.timedelta(days=28), TODAY)
@@ -151,7 +155,7 @@ def fut_inst():
             log.append(f"TAIFEX inst {a}: {e}")
         a = b + dt.timedelta(days=1); time.sleep(1.5)
     if frames:
-        df = pd.concat(frames); df.to_csv(f"{RAW}/fut_inst_raw.csv", index=False)
+        df = pd.concat(frames).drop_duplicates(subset=["日期", "商品名稱", "身份別"], keep="last"); df.to_csv(f"{RAW}/fut_inst_raw.csv", index=False)
         log.append(f"TAIFEX inst raw: {df.shape}, cols {list(df.columns)[:8]}")
 
 # ---------------------------------------------------------------- TAIFEX daily futures report: 2330 futures, every bucket
@@ -188,7 +192,9 @@ def fred():
     if frames:
         df = pd.concat(frames, axis=1).sort_index(); df.to_csv(f"{RAW}/us_rates.csv"); log.append(f"FRED US rates {list(df.columns)} to {df.dropna(how='all').index.max()}")
 
-for f in (curves, fxref, lambda: [yahoo("TWD=X", "usdtwd"), yahoo("^TWII", "taiex"), yahoo("2330.TW", "tsmc")], tsmc_futures, fred, fut_inst, fini):
+for f in (curves, lambda: [yahoo("TWD=X", "usdtwd"), yahoo("^TWII", "taiex"), yahoo("2330.TW", "tsmc")], tsmc_futures, fred, fxref, fini, fut_inst):
+    t0 = time.time()
     try: f()
     except Exception as e: log.append(f"{getattr(f, '__name__', 'step')} crashed: {e}")
+    log.append(f"  [{getattr(f, '__name__', 'yahoo')} took {time.time() - t0:.0f}s]"); print(log[-1], flush=True)
 print("\n".join(log)); open(f"{RAW}/fetch_log.txt", "w").write("\n".join(log) + "\n")
