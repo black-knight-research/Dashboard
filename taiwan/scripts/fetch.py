@@ -107,8 +107,11 @@ def fini():
     try: skip = set(json.load(open(f"{RAW}/twse_closed.json")))
     except Exception: skip = set()
     rows = [] if old is None else [old]
-    new, d = [], START
-    while d <= TODAY:
+    new, d = [], TODAY                                # newest first, so a partial run still gives the most recent history
+    deadline = time.time() + float(os.environ.get("FINI_BUDGET_MIN", "50")) * 60
+    while d >= START:
+        if time.time() > deadline:
+            log.append(f"TWSE: time budget reached at {d}, the next run resumes from here"); break
         k = d.strftime("%Y-%m-%d")
         if d.weekday() < 5 and k not in have and k not in skip:
             try:
@@ -130,7 +133,7 @@ def fini():
                 log.append(f"TWSE {k}: {e}")
             time.sleep(2.2)                          # TWSE throttles fast clients
             if len(new) and len(new) % 50 == 0: save_fini(rows, new, skip)
-        d += dt.timedelta(days=1)
+        d -= dt.timedelta(days=1)
     save_fini(rows, new, skip)
 
 def save_fini(rows, new, skip):
