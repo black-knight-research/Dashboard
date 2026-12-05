@@ -1,0 +1,191 @@
+"""Taiwan tab inputs (runs on GitHub Actions). Writes taiwan/data/raw/*. Every source is optional and cached:
+past days never change, so each run only asks for what is missing.
+
+  TAIFEX evaluation yield curves (OTC clearing): TWD IRS 1W-15Y and TWD NDF 1W-2Y, EOD + pre-open + intraday
+  TAIFEX USD/NTD reference rate;  Yahoo daily OHLC for USDTWD, TAIEX and 2330, plus 2330 dividends
+  TWSE trading value by investor type (foreign investors' daily net buy/sell of listed stocks)
+  TAIFEX foreign institutions' net open interest in TAIEX futures;  TAIFEX daily futures report (2330: CDF, QFF)
+  FRED US Treasury bill/note yields (to turn NDF forwards into implied TWD yields)"""
+import io, json, os, re, time, datetime as dt, urllib.parse, urllib.request
+import pandas as pd
+
+RAW = "taiwan/data/raw"; os.makedirs(RAW, exist_ok=True)
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"}
+START = dt.date(2023, 11, 1)                       # a little over 3 years of history
+TODAY = dt.date.today()
+log = []
+
+def http(url, data=None, tries=4, binary=False, timeout=60):
+    err = None
+    for i in range(tries):
+        try:
+            body = urllib.parse.urlencode(data).encode() if data else None
+            r = urllib.request.urlopen(urllib.request.Request(url, data=body, headers=UA), timeout=timeout).read()
+            return r if binary else r.decode("utf-8", "replace")
+        except Exception as e:
+            err = e; time.sleep(3 * (i + 1))
+    raise err
+
+def load(name, **kw):
+    p = f"{RAW}/{name}.csv"
+    return pd.read_csv(p, **kw) if os.path.exists(p) else None
+
+# ---------------------------------------------------------------- TAIFEX evaluation yield curves
+def taifex_curve(contract, kind, a, b):
+    h = http("https://www.taifex.com.tw/enl/eng5/ccpEvalYieldCurve",
+             {"contract": contract, "mkt_type": kind, "queryStartDate": a.strftime("%Y/%m/%d"), "queryEndDate": b.strftime("%Y/%m/%d")})
+    i = h.find('id="uForm"'); j = h.find("<table", i)
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", h[j:], re.S)
+    cells = [[re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)] for r in rows]
+    head = next((c for c in cells if c and c[0] == "Tenor"), None)
+    if not head: return pd.DataFrame()
+    data = [c for c in cells if c and re.fullmatch(r"\d{8}", c[0]) and len(c) == len(head)]
+    df = pd.DataFrame(data, columns=["date"] + head[1:])
+    df["date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
+    return df.set_index("date").apply(pd.to_numeric, errors="coerce")
+
+def curves():
+    for contract, name, kinds in [("1101", "irs", ["E", "B", "I"]), ("2101", "ndf", ["E"])]:
+        for k in kinds:
+            old = load(f"{name}_{k}", index_col=0)
+            a = START if old is None or not len(old) else (pd.Timestamp(old.index.max()).date() - dt.timedelta(days=7))
+            frames = [] if old is None else [old]
+            while a <= TODAY:
+                b = min(a + dt.timedelta(days=80), TODAY)
+                try:
+                    d = taifex_curve(contract, k, a, b); frames.append(d)
+                except Exception as e:
+                    log.append(f"TAIFEX {name} {k} {a}: {e}")
+                a = b + dt.timedelta(days=1); time.sleep(1.2)
+            if frames:
+                df = pd.concat(frames); df = df[~df.index.duplicated(keep="last")].sort_index()
+                df.to_csv(f"{RAW}/{name}_{k}.csv"); log.append(f"{name} {k}: {len(df)} days {df.index.min()}..{df.index.max()} cols {list(df.columns)}")
+
+# ---------------------------------------------------------------- TAIFEX USD/NTD reference rate
+def fxref():
+    old = load("usdntd_ref", index_col=0)
+    a = START if old is None or not len(old) else pd.Timestamp(old.index.max()).date() - dt.timedelta(days=7)
+    frames = [] if old is None else [old]
+    while a <= TODAY:
+        b = min(a + dt.timedelta(days=80), TODAY)
+        try:
+            h = http("https://www.taifex.com.tw/enl/eng5/ccpDailyFXRate", {"queryStartDate": a.strftime("%Y/%m/%d"), "queryEndDate": b.strftime("%Y/%m/%d")})
+            rows = re.findall(r"<tr[^>]*>\s*<td[^>]*>\s*(\d{8})\s*</td>\s*<td[^>]*>\s*([\d.]+)\s*</td>", h, re.S)
+            if rows:
+                frames.append(pd.DataFrame(rows, columns=["date", "usdntd"]).assign(date=lambda x: pd.to_datetime(x.date).dt.strftime("%Y-%m-%d")).set_index("date").astype(float))
+        except Exception as e:
+            log.append(f"TAIFEX fx {a}: {e}")
+        a = b + dt.timedelta(days=1); time.sleep(1.2)
+    if frames:
+        df = pd.concat(frames); df = df[~df.index.duplicated(keep="last")].sort_index(); df.to_csv(f"{RAW}/usdntd_ref.csv")
+        log.append(f"USD/NTD reference: {len(df)} days to {df.index.max()}")
+
+# ---------------------------------------------------------------- Yahoo daily OHLC
+def yahoo(sym, name):
+    try:
+        j = json.loads(http(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=5y&interval=1d&events=div"))
+        r = j["chart"]["result"][0]; q = r["indicators"]["quote"][0]
+        df = pd.DataFrame({"open": q["open"], "high": q["high"], "low": q["low"], "close": q["close"], "volume": q.get("volume")},
+                          index=pd.to_datetime(r["timestamp"], unit="s", utc=True).tz_convert("Asia/Taipei").strftime("%Y-%m-%d"))
+        df = df[~df.index.duplicated(keep="last")].dropna(subset=["close"]); df.index.name = "date"; df.to_csv(f"{RAW}/{name}.csv")
+        divs = (r.get("events") or {}).get("dividends") or {}
+        if divs:
+            pd.DataFrame([{"date": pd.Timestamp(v["date"], unit="s").strftime("%Y-%m-%d"), "amount": v["amount"]} for v in divs.values()]).sort_values("date").to_csv(f"{RAW}/{name}_div.csv", index=False)
+        log.append(f"Yahoo {sym}: {len(df)} days to {df.index.max()}, last {df.close.iloc[-1]:.3f}, dividends {len(divs)}")
+    except Exception as e:
+        log.append(f"Yahoo {sym} failed: {e}")
+
+# ---------------------------------------------------------------- TWSE foreign investors' net buying (daily)
+def fini():
+    old = load("fini", index_col=0, dtype={"date": str})
+    have = set() if old is None else set(old.index.astype(str))
+    try: skip = set(json.load(open(f"{RAW}/twse_closed.json")))
+    except Exception: skip = set()
+    rows = [] if old is None else [old]
+    new, d = [], START
+    while d <= TODAY:
+        k = d.strftime("%Y-%m-%d")
+        if d.weekday() < 5 and k not in have and k not in skip:
+            try:
+                j = json.loads(http(f"https://www.twse.com.tw/rwd/en/fund/BFI82U?date={d:%Y%m%d}&type=day&response=json"))
+                if j.get("stat") == "OK" and j.get("data"):
+                    rec = {"date": k}
+                    for item, buy, sell, diff in j["data"]:
+                        key = ("foreign" if item.startswith("Foreign Investors") else "foreign_dealers" if item.startswith("Foreign Dealers") else
+                               "trust" if item.startswith("Securities Investment") else "dealer_prop" if "Proprietary" in item else
+                               "dealer_hedge" if "Hedge" in item else "total" if item.startswith("Total") else None)
+                        if key: rec[key] = float(diff.replace(",", "")) / 1e8; rec[key + "_buy"] = float(buy.replace(",", "")) / 1e8
+                    new.append(rec)
+                elif d < TODAY - dt.timedelta(days=1):
+                    skip.add(k)                      # holiday or typhoon closure
+            except Exception as e:
+                log.append(f"TWSE {k}: {e}")
+            time.sleep(2.2)                          # TWSE throttles fast clients
+            if len(new) and len(new) % 50 == 0: save_fini(rows, new, skip)
+        d += dt.timedelta(days=1)
+    save_fini(rows, new, skip)
+
+def save_fini(rows, new, skip):
+    frames = rows + ([pd.DataFrame(new).set_index("date")] if new else [])
+    if not frames: return
+    df = pd.concat(frames); df.index = df.index.astype(str); df = df[~df.index.duplicated(keep="last")].sort_index()
+    df.to_csv(f"{RAW}/fini.csv"); json.dump(sorted(skip), open(f"{RAW}/twse_closed.json", "w"))
+    log.append(f"TWSE FINI: {len(df)} days to {df.index.max()} (units: NT$100m)")
+
+# ---------------------------------------------------------------- TAIFEX foreign institutions' TAIEX futures positioning
+def fut_inst():
+    old = load("fut_inst", index_col=0)
+    a = START if old is None or not len(old) else pd.Timestamp(old.index.max()).date() - dt.timedelta(days=7)
+    frames = [] if old is None else [old]
+    while a <= TODAY:
+        b = min(a + dt.timedelta(days=28), TODAY)
+        try:
+            raw = http("https://www.taifex.com.tw/cht/3/futContractsDateDown", {"queryStartDate": a.strftime("%Y/%m/%d"), "queryEndDate": b.strftime("%Y/%m/%d"), "commodityId": "TXF"}, binary=True)
+            t = raw.decode("big5", "replace") if raw[:1] != b"<" else ""
+            if t:
+                df = pd.read_csv(io.StringIO(t))
+                frames.append(df)
+            else:
+                log.append(f"TAIFEX inst {a}: html response")
+        except Exception as e:
+            log.append(f"TAIFEX inst {a}: {e}")
+        a = b + dt.timedelta(days=1); time.sleep(1.5)
+    if frames:
+        df = pd.concat(frames); df.to_csv(f"{RAW}/fut_inst_raw.csv", index=False)
+        log.append(f"TAIFEX inst raw: {df.shape}, cols {list(df.columns)[:8]}")
+
+# ---------------------------------------------------------------- TAIFEX daily futures report: 2330 futures, every bucket
+def tsmc_futures():
+    try:
+        rows = json.loads(http("https://openapi.taifex.com.tw/v1/DailyMarketReportFut"))
+        keep = [r for r in rows if r.get("Contract") in ("CDF", "QFF")]
+        json.dump(keep, open(f"{RAW}/tsmc_futures.json", "w"), ensure_ascii=False)
+        hist = load("tsmc_futures_hist")
+        df = pd.DataFrame(keep)
+        if len(df):
+            df = pd.concat([hist, df]) if hist is not None else df
+            df = df.drop_duplicates(subset=["Date", "Contract", "ContractMonth(Week)", "TradingSession"], keep="last")
+            df.to_csv(f"{RAW}/tsmc_futures_hist.csv", index=False)
+        log.append(f"TAIFEX 2330 futures: {len(keep)} rows for {keep[0]['Date'] if keep else '-'}")
+    except Exception as e:
+        log.append(f"TAIFEX futures report failed: {e}")
+    try:
+        j = json.loads(http(f"https://www.twse.com.tw/rwd/en/afterTrading/STOCK_DAY?date={TODAY:%Y%m01}&stockNo=2330&response=json"))
+        json.dump(j, open(f"{RAW}/twse_2330.json", "w"))
+    except Exception as e:
+        log.append(f"TWSE 2330 failed: {e}")
+
+# ---------------------------------------------------------------- FRED US yields (no key)
+def fred():
+    ids = ["DGS1MO", "DGS3MO", "DGS6MO", "DGS1", "DGS2", "SOFR"]
+    try:
+        t = http("https://fred.stlouisfed.org/graph/fredgraph.csv?" + urllib.parse.urlencode({"id": ",".join(ids), "cosd": START.isoformat()}))
+        df = pd.read_csv(io.StringIO(t)); df = df.rename(columns={df.columns[0]: "date"}).set_index("date").apply(pd.to_numeric, errors="coerce")
+        df.to_csv(f"{RAW}/us_rates.csv"); log.append(f"FRED US rates to {df.dropna(how='all').index.max()}")
+    except Exception as e:
+        log.append(f"FRED failed: {e}")
+
+for f in (curves, fxref, lambda: [yahoo("TWD=X", "usdtwd"), yahoo("^TWII", "taiex"), yahoo("2330.TW", "tsmc")], tsmc_futures, fred, fut_inst, fini):
+    try: f()
+    except Exception as e: log.append(f"{getattr(f, '__name__', 'step')} crashed: {e}")
+print("\n".join(log)); open(f"{RAW}/fetch_log.txt", "w").write("\n".join(log) + "\n")

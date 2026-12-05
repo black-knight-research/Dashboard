@@ -11,7 +11,7 @@
 <!-- 	content="https://www.taifex.com.tw/chinese/images/fb_logo.jpg" /> -->
 <!-- <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> -->
 <!-- <meta http-equiv="X-UA-Compatible" content="IE=edge"> -->
-<title>TAIWAN FUTURES EXCHANGE-Clearing-OTC Derivatives Clearing-Market Information-Evaluation Yield Curve</title>
+<title>TAIWAN FUTURES EXCHANGE-Clearing-OTC Derivatives Clearing-Market Information-FX rate referal</title>
 <!-- favicon -->
 <link rel="shortcut icon" type="image/x-icon"
 	href="/enl/resources/front/enl/images/favicon.ico">
@@ -1838,9 +1838,9 @@
 								href="/enl/eng5/ccpCalendar"
 								style="color: #0066ab;">Market Information</a></li>
 							<li><a class="specialCopyright"
-								title="Evaluation Yield Curve"
-								href="/enl/eng5/ccpEvalYieldCurve"
-								style="color: #0066ab;">Evaluation Yield Curve</a></li>
+								title="FX rate referal"
+								href="/enl/eng5/ccpDailyFXRate"
+								style="color: #0066ab;">FX rate referal</a></li>
 							</ul>
 		<div class="btn_share">
 			<!-- 					<a -->
@@ -1850,7 +1850,7 @@
 					<!-- 						alt="Share Link to FaceBook"> -->
 					<!-- 					</a> -->
 					<a
-						href="https://www.facebook.com/sharer/sharer.php?u=https://www.taifex.com.tw/enl/eng5/ccpEvalYieldCurve"
+						href="https://www.facebook.com/sharer/sharer.php?u=https://www.taifex.com.tw/enl/eng5/ccpDailyFXRate"
 						class="bs_facebook" target="_blank"
 						title="Share Link to FaceBook（Open new window）">Share Link to
 						FaceBook</a>
@@ -4918,76 +4918,38 @@
 		<div class="sidebar_right">
 			<div class="content" name="printhere" id="printhere">
 				<div class="page_title">
-					<span>Evaluation Yield Curve</span>
+					<span>FX rate referal</span>
 				</div>
 				<div class="section">
 
-					<form id="uForm" name="uForm" action="ccpEvalYieldCurve" method="post"><div class="query_box">
-							<div class="query_caption">Evaluation Yield Curve</div>
+					<form id="uForm" name="uForm" action="ccpDailyFXRate" method="post"><div class="query_box">
+							<div class="query_caption">Daily Foreign Exchange Rates</div>
 							<fieldset>
-								<legend class="free_none">Evaluation Yield Curve</legend>
+								<legend class="free_none">Daily Foreign Exchange Rates</legend>
 								<ul class="query_list">
 									<li>
 										<div class="tit">
-											<label for="contract">Product Type：</label>
-										</div>
-										<div class="box">
-											<select id="contract" name="contract" style="width: 200px">
-												<option value="1101"
-														selected>TWD IRS</option>
-
-												<option value="2101"
-														>TWD NDF</option>
-
-												</select>
-										</div>
-									</li>
-									<li>
-										<div class="tit">
-											<label for="mkt_type">Curve Type：</label>
-										</div>
-										<div class="box">
-											<select id="mkt_type" name="mkt_type" style="width: 200px">
-
-
-												<option value="I"
-														>Intraday</option>
-												<option value="E"
-														selected>EOD</option>
-												<option value="A"
-														>Ad-hoc1</option>
-												<option value="4"
-														>Ad-hoc2</option>
-												<option value="5"
-														>Ad-hoc3</option>
-												<option value="B"
-														>Before market opens</option>
-												</select>
-										</div>
-									</li>
-									<li>
-										<div class="tit">
-											<label for="queryStartDate">Date - Beginning：</label>
+											<label for="queryStartDate">Start Date:</label>
 										</div>
 										<div class="box">
 											<input name="queryStartDate" type="text" id="queryStartDate"
-												value="2023/11/01" />
+												value="2026/11/01" />
 										</div>
 									</li>
 									<li>
 										<div class="tit">
-											<label for="queryEndDate">Date - End：</label>
+											<label for="queryEndDate">End Date:</label>
 										</div>
 										<div class="box">
 											<input name="queryEndDate" type="text" id="queryEndDate"
-												value="2023/12/31" />
+												value="2026/12/05" />
 										</div>
 									</li>
 								</ul>
 							</fieldset>
 							<div class="bot_submit">
-								<input type="button" name="button3" id="submitButton"
-									value="Submit" class="btn_orange">
+								<input type="submit" name="button3" id="submitButton"
+									value="Send Query" class="btn_orange">
 							</div>
 						</div>
 					</form></div>
@@ -4997,865 +4959,144 @@
 							class="table_f">
 							<thead>
 								<TR bgcolor="#D0F0FF">
-									<th width="10%" height=16><div align="center">Tenor</div></th>
-									<th width="10%"><div align="center">
-												1W </div></th>
-									<th width="10%"><div align="center">
-												2W </div></th>
-									<th width="10%"><div align="center">
-												1M </div></th>
-									<th width="10%"><div align="center">
-												2M </div></th>
-									<th width="10%"><div align="center">
-												3M </div></th>
-									<th width="10%"><div align="center">
-												6M </div></th>
-									<th width="10%"><div align="center">
-												1Y </div></th>
-									<th width="10%"><div align="center">
-												2Y </div></th>
-									<th width="10%"><div align="center">
-												3Y </div></th>
-									<th width="10%"><div align="center">
-												4Y </div></th>
-									<th width="10%"><div align="center">
-												5Y </div></th>
-									<th width="10%"><div align="center">
-												7Y </div></th>
-									<th width="10%"><div align="center">
-												10Y</div></th>
-									<th width="10%"><div align="center">
-												12Y</div></th>
-									<th width="10%"><div align="center">
-												15Y</div></th>
-									</TR>
+									<th width="10%" height=16><div align="center">Date</div></th>
+									<th width="10%"><div align="center">USD/NTD</div></th>
+
+								</TR>
 							</thead>
 							<TBODY>
-
 								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261102</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231101</td>
-												<td align="center" bgcolor="#FFFFFF">1.14500</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.52750</td>
-												<td align="center" bgcolor="#FFFFFF">1.54750</td>
-												<td align="center" bgcolor="#FFFFFF">1.58750</td>
-												<td align="center" bgcolor="#FFFFFF">1.64090</td>
-												<td align="center" bgcolor="#FFFFFF">1.66920</td>
-												<td align="center" bgcolor="#FFFFFF">1.69000</td>
-												<td align="center" bgcolor="#FFFFFF">1.77500</td>
-												<td align="center" bgcolor="#FFFFFF">1.78260</td>
-												<td align="center" bgcolor="#FFFFFF">1.79250</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.592</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261103</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231102</td>
-												<td align="center" bgcolor="#FFFFFF">1.14500</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51750</td>
-												<td align="center" bgcolor="#FFFFFF">1.51920</td>
-												<td align="center" bgcolor="#FFFFFF">1.53500</td>
-												<td align="center" bgcolor="#FFFFFF">1.55750</td>
-												<td align="center" bgcolor="#FFFFFF">1.59330</td>
-												<td align="center" bgcolor="#FFFFFF">1.61840</td>
-												<td align="center" bgcolor="#FFFFFF">1.64340</td>
-												<td align="center" bgcolor="#FFFFFF">1.73170</td>
-												<td align="center" bgcolor="#FFFFFF">1.73510</td>
-												<td align="center" bgcolor="#FFFFFF">1.75250</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.76</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261104</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231103</td>
-												<td align="center" bgcolor="#FFFFFF">1.14500</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.51500</td>
-												<td align="center" bgcolor="#FFFFFF">1.53830</td>
-												<td align="center" bgcolor="#FFFFFF">1.55250</td>
-												<td align="center" bgcolor="#FFFFFF">1.58080</td>
-												<td align="center" bgcolor="#FFFFFF">1.58840</td>
-												<td align="center" bgcolor="#FFFFFF">1.62750</td>
-												<td align="center" bgcolor="#FFFFFF">1.71500</td>
-												<td align="center" bgcolor="#FFFFFF">1.71500</td>
-												<td align="center" bgcolor="#FFFFFF">1.73000</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.821</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261105</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231106</td>
-												<td align="center" bgcolor="#FFFFFF">1.14500</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.50420</td>
-												<td align="center" bgcolor="#FFFFFF">1.51670</td>
-												<td align="center" bgcolor="#FFFFFF">1.53090</td>
-												<td align="center" bgcolor="#FFFFFF">1.56170</td>
-												<td align="center" bgcolor="#FFFFFF">1.56420</td>
-												<td align="center" bgcolor="#FFFFFF">1.60500</td>
-												<td align="center" bgcolor="#FFFFFF">1.67920</td>
-												<td align="center" bgcolor="#FFFFFF">1.67880</td>
-												<td align="center" bgcolor="#FFFFFF">1.70000</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.876</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261106</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231107</td>
-												<td align="center" bgcolor="#FFFFFF">1.14500</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51750</td>
-												<td align="center" bgcolor="#FFFFFF">1.51080</td>
-												<td align="center" bgcolor="#FFFFFF">1.52170</td>
-												<td align="center" bgcolor="#FFFFFF">1.53750</td>
-												<td align="center" bgcolor="#FFFFFF">1.55000</td>
-												<td align="center" bgcolor="#FFFFFF">1.57500</td>
-												<td align="center" bgcolor="#FFFFFF">1.61000</td>
-												<td align="center" bgcolor="#FFFFFF">1.69250</td>
-												<td align="center" bgcolor="#FFFFFF">1.69630</td>
-												<td align="center" bgcolor="#FFFFFF">1.65130</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.768</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261109</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231108</td>
-												<td align="center" bgcolor="#FFFFFF">1.14500</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51750</td>
-												<td align="center" bgcolor="#FFFFFF">1.51670</td>
-												<td align="center" bgcolor="#FFFFFF">1.52590</td>
-												<td align="center" bgcolor="#FFFFFF">1.53670</td>
-												<td align="center" bgcolor="#FFFFFF">1.55420</td>
-												<td align="center" bgcolor="#FFFFFF">1.57830</td>
-												<td align="center" bgcolor="#FFFFFF">1.60000</td>
-												<td align="center" bgcolor="#FFFFFF">1.69840</td>
-												<td align="center" bgcolor="#FFFFFF">1.69750</td>
-												<td align="center" bgcolor="#FFFFFF">1.65250</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.882</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261110</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231109</td>
-												<td align="center" bgcolor="#FFFFFF">1.14500</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.52000</td>
-												<td align="center" bgcolor="#FFFFFF">1.51590</td>
-												<td align="center" bgcolor="#FFFFFF">1.53080</td>
-												<td align="center" bgcolor="#FFFFFF">1.53830</td>
-												<td align="center" bgcolor="#FFFFFF">1.55250</td>
-												<td align="center" bgcolor="#FFFFFF">1.57420</td>
-												<td align="center" bgcolor="#FFFFFF">1.60250</td>
-												<td align="center" bgcolor="#FFFFFF">1.69090</td>
-												<td align="center" bgcolor="#FFFFFF">1.71510</td>
-												<td align="center" bgcolor="#FFFFFF">1.71250</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.865</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261111</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231110</td>
-												<td align="center" bgcolor="#FFFFFF">1.14500</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.52920</td>
-												<td align="center" bgcolor="#FFFFFF">1.54340</td>
-												<td align="center" bgcolor="#FFFFFF">1.56250</td>
-												<td align="center" bgcolor="#FFFFFF">1.58250</td>
-												<td align="center" bgcolor="#FFFFFF">1.60750</td>
-												<td align="center" bgcolor="#FFFFFF">1.63250</td>
-												<td align="center" bgcolor="#FFFFFF">1.72170</td>
-												<td align="center" bgcolor="#FFFFFF">1.73630</td>
-												<td align="center" bgcolor="#FFFFFF">1.74750</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.86</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261112</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231113</td>
-												<td align="center" bgcolor="#FFFFFF">1.14500</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.54840</td>
-												<td align="center" bgcolor="#FFFFFF">1.56670</td>
-												<td align="center" bgcolor="#FFFFFF">1.58750</td>
-												<td align="center" bgcolor="#FFFFFF">1.61590</td>
-												<td align="center" bgcolor="#FFFFFF">1.63500</td>
-												<td align="center" bgcolor="#FFFFFF">1.72920</td>
-												<td align="center" bgcolor="#FFFFFF">1.74630</td>
-												<td align="center" bgcolor="#FFFFFF">1.75000</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.889</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261113</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231114</td>
-												<td align="center" bgcolor="#FFFFFF">1.14556</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.54840</td>
-												<td align="center" bgcolor="#FFFFFF">1.57000</td>
-												<td align="center" bgcolor="#FFFFFF">1.59000</td>
-												<td align="center" bgcolor="#FFFFFF">1.61590</td>
-												<td align="center" bgcolor="#FFFFFF">1.64000</td>
-												<td align="center" bgcolor="#FFFFFF">1.73170</td>
-												<td align="center" bgcolor="#FFFFFF">1.75010</td>
-												<td align="center" bgcolor="#FFFFFF">1.75750</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.838</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261116</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231115</td>
-												<td align="center" bgcolor="#FFFFFF">1.14678</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51500</td>
-												<td align="center" bgcolor="#FFFFFF">1.50920</td>
-												<td align="center" bgcolor="#FFFFFF">1.51580</td>
-												<td align="center" bgcolor="#FFFFFF">1.52580</td>
-												<td align="center" bgcolor="#FFFFFF">1.55000</td>
-												<td align="center" bgcolor="#FFFFFF">1.55840</td>
-												<td align="center" bgcolor="#FFFFFF">1.58840</td>
-												<td align="center" bgcolor="#FFFFFF">1.66750</td>
-												<td align="center" bgcolor="#FFFFFF">1.68380</td>
-												<td align="center" bgcolor="#FFFFFF">1.64380</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.886</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261117</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231116</td>
-												<td align="center" bgcolor="#FFFFFF">1.14800</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38056</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.50420</td>
-												<td align="center" bgcolor="#FFFFFF">1.49170</td>
-												<td align="center" bgcolor="#FFFFFF">1.50920</td>
-												<td align="center" bgcolor="#FFFFFF">1.53670</td>
-												<td align="center" bgcolor="#FFFFFF">1.53750</td>
-												<td align="center" bgcolor="#FFFFFF">1.57000</td>
-												<td align="center" bgcolor="#FFFFFF">1.64250</td>
-												<td align="center" bgcolor="#FFFFFF">1.65750</td>
-												<td align="center" bgcolor="#FFFFFF">1.68000</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.85</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261118</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231117</td>
-												<td align="center" bgcolor="#FFFFFF">1.14867</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38122</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.48750</td>
-												<td align="center" bgcolor="#FFFFFF">1.48000</td>
-												<td align="center" bgcolor="#FFFFFF">1.46840</td>
-												<td align="center" bgcolor="#FFFFFF">1.49000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49420</td>
-												<td align="center" bgcolor="#FFFFFF">1.50590</td>
-												<td align="center" bgcolor="#FFFFFF">1.60250</td>
-												<td align="center" bgcolor="#FFFFFF">1.60130</td>
-												<td align="center" bgcolor="#FFFFFF">1.61750</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.947</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261119</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231120</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38233</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49170</td>
-												<td align="center" bgcolor="#FFFFFF">1.47590</td>
-												<td align="center" bgcolor="#FFFFFF">1.46330</td>
-												<td align="center" bgcolor="#FFFFFF">1.47500</td>
-												<td align="center" bgcolor="#FFFFFF">1.48340</td>
-												<td align="center" bgcolor="#FFFFFF">1.51920</td>
-												<td align="center" bgcolor="#FFFFFF">1.57920</td>
-												<td align="center" bgcolor="#FFFFFF">1.58630</td>
-												<td align="center" bgcolor="#FFFFFF">1.60000</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.942</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261120</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231121</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38300</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.49000</td>
-												<td align="center" bgcolor="#FFFFFF">1.47090</td>
-												<td align="center" bgcolor="#FFFFFF">1.45000</td>
-												<td align="center" bgcolor="#FFFFFF">1.47090</td>
-												<td align="center" bgcolor="#FFFFFF">1.47250</td>
-												<td align="center" bgcolor="#FFFFFF">1.50000</td>
-												<td align="center" bgcolor="#FFFFFF">1.57250</td>
-												<td align="center" bgcolor="#FFFFFF">1.58130</td>
-												<td align="center" bgcolor="#FFFFFF">1.59500</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.936</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261123</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231122</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38311</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49000</td>
-												<td align="center" bgcolor="#FFFFFF">1.48500</td>
-												<td align="center" bgcolor="#FFFFFF">1.47420</td>
-												<td align="center" bgcolor="#FFFFFF">1.48340</td>
-												<td align="center" bgcolor="#FFFFFF">1.49830</td>
-												<td align="center" bgcolor="#FFFFFF">1.51670</td>
-												<td align="center" bgcolor="#FFFFFF">1.60330</td>
-												<td align="center" bgcolor="#FFFFFF">1.61000</td>
-												<td align="center" bgcolor="#FFFFFF">1.62250</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.895</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261124</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231123</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25000</td>
-												<td align="center" bgcolor="#FFFFFF">1.38311</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.50500</td>
-												<td align="center" bgcolor="#FFFFFF">1.50090</td>
-												<td align="center" bgcolor="#FFFFFF">1.49420</td>
-												<td align="center" bgcolor="#FFFFFF">1.50000</td>
-												<td align="center" bgcolor="#FFFFFF">1.52500</td>
-												<td align="center" bgcolor="#FFFFFF">1.54920</td>
-												<td align="center" bgcolor="#FFFFFF">1.62170</td>
-												<td align="center" bgcolor="#FFFFFF">1.62510</td>
-												<td align="center" bgcolor="#FFFFFF">1.61130</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.939</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261125</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231124</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25056</td>
-												<td align="center" bgcolor="#FFFFFF">1.38311</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51880</td>
-												<td align="center" bgcolor="#FFFFFF">1.51670</td>
-												<td align="center" bgcolor="#FFFFFF">1.51670</td>
-												<td align="center" bgcolor="#FFFFFF">1.51170</td>
-												<td align="center" bgcolor="#FFFFFF">1.51500</td>
-												<td align="center" bgcolor="#FFFFFF">1.54590</td>
-												<td align="center" bgcolor="#FFFFFF">1.56000</td>
-												<td align="center" bgcolor="#FFFFFF">1.64340</td>
-												<td align="center" bgcolor="#FFFFFF">1.65750</td>
-												<td align="center" bgcolor="#FFFFFF">1.67000</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">33.126</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261126</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231127</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25067</td>
-												<td align="center" bgcolor="#FFFFFF">1.38311</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.52250</td>
-												<td align="center" bgcolor="#FFFFFF">1.52170</td>
-												<td align="center" bgcolor="#FFFFFF">1.51500</td>
-												<td align="center" bgcolor="#FFFFFF">1.51840</td>
-												<td align="center" bgcolor="#FFFFFF">1.52590</td>
-												<td align="center" bgcolor="#FFFFFF">1.56000</td>
-												<td align="center" bgcolor="#FFFFFF">1.57090</td>
-												<td align="center" bgcolor="#FFFFFF">1.65670</td>
-												<td align="center" bgcolor="#FFFFFF">1.65000</td>
-												<td align="center" bgcolor="#FFFFFF">1.67000</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.947</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261127</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231128</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25122</td>
-												<td align="center" bgcolor="#FFFFFF">1.38311</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.52250</td>
-												<td align="center" bgcolor="#FFFFFF">1.50750</td>
-												<td align="center" bgcolor="#FFFFFF">1.51000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49750</td>
-												<td align="center" bgcolor="#FFFFFF">1.50380</td>
-												<td align="center" bgcolor="#FFFFFF">1.53130</td>
-												<td align="center" bgcolor="#FFFFFF">1.55130</td>
-												<td align="center" bgcolor="#FFFFFF">1.64000</td>
-												<td align="center" bgcolor="#FFFFFF">1.64750</td>
-												<td align="center" bgcolor="#FFFFFF">1.63000</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.935</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261130</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231129</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25122</td>
-												<td align="center" bgcolor="#FFFFFF">1.38311</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51500</td>
-												<td align="center" bgcolor="#FFFFFF">1.49170</td>
-												<td align="center" bgcolor="#FFFFFF">1.47670</td>
-												<td align="center" bgcolor="#FFFFFF">1.45500</td>
-												<td align="center" bgcolor="#FFFFFF">1.47670</td>
-												<td align="center" bgcolor="#FFFFFF">1.48840</td>
-												<td align="center" bgcolor="#FFFFFF">1.52330</td>
-												<td align="center" bgcolor="#FFFFFF">1.61000</td>
-												<td align="center" bgcolor="#FFFFFF">1.62500</td>
-												<td align="center" bgcolor="#FFFFFF">1.67000</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.946</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261201</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231130</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25122</td>
-												<td align="center" bgcolor="#FFFFFF">1.38311</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49000</td>
-												<td align="center" bgcolor="#FFFFFF">1.46170</td>
-												<td align="center" bgcolor="#FFFFFF">1.44000</td>
-												<td align="center" bgcolor="#FFFFFF">1.46750</td>
-												<td align="center" bgcolor="#FFFFFF">1.48340</td>
-												<td align="center" bgcolor="#FFFFFF">1.50500</td>
-												<td align="center" bgcolor="#FFFFFF">1.57920</td>
-												<td align="center" bgcolor="#FFFFFF">1.58630</td>
-												<td align="center" bgcolor="#FFFFFF">1.58500</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.943</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261202</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231201</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25233</td>
-												<td align="center" bgcolor="#FFFFFF">1.38367</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.48840</td>
-												<td align="center" bgcolor="#FFFFFF">1.46170</td>
-												<td align="center" bgcolor="#FFFFFF">1.44500</td>
-												<td align="center" bgcolor="#FFFFFF">1.46840</td>
-												<td align="center" bgcolor="#FFFFFF">1.48590</td>
-												<td align="center" bgcolor="#FFFFFF">1.51000</td>
-												<td align="center" bgcolor="#FFFFFF">1.58840</td>
-												<td align="center" bgcolor="#FFFFFF">1.57500</td>
-												<td align="center" bgcolor="#FFFFFF">1.59500</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.991</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261203</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231204</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.47750</td>
-												<td align="center" bgcolor="#FFFFFF">1.44170</td>
-												<td align="center" bgcolor="#FFFFFF">1.41920</td>
-												<td align="center" bgcolor="#FFFFFF">1.44670</td>
-												<td align="center" bgcolor="#FFFFFF">1.46250</td>
-												<td align="center" bgcolor="#FFFFFF">1.48670</td>
-												<td align="center" bgcolor="#FFFFFF">1.56500</td>
-												<td align="center" bgcolor="#FFFFFF">1.57250</td>
-												<td align="center" bgcolor="#FFFFFF">1.59000</td>
-												</tr>
-										<tr>
+										<td align="center" bgcolor="#FFFFFF">32.946</td>
+									</tr>
+								<tr>
+										<td height=16 bgcolor="#FFFFFF" class="13bk" align=center>20261204</td>
 
-												<td align="center" bgcolor="#FFFFFF">20231205</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.47590</td>
-												<td align="center" bgcolor="#FFFFFF">1.44090</td>
-												<td align="center" bgcolor="#FFFFFF">1.42340</td>
-												<td align="center" bgcolor="#FFFFFF">1.44340</td>
-												<td align="center" bgcolor="#FFFFFF">1.46750</td>
-												<td align="center" bgcolor="#FFFFFF">1.49080</td>
-												<td align="center" bgcolor="#FFFFFF">1.57590</td>
-												<td align="center" bgcolor="#FFFFFF">1.58130</td>
-												<td align="center" bgcolor="#FFFFFF">1.58500</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231206</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.47750</td>
-												<td align="center" bgcolor="#FFFFFF">1.43840</td>
-												<td align="center" bgcolor="#FFFFFF">1.41250</td>
-												<td align="center" bgcolor="#FFFFFF">1.43170</td>
-												<td align="center" bgcolor="#FFFFFF">1.45670</td>
-												<td align="center" bgcolor="#FFFFFF">1.47750</td>
-												<td align="center" bgcolor="#FFFFFF">1.55670</td>
-												<td align="center" bgcolor="#FFFFFF">1.56000</td>
-												<td align="center" bgcolor="#FFFFFF">1.57000</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231207</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.47750</td>
-												<td align="center" bgcolor="#FFFFFF">1.45250</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.44330</td>
-												<td align="center" bgcolor="#FFFFFF">1.47590</td>
-												<td align="center" bgcolor="#FFFFFF">1.48920</td>
-												<td align="center" bgcolor="#FFFFFF">1.56920</td>
-												<td align="center" bgcolor="#FFFFFF">1.57380</td>
-												<td align="center" bgcolor="#FFFFFF">1.57380</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231208</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49000</td>
-												<td align="center" bgcolor="#FFFFFF">1.45840</td>
-												<td align="center" bgcolor="#FFFFFF">1.43670</td>
-												<td align="center" bgcolor="#FFFFFF">1.44500</td>
-												<td align="center" bgcolor="#FFFFFF">1.48170</td>
-												<td align="center" bgcolor="#FFFFFF">1.50250</td>
-												<td align="center" bgcolor="#FFFFFF">1.59500</td>
-												<td align="center" bgcolor="#FFFFFF">1.61000</td>
-												<td align="center" bgcolor="#FFFFFF">1.61500</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231211</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49590</td>
-												<td align="center" bgcolor="#FFFFFF">1.47000</td>
-												<td align="center" bgcolor="#FFFFFF">1.45000</td>
-												<td align="center" bgcolor="#FFFFFF">1.45750</td>
-												<td align="center" bgcolor="#FFFFFF">1.50080</td>
-												<td align="center" bgcolor="#FFFFFF">1.51920</td>
-												<td align="center" bgcolor="#FFFFFF">1.60750</td>
-												<td align="center" bgcolor="#FFFFFF">1.59500</td>
-												<td align="center" bgcolor="#FFFFFF">1.61500</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231212</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.48420</td>
-												<td align="center" bgcolor="#FFFFFF">1.45250</td>
-												<td align="center" bgcolor="#FFFFFF">1.42250</td>
-												<td align="center" bgcolor="#FFFFFF">1.44170</td>
-												<td align="center" bgcolor="#FFFFFF">1.47170</td>
-												<td align="center" bgcolor="#FFFFFF">1.50170</td>
-												<td align="center" bgcolor="#FFFFFF">1.58840</td>
-												<td align="center" bgcolor="#FFFFFF">1.60000</td>
-												<td align="center" bgcolor="#FFFFFF">1.59500</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231213</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.48000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43080</td>
-												<td align="center" bgcolor="#FFFFFF">1.40920</td>
-												<td align="center" bgcolor="#FFFFFF">1.42750</td>
-												<td align="center" bgcolor="#FFFFFF">1.44840</td>
-												<td align="center" bgcolor="#FFFFFF">1.48590</td>
-												<td align="center" bgcolor="#FFFFFF">1.56590</td>
-												<td align="center" bgcolor="#FFFFFF">1.57500</td>
-												<td align="center" bgcolor="#FFFFFF">1.58250</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231214</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.40840</td>
-												<td align="center" bgcolor="#FFFFFF">1.34170</td>
-												<td align="center" bgcolor="#FFFFFF">1.28590</td>
-												<td align="center" bgcolor="#FFFFFF">1.31830</td>
-												<td align="center" bgcolor="#FFFFFF">1.28500</td>
-												<td align="center" bgcolor="#FFFFFF">1.32170</td>
-												<td align="center" bgcolor="#FFFFFF">1.39840</td>
-												<td align="center" bgcolor="#FFFFFF">1.41250</td>
-												<td align="center" bgcolor="#FFFFFF">1.43500</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231215</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.42840</td>
-												<td align="center" bgcolor="#FFFFFF">1.35670</td>
-												<td align="center" bgcolor="#FFFFFF">1.28250</td>
-												<td align="center" bgcolor="#FFFFFF">1.36090</td>
-												<td align="center" bgcolor="#FFFFFF">1.34250</td>
-												<td align="center" bgcolor="#FFFFFF">1.37580</td>
-												<td align="center" bgcolor="#FFFFFF">1.43920</td>
-												<td align="center" bgcolor="#FFFFFF">1.41500</td>
-												<td align="center" bgcolor="#FFFFFF">1.43500</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231218</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.44420</td>
-												<td align="center" bgcolor="#FFFFFF">1.35670</td>
-												<td align="center" bgcolor="#FFFFFF">1.30170</td>
-												<td align="center" bgcolor="#FFFFFF">1.32000</td>
-												<td align="center" bgcolor="#FFFFFF">1.32830</td>
-												<td align="center" bgcolor="#FFFFFF">1.35670</td>
-												<td align="center" bgcolor="#FFFFFF">1.44340</td>
-												<td align="center" bgcolor="#FFFFFF">1.44000</td>
-												<td align="center" bgcolor="#FFFFFF">1.46000</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231219</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.43670</td>
-												<td align="center" bgcolor="#FFFFFF">1.35340</td>
-												<td align="center" bgcolor="#FFFFFF">1.29340</td>
-												<td align="center" bgcolor="#FFFFFF">1.30250</td>
-												<td align="center" bgcolor="#FFFFFF">1.30090</td>
-												<td align="center" bgcolor="#FFFFFF">1.34000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.41500</td>
-												<td align="center" bgcolor="#FFFFFF">1.51750</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231220</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.43420</td>
-												<td align="center" bgcolor="#FFFFFF">1.34500</td>
-												<td align="center" bgcolor="#FFFFFF">1.28500</td>
-												<td align="center" bgcolor="#FFFFFF">1.29340</td>
-												<td align="center" bgcolor="#FFFFFF">1.29250</td>
-												<td align="center" bgcolor="#FFFFFF">1.32170</td>
-												<td align="center" bgcolor="#FFFFFF">1.40250</td>
-												<td align="center" bgcolor="#FFFFFF">1.39000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49250</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231221</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43500</td>
-												<td align="center" bgcolor="#FFFFFF">1.34840</td>
-												<td align="center" bgcolor="#FFFFFF">1.28670</td>
-												<td align="center" bgcolor="#FFFFFF">1.30170</td>
-												<td align="center" bgcolor="#FFFFFF">1.30500</td>
-												<td align="center" bgcolor="#FFFFFF">1.32670</td>
-												<td align="center" bgcolor="#FFFFFF">1.40830</td>
-												<td align="center" bgcolor="#FFFFFF">1.39750</td>
-												<td align="center" bgcolor="#FFFFFF">1.41000</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231222</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.44000</td>
-												<td align="center" bgcolor="#FFFFFF">1.34920</td>
-												<td align="center" bgcolor="#FFFFFF">1.31000</td>
-												<td align="center" bgcolor="#FFFFFF">1.30670</td>
-												<td align="center" bgcolor="#FFFFFF">1.31330</td>
-												<td align="center" bgcolor="#FFFFFF">1.33920</td>
-												<td align="center" bgcolor="#FFFFFF">1.42920</td>
-												<td align="center" bgcolor="#FFFFFF">1.41000</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231225</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.44000</td>
-												<td align="center" bgcolor="#FFFFFF">1.34880</td>
-												<td align="center" bgcolor="#FFFFFF">1.31000</td>
-												<td align="center" bgcolor="#FFFFFF">1.31000</td>
-												<td align="center" bgcolor="#FFFFFF">1.31250</td>
-												<td align="center" bgcolor="#FFFFFF">1.34000</td>
-												<td align="center" bgcolor="#FFFFFF">1.42750</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.45000</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231226</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.44000</td>
-												<td align="center" bgcolor="#FFFFFF">1.35250</td>
-												<td align="center" bgcolor="#FFFFFF">1.31000</td>
-												<td align="center" bgcolor="#FFFFFF">1.31000</td>
-												<td align="center" bgcolor="#FFFFFF">1.32000</td>
-												<td align="center" bgcolor="#FFFFFF">1.34000</td>
-												<td align="center" bgcolor="#FFFFFF">1.42750</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.45000</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231227</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.51250</td>
-												<td align="center" bgcolor="#FFFFFF">1.44000</td>
-												<td align="center" bgcolor="#FFFFFF">1.35750</td>
-												<td align="center" bgcolor="#FFFFFF">1.31250</td>
-												<td align="center" bgcolor="#FFFFFF">1.31170</td>
-												<td align="center" bgcolor="#FFFFFF">1.32170</td>
-												<td align="center" bgcolor="#FFFFFF">1.34000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43340</td>
-												<td align="center" bgcolor="#FFFFFF">1.45000</td>
-												<td align="center" bgcolor="#FFFFFF">1.51500</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231228</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.44000</td>
-												<td align="center" bgcolor="#FFFFFF">1.35170</td>
-												<td align="center" bgcolor="#FFFFFF">1.29500</td>
-												<td align="center" bgcolor="#FFFFFF">1.30000</td>
-												<td align="center" bgcolor="#FFFFFF">1.31590</td>
-												<td align="center" bgcolor="#FFFFFF">1.33670</td>
-												<td align="center" bgcolor="#FFFFFF">1.43500</td>
-												<td align="center" bgcolor="#FFFFFF">1.43500</td>
-												<td align="center" bgcolor="#FFFFFF">1.45500</td>
-												</tr>
-										<tr>
-
-												<td align="center" bgcolor="#FFFFFF">20231229</td>
-												<td align="center" bgcolor="#FFFFFF">1.14878</td>
-												<td align="center" bgcolor="#FFFFFF">1.25244</td>
-												<td align="center" bgcolor="#FFFFFF">1.38378</td>
-												<td align="center" bgcolor="#FFFFFF">1.43000</td>
-												<td align="center" bgcolor="#FFFFFF">1.49378</td>
-												<td align="center" bgcolor="#FFFFFF">1.53000</td>
-												<td align="center" bgcolor="#FFFFFF">1.43670</td>
-												<td align="center" bgcolor="#FFFFFF">1.36500</td>
-												<td align="center" bgcolor="#FFFFFF">1.31000</td>
-												<td align="center" bgcolor="#FFFFFF">1.31330</td>
-												<td align="center" bgcolor="#FFFFFF">1.32590</td>
-												<td align="center" bgcolor="#FFFFFF">1.34250</td>
-												<td align="center" bgcolor="#FFFFFF">1.45000</td>
-												<td align="center" bgcolor="#FFFFFF">1.46880</td>
-												<td align="center" bgcolor="#FFFFFF">1.46500</td>
-												</tr>
-										<!-- marketMap[mainData.commodity_id] -->
-
-									</TBODY>
+										<td align="center" bgcolor="#FFFFFF">32.981</td>
+									</tr>
+								</TBODY>
 						</table>
+						The query result reflects the exchange rates used by our company for daily end-of-day valuation and margin calculation.
 					</div>
 				</div>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+				<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
 
 <head><meta http-equiv="X-UA-Compatible" content="IE=edge"></head>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" >
@@ -5931,12 +5172,12 @@
 								if (date2 - date1 > 31536000000) {
 									alert('The time interval inquiring for data can’t be more than one year.');
 								} else {
-									$('#uForm').attr('action',
-											'ccpEvalYieldCurve');
+									$('#uForm')
+											.attr('action', 'ccpDailyFXRate');
 									$("#uForm").submit();
 								}
 							} else {
-								$('#uForm').attr('action', 'ccpEvalYieldCurve');
+								$('#uForm').attr('action', 'ccpDailyFXRate');
 								$("#uForm").submit();
 							}
 						}
@@ -6491,14 +5732,14 @@
 			<script type="text/javascript">
 		<!--
 			//-->
-			var menuClick = '&lt;script type=&#039;text/javascript&#039;&gt;document.getElementById(&#039;id_05_02070500_1&#039;).className=&#039;select&#039;; menuclick(&#039;id_05_02000000&#039;);menuclick(&#039;id_05_02070000&#039;);&lt;/script&gt;';
+			var menuClick = '&lt;script type=&#039;text/javascript&#039;&gt;document.getElementById(&#039;id_05_02070300_1&#039;).className=&#039;select&#039;; menuclick(&#039;id_05_02000000&#039;);menuclick(&#039;id_05_02070000&#039;);&lt;/script&gt;';
 			menuClick = menuClick.replace(/&lt;/g, "<");
 			menuClick = menuClick.replace(/&gt;/g, ">");
 			menuClick = menuClick.replace(/&#039;/g, "\'");
 // 			console.log(menuClick);
 			$('body').append(menuClick);
 
-			var mMenuClick = '&lt;script type=&#039;text/javascript&#039;&gt;document.getElementById(&#039;id_05_02070500_m_1&#039;).className=&#039;m-select&#039;; mMenuclick(&#039;id_05_02000000_m&#039;);mMenuclick(&#039;id_05_02070000_m&#039;);&lt;/script&gt;';
+			var mMenuClick = '&lt;script type=&#039;text/javascript&#039;&gt;document.getElementById(&#039;id_05_02070300_m_1&#039;).className=&#039;m-select&#039;; mMenuclick(&#039;id_05_02000000_m&#039;);mMenuclick(&#039;id_05_02070000_m&#039;);&lt;/script&gt;';
 			mMenuClick = mMenuClick.replace(/&lt;/g, "<");
 			mMenuClick = mMenuClick.replace(/&gt;/g, ">");
 			mMenuClick = mMenuClick.replace(/&#039;/g, "\'");

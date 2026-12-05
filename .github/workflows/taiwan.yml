@@ -17,15 +17,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -q pandas numpy scikit-learn openpyxl lxml
-      - name: Probe sources
-        run: '[ -f taiwan/scripts/probe.sh ] && bash taiwan/scripts/probe.sh || true'
       - name: Fetch
         run: '[ -f taiwan/scripts/fetch.py ] && python taiwan/scripts/fetch.py || echo "no fetch yet"'
       - name: Model
