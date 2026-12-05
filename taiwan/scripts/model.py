@@ -91,6 +91,9 @@ def flows_block():
     F = rd("fini"); TX = rd("taiex")
     df = pd.DataFrame({"usd": spot, "fini": F["foreign"] / 10 if F is not None else np.nan,     # NT$bn
                        "taiex": TX["close"]}).dropna()
+    # guard: a bad TWSE pull repeats one day's figure across history; never publish a flat flow series
+    if len(df) < 250 or df["fini"].round(2).nunique() < 0.8 * len(df):
+        raise ValueError(f"FINI series looks degenerate ({df['fini'].round(2).nunique()} distinct of {len(df)}); keeping last flows.json")
     if os.path.exists(f"{RAW}/fut_inst_raw.csv"):                                             # TAIFEX: foreign institutions' net open interest in TAIEX futures
         fi = pd.read_csv(f"{RAW}/fut_inst_raw.csv"); fi = fi[fi["身份別"].astype(str).str.contains("外資")]
         fi["date"] = pd.to_datetime(fi["日期"]).dt.strftime("%Y-%m-%d")
@@ -100,6 +103,8 @@ def flows_block():
     df["eq"] = np.log(df["taiex"]).diff() * 100
     carry = pd.Series({k: (usd_rate(k, 91) - E.at[k, "3M"] / 100) if k in E.index else np.nan for k in df.index}).ffill()   # USD minus TWD 3M rate
     df["carry_bp"] = carry * 1e4 / 365 * 1.4                                                      # per trading day (~1.4 calendar days)
+    if df["carry_bp"].isna().all(): print("carry: no US rates available, backtests run without carry")
+    df["carry_bp"] = df["carry_bp"].bfill().fillna(0)                                              # a missing US rate must not blank the backtest
     df = df.dropna(subset=["r"])
     dates = list(df.index)
     # --- descriptive: contemporaneous link and lead/lag
