@@ -32,15 +32,15 @@ def fred(ids, start="2008-01-01"):
     df = df.rename(columns={df.columns[0]: "date"}).set_index("date")
     return df.apply(pd.to_numeric, errors="coerce")
 
-def fred_many(ids, name, batch=10):
+def fred_many(ids, name, batch=10, start="2008-01-01"):
     frames = []
     for i in range(0, len(ids), batch):
         chunk = ids[i:i + batch]
         try:
-            frames.append(fred(chunk)); time.sleep(1)
+            frames.append(fred(chunk, start)); time.sleep(1)
         except Exception as e:
             for one in chunk:   # retry one at a time so one bad id does not sink the batch
-                try: frames.append(fred([one])); time.sleep(0.5)
+                try: frames.append(fred([one], start)); time.sleep(0.5)
                 except Exception as e2: log.append(f"FRED {one} failed: {e2}")
     if not frames: log.append(f"{name}: nothing"); return None
     df = pd.concat(frames, axis=1).sort_index()
@@ -57,6 +57,11 @@ NATIONAL = {
     "CES0500000003": "avg hourly earnings", "AWHAETP": "avg weekly hours",
 }
 fred_many(list(NATIONAL), "national")
+# hiring strength that does not depend on layoffs: job postings by occupation (Indeed, daily) and ADP by firm size
+INDEED = ["RETA", "DRIV", "LOADSTOC", "FOODPREPSERV", "CLEASANI", "CUSTSERV", "CONS", "NURS", "PERSCAREHOMEHEAL", "HOSPTOUR",
+          "PRODMANU", "INSTMAIN", "SALE", "ACCO", "ADMIASSI", "BAFI", "SOFTDEVE", "MARK", "EDUCINST", "CHIL", "MEDITECH", "SECUPUBLSAFE"]
+fred_many([f"IHLIDXUSTP{c}" for c in INDEED], "indeed_sectors", start="2020-01-01")
+fred_many(["ADPMES1T19ENERSA", "ADPMES20T49ENERSA", "ADPMES50T249ENERSA", "ADPMES250T499ENERSA", "ADPMES500PENERSA"], "adp_size")
 fred_many([f"{s}ICLAIMS" for s in STATES], "state_iclaims")
 fred_many([f"{s}CCLAIMS" for s in STATES], "state_cclaims")
 fred_many([f"{s}NA" for s in STATES], "state_payrolls")
