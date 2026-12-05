@@ -70,7 +70,8 @@ def release_rule(m):
 CACHE = {}
 def cached(sid):
     if sid not in CACHE:
-        try: CACHE[sid] = pd.read_csv(f"{OUT}/vint_{sid.lower()}.csv", index_col=0, dtype={0: str})
+        try:
+            CACHE[sid] = pd.read_csv(f"{OUT}/vint_{sid.lower()}.csv", index_col=0); CACHE[sid].index = CACHE[sid].index.astype(str)
         except Exception: CACHE[sid] = pd.DataFrame()
         CACHE[sid].columns = [str(c) for c in CACHE[sid].columns]
     return CACHE[sid]
@@ -89,8 +90,19 @@ def alfred(sid, dates, start="2008-01-01"):
             for c in df.columns: out[c.split("_")[-1]] = pd.to_numeric(df[c], errors="coerce")
         except Exception as e:
             log.append(f"ALFRED {sid} {chunk[0]}: {e}")
-        time.sleep(0.3)
-    return pd.concat(out, axis=1) if out else pd.DataFrame()
+        if i % 25 == 24: save(sid, out)          # keep progress if the job is cut short
+        time.sleep(0.2)
+    res = pd.concat(out, axis=1) if out else pd.DataFrame()
+    save(sid, out)
+    return res
+
+def save(sid, out):
+    """Merge newly fetched vintages into the on-disk cache."""
+    if not out: return
+    C = cached(sid); new = pd.concat(out, axis=1)
+    M = pd.concat([C.drop(columns=[c for c in new.columns if c in C.columns]), new], axis=1)
+    M.index = M.index.astype(str); M = M.reindex(sorted(M.columns), axis=1).sort_index()
+    M.to_csv(f"{OUT}/vint_{sid.lower()}.csv"); CACHE[sid] = M
 
 months = pd.date_range("2010-01-01", pd.Timestamp.today().normalize() - pd.offsets.MonthBegin(1), freq="MS")
 rule = {m: release_rule(m) for m in months}
@@ -98,25 +110,36 @@ rule = {m: release_rule(m) for m in months}
 dates = sorted({d.strftime("%Y-%m-%d") for d in rule.values() if d <= pd.Timestamp.today()})
 V = alfred("PAYEMS", dates)
 log.append(f"ALFRED PAYEMS: {V.shape[1]} vintages")
+def has(day, k):
+    global V
+    ds = day.strftime("%Y%m%d")
+    if ds not in V.columns:
+        extra = alfred("PAYEMS", [day.strftime("%Y-%m-%d")])
+        if len(extra.columns): V = pd.concat([V, extra], axis=1)
+    return ds in V.columns and k in V.index and pd.notna(V.at[k, ds])
 rel = {}
+today = pd.Timestamp.today().normalize()
 for m, d in rule.items():
-    k = m.strftime("%Y-%m-%d"); cand = d
-    for step in range(0, 70):
-        ds = cand.strftime("%Y%m%d")
-        if ds not in V.columns:
-            if cand > pd.Timestamp.today(): break
-            extra = alfred("PAYEMS", [cand.strftime("%Y-%m-%d")])
-            if len(extra.columns): V = pd.concat([V, extra], axis=1)
-        if ds in V.columns and k in V.index and pd.notna(V.at[k, ds]):
-            rel[k] = cand.strftime("%Y-%m-%d"); break
-        cand = cand + pd.Timedelta(days=1)
-    if k not in rel: log.append(f"no first print found for {k}")
+    k = m.strftime("%Y-%m-%d")
+    if d > today: continue
+    if has(d, k): rel[k] = d.strftime("%Y-%m-%d"); continue
+    lo, hi = d, None                       # weekly jumps to bracket the release, then day by day inside the bracket
+    for w in range(1, 10):
+        c = d + pd.Timedelta(days=7 * w)
+        if c > today: break
+        if has(c, k): hi = c; break
+        lo = c
+    if hi is None: log.append(f"no first print found for {k}"); continue
+    c = lo + pd.Timedelta(days=1)
+    while c < hi and not has(c, k): c += pd.Timedelta(days=1)
+    rel[k] = c.strftime("%Y-%m-%d")
+    V.reindex(sorted(V.columns), axis=1).to_csv(f"{OUT}/vint_payems.csv")
 V = V.reindex(sorted(V.columns), axis=1); V.to_csv(f"{OUT}/vint_payems.csv")
 json.dump(rel, open(f"{OUT}/release_dates.json", "w"), indent=0)
 odd = {k: v for k, v in rel.items() if v != rule[pd.Timestamp(k)].strftime("%Y-%m-%d")}
 log.append(f"release dates found {len(rel)}; off-rule: {odd}")
 # ADP and JOLTS as known the day before each payroll release (ADP comes out on the Wednesday before)
-day_before = sorted({(pd.Timestamp(v) - pd.Timedelta(days=1)).strftime("%Y-%m-%d") for v in rel.values()})
+day_before = sorted({(pd.Timestamp(v) - pd.Timedelta(days=1)).strftime("%Y-%m-%d") for v in rel.values() if v >= "2022-09-01"})
 for sid in ["ADPMNUSNERSA"]:
     A = alfred(sid, day_before); A.to_csv(f"{OUT}/vint_{sid.lower()}.csv"); log.append(f"ALFRED {sid}: {A.shape}")
 

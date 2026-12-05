@@ -39,7 +39,7 @@ def adp_vint():
         except Exception: pass
     return None, None
 AV, ADP_SRC = adp_vint()
-ADP_CUR = N["ADPMNUSNERSA"] if "ADPMNUSNERSA" in N else None
+ADP_CUR = N["ADPMNUSNERSA"].dropna() if "ADPMNUSNERSA" in N else None
 
 MONTHS = pd.date_range("2011-01-01", max(rel) + pd.offsets.MonthBegin(1), freq="MS")
 NOW = max(rel) + pd.offsets.MonthBegin(1)                              # next month to be released
@@ -56,7 +56,7 @@ def first_print(m):
     v = V[rel[m]]; p = m - pd.offsets.MonthBegin(1)
     return v.get(m, np.nan) - v.get(p, np.nan)
 FP = pd.Series({m: first_print(m) for m in MONTHS})
-LATEST = N["PAYEMS"].diff().reindex(MONTHS)
+LATEST = N["PAYEMS"].dropna().diff().reindex(MONTHS)
 
 # ------------------------------------------------------------------ features, each as known at the cutoff of month m
 ICSA, CCSA = N["ICSA"].dropna(), N["CCSA"].dropna()
@@ -131,10 +131,10 @@ def feats(m):
         a = ADP_CUR.get(m) - ADP_CUR.get(m - pd.offsets.MonthBegin(1))      # fallback: current vintage (training years)
     f["adp"] = a if a is not None else np.nan
     # --- flows: JOLTS hires minus layoffs (two months back, the latest published), Indeed postings, temp help
-    j = N[["JTSHIL", "JTSLDL", "JTSQUL"]].loc[: m - pd.DateOffset(months=2)].dropna()
-    if len(j) > 3:
-        f["jolts_net"] = (j["JTSHIL"] - j["JTSLDL"]).iloc[-3:].mean()
-        f["jolts_quits"] = j["JTSQUL"].iloc[-1]
+    j = N[["JTSHIL", "JTSLDL", "JTSQUL"]].dropna().loc[: m - pd.DateOffset(months=2)]
+    if len(j) > 15:   # flows relative to their own trend: hiring picking up, layoffs rising, workers quitting (confidence)
+        dev = lambda s: (s.iloc[-3:].mean() / s.iloc[-15:-3].mean() - 1) * 100
+        f["jolts_hires"] = dev(j["JTSHIL"]); f["jolts_layoffs"] = dev(j["JTSLDL"]); f["jolts_quits"] = dev(j["JTSQUL"])
     if len(IND):
         ii = IND[IND.index <= cut]
         if len(ii) > 60: f["indeed_chg"] = np.log(ii.iloc[-7:].mean() / ii.iloc[-37:-30].mean()) * 100
@@ -158,9 +158,9 @@ SETS = {
     "claims": ["ic_chg", "ic_z", "cc_chg", "rt3"],
     "states": ["st_claims_yoy", "st_claims_improving", "st_cclaims_yoy", "st_breadth1", "st_breadth3", "st_sum3", "rt3"],
     "adp": ["adp", "rt3", "five_week"],
-    "flows": ["jolts_net", "jolts_quits", "temp3", "fed3", "rt3"],
+    "flows": ["jolts_hires", "jolts_layoffs", "jolts_quits", "indeed_chg", "temp3", "fed3", "rt3"],
     "full": ["rt1", "rt3", "rt12", "ic_chg", "ic_z", "cc_chg", "st_claims_yoy", "st_claims_improving", "st_breadth3", "st_sum3",
-             "adp", "jolts_net", "temp3", "fed3", "five_week"],
+             "adp", "jolts_hires", "jolts_layoffs", "temp3", "fed3", "five_week"],
 }
 def fit_predict(cols, m, alpha=10.0, half_life=None, target=FP):
     cols = [c for c in cols if c in F.columns]
