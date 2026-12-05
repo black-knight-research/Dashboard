@@ -284,6 +284,7 @@ table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hov
 </style>
 <style>
 /* Taiwan tab */
+.sp-pick{display:grid;gap:8px;margin:4px 0 10px}.sp-pick .seg button{display:inline-flex;align-items:center;gap:6px}.sp-pick .sw{display:inline-block;width:14px;height:3px;background:var(--sw)}.sp-pick .seg button[aria-pressed=false] .sw{opacity:.35}.sp-pick .seg button[aria-pressed=true],.sp-pick .seg button[aria-pressed=true]:hover{background:transparent;color:var(--ink);border:2px solid var(--sw);font-weight:600}.sp-pick .seg button[aria-pressed=false]{opacity:.7}.sp-pick .sw{height:4px}.sp-pick .x{margin-left:2px;font-size:16px;line-height:1}.sp-add{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:var(--mute)}.sp-add select{font:inherit;font-size:14px;min-height:36px;padding:0 6px;background:transparent;color:var(--ink);border:1px solid var(--rule)}
 .sprd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin:12px 0}
 .sprd div{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);display:grid}.sprd div+div{padding-left:12px;border-left:1px solid var(--rule)}
 .sprd b{font-size:14px;font-weight:600}.sprd span{font-size:24px;font-variant-numeric:tabular-nums}.sprd small{font-size:13px;color:var(--mute)}
@@ -333,7 +334,7 @@ td.b,.b{font-weight:600}
   <div class="head"><h2>TWD IRS term structure</h2><p>From the fixing end (1W–3M, anchored on 3M TAIBOR) to 15 years, from TAIFEX's end-of-day evaluation curve for centrally cleared TWD swaps.</p></div>
   <div class="grid3">
     <figure class="plate"><figcaption><span><b>The curve</b> against a week, a month, three months and a year ago</span><span>fixed vs 3M TAIBOR, %</span></figcaption><div class="cv"><canvas id="c-curve" role="img" aria-label="TWD IRS curve now and in the past"></canvas></div></figure>
-    <figure class="plate"><figcaption><span><b>Curve spreads</b></span><span class="seg" id="r-sp" role="group" aria-label="Chart range"></span></figcaption><div class="cv"><canvas id="c-sp" role="img" aria-label="TWD IRS curve spreads over time"></canvas></div></figure>
+    <figure class="plate"><figcaption><span><b>Curve spreads</b></span><span class="seg" id="r-sp" role="group" aria-label="Chart range"></span></figcaption><div class="sp-pick" id="sp-pick"></div><div class="cv"><canvas id="c-sp" role="img" aria-label="TWD IRS curve spreads over time"></canvas></div></figure>
   </div>
   <div class="sprd" id="spreads"></div>
   <div class="scroll"><table id="t-irs"><thead></thead><tbody></tbody></table></div>

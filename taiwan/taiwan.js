@@ -79,11 +79,30 @@ function irsCurve() {
   $("#irs-cap").textContent = `TAIFEX end-of-day evaluation curve for cleared TWD IRS (fixed vs 3M TAIBOR). Changes from ${fmtD(r.d1)}, ${fmtD(r.w1)}, ${fmtD(r.m1)}, ${fmtD(r.m3)}, ${fmtD(r.ytd)} and ${fmtD(r.y1)}. Percentile is today's rate within its 52-week range.`;
   $("#spreads").innerHTML = IRS.spreads.map((s) => `<div><b>${esc(s.name)}</b><span class="num">${sg(s.now, 1)}bp</span><small>${sg(s.m1, 1)}bp 1M · ${sg(s.y1, 1)}bp 1Y</small></div>`).join("") +
     `<div><b>2s5s10s fly</b><span class="num">${sg(IRS.fly.now, 1)}bp</span><small>2×5Y − 2Y − 10Y</small></div>`;
+  // spread picker: toggle presets on/off, or build any tenor pair (long leg minus short leg)
+  const ST = IRS.tenors, E = IRS.eod, PAL = [C.red, C.blue, C.ink, C.gold, C.green, C.violet, "#c05621", "#2b6cb0", "#97266d", "#285e61"];
+  const PRE = [["3M", "2Y"], ["1Y", "5Y"], ["2Y", "10Y"], ["5Y", "15Y"], ["3M", "12Y"], ["2Y", "5Y"], ["5Y", "10Y"], ["10Y", "15Y"]];
+  const KEY = "tw-spreads-v1";
+  let st; try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!st || !Array.isArray(st.list)) st = { list: PRE.map(([a, b], i) => ({ a, b, on: i < 4 })) };
+  st.list = st.list.filter((x) => ST.includes(x.a) && ST.includes(x.b));
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const nm = (x) => `${x.a}–${x.b}`, isPre = (x) => PRE.some(([a, b]) => a === x.a && b === x.b);
+  const series = (x) => E[x.b].map((v, i) => (v == null || E[x.a][i] == null ? null : Math.round((v - E[x.a][i]) * 1e4) / 100));
+  const sel = (id, def) => `<select id="${id}" aria-label="${id === "sp-a" ? "Short leg" : "Long leg"}">${ST.map((t) => `<option${t === def ? " selected" : ""}>${t}</option>`).join("")}</select>`;
+  $("#sp-pick").innerHTML = `<span class="seg" id="sp-chips" role="group" aria-label="Spreads shown"></span>` +
+    `<span class="sp-add">${sel("sp-a", "3M")}<span>to</span>${sel("sp-b", "12Y")}<button type="button" class="btn" id="sp-go">Add spread</button><button type="button" class="btn" id="sp-reset">Reset</button></span>`;
+  const colorOf = (x) => PAL[st.list.indexOf(x) % PAL.length];
+  const chips = () => { $("#sp-chips").innerHTML = st.list.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${x.on}" style="--sw:${colorOf(x)}"><i class="sw"></i>${nm(x)}${isPre(x) ? "" : ` <span class="x" data-x="${i}" aria-label="Remove ${nm(x)}">×</span>`}</button>`).join(""); };
+  $("#sp-chips").onclick = (e) => { const r = e.target.closest("[data-x]"); if (r) { st.list.splice(+r.dataset.x, 1); } else { const b = e.target.closest("button"); if (!b) return; const x = st.list[+b.dataset.i]; x.on = !x.on; } save(); chips(); drawSp(); };
+  $("#sp-go").onclick = () => { let a = $("#sp-a").value, b = $("#sp-b").value; if (a === b) return; if (ST.indexOf(a) > ST.indexOf(b)) [a, b] = [b, a];
+    const ex = st.list.find((x) => x.a === a && x.b === b); if (ex) ex.on = true; else st.list.push({ a, b, on: true }); save(); chips(); drawSp(); };
+  $("#sp-reset").onclick = () => { st = { list: PRE.map(([a, b], i) => ({ a, b, on: i < 4 })) }; save(); chips(); drawSp(); };
   let n = rangeBar($("#r-sp"), "1Y", (k) => { n = k; drawSp(); });
-  const drawSp = () => { const s = Math.max(0, IRS.d.length - n), cs = [C.red, C.blue, C.ink, C.gold];
-    chart("c-sp", { type: "line", data: { labels: IRS.d.slice(s).map(fmtD), datasets: IRS.spreads.map((x, i) => ({ label: x.name, data: x.hist.slice(s), borderColor: cs[i], borderWidth: 1.6 })) },
+  const drawSp = () => { const s = Math.max(0, IRS.d.length - n), on = st.list.filter((x) => x.on);
+    chart("c-sp", { type: "line", data: { labels: IRS.d.slice(s).map(fmtD), datasets: on.map((x) => ({ label: nm(x), data: series(x).slice(s), borderColor: colorOf(x), borderWidth: 1.6, spanGaps: true })) },
       options: { scales: { y: { ticks: { callback: (v) => v + "bp" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${sg(it.raw, 1)}bp` } } } } }); };
-  drawSp();
+  chips(); drawSp();
   $("#pca").textContent = `Principal components of daily curve changes over the past year: level ${f(IRS.pca.share[0], 0)}%, slope ${f(IRS.pca.share[1], 0)}%, curvature ${f(IRS.pca.share[2], 0)}% of the variance.`;
 }
 
