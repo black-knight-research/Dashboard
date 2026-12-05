@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:44Z",
+ "updated": "2026-12-05T08:25Z",
  "now_month": "2026-12",
  "now_release": "2027-01-08",
  "now_v3": 63.8,
@@ -125,6 +125,35 @@
    "p_one_sided": 0.821,
    "n": 24
   }
+ },
+ "rev_next": {
+  "month": "2026-12",
+  "release": "2027-01-08",
+  "months": [
+   "2026-10",
+   "2026-11"
+  ],
+  "expected": -13.9,
+  "d1": -3.2,
+  "d2": -10.7,
+  "score": {
+   "validation": {
+    "zero": 69.1,
+    "model": 64.7,
+    "mean_actual": -25.8,
+    "down": 19,
+    "n": 29
+   },
+   "test": {
+    "zero": 61.0,
+    "model": 57.9,
+    "mean_actual": -30.8,
+    "down": 18,
+    "n": 23
+   }
+  },
+  "avg_total_2025_26": -36.3,
+  "share_down_2025_26": 76
  },
  "revision_mae": 62.2,
  "validation_mae": {

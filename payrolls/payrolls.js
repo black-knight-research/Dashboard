@@ -42,7 +42,23 @@
     $("#nfp-lede").textContent = `The model expects ${mon(M.now_month, true)} payrolls to ${M.now_v3 < 0 ? "fall" : "rise"} by about ${Math.abs(M.now_v3).toFixed(0)}k, ` +
       `against ${k(last.actual)} first reported for ${mon(last.month, true)}. The largest pushes come from ${top.join(" and ")}. ` +
       `Its own past misses put an 80% range of ${k(M.now_v3 + M.band.q10)} to ${k(M.now_v3 + M.band.q90)} around that. ` +
+      (M.rev_next ? `The ${mon(M.now_month, true)} report should also revise ${M.rev_next.months.map((x) => mon(x, true).split(" ")[0]).join(" and ")} by about ${k(M.rev_next.expected)} combined, so measured against today's figures the net change in jobs works out to about ${k(M.now_v3 + M.rev_next.expected)}. ` : "") +
       (M.partial ? `The ${mon(M.now_month, true)} survey-week claims are not out yet, so this is provisional and updates each week.` : "");
+  }
+
+  function revisions() {
+    const R = D.revisions, N = D.meta.rev_next; if (!R || !N) return;
+    const cell = (v, ref) => { if (v == null) return `<td class="r" style="color:var(--mute)">–</td>`;
+      const d = ref == null ? 0 : v - ref; const c = ref == null || Math.abs(d) < 0.5 ? "" : d < 0 ? "color:var(--red)" : "color:var(--blue)";
+      return `<td class="r" style="${c}">${k(v)}</td>`; };
+    const delta = (v) => (v == null ? `<td class="r" style="color:var(--mute)">–</td>` : `<td class="r" style="${v < 0 ? "color:var(--red)" : v > 0 ? "color:var(--blue)" : ""}">${k(v)}</td>`);
+    $("#nfp-rev tbody").innerHTML = R.map((r) => `<tr><td>${mon(r.month, true)}</td><td>${day(r.release)}</td><td class="r"><b>${k(r.first)}</b></td>${cell(r.second, r.first)}${cell(r.third, r.second ?? r.first)}${cell(r.latest, r.third ?? r.second ?? r.first)}` +
+      `${delta(r.latest != null && r.first != null ? r.latest - r.first : null)}<td class="r" title="${esc(r.net_rev_months.map((x) => mon(x, true)).join(" + "))}" style="${r.net_rev < 0 ? "color:var(--red)" : r.net_rev > 0 ? "color:var(--blue)" : ""}">${r.net_rev == null ? (r.month === "2025-10" ? "with Nov" : "–") : k(r.net_rev)}</td><td class="r">${k(r.v3)}</td></tr>`).join("");
+    const T = N.score.test;
+    $("#nfp-rev-sum").innerHTML = `Revisions have run mostly one way: across 2025–26, ${N.share_down_2025_26}% of months ended lower after their two monthly revisions, and the average month lost ${Math.abs(N.avg_total_2025_26).toFixed(0)}k. ` +
+      `In ${T.down} of the last ${T.n} reports the two prior months were revised down, and the average report took ${Math.abs(T.mean_actual).toFixed(0)}k off them. ` +
+      `<b>Next report (${day(N.release)}):</b> expected net revision to ${N.months.map((x) => mon(x, true)).join(" and ")} of about ${k(N.expected)} (${mon(N.months[1], true).split(" ")[0]} first-to-second ${k(N.d1)}, ${mon(N.months[0], true).split(" ")[0]} second-to-third ${k(N.d2)}). ` +
+      `Red means revised down from the previous estimate, blue up.`;
   }
 
   function main() {
@@ -115,13 +131,13 @@
   }
 
   async function boot() {
-    const names = ["backtest", "accuracy", "weights", "states", "meta"];
+    const names = ["backtest", "accuracy", "weights", "states", "meta", "revisions"];
     (await Promise.all(names.map(get))).forEach((d, i) => (D[names[i]] = d));
     if (!D.backtest || !D.meta) { $("#nfp-lede").textContent = "The payrolls model data could not be loaded."; return; }
     D.labels = D.meta.labels; D.units = D.meta.units;
     pal();
     const run = (f) => { try { f(); } catch (e) { console.error(e); } };
-    [figs, main, progress, drivers, weights, states].forEach(run);
+    [figs, main, revisions, progress, drivers, weights, states].forEach(run);
     document.querySelectorAll("#nfp-mapmode button").forEach((b) => b.addEventListener("click", () => {
       mapMode = b.dataset.m; document.querySelectorAll("#nfp-mapmode button").forEach((x) => x.setAttribute("aria-pressed", x === b)); run(states); }));
     $("#nfp-asof").innerHTML = D.meta.asof_html;

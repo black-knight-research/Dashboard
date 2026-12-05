@@ -9,6 +9,11 @@ num = lambda v, d=1: None if v is None or not np.isfinite(v) else round(float(v)
 json.dump([{"month": m, "release": r["release"], "actual": num(r["actual"]), "revised": num(r["revised"]),
             "v1": num(r["v1"]), "v2": num(r["v2"]), "v3": num(r["v3"])} for m, r in R.iterrows()], open(f"{OUT}/backtest.json", "w"))
 
+# standalone revisions table: every estimate of each month, newest first
+json.dump([{"month": r["month"], "release": r["release"], "first": num(r["first"], 0), "second": num(r["second"], 0), "third": num(r["third"], 0),
+            "latest": num(r["latest"], 0), "net_rev": num(r["net_rev_in_report"], 0), "net_rev_months": r["net_rev_months"], "v3": num(r["v3"], 0)}
+           for r in reversed(res.get("revisions", []))], open(f"{OUT}/revisions.json", "w"))
+
 LAB = {"v1": "v1 Naive (3-month average as known then)", "v2": "v2 One regression on all drivers", "v3": "v3 Fine-tuned ensemble"}
 json.dump([{"version": v, "label": LAB[v], **s} for v, s in res["summary"].items()], open(f"{OUT}/accuracy.json", "w"))
 
@@ -67,7 +72,7 @@ lastm = lambda c: pd.Timestamp(lastd(c)).strftime("%B %Y") if lastd(c) else "n/a
 meta = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "now_month": res["now"], "now_release": res["now_release"],
         "now_v3": num(now["v3"]), "now_v1": num(now["v1"]), "now_v2": num(now["v2"]), "partial": not res["ic_ref_known"],
         "contrib": {k: round(v, 1) for k, v in res["contrib"].items()}, "features": res["features_now"], "cutoff": res.get("cutoff"),
-        "labels": LABELS, "units": UNITS, "band": res["band"], "dm": res["dm"], "revision_mae": res["revision_mae"], "validation_mae": res["validation_mae"],
+        "labels": LABELS, "units": UNITS, "band": res["band"], "dm": res["dm"], "rev_next": res.get("rev_next"), "revision_mae": res["revision_mae"], "validation_mae": res["validation_mae"],
         "asof_html": (f"<b>Data as of:</b> jobless claims to the week of {day(lastd('ICSA'))} (51 states to {day(wk.strftime('%Y-%m-%d'))}); "
                       f"ADP to {lastm('ADPMNUSNERSA')}; JOLTS to {lastm('JTSHIL')}; Indeed postings to {day(lastd('IHLIDXUS'))}; "
                       f"state payrolls to {SP.index[-1].strftime('%B %Y')}; payroll vintages from ALFRED to the {day(R['release'].iloc[-2])} release. "

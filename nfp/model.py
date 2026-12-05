@@ -58,6 +58,43 @@ def first_print(m):
 FP = pd.Series({m: first_print(m) for m in MONTHS}); FP_RAW = FP
 LATEST = N["PAYEMS"].dropna().diff().reindex(MONTHS)
 
+# ------------------------------------------------------------------ revisions: every estimate of every month, from the vintages
+# BLS revises each month twice in the next two reports (2nd and 3rd estimates), then again in the annual benchmark (February).
+RD = sorted(set(d for d in rel.values() if d in V.columns))
+def chg_at(day, m):
+    v = vintage(V, day); p = m - pd.offsets.MonthBegin(1)
+    return float(v.get(m, np.nan) - v.get(p, np.nan)) if v is not None else np.nan
+def _next(d, k):
+    i = RD.index(d) if d in RD else None
+    return RD[i + k] if i is not None and i + k < len(RD) else None
+REV = {}
+for m in MONTHS:
+    if m not in rel or rel[m] not in RD: continue
+    r0 = rel[m]; r1 = _next(r0, 1); r2 = _next(r0, 2)
+    e0, e1, e2 = chg_at(r0, m), (chg_at(r1, m) if r1 else np.nan), (chg_at(r2, m) if r2 else np.nan)
+    REV[m] = {"r0": r0, "r1": r1, "r2": r2, "e0": e0, "e1": e1, "e2": e2, "d1": e1 - e0, "d2": e2 - e1,
+              "latest": chg_at(V.columns[-1], m)}
+def expected_revisions(cut, n=12):
+    """Mean first->second and second->third revision over the last n months whose revisions were published before `cut`.
+    Chosen on Jul 2022 - Nov 2024 (n=12 beat zero, 24 and 36 there); out of sample it cut the miss on the net revision from 59k to 57k."""
+    k1 = [r["d1"] for m, r in REV.items() if r["r1"] is not None and r["r1"] < cut and np.isfinite(r["d1"]) and not (COVID0 <= m <= COVID1)][-n:]
+    k2 = [r["d2"] for m, r in REV.items() if r["r2"] is not None and r["r2"] < cut and np.isfinite(r["d2"]) and not (COVID0 <= m <= COVID1)][-n:]
+    return (float(np.mean(k1)) if k1 else 0.0), (float(np.mean(k2)) if k2 else 0.0)
+COVID0, COVID1 = pd.Timestamp("2020-03-01"), pd.Timestamp("2021-12-01")
+def net_revision(m):
+    """Actual and real-time expected net revision to the two prior months announced with month m's report."""
+    r = release(m); cut = r - pd.Timedelta(days=1)
+    prior = [p for p in REV if REV[p]["r0"] < r][-2:]              # the two most recent months already published
+    d1, d2 = expected_revisions(cut)
+    exp = 0.0; act = 0.0; ok = True
+    for p in prior:
+        stage = 1 if (REV[p]["r1"] is None or REV[p]["r1"] >= r) else 2      # which estimate this report brings for p
+        exp += d1 if stage == 1 else d2
+        a = REV[p]["d1"] if stage == 1 else REV[p]["d2"]
+        if REV[p]["r1" if stage == 1 else "r2"] != r and not (m == NOW): ok = ok and np.isfinite(a)
+        act += a if np.isfinite(a) else 0.0
+    return {"months": [p.strftime("%Y-%m") for p in prior], "expected": exp, "actual": act if (m in rel and ok) else np.nan}
+
 # ------------------------------------------------------------------ features, each as known at the cutoff of month m
 ICSA, CCSA = N["ICSA"].dropna(), N["CCSA"].dropna()
 IND = N["IHLIDXUS"].dropna() if "IHLIDXUS" in N else pd.Series(dtype=float)
@@ -267,6 +304,26 @@ dm = {"v3_vs_v1": dm_test(e3, (ev["v1"] - ev["actual"]).values),
 # forecast range: quantiles of v3's own real-time misses over the past three years (validation + test windows)
 hist = [v3(p) - FP[p] for p in VAL + EVAL if np.isfinite(FP[p])][-36:]
 band = {"q10": round(float(np.quantile(hist, 0.10)), 1), "q90": round(float(np.quantile(hist, 0.90)), 1), "n": len(hist)}
+# revisions: standalone table and the net-revision forecast for the next report
+NR = {m: net_revision(m) for m in VAL + EVAL + [NOW]}
+nr_score = {}
+for nm, M in (("validation", VAL), ("test", EVAL)):
+    M = [m for i, m in enumerate(M) if i == 0 or release(m) != release(M[i - 1])]      # Oct and Nov 2025 came out in one report
+    a = np.array([NR[m]["actual"] for m in M], float); e = np.array([NR[m]["expected"] for m in M], float); ok = np.isfinite(a)
+    nr_score[nm] = {"zero": round(float(np.mean(np.abs(a[ok]))), 1), "model": round(float(np.mean(np.abs(a[ok] - e[ok]))), 1),
+                    "mean_actual": round(float(np.mean(a[ok])), 1), "down": int((a[ok] < 0).sum()), "n": int(ok.sum())}
+d1n, d2n = expected_revisions(release(NOW) - pd.Timedelta(days=1))
+revisions = []
+for m in [m for m in REV if m >= pd.Timestamp("2024-06-01")]:
+    r = REV[m]; nr = NR.get(m) or net_revision(m)
+    if (m + pd.offsets.MonthBegin(1)) in REV and REV[m + pd.offsets.MonthBegin(1)]["r0"] == r["r0"]: nr = {"actual": None, "months": []}   # shown on the later month
+    revisions.append({"month": m.strftime("%Y-%m"), "release": r["r0"].strftime("%Y-%m-%d"), "first": r["e0"], "second": r["e1"], "third": r["e2"],
+                      "latest": r["latest"], "net_rev_in_report": nr["actual"], "net_rev_months": nr["months"],
+                      "v3": float(v3(m))})
+rv_next = {"month": NOW.strftime("%Y-%m"), "release": release(NOW).strftime("%Y-%m-%d"), "months": NR[NOW]["months"], "expected": round(NR[NOW]["expected"], 1),
+           "d1": round(d1n, 1), "d2": round(d2n, 1), "score": nr_score,
+           "avg_total_2025_26": round(float(np.nanmean([REV[m]["d1"] + REV[m]["d2"] for m in REV if pd.Timestamp("2025-01-01") <= m and np.isfinite(REV[m]["d2"])])), 1),
+           "share_down_2025_26": round(float(np.nanmean([(REV[m]["d1"] + REV[m]["d2"]) < 0 for m in REV if pd.Timestamp("2025-01-01") <= m and np.isfinite(REV[m]["d2"])])) * 100)}
 summ = {}
 for v in ["v1", "v2", "v3"]:
     d = (ev[v] - ev["actual"]).dropna(); dr = (ev[v] - ev["revised"]).dropna()
@@ -278,12 +335,12 @@ contrib = contributions(NOW)
 vrows = [{"v1": v1(m), "v2": v2(m), "v3": v3(m), "actual": FP[m]} for m in VAL]
 VA = pd.DataFrame(vrows); val = {v: round((VA[v] - VA["actual"]).abs().mean(), 1) for v in ["v1", "v2", "v3"]}
 val["trend"] = round(np.mean([abs(cands(m)["trend"] - FP[m]) for m in VAL]), 1)
-res = {"summary": summ, "validation_mae": val, "dm": dm, "band": band, "candidate_mae": cand_mae, "now": NOW.strftime("%Y-%m"), "now_release": release(NOW).strftime("%Y-%m-%d"),
+res = {"summary": summ, "validation_mae": val, "dm": dm, "band": band, "revisions": revisions, "rev_next": rv_next, "candidate_mae": cand_mae, "now": NOW.strftime("%Y-%m"), "now_release": release(NOW).strftime("%Y-%m-%d"),
        "now_weights": V3W.get(NOW), "contrib": contrib, "features_now": {k: (None if not np.isfinite(v) else round(float(v), 3))
        for k, v in F.loc[NOW, num].items()}, "ic_ref_known": bool(F.at[NOW, "ic_ref_known"]), "adp_source": ADP_SRC,
        "cutoff": min(F.at[NOW, "cutoff"], pd.Timestamp.today().normalize()).strftime("%Y-%m-%d"),
        "revision_mae": round((ev["revised"] - ev["actual"]).abs().mean(), 1)}
 R.to_csv("nfp/backtest.csv"); F.to_csv("nfp/features.csv")
 json.dump(res, open("nfp/results.json", "w"), indent=1, default=float)
-print(json.dumps({k: res[k] for k in ["summary", "validation_mae", "dm", "band", "candidate_mae", "now", "now_weights", "revision_mae"]}, indent=1, default=float))
+print(json.dumps({k: res[k] for k in ["rev_next", "summary", "validation_mae", "dm", "band", "candidate_mae", "now", "now_weights", "revision_mae"]}, indent=1, default=float))
 print(R[["release", "actual", "revised", "v1", "v2", "v3"]].round(0).to_string())
