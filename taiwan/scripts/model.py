@@ -234,5 +234,7 @@ except Exception as e:
 
 json.dump(summary, open(f"{OUT}/summary.json", "w"), indent=1, default=float)
 print(json.dumps(summary, indent=1, default=str)[:3000])
-for r in res: print(r["name"], {k: v for k, v in r.items() if k != "curve"})
-print("lags", lags); print("choices", [(c["month"], c["signal"], c["h"], c["sign"]) for c in choice[-6:]])
+if os.path.exists(f"{OUT}/flows.json"):
+    fl_ = json.load(open(f"{OUT}/flows.json"))
+    for r in fl_["results"]: print(r["name"], {k: v for k, v in r.items() if k != "curve"})
+    print("lags", fl_["lags"]); print("choices", [(c["month"], c["signal"], c["h"], c["sign"]) for c in fl_["choice"][-6:]])
