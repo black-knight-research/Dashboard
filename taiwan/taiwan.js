@@ -168,9 +168,15 @@ function tenorInit() {
 }
 let fxDraw;
 function fxInit() {
-  const o = FX.ohlc;
-  fxDraw = candle("fk", () => o, { dp: 3, unit: "", upRed: true, upWord: "dollar trending higher (TWD weakening)", dnWord: "dollar trending lower (TWD strengthening)" });
-  fxDraw();
+  const o = FX.ohlc, NDF = FX.ndf || {}, picks = ["Spot", ...Object.keys(NDF)];
+  let sel = "Spot";
+  const head = () => { $("#fk-h").innerHTML = sel === "Spot" ? `USDTWD <small>spot · daily · TWD per USD (up = weaker TWD)</small>` : `USDTWD ${sel} NDF <small>outright forward · daily · TWD per USD (up = weaker TWD)</small>`; };
+  $("#fk-pick").innerHTML = picks.map((t) => `<button type="button" data-t="${t}" aria-pressed="${t === sel}">${t === "Spot" ? "Spot" : t + " NDF"}</button>`).join("");
+  $("#fk-pick").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; sel = b.dataset.t; $("#fk-pick").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); head(); fxDraw(); };
+  fxDraw = candle("fk", () => (sel === "Spot" ? o : { d: o.d, ...NDF[sel] }), { dp: 3, unit: "", upRed: true, upWord: "dollar trending higher (TWD weakening)", dnWord: "dollar trending lower (TWD strengthening)",
+    note: () => sel === "Spot" ? "Each candle opens at the prior day's close, because the source feed does not carry a separate open for USDTWD."
+      : `${sel} NDF candles are the spot candle shifted by that day's ${sel} forward points (${sg(NDF[sel].pips.at(-1), 1)} pips on the latest day), closing on TAIFEX's end-of-day ${sel} NDF evaluation.` });
+  head(); fxDraw();
   $("#t-ndf thead").innerHTML = `<tr><th>Tenor</th><th class="r">Outright</th><th class="r">Points (pips)</th><th class="r">Annualised %</th><th class="r">US yield %</th><th class="r">Implied TWD %</th><th class="r">Onshore IRS %</th><th class="r">Basis bp</th></tr>`;
   $("#t-ndf tbody").innerHTML = FX.term.map((r) => `<tr><td class="t">${r.t}</td><td class="r num">${f(r.fwd, 4)}</td><td class="r num ${r.pips < 0 ? "neg" : "pos"}">${sg(r.pips, 1)}</td><td class="r num">${sg(r.ann_pct, 2)}</td><td class="r num">${f(r.usd, 2)}</td><td class="r num"><b>${f(r.implied, 3)}</b></td><td class="r num">${f(r.irs, 3)}</td><td class="r num ${r.basis_bp < 0 ? "neg" : "pos"}">${sg(r.basis_bp, 0)}</td></tr>`).join("");
   $("#ndf-cap").textContent = `TAIFEX end-of-day NDF evaluation curve on ${fmtD(FX.asof)} against the ${esc(FX.spot_src)} of ${f(FX.spot, 3)}. Implied TWD yield = (forward ÷ spot) × (1 + US rate × days/360) − 1, annualised on 365 days; US rates are Treasury bill/note yields interpolated to each tenor. Basis is implied minus onshore IRS at the same tenor.`;

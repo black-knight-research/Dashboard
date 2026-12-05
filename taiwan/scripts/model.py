@@ -79,8 +79,22 @@ term = [{"t": t, "fwd": r4(N.at[k0, t]), "pips": r4(pts[t][-1], 1), "ann_pct": r
 for r in term: r["basis_bp"] = r4((r["implied"] - r["irs"]) * 100, 1) if r["implied"] is not None and r["irs"] is not None else None
 irs3 = E["3M"].reindex(nd); irs1 = E["1Y"].reindex(nd)
 fxd = [k for k in FX.index if k >= nd[0]]
+# Yahoo's TWD=X open is almost always a copy of the close, which flattens every candle into a bar. FX trades
+# nearly round the clock, so open each day at the prior close and widen the high/low to contain it.
+FXc = FX.copy(); po = FXc["close"].shift(1)
+bad = (FXc["open"] - FXc["close"]).abs() <= (FXc["high"] - FXc["low"]) * 0.02
+FXc.loc[bad & po.notna(), "open"] = po
+FXc["high"] = FXc[["high", "open", "close"]].max(axis=1); FXc["low"] = FXc[["low", "open", "close"]].min(axis=1)
+# NDF outright candles per tenor: spot candle shifted by that day's TAIFEX end-of-day forward points
+# (NDF evaluation minus the USD/NTD reference), closing on the NDF evaluation itself
+ndf_c = {}
+for t in ndt:
+    ptw = pd.Series({k: N.at[k, t] - spot[k] for k in nd}).reindex(fxd).ffill()
+    o = FXc.loc[fxd, "open"] + ptw; c = (FXc.loc[fxd, "close"] + ptw).where(~N[t].reindex(fxd).notna(), N[t].reindex(fxd))
+    h = pd.concat([FXc.loc[fxd, "high"] + ptw, o, c], axis=1).max(axis=1); l = pd.concat([FXc.loc[fxd, "low"] + ptw, o, c], axis=1).min(axis=1)
+    ndf_c[t] = {"o": lst(o), "h": lst(h), "l": lst(l), "c": lst(c), "pips": lst(ptw * 1000, 1)}
 dump("fx", {"asof": k0, "spot": r4(spot[k0], 4), "spot_src": "TAIFEX USD/NTD reference" if REF is not None else "Yahoo",
-            "ohlc": {"d": fxd, "o": lst(FX.loc[fxd, "open"]), "h": lst(FX.loc[fxd, "high"]), "l": lst(FX.loc[fxd, "low"]), "c": lst(FX.loc[fxd, "close"])},
+            "ohlc": {"d": fxd, "o": lst(FXc.loc[fxd, "open"]), "h": lst(FXc.loc[fxd, "high"]), "l": lst(FXc.loc[fxd, "low"]), "c": lst(FXc.loc[fxd, "close"])}, "ndf": ndf_c,
             "term": term, "hist": {"d": nd, "spot": lst(spot[nd]), "imp3m": lst(imp.get("3M", []), 3), "imp1y": lst(imp.get("1Y", []), 3),
                                    "irs3m": lst(irs3, 3), "irs1y": lst(irs1, 3), "pts3m": lst(pts.get("3M", []), 1), "pts1y": lst(pts.get("1Y", []), 1)}})
 summary["fx"] = {"spot": float(spot[k0]), "imp3m": term[[r["t"] for r in term].index("3M")]["implied"], "pts1y": term[[r["t"] for r in term].index("1Y")]["pips"]}
