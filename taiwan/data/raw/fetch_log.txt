@@ -2,13 +2,13 @@ irs E: 759 days 2023-11-01..2026-12-04 cols ['1W', '2W', '1M', '2M', '3M', '6M',
 irs B: 759 days 2023-11-01..2026-12-04 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
 irs I: 759 days 2023-11-01..2026-12-04 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
 ndf E: 759 days 2023-11-01..2026-12-04 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
-  [curves took 8s]
+  [curves took 9s]
 Yahoo TWD=X: 1300 days to 2026-12-04, last 32.918, dividends 0
 Yahoo ^TWII: 1212 days to 2026-12-04, last 40963.461, dividends 0
 Yahoo 2330.TW: 1212 days to 2026-12-04, last 2260.000, dividends 20
   [<lambda> took 1s]
 TAIFEX 2330 futures: 43 rows for 20261204
-  [tsmc_futures took 2s]
+  [tsmc_futures took 1s]
 FRED DGS1MO failed: The read operation timed out
 US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-03
   [fred took 29s]
@@ -17,4 +17,4 @@ USD/NTD reference: 759 days to 2026-12-04
 TWSE FINI: 751 days to 2026-12-04 (units: NT$100m)
   [fini took 0s]
 TAIFEX inst raw: (2127, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
-  [fut_inst took 4s]
+  [fut_inst took 5s]
