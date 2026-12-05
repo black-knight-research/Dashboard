@@ -213,12 +213,17 @@ function fxInit() {
 // ---------------------------------------------------------------- flows research
 function flows() {
   const D = FL.d; let n = rangeBar($("#r-flow"), "3Y", (k) => { n = k; drawF(); });
+  let inv = true; try { inv = localStorage.getItem("tw-flow-inv") !== "0"; } catch (e) {}
+  const invBar = () => { $("#flow-inv").innerHTML = [["1", "Inverted (up = stronger TWD)"], ["0", "Actual (up = weaker TWD)"]].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${(k === "1") === inv}">${t}</button>`).join("");
+    $("#flow-foot").textContent = inv ? "USDTWD is drawn inverted, so both lines rise when foreign money comes in and the TWD strengthens." : "USDTWD is drawn as quoted, so a rising red line is a weaker TWD; foreign buying usually shows up as the blue line rising while the red line falls."; };
+  $("#flow-inv").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; inv = b.dataset.k === "1"; try { localStorage.setItem("tw-flow-inv", inv ? "1" : "0"); } catch (e) {} invBar(); drawF(); };
+  invBar();
   const drawF = () => { const s = Math.max(0, D.length - n), cum0 = FL.cum[s] ?? 0;
     chart("c-flow", { data: { labels: D.slice(s).map(fmtD), datasets: [
-      { type: "line", label: "USDTWD (right, inverted: up = stronger TWD)", data: FL.usd.slice(s), borderColor: C.red, yAxisID: "y1", borderWidth: 2 },
+      { type: "line", label: inv ? "USDTWD (right, inverted: up = stronger TWD)" : "USDTWD (right, actual: up = weaker TWD)", data: FL.usd.slice(s), borderColor: C.red, yAxisID: "y1", borderWidth: 2 },
       { type: "line", label: "Cumulative foreign net buying, NT$bn (left)", data: FL.cum.slice(s).map((v) => v - cum0), borderColor: C.blue, yAxisID: "y", borderWidth: 2 },
       { type: "bar", label: "Daily foreign net buying, NT$bn", data: FL.fini.slice(s), backgroundColor: FL.fini.slice(s).map((v) => alpha(v >= 0 ? C.blue : C.red, 0.35)), yAxisID: "y2", borderWidth: 0 }] },
-      options: { scales: { y: { position: "left", ticks: { callback: (v) => v.toFixed(0) } }, y1: { position: "right", reverse: true, grid: { display: false }, ticks: { color: C.mute, callback: (v) => v.toFixed(2) } }, y2: { display: false, position: "left" } },
+      options: { scales: { y: { position: "left", ticks: { callback: (v) => v.toFixed(0) } }, y1: { position: "right", reverse: inv, grid: { display: false }, ticks: { color: C.mute, callback: (v) => v.toFixed(2) } }, y2: { display: false, position: "left" } },
         plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label.split(" (")[0]}: ${it.datasetIndex === 0 ? f(it.raw, 3) : sg(it.raw, 1)}` } } } } });
     chart("c-roll", { type: "line", data: { labels: D.slice(s).map(fmtD), datasets: [{ label: "60-day correlation: daily foreign flow vs USDTWD change", data: FL.roll60.slice(s), borderColor: C.ink, fill: { target: { value: 0 }, above: alpha(C.blue, 0.12), below: alpha(C.red, 0.12) } }] },
       options: { scales: { y: { min: -1, max: 0.4 } }, plugins: { tooltip: { callbacks: { label: (it) => `corr ${f(it.raw, 2)}` } } } } }); };
