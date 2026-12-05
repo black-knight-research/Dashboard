@@ -224,7 +224,11 @@ def news():
           'Taiwan life insurers currency hedging', 'Taiwan forex OR currency intervention', 'Taiwan inflation central bank']
     fx = re.compile(r"\b(dollar|currency|currencies|forex|fx|exchange rate|rate|rates|yield|yields|bond|bonds|central bank|cbc|interest|inflation|hedg\w*|swap|appreciat\w*|depreciat\w*|intervention|monetary)\b", re.I)
     tw = re.compile(r"taiwan|nt dollar|\bntd\b|\btwd\b|\bnt\$", re.I)
-    junk = re.compile(r"revenue|earnings|sales|profit|tariff deal|chip|semiconductor|stocks? (close|end|open)", re.I)
+    junk = re.compile(r"revenue|earnings|sales|profit|tariff deal|chip|semiconductor|stocks? (close|end|open)|\bconvert\b|converter|price (chart|prediction)|"
+                      r"\bchart\b|\bfund\b|\(0P0|\btoday\b.*\brate\b|exchange rate today|\bto (usd|twd)\b|calculator|forecast \d{4}|quote", re.I)
+    badsrc = re.compile(r"bybit|binance|coinbase|okx|kucoin|yahoo finance|xe\.com|wise|exchange-rates|exchangerates|currency converter|morningstar|investing\.com|tradingview|fx-rate|biggo", re.I)
+    good = re.compile(r"focus taiwan|central news agency|\bcna\b|taipei times|reuters|bloomberg|nikkei|taiwan news|wall street journal|financial times|business times|"
+                      r"south china morning post|scmp|commonwealth|the edge|cnbc|barron|marketwatch|ft\.com|economist|digitimes|taiwan today|rti", re.I)
     items, seen, cut = [], set(), dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)
     for q in qs:
         try:
@@ -237,16 +241,17 @@ def news():
             if src and title.endswith(" - " + src): title = title[: -len(src) - 3]
             try: when = email.utils.parsedate_to_datetime(it.findtext("pubDate"))
             except Exception: continue
-            if when < cut or not tw.search(title) or not fx.search(title) or junk.search(title): continue
+            if when < cut or not tw.search(title) or not fx.search(title) or junk.search(title) or badsrc.search(src): continue
             key = re.sub(r"[^a-z0-9]", "", title.lower())[:60]
             if key in seen: continue
             seen.add(key)
             items.append({"title": title.strip(), "source": src, "url": it.findtext("link"), "at": when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-                          "score": len(set(m.lower() for m in fx.findall(title)))})
+                          "good": int(bool(good.search(src))), "score": len(set(m.lower() for m in fx.findall(title)))})
         time.sleep(1)
-    # most recent first; among the same day, the headline that hits more FX/rates terms
-    items.sort(key=lambda r: (r["at"][:10], r["score"], r["at"]), reverse=True)
-    top = [{k: v for k, v in r.items() if k != "score"} for r in items[:5]]
+    # most recent day first; within a day, recognised news outlets first, then the headline hitting more FX/rates terms
+    items.sort(key=lambda r: (r["at"][:10], r["good"], r["score"], r["at"]), reverse=True)
+    json.dump(items, open(f"{RAW}/news_candidates.json", "w"), ensure_ascii=False, indent=0)
+    top = [{k: v for k, v in r.items() if k not in ("score", "good")} for r in items[:5]]
     if top:
         json.dump({"asof": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "items": top}, open("taiwan/data/news.json", "w"), ensure_ascii=False, separators=(",", ":"))
     log.append(f"news: {len(items)} relevant headlines, kept {len(top)}")
