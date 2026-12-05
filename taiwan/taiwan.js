@@ -43,7 +43,7 @@ function newsBox(N) {
   const ago = (t) => { const h = (Date.now() - Date.parse(t)) / 36e5; return h < 1 ? "just now" : h < 24 ? Math.round(h) + "h ago" : Math.round(h / 24) + "d ago"; };
   const safe = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
   $("#news-list").innerHTML = N.items.slice(0, 5).map((r) => `<li><a href="${esc(safe(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><small>${esc(r.source)} · ${ago(r.at)}</small></li>`).join("");
-  $("#news-f").textContent = `Latest 5 headlines from the past week (Google News), refreshed with the data runs.`;
+  $("#news-f").textContent = `Latest 5 headlines from the past week (Google News; Chinese-language outlets fill in when English coverage is thin), refreshed with the data runs.`;
   $("#news").hidden = false;
 }
 

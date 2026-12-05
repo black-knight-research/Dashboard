@@ -6,7 +6,7 @@ past days never change, so each run only asks for what is missing.
   TWSE trading value by investor type (foreign investors' daily net buy/sell of listed stocks)
   TAIFEX foreign institutions' net open interest in TAIEX futures;  TAIFEX daily futures report (2330: CDF, QFF)
   FRED US Treasury bill/note yields (to turn NDF forwards into implied TWD yields)
-  Google News RSS: the 5 latest Taiwan FX and rates headlines -> taiwan/data/news.json"""
+  Google News RSS: the 5 latest Taiwan FX and rates headlines (English first, Chinese to fill) -> taiwan/data/news.json"""
 import io, json, os, re, time, datetime as dt, urllib.parse, urllib.request
 import pandas as pd
 
@@ -221,18 +221,22 @@ def fred():
 def news():
     import email.utils, html as H, xml.etree.ElementTree as ET
     qs = ['"Taiwan dollar"', '"NT dollar" OR "New Taiwan dollar"', 'Taiwan central bank interest rate', 'Taiwan bond yields',
-          'Taiwan life insurers currency hedging', 'Taiwan forex OR currency intervention', 'Taiwan inflation central bank']
+          'Taiwan life insurers currency hedging', 'Taiwan forex OR currency intervention', 'Taiwan inflation central bank',
+          'Taiwan foreign exchange reserves', 'Taiwan government bond auction', 'Taiwan exporters dollar selling', 'Taiwan rate hike OR rate cut']
+    zh_qs = ['新台幣 匯率', '央行 升息 OR 降息 台灣', '公債 殖利率 台灣', '壽險 避險 新台幣', '外匯存底 央行', '台幣 換匯 OR 外資 匯出']
+    zh = re.compile(r"新台幣|台幣|匯率|匯市|央行|利率|殖利率|公債|升息|降息|外匯|換匯|避險|通膨|貨幣政策")
     fx = re.compile(r"\b(dollar|currency|currencies|forex|fx|exchange rate|rate|rates|yield|yields|bond|bonds|central bank|cbc|interest|inflation|hedg\w*|swap|appreciat\w*|depreciat\w*|intervention|monetary)\b", re.I)
     tw = re.compile(r"taiwan|nt dollar|\bntd\b|\btwd\b|\bnt\$", re.I)
     junk = re.compile(r"revenue|earnings|sales|profit|tariff deal|chip|semiconductor|stocks? (close|end|open)|\bconvert\b|converter|price (chart|prediction)|"
                       r"\bchart\b|\bfund\b|\(0P0|\btoday\b.*\brate\b|exchange rate today|\bto (usd|twd)\b|calculator|forecast \d{4}|quote", re.I)
-    badsrc = re.compile(r"bybit|binance|coinbase|okx|kucoin|yahoo finance|xe\.com|wise|exchange-rates|exchangerates|currency converter|morningstar|investing\.com|tradingview|fx-rate|biggo", re.I)
+    badsrc = re.compile(r"bybit|binance|coinbase|okx|kucoin|yahoo finance|xe\.com|wise|exchange-rates|exchangerates|currency converter|morningstar|investing\.com|tradingview|fx-rate|tipranks", re.I)
     good = re.compile(r"focus taiwan|central news agency|\bcna\b|taipei times|reuters|bloomberg|nikkei|taiwan news|wall street journal|financial times|business times|"
                       r"south china morning post|scmp|commonwealth|the edge|cnbc|barron|marketwatch|ft\.com|economist|digitimes|taiwan today|rti", re.I)
     items, seen, cut = [], set(), dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)
-    for q in qs:
+    for q, lang in [(q, "en") for q in qs] + [(q, "zh") for q in zh_qs]:
         try:
-            x = http("https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:7d", "hl": "en-SG", "gl": "SG", "ceid": "SG:en"}))
+            loc = {"hl": "en-SG", "gl": "SG", "ceid": "SG:en"} if lang == "en" else {"hl": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"}
+            x = http("https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:7d", **loc}))
             root = ET.fromstring(x)
         except Exception as e:
             log.append(f"news {q}: {e}"); continue
@@ -241,20 +245,27 @@ def news():
             if src and title.endswith(" - " + src): title = title[: -len(src) - 3]
             try: when = email.utils.parsedate_to_datetime(it.findtext("pubDate"))
             except Exception: continue
-            if when < cut or not tw.search(title) or not fx.search(title) or junk.search(title) or badsrc.search(src): continue
+            if when < cut or badsrc.search(src): continue
+            if lang == "en" and (not tw.search(title) or not fx.search(title) or junk.search(title)): continue
+            if lang == "zh" and (not zh.search(title) or re.search(r"營收|獲利|EPS|股價|目標價|基金|換算|走勢圖|即時匯率|牌告", title)): continue
             key = re.sub(r"[^a-z0-9]", "", title.lower())[:60]
             if key in seen: continue
             seen.add(key)
             items.append({"title": title.strip(), "source": src, "url": it.findtext("link"), "at": when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-                          "good": int(bool(good.search(src))), "score": len(set(m.lower() for m in fx.findall(title)))})
+                          "lang": lang, "good": int(bool(good.search(src) or re.search(r"中央社|經濟日報|工商時報|鉅亨|聯合|自由時報|中時|財訊|商周|天下", src))),
+                          "score": len(set(m.lower() for m in (fx.findall(title) if lang == "en" else zh.findall(title))))})
         time.sleep(1)
     # most recent day first; within a day, recognised news outlets first, then the headline hitting more FX/rates terms
-    items.sort(key=lambda r: (r["at"][:10], r["good"], r["score"], r["at"]), reverse=True)
+    key = lambda r: (r["at"][:10], r["good"], r["score"], r["at"])
+    items.sort(key=key, reverse=True)
     json.dump(items, open(f"{RAW}/news_candidates.json", "w"), ensure_ascii=False, indent=0)
-    top = [{k: v for k, v in r.items() if k not in ("score", "good")} for r in items[:5]]
+    # English first; Chinese-language Taiwanese outlets fill any of the 5 slots English leaves empty
+    en = [r for r in items if r["lang"] == "en"][:5]; pick = en + [r for r in items if r["lang"] == "zh"][: 5 - len(en)]
+    pick.sort(key=key, reverse=True)
+    top = [{k: v for k, v in r.items() if k not in ("score", "good")} for r in pick]
     if top:
         json.dump({"asof": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "items": top}, open("taiwan/data/news.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    log.append(f"news: {len(items)} relevant headlines, kept {len(top)}")
+    log.append(f"news: {len(items)} relevant headlines ({sum(r['lang'] == 'en' for r in items)} English), kept {len(top)}")
 
 for f in (curves, lambda: [yahoo("TWD=X", "usdtwd"), yahoo("^TWII", "taiex"), yahoo("2330.TW", "tsmc")], tsmc_futures, fred, fxref, fini, fut_inst, news):
     t0 = time.time()
