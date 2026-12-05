@@ -151,8 +151,12 @@ def fut_inst():
     while a <= TODAY:
         b = min(a + dt.timedelta(days=28), TODAY)
         try:
-            raw = http("https://www.taifex.com.tw/cht/3/futContractsDateDown", {"queryStartDate": a.strftime("%Y/%m/%d"), "queryEndDate": b.strftime("%Y/%m/%d"), "commodityId": "TXF"}, binary=True)
-            t = raw.decode("big5", "replace") if raw[:1] != b"<" else ""
+            t, e2 = "", b
+            for _ in range(5):                       # TAIFEX answers with an HTML page when the end date has no data yet (today, weekend): step it back
+                raw = http("https://www.taifex.com.tw/cht/3/futContractsDateDown", {"queryStartDate": a.strftime("%Y/%m/%d"), "queryEndDate": e2.strftime("%Y/%m/%d"), "commodityId": "TXF"}, binary=True)
+                t = raw.decode("big5", "replace") if raw.lstrip()[:1] != b"<" else ""
+                if t or e2 <= a: break
+                e2 -= dt.timedelta(days=1); time.sleep(1.5)
             if t:
                 df = pd.read_csv(io.StringIO(t))
                 frames.append(df)
