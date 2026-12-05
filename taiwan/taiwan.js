@@ -69,8 +69,24 @@ function view() {
 // ---------------------------------------------------------------- IRS: curve and table
 function irsCurve() {
   const T = IRS.tenors, lab = { now: "Latest", w1: "1 week ago", m1: "1 month ago", m3: "3 months ago", y1: "1 year ago" }, colr = { now: C.red, w1: C.ink, m1: C.blue, m3: C.gold, y1: C.mute };
-  chart("c-curve", { type: "line", data: { labels: T, datasets: Object.keys(IRS.curves).map((k) => ({ label: lab[k], data: IRS.curves[k], borderColor: colr[k], borderDash: k === "y1" ? [4, 3] : undefined, borderWidth: k === "now" ? 2.6 : 1.4, pointRadius: k === "now" ? 3 : 0 })) },
-    options: { scales: { y: { ticks: { callback: (v) => v.toFixed(2) + "%" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${f(it.raw, 3)}%` } } } } });
+  const short = { w1: "1W", m1: "1M", m3: "3M", y1: "1Y" }, opts = ["w1", "m1", "m3", "y1", "all"].filter((k) => k === "all" || IRS.curves[k]);
+  let cmp; try { cmp = localStorage.getItem("tw-curve-cmp"); } catch (e) {} if (!opts.includes(cmp)) cmp = "w1";
+  const chg = (k) => IRS.curves.now.map((v, i) => (v == null || IRS.curves[k][i] == null ? null : Math.round((v - IRS.curves[k][i]) * 1e4) / 100));
+  $("#cv-pick").innerHTML = opts.map((k) => `<button type="button" data-k="${k}" aria-pressed="${k === cmp}">${k === "all" ? "All" : "vs " + lab[k]}</button>`).join("");
+  $("#cv-pick").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; cmp = b.dataset.k; try { localStorage.setItem("tw-curve-cmp", cmp); } catch (e) {}
+    $("#cv-pick").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); drawCurve(); };
+  const drawCurve = () => {
+    const keys = cmp === "all" ? Object.keys(IRS.curves) : ["now", cmp], hist = keys.filter((k) => k !== "now");
+    chart("c-curve", { type: "line", data: { labels: T, datasets: keys.map((k) => ({ label: lab[k], data: IRS.curves[k], borderColor: colr[k], borderDash: k === "y1" ? [4, 3] : undefined, borderWidth: k === "now" ? 2.6 : 1.6, pointRadius: k === "now" ? 3 : cmp === "all" ? 0 : 2 })) },
+      options: { scales: { y: { ticks: { callback: (v) => v.toFixed(2) + "%" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${f(it.raw, 3)}%` } } } } });
+    const one = hist.length === 1;
+    chart("c-curve-chg", { type: "bar", data: { labels: T, datasets: hist.map((k) => ({ label: `vs ${short[k]}`, data: chg(k),
+        backgroundColor: one ? chg(k).map((v) => alpha(v > 0 ? C.red : C.blue, 0.75)) : alpha(colr[k], 0.75), borderWidth: 0, barPercentage: one ? 0.7 : 0.9 })) },
+      options: { interaction: { mode: "index", intersect: false }, plugins: { legend: { display: !one }, tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${sg(it.raw, 1)}bp` } } },
+        scales: { x: { ticks: { maxTicksLimit: 15 } }, y: { ticks: { callback: (v) => v + "bp", maxTicksLimit: 5 } } } } });
+    $("#cv-chg-h").innerHTML = one ? `<b>Change since ${lab[hist[0]].toLowerCase()}</b>, bp (latest minus then; red = rates up)` : `<b>Change in each tenor</b>, bp, latest minus each earlier curve`;
+  };
+  drawCurve();
   const r = IRS.refs;
   $("#t-irs thead").innerHTML = `<tr><th>Tenor</th><th class="r">Rate %</th><th class="r">1D bp</th><th class="r">1W</th><th class="r">1M</th><th class="r">3M</th><th class="r">YTD</th><th class="r">1Y</th><th class="r">52-wk range</th><th class="r">Pctile</th></tr>`;
   $("#t-irs tbody").innerHTML = IRS.table.map((x) => `<tr><td class="t">${x.t}${x.t === "3M" ? ' <small class="mute">≈ 3M TAIBOR fixing</small>' : ""}</td><td class="r num"><b>${f(x.y, 3)}</b></td>` +
