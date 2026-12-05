@@ -10,61 +10,62 @@
    "n": 24
   },
   "v2": {
-   "mae": 75.5,
-   "rmse": 96.0,
-   "bias": 23.3,
-   "within50": 11,
+   "mae": 81.8,
+   "rmse": 94.6,
+   "bias": -3.1,
+   "within50": 10,
    "sign": 20,
-   "mae_revised": 118.1,
+   "mae_revised": 116.5,
    "n": 24
   },
   "v3": {
-   "mae": 79.7,
-   "rmse": 96.7,
-   "bias": 17.8,
+   "mae": 75.7,
+   "rmse": 90.6,
+   "bias": -5.1,
    "within50": 9,
    "sign": 20,
-   "mae_revised": 121.5,
+   "mae_revised": 113.4,
    "n": 24
   }
  },
+ "validation_mae": {
+  "v1": 90.9,
+  "v2": 75.5,
+  "v3": 80.4,
+  "trend": 92.4
+ },
  "candidate_mae": {
-  "persist": 84.2,
-  "momentum": 75.2,
-  "claims": 85.8,
-  "states": 86.6,
-  "adp": 79.0,
-  "flows": 96.9,
-  "full": 76.7,
-  "full_tight": 77.1
+  "trend": 71.6,
+  "claims_adp_flows": 74.1,
+  "adp_flows": 71.4,
+  "claims_states_flows": 81.5,
+  "adp_states_flows": 77.2,
+  "claims_adp": 76.1,
+  "states51": 83.7,
+  "momentum": 84.2
  },
  "now": "2026-12",
- "now_release": "2027-01-01",
+ "now_release": "2027-01-08",
  "now_weights": {
-  "persist": 0.17,
-  "momentum": 0.277,
-  "claims": 0.174,
-  "states": 0.182,
-  "flows": 0.197
+  "trend": 0.29,
+  "claims_states_flows": 0.269,
+  "states51": 0.248,
+  "momentum": 0.193
  },
  "contrib": {
-  "base": 187.40454255035655,
-  "rt1": 24.582352205254004,
-  "rt3": -15.257254697868866,
-  "rt12": -60.83015932410477,
-  "ic_chg": -6.718423947728255,
-  "ic_z": 23.730451400039456,
-  "cc_chg": -4.28751005097759,
-  "st_claims_yoy": 0.9865877128347742,
-  "st_claims_improving": -2.9996243796332087,
-  "st_breadth3": -7.520696553016268,
-  "st_sum3": 1.4463418752925385,
-  "adp": NaN,
-  "jolts_hires": -0.4888617951383244,
-  "jolts_layoffs": 12.843136758570656,
-  "temp3": 3.2670394239609237,
-  "fed3": -0.8839134834976476,
-  "five_week": 5.372392921008345
+  "base": 45.07697245687348,
+  "ic_chg": 4.545511634937362,
+  "ic_z": 25.30324949709614,
+  "cc_chg": -4.623881094522672,
+  "st_claims_yoy": -0.5962964046593352,
+  "st_breadth3": 3.302205689418398,
+  "st_sum3_dev": 0.997296201829658,
+  "jolts_hires": 0.23875863403016048,
+  "jolts_layoffs": 21.653782048181988,
+  "jolts_quits": -3.0533449100832653,
+  "temp3": 0.6533340680070281,
+  "fed3": 0.29488447259915473,
+  "five_week": 3.150945228751961
  },
  "features_now": {
   "rt1": -6.0,
@@ -91,5 +92,6 @@
  },
  "ic_ref_known": false,
  "adp_source": "vint_adpmnusnersa.csv",
+ "cutoff": "2026-12-05",
  "revision_mae": 62.2
 }

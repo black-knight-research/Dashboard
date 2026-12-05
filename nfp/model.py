@@ -46,7 +46,7 @@ NOW = max(rel) + pd.offsets.MonthBegin(1)                              # next mo
 def release(m):
     if m in rel: return rel[m]
     d12 = pd.Timestamp(m.year, m.month, 12); sat = d12 + pd.Timedelta(days=(5 - d12.weekday()) % 7)
-    return sat + pd.Timedelta(days=20)
+    return sat + pd.Timedelta(days=27 if m.month == 12 else 20)      # December's report always slips a week past New Year
 def ref_sat(m):
     d12 = pd.Timestamp(m.year, m.month, 12); return d12 + pd.Timedelta(days=(5 - d12.weekday()) % 7)
 
@@ -152,18 +152,24 @@ num = [c for c in F.columns if c not in ("cutoff", "ic_ref_known")]
 F[num] = F[num].astype(float)
 
 # ------------------------------------------------------------------ models
+# Payroll surprises are measured against a real-time trend anchor (average of the 6- and 12-month trend as known
+# on the day). Breakeven job growth has shifted a lot since 2019 (immigration), so level regressions fitted on the
+# 2010s pull every forecast toward +190k; forecasting the deviation from trend removes that drift.
+F["anchor"] = (F["rt6"] + F["rt12"]) / 2
+F["adp_dev"] = F["adp"] - F["anchor"]; F["st_sum3_dev"] = F["st_sum3"] - F["anchor"]; F["rt1_dev"] = F["rt1"] - F["anchor"]
 COVID = (pd.Timestamp("2020-03-01"), pd.Timestamp("2021-12-01"))
-SETS = {
-    "momentum": ["rt1", "rt3", "rt6", "rt12", "five_week"],
-    "claims": ["ic_chg", "ic_z", "cc_chg", "rt3"],
-    "states": ["st_claims_yoy", "st_claims_improving", "st_cclaims_yoy", "st_breadth1", "st_breadth3", "st_sum3", "rt3"],
-    "adp": ["adp", "rt3", "five_week"],
-    "flows": ["jolts_hires", "jolts_layoffs", "jolts_quits", "indeed_chg", "temp3", "fed3", "rt3"],
-    "full": ["rt1", "rt3", "rt12", "ic_chg", "ic_z", "cc_chg", "st_claims_yoy", "st_claims_improving", "st_breadth3", "st_sum3",
-             "adp", "jolts_hires", "jolts_layoffs", "temp3", "fed3", "five_week"],
-}
-def fit_predict(cols, m, alpha=10.0, half_life=None, target=FP):
+G = {"claims": ["ic_chg", "ic_z", "cc_chg"], "adp": ["adp_dev"], "states": ["st_claims_yoy", "st_breadth3", "st_sum3_dev"],
+     "flows": ["jolts_hires", "jolts_layoffs", "jolts_quits"], "tempfed": ["temp3", "fed3"], "cal": ["five_week"]}
+SETS = {"trend": [],
+        "claims_adp_flows": G["claims"] + G["adp"] + G["flows"], "adp_flows": G["adp"] + G["flows"],
+        "claims_states_flows": G["claims"] + G["states"] + G["flows"], "adp_states_flows": G["adp"] + G["states"] + G["flows"],
+        "claims_adp": G["claims"] + G["adp"], "states51": G["states"] + G["claims"]}
+ALL = sum(G.values(), [])
+ALPHA, HL = 30.0, 48          # ridge penalty and sample half-life (months), chosen on Jul 2022 - Nov 2024 only
+def fit_predict(cols, m, alpha=ALPHA, half_life=HL, target=None, coefs=False):
+    target = FP - F["anchor"] if target is None else target
     cols = [c for c in cols if c in F.columns]
+    if not cols: return 0.0 if not coefs else {}
     X, y = F[cols], target
     tr = (F.index < m) & X.notna().all(axis=1).values & y.reindex(F.index).notna().values & (F.index >= "2011-06-01")
     tr &= ~((F.index >= COVID[0]) & (F.index <= COVID[1]))
@@ -172,59 +178,41 @@ def fit_predict(cols, m, alpha=10.0, half_life=None, target=FP):
     if tr.sum() < 30 or not x.notna().all(axis=1).iloc[0]: return np.nan
     Xt, yt = X[tr].values, y.reindex(F.index)[tr].values
     mu, sd = Xt.mean(0), Xt.std(0) + 1e-9
-    sw = None
-    if half_life:
-        age = np.array([(m.to_period("M") - d.to_period("M")).n for d in F.index[tr]]); sw = 0.5 ** (age / half_life)
-    r = Ridge(alpha=alpha).fit((Xt - mu) / sd, yt, sample_weight=sw)
-    return float(r.predict((x.values - mu) / sd)[0])
-
-def contributions(cols, m, alpha=10.0, half_life=36):
-    """Each driver's push on the forecast: coefficient × standardised deviation from its training mean (thousands)."""
-    cols = [c for c in cols if c in F.columns]
-    X, y = F[cols], FP
-    tr = (F.index < m) & X.notna().all(axis=1).values & y.reindex(F.index).notna().values & (F.index >= "2011-06-01")
-    tr &= ~((F.index >= COVID[0]) & (F.index <= COVID[1])); tr &= np.array([release(d) < release(m) for d in F.index])
-    Xt, yt = X[tr].values, y.reindex(F.index)[tr].values
-    mu, sd = Xt.mean(0), Xt.std(0) + 1e-9
     age = np.array([(m.to_period("M") - d.to_period("M")).n for d in F.index[tr]])
-    r = Ridge(alpha=alpha).fit((Xt - mu) / sd, yt, sample_weight=0.5 ** (age / half_life))
-    z = (F.loc[m, cols].values.astype(float) - mu) / sd
-    return {"base": float(r.intercept_), **{c: float(r.coef_[i] * z[i]) for i, c in enumerate(cols)}}
+    r = Ridge(alpha=alpha).fit((Xt - mu) / sd, yt, sample_weight=0.5 ** (age / half_life) if half_life else None)
+    z = (x.values[0].astype(float) - mu) / sd
+    if coefs: return {"intercept": float(r.intercept_), **{c: float(r.coef_[i] * z[i]) for i, c in enumerate(cols)}}
+    return float(r.predict(z.reshape(1, -1))[0])
 
-def v1(m): return F.at[m, "rt3"]
-def v2(m): return fit_predict(SETS["full"], m, 10.0)
+def v1(m): return F.at[m, "rt3"]                                        # naive: 3-month average as known then
+avail = lambda cols, m: [c for c in cols if np.isfinite(F.at[m, c])]   # the next report: drivers not yet published sit out
+def v2(m): return F.at[m, "anchor"] + fit_predict(ALL if m != NOW else avail(ALL, m), m)   # one regression on every driver
 
 CAND = {}
 def cands(m):
-    if m in CAND: return CAND[m]
-    out = {"persist": F.at[m, "rt3"]}
-    for name, cols in SETS.items():
-        out[name] = fit_predict(cols, m, 10.0, half_life=48)
-    out["full_tight"] = fit_predict(SETS["full"], m, 40.0, half_life=24)
-    CAND[m] = out; return out
-
+    if m not in CAND:
+        CAND[m] = {k: F.at[m, "anchor"] + fit_predict(cols, m) for k, cols in SETS.items()}
+        CAND[m]["momentum"] = F.at[m, "rt3"]
+    return CAND[m]
 V3W = {}
 def v3(m, window=12):
+    """Blend the candidates with weights 1 / mean squared error over the past 12 releases (needs 6)."""
     c = {k: v for k, v in cands(m).items() if np.isfinite(v)}
     past = [p for p in MONTHS if p < m and release(p) < release(m) and np.isfinite(FP.get(p, np.nan))][-window:]
-    mse = {}
+    w = {}
     for k in c:
         e = [(cands(p).get(k, np.nan) - FP[p]) ** 2 for p in past]; e = [x for x in e if np.isfinite(x)]
-        if len(e) >= 6: mse[k] = np.mean(e)
-    w = {k: 1 / mse[k] for k in c if k in mse and mse[k] > 0}
+        if len(e) >= 6 and np.mean(e) > 0: w[k] = 1 / np.mean(e)
     if not w: w = {k: 1.0 for k in c}
-    tot = sum(w.values()); raw = sum(w[k] * c[k] for k in w) / tot
-    V3W[m] = {k: round(v / tot, 3) for k, v in w.items()}
-    # shrunk bias correction from the ensemble's own errors over the past 12 releases
-    errs = [V3RAW[p] - FP[p] for p in past if p in V3RAW and np.isfinite(FP[p])]
-    V3RAW[m] = raw
-    adj = -0.5 * np.mean(errs) if len(errs) >= 6 else 0.0
-    return raw + adj
-V3RAW = {}
+    tot = sum(w.values()); V3W[m] = {k: round(v / tot, 3) for k, v in w.items()}
+    return sum(w[k] * c[k] for k in w) / tot
+def contributions(m):
+    d = fit_predict(avail(ALL, m), m, coefs=True)
+    return {"base": float(F.at[m, "anchor"] + d.pop("intercept")), **d}
 
+VAL = [m for m in pd.date_range("2022-07-01", "2024-11-01", freq="MS")]
 EVAL = [m for m in pd.date_range("2024-12-01", max(rel), freq="MS") if np.isfinite(FP.get(m, np.nan))]
-WARM = pd.date_range("2022-06-01", EVAL[0] - pd.offsets.MonthBegin(1), freq="MS")
-for m in WARM: v3(m)                                                    # build the ensemble's error history first
+for m in pd.date_range("2021-06-01", EVAL[0], freq="MS"): cands(m)    # error history for the first weights
 rows = []
 for m in EVAL + [NOW]:
     rows.append({"month": m.strftime("%Y-%m"), "release": release(m).strftime("%Y-%m-%d"), "actual": FP.get(m, np.nan),
@@ -239,12 +227,16 @@ for v in ["v1", "v2", "v3"]:
                "within50": int((d.abs() <= 50).sum()), "sign": int((np.sign(ev[v]) == np.sign(ev["actual"]))[d.index].sum()),
                "mae_revised": round(dr.abs().mean(), 1), "n": int(d.size)}
 cand_mae = {k: round((ev[f"c_{k}"] - ev["actual"]).abs().mean(), 1) for k in cands(EVAL[0])}
-contrib = contributions(SETS["full"], NOW)
-res = {"summary": summ, "candidate_mae": cand_mae, "now": NOW.strftime("%Y-%m"), "now_release": release(NOW).strftime("%Y-%m-%d"),
+contrib = contributions(NOW)
+vrows = [{"v1": v1(m), "v2": v2(m), "v3": v3(m), "actual": FP[m]} for m in VAL]
+VA = pd.DataFrame(vrows); val = {v: round((VA[v] - VA["actual"]).abs().mean(), 1) for v in ["v1", "v2", "v3"]}
+val["trend"] = round(np.mean([abs(cands(m)["trend"] - FP[m]) for m in VAL]), 1)
+res = {"summary": summ, "validation_mae": val, "candidate_mae": cand_mae, "now": NOW.strftime("%Y-%m"), "now_release": release(NOW).strftime("%Y-%m-%d"),
        "now_weights": V3W.get(NOW), "contrib": contrib, "features_now": {k: (None if not np.isfinite(v) else round(float(v), 3))
        for k, v in F.loc[NOW, num].items()}, "ic_ref_known": bool(F.at[NOW, "ic_ref_known"]), "adp_source": ADP_SRC,
+       "cutoff": min(F.at[NOW, "cutoff"], pd.Timestamp.today().normalize()).strftime("%Y-%m-%d"),
        "revision_mae": round((ev["revised"] - ev["actual"]).abs().mean(), 1)}
 R.to_csv("nfp/backtest.csv"); F.to_csv("nfp/features.csv")
 json.dump(res, open("nfp/results.json", "w"), indent=1, default=float)
-print(json.dumps({k: res[k] for k in ["summary", "candidate_mae", "now", "now_weights", "revision_mae"]}, indent=1, default=float))
+print(json.dumps({k: res[k] for k in ["summary", "validation_mae", "candidate_mae", "now", "now_weights", "revision_mae"]}, indent=1, default=float))
 print(R[["release", "actual", "revised", "v1", "v2", "v3"]].round(0).to_string())

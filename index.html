@@ -138,6 +138,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
 .inf-method summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .inf-method li{font-size:15px;color:var(--mute);margin-bottom:6px;max-width:90ch}
 @media(max-width:900px){.inf-grid{grid-template-columns:minmax(0,1fr)}.inf-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.inf-figs div:nth-child(3){border-left:0;padding-left:0}}
+/* payrolls */
+.nfp-mapwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(16px,2vw,28px);align-items:start}
+.nfp-map{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(8,auto);gap:4px;margin-top:10px}
+.nfp-tile{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--rule);font-variant-numeric:tabular-nums;min-width:0}
+.nfp-tile b{font-size:clamp(10px,1.1vw,13px);font-weight:600;line-height:1.1}.nfp-tile span{font-size:clamp(8.5px,.9vw,11px);color:var(--ink);opacity:.8}
+.nfp-tile:hover,.nfp-tile:focus-visible{outline:2px solid var(--ink);outline-offset:-1px}
+.nfp-seg{display:inline-flex;gap:4px}.nfp-seg button{font:inherit;font-size:14px;min-height:36px;padding:0 12px;background:transparent;border:1px solid var(--rule);color:var(--mute);cursor:pointer}
+.nfp-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nfp-info{font-size:14.5px;min-height:3em;border-top:1px solid var(--rule);margin-top:10px;padding-top:8px}
+@media(max-width:900px){.nfp-mapwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.inf-t{font-size:13px}.inf-t th,.inf-t td{padding:7px 5px;white-space:normal}.inf-cv{height:290px}.inf-cv.s{height:260px}}
 @media(max-width:900px){.hero .wrap,.head,.two,.disc .wrap{grid-template-columns:minmax(0,1fr);align-items:start}.desks{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
@@ -249,6 +259,7 @@ footer .wrap{padding-top:10px}
     <a href="us-rates/">US Rates</a>
     <a href="macro/">Macro</a>
     <a href="#inflation">Inflation</a>
+    <a href="#payrolls">Payrolls</a>
     <a href="grok-messages/">Grok Messages</a>
     <a href="#coverage">Coverage</a>
     <a href="#schedule">Schedule</a>
@@ -388,6 +399,67 @@ footer .wrap{padding-top:10px}
   </details>
 </div></section>
 
+<section class="band" id="payrolls" style="border-bottom:1px solid var(--rule)"><div class="wrap">
+  <div class="head">
+    <h2>Payrolls</h2>
+    <p>A nowcast of the US nonfarm payrolls headline, built from every hiring and firing signal published before the report: jobless claims in all 50 states and DC, ADP, JOLTS hires and layoffs, job postings, temp-help and federal jobs, and state payroll breadth. Every month is forecast using only data available the day before that report, with payroll history and ADP taken as they stood then.</p>
+  </div>
+  <div class="inf-figs" id="nfp-figs"></div>
+  <p class="lede" id="nfp-lede" style="font-size:18px;max-width:80ch">Loading the payrolls model…</p>
+
+  <figure class="plate" style="margin:clamp(18px,2.5vw,32px) 0 0">
+    <figcaption><span><b>Model vs actual payrolls</b>, first print, monthly change</span><span>last 2 years plus the next report</span></figcaption>
+    <div class="inf-cv"><canvas id="nfp-main" role="img" aria-label="First-print payroll changes with three model forecasts"></canvas></div>
+    <p class="inf-note">Bars are the change first reported on release day, the number markets trade; crosses show where it stands after revisions. Lines are each model's real-time forecast. September 2025 and October–November 2025 came late because of the government shutdown.</p>
+  </figure>
+
+  <div class="inf-grid">
+    <figure class="plate" style="margin:0">
+      <figcaption><span><b>How the model improved</b></span><span>average miss over the past 6 prints</span></figcaption>
+      <div class="inf-cv s"><canvas id="nfp-progress" role="img" aria-label="Rolling forecast error by model version"></canvas></div>
+      <div class="inf-scroll"><table class="inf-t" id="nfp-acc"><thead><tr><th>Version</th><th class="r">Avg miss</th><th class="r">RMSE</th><th class="r">Bias</th><th class="r">Within ±50k</th><th class="r">Direction</th></tr></thead><tbody></tbody></table></div>
+    </figure>
+    <figure class="plate" style="margin:0">
+      <figcaption><span><b>What drives the next print</b></span><span>push on the nowcast, thousands</span></figcaption>
+      <div class="inf-cv s"><canvas id="nfp-drv" role="img" aria-label="Each driver's push on the payroll nowcast"></canvas></div>
+      <p class="inf-note" id="nfp-drv-note"></p>
+    </figure>
+    <figure class="plate" style="margin:0">
+      <figcaption><span><b>Inside the ensemble</b></span><span>weight by recent accuracy</span></figcaption>
+      <div class="inf-scroll"><table class="inf-t" id="nfp-w"><thead><tr><th>Candidate model</th><th class="r">Weight now</th><th class="r">Its forecast</th><th class="r">Avg miss, 2 yrs</th></tr></thead><tbody></tbody></table></div>
+      <p class="inf-note">Each candidate is refitted every month. Weights are 1 / squared error over the past 12 releases, so models that have been right lately count for more. Models that use ADP join the blend once December's ADP is out, two days before the report.</p>
+    </figure>
+    <figure class="plate" style="margin:0">
+      <figcaption><span><b>Strongest and weakest states</b></span><span id="nfp-st-mode">ranked by the map's measure</span></figcaption>
+      <div class="inf-scroll"><table class="inf-t" id="nfp-st-t"><thead><tr><th>State</th><th class="r">Claims vs yr ago</th><th class="r">Jobs, 3 mo</th><th class="r">Last month</th></tr></thead><tbody></tbody></table></div>
+    </figure>
+  </div>
+
+  <figure class="plate" style="margin:clamp(18px,2.5vw,32px) 0 0">
+    <figcaption><span><b>All 50 states and DC</b></span><span class="nfp-seg" id="nfp-mapmode" role="group" aria-label="Map measure"><button type="button" data-m="claims" aria-pressed="true">Jobless claims vs a year ago</button><button type="button" data-m="pay" aria-pressed="false">Payroll growth, 3 months</button></span></figcaption>
+    <div class="nfp-mapwrap">
+      <div><div class="nfp-map" id="nfp-map"></div><div class="nfp-info" id="nfp-st-info">Hover or tap a state.</div></div>
+      <div><p class="inf-note" id="nfp-st-sum" style="margin-top:10px;font-size:15px"></p><p class="inf-note">Blue is healthier (fewer claims, more jobs), red is weaker. Each state's pull on the national figure is set by its share of US payrolls, so California and Texas count for about 17 times Vermont.</p></div>
+    </div>
+  </figure>
+
+  <details class="inf-method">
+    <summary>How the model works</summary>
+    <ul>
+      <li><b>Target:</b> the first-print monthly change in total nonfarm payrolls, rebuilt from ALFRED vintages for every report since 2011, including the delayed 2025 shutdown releases. Revised values are shown but not used for scoring.</li>
+      <li><b>Firing:</b> initial and continuing jobless claims in the survey week (the week containing the 12th) against the prior survey week and the past year, plus each state's claims against a year earlier, weighted by its share of US payrolls.</li>
+      <li><b>Hiring:</b> ADP private payrolls for the month as published two days before the report; JOLTS hires, layoffs and quits relative to trend; Indeed job postings; temporary-help hiring, a leading indicator.</li>
+      <li><b>Breadth across states:</b> the share of payrolls in states adding jobs over one and three months, and the sum of state gains, from the latest state release before each report.</li>
+      <li><b>Momentum and calendar:</b> payroll trend as known on the day (not as later revised), and whether five weeks separated the two survey weeks, which tends to lift the first print.</li>
+      <li><b>Trend anchor:</b> every model forecasts the deviation from the payroll trend as known on the day (the average of the 6- and 12-month trend). Breakeven job growth has fallen since 2019 as immigration slowed, so regressions on levels fitted to the 2010s kept pulling forecasts toward +190k; forecasting the deviation removed that drift.</li>
+      <li><b>Versions:</b> v1 is the 3-month average; v2 is one ridge regression on every driver; v3 blends eight candidate models (the trend alone, trend plus claims, ADP, JOLTS and 51-state combinations, and the naive average), refitted each month and weighted by their accuracy over the past 12 releases. Training runs from 2011 and excludes March 2020 to December 2021.</li>
+      <li><b>No peeking:</b> the ridge penalty, sample half-life and candidate list were chosen on July 2022 to November 2024 only, then scored on the 24 reports since. On that earlier window the average miss was 91k for v1, 76k for v2 and 80k for v3, against 92k for the trend alone. A bias correction and a larger all-driver model were tested and dropped because they did not help out of sample.</li>
+      <li><b>How good can it get:</b> the payroll survey's own 90% confidence interval on a monthly change is about ±136k, so a large part of every surprise is sampling noise that no indicator can see. Over 2025–26 the trend alone (72k) was hard to beat. Claims-based signals weakened in this "low-hire, low-fire" market: layoffs and claims stayed low while hiring slowed, so the state claims models were the weakest candidates. The accuracy weighting moves the blend away from them when that happens.</li>
+      <li id="nfp-asof"><b>Data as of:</b> loading…</li>
+    </ul>
+  </details>
+</div></section>
+
 <section class="band" id="coverage"><div class="wrap">
   <div class="head">
     <h2>What's covered</h2>
@@ -489,6 +561,7 @@ footer .wrap{padding-top:10px}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="inflation/inflation.js"></script>
+<script src="payrolls/payrolls.js"></script>
 <script src="macro/tape.js"></script>
 <script src="macro/stocks.js"></script>
 <script>/* keep the current tab visible in the scrolling phone nav */

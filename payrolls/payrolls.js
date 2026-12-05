@@ -38,7 +38,7 @@
     ].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("");
     const last = D.backtest.filter((r) => r.actual != null).at(-1);
     const top = Object.entries(M.contrib).filter(([x]) => x !== "base").sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 2)
-      .map(([x, v]) => `${(D.labels[x] || x).toLowerCase()} (${k(v)})`);
+      .map(([x, v]) => `${(D.labels[x] || x).replace(/^([A-Z])(?=[a-z])/, (c) => c.toLowerCase())} (${k(v)})`);
     $("#nfp-lede").textContent = `The model expects ${mon(M.now_month, true)} payrolls to ${M.now_v3 < 0 ? "fall" : "rise"} by about ${Math.abs(M.now_v3).toFixed(0)}k, ` +
       `against ${k(last.actual)} first reported for ${mon(last.month, true)}. The largest pushes come from ${top.join(" and ")}. ` +
       (M.partial ? `The ${mon(M.now_month, true)} survey-week claims are not out yet, so this is provisional and updates each week.` : "");
@@ -48,7 +48,7 @@
     const B = D.backtest, L = B.map((r) => mon(r.month));
     chart("nfp-main", { data: { labels: L, datasets: [
       { type: "bar", label: "First print (actual)", data: B.map((r) => r.actual), backgroundColor: C.rule, borderWidth: 0, order: 5 },
-      { type: "line", label: "Revised since", data: B.map((r) => r.revised), borderColor: C.ink, borderWidth: 0, showLine: false, pointRadius: 3, pointStyle: "crossRot", order: 4 },
+      { type: "line", label: "Revised since", data: B.map((r) => r.revised), borderColor: C.ink, backgroundColor: C.ink, borderWidth: 1.5, showLine: false, pointRadius: 4, pointHoverRadius: 5, pointStyle: "crossRot", pointBorderColor: C.ink, pointBorderWidth: 1.5, order: 0 },
       { type: "line", label: "v1 Naive", data: B.map((r) => r.v1), borderColor: C.mute, borderDash: [4, 3], borderWidth: 1.4, order: 3, spanGaps: true },
       { type: "line", label: "v2 One regression", data: B.map((r) => r.v2), borderColor: C.blue, order: 2, spanGaps: true, pointRadius: 2 },
       { type: "line", label: "v3 Fine-tuned ensemble", data: B.map((r) => r.v3), borderColor: C.red, borderWidth: 2.4, order: 1, spanGaps: true, pointRadius: 2.5 }] },
@@ -81,12 +81,12 @@
       options: { indexAxis: "y", interaction: { mode: "nearest", axis: "y", intersect: false }, plugins: { legend: { display: false },
         tooltip: { callbacks: { label: (it) => { const x = c[it.dataIndex][0], f = D.meta.features[x]; return [`Push: ${k(it.raw, 1)}`, f != null ? `Reading: ${sg(f, 2)} ${D.units[x] || ""}` : ""]; } } } },
         scales: { x: { grid: { color: C.rule }, ticks: { callback: (v) => v + "k" } }, y: { grid: { display: false }, ticks: { font: { size: 12 } } } } } });
-    $("#nfp-drv-note").textContent = `Pushes are measured from a ${k(D.meta.contrib.base)} baseline (the average month in the training sample), using the full regression refitted on data to ${day(D.meta.cutoff)}.`;
+    $("#nfp-drv-note").textContent = `Pushes are measured from a ${k(D.meta.contrib.base)} baseline: the payroll trend as known now (the average of the 6- and 12-month trend) plus the model's average deviation from it. From the v2 regression refitted on data to ${day(D.meta.cutoff)}; drivers not yet published for this month are left out.`;
   }
 
   function weights() {
     const W = D.weights;
-    $("#nfp-w tbody").innerHTML = W.map((r) => `<tr><td>${esc(r.label)}</td><td class="r">${r.weight == null ? "–" : (r.weight * 100).toFixed(0) + "%"}</td><td class="r">${k(r.now)}</td><td class="r">${r.mae == null ? "–" : r.mae.toFixed(0) + "k"}</td></tr>`).join("");
+    $("#nfp-w tbody").innerHTML = W.map((r) => `<tr><td>${esc(r.label)}</td><td class="r">${r.weight == null ? (r.now == null ? "after ADP" : "–") : (r.weight * 100).toFixed(0) + "%"}</td><td class="r">${r.now == null ? "–" : k(r.now)}</td><td class="r">${r.mae == null ? "–" : r.mae.toFixed(0) + "k"}</td></tr>`).join("");
   }
 
   // 51-state tile map: claims vs a year ago, or payroll growth over three months

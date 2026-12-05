@@ -2,9 +2,14 @@ name: Payrolls model (nonfarm payrolls nowcast)
 
 on:
   workflow_dispatch:
+  schedule:
+    # Wednesday after ADP (12:15 UTC) and Thursday after jobless claims (12:30 UTC): 22:17 SGT
+    - cron: "17 14 * * 3,4"
+    # The day after each jobs report lands in the vintages (Saturday 09:17 SGT)
+    - cron: "17 1 * * 6"
   push:
     branches: [main]
-    paths: ["nfp/*.py", ".github/workflows/payrolls.yml"]
+    paths: ["nfp/*.py", "payrolls/payrolls.js", ".github/workflows/payrolls.yml"]
 
 permissions:
   contents: write
