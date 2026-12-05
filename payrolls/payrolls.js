@@ -31,7 +31,7 @@
   function figs() {
     const M = D.meta, A = Object.fromEntries(D.accuracy.map((r) => [r.version, r])), n = A.v3.n;
     $("#nfp-figs").innerHTML = [
-      [k(M.now_v3), `${mon(M.now_month, true)} nowcast, payrolls m/m (due ${day(M.now_release)})`],
+      [k(M.now_v3), `${mon(M.now_month, true)} nowcast (due ${day(M.now_release)}); 80% range ${k(M.now_v3 + M.band.q10)} to ${k(M.now_v3 + M.band.q90)}`],
       [A.v3.mae.toFixed(0) + "k", `Average miss over ${n} first prints (naive model: ${A.v1.mae.toFixed(0)}k)`],
       [`${A.v3.within50} / ${n}`, "Prints called within ±50k"],
       [`${A.v3.sign} / ${n}`, "Direction right (gain vs loss)"],
@@ -41,6 +41,7 @@
       .map(([x, v]) => `${(D.labels[x] || x).replace(/^([A-Z])(?=[a-z])/, (c) => c.toLowerCase())} (${k(v)})`);
     $("#nfp-lede").textContent = `The model expects ${mon(M.now_month, true)} payrolls to ${M.now_v3 < 0 ? "fall" : "rise"} by about ${Math.abs(M.now_v3).toFixed(0)}k, ` +
       `against ${k(last.actual)} first reported for ${mon(last.month, true)}. The largest pushes come from ${top.join(" and ")}. ` +
+      `Its own past misses put an 80% range of ${k(M.now_v3 + M.band.q10)} to ${k(M.now_v3 + M.band.q90)} around that. ` +
       (M.partial ? `The ${mon(M.now_month, true)} survey-week claims are not out yet, so this is provisional and updates each week.` : "");
   }
 
@@ -71,6 +72,8 @@
       { label: "v3 Fine-tuned", data: out.map((r) => +r.v3.toFixed(1)), borderColor: C.red, borderWidth: 2.4, pointRadius: 2.5 }] },
       options: { scales: { y: { min: 0, title: { display: true, text: "avg miss, thousands", color: C.mute } } },
         plugins: { tooltip: { callbacks: { title: (it) => "6 prints to " + mon(out[it[0].dataIndex].month, true), label: (it) => `${it.dataset.label}: ${it.raw.toFixed(0)}k` } } } } });
+    const dm = D.meta.dm;
+    if (dm) $("#nfp-dm").textContent = `Is the gain real? A Diebold–Mariano test on the 24 reports gives p = ${dm.v3_vs_v1.p_one_sided.toFixed(2)} for v3 beating the naive model (borderline significant) and p = ${dm.v3_vs_trend.p_one_sided.toFixed(2)} for beating the trend alone (no evidence it does: in 2025–26 the trend was as good as anything).`;
     $("#nfp-acc tbody").innerHTML = D.accuracy.map((r) => `<tr><td>${esc(r.label)}</td><td class="r">${r.mae.toFixed(0)}k</td><td class="r">${r.rmse.toFixed(0)}k</td><td class="r">${k(r.bias)}</td><td class="r">${r.within50} / ${r.n}</td><td class="r">${r.sign} / ${r.n}</td></tr>`).join("");
   }
 

@@ -55,12 +55,17 @@ def first_print(m):
     if m not in rel or rel[m] not in V.columns: return np.nan
     v = V[rel[m]]; p = m - pd.offsets.MonthBegin(1)
     return v.get(m, np.nan) - v.get(p, np.nan)
-FP = pd.Series({m: first_print(m) for m in MONTHS})
+FP = pd.Series({m: first_print(m) for m in MONTHS}); FP_RAW = FP
 LATEST = N["PAYEMS"].dropna().diff().reindex(MONTHS)
 
 # ------------------------------------------------------------------ features, each as known at the cutoff of month m
 ICSA, CCSA = N["ICSA"].dropna(), N["CCSA"].dropna()
 IND = N["IHLIDXUS"].dropna() if "IHLIDXUS" in N else pd.Series(dtype=float)
+try: INDS = read("indeed_sectors.csv").dropna(how="all")
+except Exception: INDS = pd.DataFrame()
+FRONT = [c for c in INDS.columns if c[-4:] in ("RETA", "DRIV", "SERV", "SALE")]      # frontline: retail, driving, customer service, sales
+try: ADPS = read("adp_size.csv").dropna(how="all") / 1000                             # persons -> thousands
+except Exception: ADPS = pd.DataFrame()
 w_last_known = lambda s, cut, lag: s[s.index <= cut - pd.Timedelta(days=lag)]
 
 def weekly_at(s, sat, cut, lag):
@@ -138,6 +143,30 @@ def feats(m):
     if len(IND):
         ii = IND[IND.index <= cut]
         if len(ii) > 60: f["indeed_chg"] = np.log(ii.iloc[-7:].mean() / ii.iloc[-37:-30].mean()) * 100
+    # --- hiring strength that does not depend on layoffs
+    if len(INDS):
+        ii = INDS[INDS.index <= cut - pd.Timedelta(days=3)]
+        if len(ii) > 120:
+            ch = np.log(ii.iloc[-7:].mean() / ii.iloc[-37:-30].mean()) * 100
+            f["indeed_breadth"] = float((ch > 0).mean() * 100)
+            f["indeed_front"] = float(ch[FRONT].mean()) if FRONT else np.nan
+    if len(IND):
+        ii = IND[IND.index <= cut - pd.Timedelta(days=3)]
+        if len(ii) > 120: f["indeed_3m"] = np.log(ii.iloc[-7:].mean() / ii.iloc[-97:-90].mean()) * 100
+    if len(ADPS):
+        a2 = ADPS.loc[: m - pd.DateOffset(months=1)].iloc[:, :2].sum(axis=1).diff().dropna()     # firms with 1-49 staff, last month published
+        if len(a2) > 13: f["adp_small_dev"] = a2.iloc[-1] - a2.iloc[-13:-1].mean()
+    cch = w_last_known(CCSA, cut, 12).iloc[-52:]
+    if len(cch) > 20: f["cc_z"] = (cch.iloc[-1] - cch.mean()) / cch.std()
+    # --- revision drift: how far the last few first prints have moved since, as known on the cutoff day
+    if v is not None:
+        drift = []
+        for k in range(2, 5):
+            mk = m - pd.DateOffset(months=k)
+            fp = FP_RAW.get(mk, np.nan)
+            if mk in rel and rel[mk] < cut and np.isfinite(fp) and mk in v.index and (mk - pd.offsets.MonthBegin(1)) in v.index:
+                drift.append((v[mk] - v[mk - pd.offsets.MonthBegin(1)]) - fp)
+        f["rev_drift"] = float(np.mean(drift)) if drift else np.nan
     th = N["TEMPHELPS"].loc[: m - pd.DateOffset(months=1)].dropna()
     if len(th) > 4: f["temp3"] = (th.iloc[-1] - th.iloc[-4]) / 3
     fg = N["CES9091000001"].loc[: m - pd.DateOffset(months=1)].dropna()
@@ -163,7 +192,9 @@ G = {"claims": ["ic_chg", "ic_z", "cc_chg"], "adp": ["adp_dev"], "states": ["st_
 SETS = {"trend": [],
         "claims_adp_flows": G["claims"] + G["adp"] + G["flows"], "adp_flows": G["adp"] + G["flows"],
         "claims_states_flows": G["claims"] + G["states"] + G["flows"], "adp_states_flows": G["adp"] + G["states"] + G["flows"],
-        "claims_adp": G["claims"] + G["adp"], "states51": G["states"] + G["claims"]}
+        "claims_adp": G["claims"] + G["adp"], "states51": G["states"] + G["claims"],
+        # added Dec 2026 after the November miss: hiring strength that does not depend on layoffs, and revision drift
+        "hiring": ["indeed_3m", "cc_z", "jolts_hires"], "revision": ["rev_drift"]}
 ALL = sum(G.values(), [])
 ALPHA, HL = 30.0, 48          # ridge penalty and sample half-life (months), chosen on Jul 2022 - Nov 2024 only
 def fit_predict(cols, m, alpha=ALPHA, half_life=HL, target=None, coefs=False):
@@ -220,6 +251,22 @@ for m in EVAL + [NOW]:
 R = pd.DataFrame(rows).set_index("month")
 
 ev = R.loc[[m.strftime("%Y-%m") for m in EVAL]]
+
+def dm_test(e1, e2, h=1):
+    """Diebold-Mariano: is model 1's squared error lower than model 2's? Newey-West variance, small-sample (HLN) correction."""
+    from math import erf, sqrt
+    d = (np.asarray(e1) ** 2 - np.asarray(e2) ** 2); d = d[np.isfinite(d)]; n = len(d); dm = d.mean()
+    g = [np.mean((d[k:] - dm) * (d[:n - k] - dm)) for k in range(h)]
+    var = (g[0] + 2 * sum(g[1:])) / n
+    stat = dm / np.sqrt(var) * np.sqrt((n + 1 - 2 * h + h * (h - 1) / n) / n)
+    p = 1 - 0.5 * (1 + erf(abs(stat) / sqrt(2)))          # one-sided p-value: model 1 better
+    return {"stat": round(float(stat), 2), "p_one_sided": round(float(p if stat < 0 else 1 - p), 3), "n": n}
+e3 = (ev["v3"] - ev["actual"]).values
+dm = {"v3_vs_v1": dm_test(e3, (ev["v1"] - ev["actual"]).values),
+      "v3_vs_trend": dm_test(e3, (ev["c_trend"] - ev["actual"]).values)}
+# forecast range: quantiles of v3's own real-time misses over the past three years (validation + test windows)
+hist = [v3(p) - FP[p] for p in VAL + EVAL if np.isfinite(FP[p])][-36:]
+band = {"q10": round(float(np.quantile(hist, 0.10)), 1), "q90": round(float(np.quantile(hist, 0.90)), 1), "n": len(hist)}
 summ = {}
 for v in ["v1", "v2", "v3"]:
     d = (ev[v] - ev["actual"]).dropna(); dr = (ev[v] - ev["revised"]).dropna()
@@ -231,12 +278,12 @@ contrib = contributions(NOW)
 vrows = [{"v1": v1(m), "v2": v2(m), "v3": v3(m), "actual": FP[m]} for m in VAL]
 VA = pd.DataFrame(vrows); val = {v: round((VA[v] - VA["actual"]).abs().mean(), 1) for v in ["v1", "v2", "v3"]}
 val["trend"] = round(np.mean([abs(cands(m)["trend"] - FP[m]) for m in VAL]), 1)
-res = {"summary": summ, "validation_mae": val, "candidate_mae": cand_mae, "now": NOW.strftime("%Y-%m"), "now_release": release(NOW).strftime("%Y-%m-%d"),
+res = {"summary": summ, "validation_mae": val, "dm": dm, "band": band, "candidate_mae": cand_mae, "now": NOW.strftime("%Y-%m"), "now_release": release(NOW).strftime("%Y-%m-%d"),
        "now_weights": V3W.get(NOW), "contrib": contrib, "features_now": {k: (None if not np.isfinite(v) else round(float(v), 3))
        for k, v in F.loc[NOW, num].items()}, "ic_ref_known": bool(F.at[NOW, "ic_ref_known"]), "adp_source": ADP_SRC,
        "cutoff": min(F.at[NOW, "cutoff"], pd.Timestamp.today().normalize()).strftime("%Y-%m-%d"),
        "revision_mae": round((ev["revised"] - ev["actual"]).abs().mean(), 1)}
 R.to_csv("nfp/backtest.csv"); F.to_csv("nfp/features.csv")
 json.dump(res, open("nfp/results.json", "w"), indent=1, default=float)
-print(json.dumps({k: res[k] for k in ["summary", "validation_mae", "candidate_mae", "now", "now_weights", "revision_mae"]}, indent=1, default=float))
+print(json.dumps({k: res[k] for k in ["summary", "validation_mae", "dm", "band", "candidate_mae", "now", "now_weights", "revision_mae"]}, indent=1, default=float))
 print(R[["release", "actual", "revised", "v1", "v2", "v3"]].round(0).to_string())

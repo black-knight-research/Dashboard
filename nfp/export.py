@@ -15,7 +15,8 @@ json.dump([{"version": v, "label": LAB[v], **s} for v, s in res["summary"].items
 CL = {"trend": "Trend only (6- and 12-month average)", "momentum": "Naive: 3-month average",
       "claims_adp_flows": "Trend + claims, ADP, JOLTS", "adp_flows": "Trend + ADP, JOLTS",
       "claims_states_flows": "Trend + claims, 51 states, JOLTS", "adp_states_flows": "Trend + ADP, 51 states, JOLTS",
-      "claims_adp": "Trend + claims, ADP", "states51": "Trend + 51-state claims and breadth"}
+      "claims_adp": "Trend + claims, ADP", "states51": "Trend + 51-state claims and breadth",
+      "hiring": "Trend + hiring (postings, re-employment, JOLTS hires)", "revision": "Trend + revision drift"}
 now = R.iloc[-1]
 json.dump([{"key": k, "label": CL.get(k, k), "weight": (res["now_weights"] or {}).get(k), "now": num(now.get(f"c_{k}")),
             "mae": res["candidate_mae"].get(k)} for k in sorted(CL, key=lambda x: -((res["now_weights"] or {}).get(x) or 0)) if f"c_{k}" in R.columns], open(f"{OUT}/weights.json", "w"))
@@ -52,7 +53,9 @@ LABELS = {"rt1": "Last month's payrolls (as known)", "rt3": "3-month payroll tre
           "st_breadth1": "States adding jobs, last month", "st_breadth3": "States adding jobs, 3 months", "st_sum3": "Sum of state job gains",
           "adp": "ADP private payrolls", "jolts_hires": "JOLTS hires vs trend", "jolts_layoffs": "JOLTS layoffs vs trend", "jolts_quits": "JOLTS quits vs trend",
           "indeed_chg": "Indeed job postings, 1 month", "temp3": "Temp-help hiring", "fed3": "Federal government jobs", "five_week": "5 weeks between surveys",
-          "st_sum3_dev": "Sum of state job gains vs trend", "adp_dev": "ADP vs payroll trend", "rt1_dev": "Last month vs trend"}
+          "st_sum3_dev": "Sum of state job gains vs trend", "indeed_3m": "Job postings, 3 months", "indeed_breadth": "Occupations with rising postings",
+          "indeed_front": "Frontline postings (retail, driving, service)", "adp_small_dev": "ADP small-business hiring vs trend", "cc_z": "Continuing claims vs past year",
+          "rev_drift": "Revisions to recent prints", "adp_dev": "ADP vs payroll trend", "rt1_dev": "Last month vs trend"}
 UNITS = {"rt1": "k", "rt3": "k", "rt6": "k", "rt12": "k", "ic_chg": "% (log)", "ic_z": "s.d.", "cc_chg": "% (log)", "st_claims_yoy": "% (log)",
          "st_claims_improving": "% of payrolls", "st_cclaims_yoy": "% (log)", "st_breadth1": "% of payrolls", "st_breadth3": "% of payrolls", "st_sum3": "k/month",
          "adp": "k", "jolts_hires": "% vs trend", "jolts_layoffs": "% vs trend", "jolts_quits": "% vs trend", "indeed_chg": "% (log)", "temp3": "k/month",
@@ -64,7 +67,7 @@ lastm = lambda c: pd.Timestamp(lastd(c)).strftime("%B %Y") if lastd(c) else "n/a
 meta = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "now_month": res["now"], "now_release": res["now_release"],
         "now_v3": num(now["v3"]), "now_v1": num(now["v1"]), "now_v2": num(now["v2"]), "partial": not res["ic_ref_known"],
         "contrib": {k: round(v, 1) for k, v in res["contrib"].items()}, "features": res["features_now"], "cutoff": res.get("cutoff"),
-        "labels": LABELS, "units": UNITS, "revision_mae": res["revision_mae"], "validation_mae": res["validation_mae"],
+        "labels": LABELS, "units": UNITS, "band": res["band"], "dm": res["dm"], "revision_mae": res["revision_mae"], "validation_mae": res["validation_mae"],
         "asof_html": (f"<b>Data as of:</b> jobless claims to the week of {day(lastd('ICSA'))} (51 states to {day(wk.strftime('%Y-%m-%d'))}); "
                       f"ADP to {lastm('ADPMNUSNERSA')}; JOLTS to {lastm('JTSHIL')}; Indeed postings to {day(lastd('IHLIDXUS'))}; "
                       f"state payrolls to {SP.index[-1].strftime('%B %Y')}; payroll vintages from ALFRED to the {day(R['release'].iloc[-2])} release. "
