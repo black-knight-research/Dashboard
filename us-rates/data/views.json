@@ -1,15 +1,49 @@
 {
-  "updated": "2026-11-29",
-  "note": "House scenarios: target-midpoint moves in bp at each FOMC decision (labels match model.js). Far quarterly nodes drift to tail (%).",
-  "scenarios": [
-    { "id": "base", "name": "House base", "prob": 0.5,
-      "story": "Front-loaded tightening: 25bp in December, January and March takes the range to 4.50–4.75%, then a long hold. Cuts start mid-2028 as oil base effects and slower hiring pull core PCE toward 2.5%.",
-      "moves": { "Dec 26": 25, "Jan 27": 25, "Mar 27": 25, "Jun 28": -25, "Sep 28": -25, "Dec 28": -25 }, "tail": 3.75 },
-    { "id": "hawk", "name": "Hawkish", "prob": 0.25,
-      "story": "Inflation re-accelerates (hot payrolls, wages +0.4% m/m, sticky services). The Fed hikes at every SEP meeting into September 2027, reaching 4.75–5.00%+, and holds through 2028.",
-      "moves": { "Dec 26": 25, "Jan 27": 25, "Mar 27": 25, "Jun 27": 25, "Sep 27": 25 }, "tail": 4.75 },
-    { "id": "dove", "name": "Dovish", "prob": 0.25,
-      "story": "December is the last hike. The AI capex de-rating and a soft labour market (payrolls below 50k) turn the Fed: cuts in June and September 2027, then January and June 2028.",
-      "moves": { "Dec 26": 25, "Jun 27": -25, "Sep 27": -25, "Jan 28": -25, "Jun 28": -25 }, "tail": 3.25 }
-  ]
+ "updated": "2026-12-05",
+ "note": "House scenarios: target-midpoint moves in bp at each FOMC decision (labels match model.js). Far quarterly nodes drift to tail (%).",
+ "scenarios": [
+  {
+   "id": "base",
+   "name": "House base",
+   "prob": 0.5,
+   "story": "Front-loaded tightening: 25bp in December, January and March takes the range to 4.50–4.75%, then a long hold. Cuts start mid-2028 as oil base effects and slower hiring pull core PCE toward 2.5%. Kept at 50% after November's payrolls: unemployment fell to 4.0% and one survey miss sits inside the payroll survey's ±136k noise band, but January is now a closer call.",
+   "moves": {
+    "Dec 26": 25,
+    "Jan 27": 25,
+    "Mar 27": 25,
+    "Jun 28": -25,
+    "Sep 28": -25,
+    "Dec 28": -25
+   },
+   "tail": 3.75
+  },
+  {
+   "id": "hawk",
+   "name": "Hawkish",
+   "prob": 0.15,
+   "story": "Inflation re-accelerates (wages +0.4% m/m, sticky services) and November's payrolls miss proves to be noise. The Fed hikes at every SEP meeting into September 2027, reaching 4.75–5.00%+, and holds through 2028. Cut to 15% from 25% after the −6k November print and 0.2% earnings.",
+   "moves": {
+    "Dec 26": 25,
+    "Jan 27": 25,
+    "Mar 27": 25,
+    "Jun 27": 25,
+    "Sep 27": 25
+   },
+   "tail": 4.75
+  },
+  {
+   "id": "dove",
+   "name": "Dovish",
+   "prob": 0.35,
+   "story": "December is the last hike. The AI capex de-rating and a soft labour market turn the Fed: cuts in June and September 2027, then January and June 2028. Its trigger, payrolls below 50k, was met in November (−6k, with 78k of downward revisions), so raised to 35% from 25%.",
+   "moves": {
+    "Dec 26": 25,
+    "Jun 27": -25,
+    "Sep 27": -25,
+    "Jan 28": -25,
+    "Jun 28": -25
+   },
+   "tail": 3.25
+  }
+ ]
 }
