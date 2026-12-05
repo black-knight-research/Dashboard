@@ -86,92 +86,98 @@ dump("fx", {"asof": k0, "spot": r4(spot[k0], 4), "spot_src": "TAIFEX USD/NTD ref
 summary["fx"] = {"spot": float(spot[k0]), "imp3m": term[[r["t"] for r in term].index("3M")]["implied"], "pts1y": term[[r["t"] for r in term].index("1Y")]["pips"]}
 
 # ==================================================================== foreign equity flows vs USDTWD
-F = rd("fini"); TX = rd("taiex")
-df = pd.DataFrame({"usd": spot, "fini": F["foreign"] / 10 if F is not None else np.nan,     # NT$bn
-                   "taiex": TX["close"]}).dropna()
-if os.path.exists(f"{RAW}/fut_inst_raw.csv"):                                             # TAIFEX: foreign institutions' net open interest in TAIEX futures
-    fi = pd.read_csv(f"{RAW}/fut_inst_raw.csv"); fi = fi[fi["身份別"].astype(str).str.contains("外資")]
-    fi["date"] = pd.to_datetime(fi["日期"]).dt.strftime("%Y-%m-%d")
-    net = fi.drop_duplicates("date", keep="last").set_index("date")["多空未平倉契約金額淨額(千元)"].astype(float) / 1e6      # NT$bn
-    df = df.join(net.rename("foreign_net_oi"), how="left"); df["foreign_net_oi"] = df["foreign_net_oi"].ffill(limit=3)
-df["r"] = np.log(df["usd"]).diff() * 1e4                                                    # USDTWD daily change, bp (+ = TWD weaker)
-df["eq"] = np.log(df["taiex"]).diff() * 100
-carry = pd.Series({k: (usd_rate(k, 91) - E.at[k, "3M"] / 100) if k in E.index else np.nan for k in df.index}).ffill()   # USD minus TWD 3M rate
-df["carry_bp"] = carry * 1e4 / 365 * 1.4                                                      # per trading day (~1.4 calendar days)
-df = df.dropna(subset=["r"])
-dates = list(df.index)
-# --- descriptive: contemporaneous link and lead/lag
-beta = np.polyfit(df["fini"], df["r"], 1)[0] * 10                                              # bp of USDTWD per NT$10bn of foreign net buying
-corr0 = df["fini"].corr(df["r"])
-lags = {k: r4(df["fini"].corr(df["r"].shift(-k)), 3) for k in range(-5, 6)}                  # k>0: flow today vs FX k days later
-roll = df["fini"].rolling(60).corr(df["r"])
-cum = df["fini"].cumsum()
-eqcorr = df["eq"].corr(df["r"])
-# --- signals (all computed from data published by the close of day t)
-z = lambda s, n: (s - s.rolling(n).mean()) / s.rolling(n).std()
-S = pd.DataFrame(index=df.index)
-for n in (1, 3, 5, 10, 20): S[f"flow{n}"] = z(df["fini"].rolling(n).sum(), 120)
-for n in (5, 20): S[f"eqmom{n}"] = z(df["eq"].rolling(n).sum(), 120)
-for n in (5, 20): S[f"fxmom{n}"] = z(df["r"].rolling(n).sum(), 120)
-if "foreign_net_oi" in df: S["futpos5"] = z(df["foreign_net_oi"].diff(5), 120)
-S["carry"] = z(df["carry_bp"], 120)
-fwd = {h: df["r"].rolling(h).sum().shift(-h) for h in (1, 5, 20)}                            # USDTWD change over the next h days
-ic = {c: {h: r4(S[c].corr(fwd[h]), 3) for h in fwd} for c in S.columns}
-# --- walk-forward strategy: each month, pick the signal, horizon and sign that worked best over the prior 252 days
-COST = 1.0                                                                                     # bp per unit of turnover (USDTWD spot spread ~0.003)
-CANDS = [(c, h) for c in S.columns for h in (1, 5, 20)]
-def pnl(pos, i0, i1):
-    p = pos.iloc[i0:i1]; ret = df["r"].iloc[i0 + 1:i1 + 1].values; cr = df["carry_bp"].iloc[i0:i1].values
-    g = p.values * (ret + cr); tc = np.abs(np.diff(np.r_[0, p.values])) * COST
-    return g - tc
-def position(c, h, sign):
-    """Hold the sign of the signal (z beyond +-0.5) for h days; long USDTWD = +1."""
-    raw = np.sign(S[c].where(S[c].abs() > 0.5, 0)) * sign
-    return raw.rolling(h, min_periods=1).mean().fillna(0)                                     # overlapping h-day holds, averaged
-months = sorted({k[:7] for k in dates})
-WARM = 252
-choice, strat = [], pd.Series(0.0, index=df.index)
-for mth in months:
-    i0 = next(i for i, k in enumerate(dates) if k[:7] == mth); i1 = max(i for i, k in enumerate(dates) if k[:7] == mth)
-    if i0 < WARM: continue
-    best = None
-    for c, h in CANDS:
-        for sign in (1, -1):
-            pos = position(c, h, sign); g = pnl(pos, i0 - WARM, i0 - 1)
-            sh = g.mean() / (g.std() + 1e-9) * math.sqrt(252)
-            if best is None or sh > best[0]: best = (sh, c, h, sign)
-    choice.append({"month": mth, "signal": best[1], "h": best[2], "sign": best[3], "train_sharpe": r4(best[0], 2)})
-    pos = position(best[1], best[2], best[3]); strat.iloc[i0:i1 + 1] = pos.iloc[i0:i1 + 1]
-# one fixed, economically motivated rule for comparison: follow foreign flows (inflow -> long TWD), 5-day sum, 5-day hold
-fixed = position("flow5", 5, -1)
-oos0 = next(i for i, k in enumerate(dates) if i >= WARM)
-def stats(pos, name):
-    g = pnl(pos, oos0, len(dates) - 1); eqc = np.cumsum(g)
-    dd = (eqc - np.maximum.accumulate(eqc)).min() if len(eqc) else 0
-    act = pos.iloc[oos0:len(dates) - 1].values != 0
-    hit = (g[act] > 0).mean() * 100 if act.any() else None
-    t = g.mean() / (g.std(ddof=1) / math.sqrt(len(g))) if len(g) > 2 else None
-    return {"name": name, "ann_bp": r4(g.mean() * 252, 0), "vol_bp": r4(g.std() * math.sqrt(252), 0), "sharpe": r4(g.mean() / (g.std() + 1e-9) * math.sqrt(252), 2),
-            "maxdd_bp": r4(dd, 0), "hit": r4(hit, 0), "t": r4(t, 2), "turnover": r4(np.abs(np.diff(pos.iloc[oos0:].values)).sum() / max(1, (len(dates) - oos0) / 252), 1),
-            "curve": lst(eqc, 1)}
-bench_long = pd.Series(1.0, index=df.index); bench_short = pd.Series(-1.0, index=df.index)
-res = [stats(strat, "Walk-forward model"), stats(fixed, "Follow foreign flows (5-day)"), stats(bench_long, "Always long USD (earns carry)"), stats(bench_short, "Always long TWD")]
-# --- current read
-k = dates[-1]; cur = {c: r4(S[c].iloc[-1], 2) for c in S.columns}
-lastc = choice[-1] if choice else None
-cur_pos = float(position(lastc["signal"], lastc["h"], lastc["sign"]).iloc[-1]) if lastc else 0.0
-fl5 = float(df["fini"].iloc[-5:].sum()); fl20 = float(df["fini"].iloc[-20:].sum())
-exp5 = float(beta / 10 * 0)  # placeholder, contemporaneous beta is not a forecast
-# conditional history: what USDTWD did over the next 5 days when 5-day flows were as weak/strong as now
-q = S["flow5"].iloc[-1]; band = S["flow5"].between(q - 0.5, q + 0.5) & fwd[5].notna()
-cond = fwd[5][band]
-dump("flows", {"asof": k, "d": dates, "futoi": lst(df["foreign_net_oi"], 1) if "foreign_net_oi" in df else None, "usd": lst(df["usd"], 4), "fini": lst(df["fini"], 2), "cum": lst(cum, 1), "taiex": lst(df["taiex"], 1),
-               "roll60": lst(roll, 3), "beta_bp_per_10bn": r4(beta, 2), "corr0": r4(corr0, 3), "eqcorr": r4(eqcorr, 3), "lags": lags, "ic": ic,
-               "choice": choice, "results": res, "oos_start": dates[oos0], "current": cur, "pos": r4(cur_pos, 2), "pick": lastc,
-               "fl5": r4(fl5, 1), "fl20": r4(fl20, 1), "cond": {"n": int(band.sum()), "mean_bp": r4(cond.mean(), 1), "up_pct": r4((cond > 0).mean() * 100, 0)},
-               "carry_bp_yr": r4(df["carry_bp"].iloc[-1] * 252 / 1.0, 0), "has_futpos": "futpos5" in S.columns})
-summary["flows"] = {"beta": beta, "corr0": corr0, "pos": cur_pos, "fl5": fl5, "fl20": fl20}
+def flows_block():
+    global summary
+    F = rd("fini"); TX = rd("taiex")
+    df = pd.DataFrame({"usd": spot, "fini": F["foreign"] / 10 if F is not None else np.nan,     # NT$bn
+                       "taiex": TX["close"]}).dropna()
+    if os.path.exists(f"{RAW}/fut_inst_raw.csv"):                                             # TAIFEX: foreign institutions' net open interest in TAIEX futures
+        fi = pd.read_csv(f"{RAW}/fut_inst_raw.csv"); fi = fi[fi["身份別"].astype(str).str.contains("外資")]
+        fi["date"] = pd.to_datetime(fi["日期"]).dt.strftime("%Y-%m-%d")
+        net = fi.drop_duplicates("date", keep="last").set_index("date")["多空未平倉契約金額淨額(千元)"].astype(float) / 1e6      # NT$bn
+        df = df.join(net.rename("foreign_net_oi"), how="left"); df["foreign_net_oi"] = df["foreign_net_oi"].ffill(limit=3)
+    df["r"] = np.log(df["usd"]).diff() * 1e4                                                    # USDTWD daily change, bp (+ = TWD weaker)
+    df["eq"] = np.log(df["taiex"]).diff() * 100
+    carry = pd.Series({k: (usd_rate(k, 91) - E.at[k, "3M"] / 100) if k in E.index else np.nan for k in df.index}).ffill()   # USD minus TWD 3M rate
+    df["carry_bp"] = carry * 1e4 / 365 * 1.4                                                      # per trading day (~1.4 calendar days)
+    df = df.dropna(subset=["r"])
+    dates = list(df.index)
+    # --- descriptive: contemporaneous link and lead/lag
+    beta = np.polyfit(df["fini"], df["r"], 1)[0] * 10                                              # bp of USDTWD per NT$10bn of foreign net buying
+    corr0 = df["fini"].corr(df["r"])
+    lags = {k: r4(df["fini"].corr(df["r"].shift(-k)), 3) for k in range(-5, 6)}                  # k>0: flow today vs FX k days later
+    roll = df["fini"].rolling(60).corr(df["r"])
+    cum = df["fini"].cumsum()
+    eqcorr = df["eq"].corr(df["r"])
+    # --- signals (all computed from data published by the close of day t)
+    z = lambda s, n: (s - s.rolling(n).mean()) / s.rolling(n).std()
+    S = pd.DataFrame(index=df.index)
+    for n in (1, 3, 5, 10, 20): S[f"flow{n}"] = z(df["fini"].rolling(n).sum(), 120)
+    for n in (5, 20): S[f"eqmom{n}"] = z(df["eq"].rolling(n).sum(), 120)
+    for n in (5, 20): S[f"fxmom{n}"] = z(df["r"].rolling(n).sum(), 120)
+    if "foreign_net_oi" in df: S["futpos5"] = z(df["foreign_net_oi"].diff(5), 120)
+    S["carry"] = z(df["carry_bp"], 120)
+    fwd = {h: df["r"].rolling(h).sum().shift(-h) for h in (1, 5, 20)}                            # USDTWD change over the next h days
+    ic = {c: {h: r4(S[c].corr(fwd[h]), 3) for h in fwd} for c in S.columns}
+    # --- walk-forward strategy: each month, pick the signal, horizon and sign that worked best over the prior 252 days
+    COST = 1.0                                                                                     # bp per unit of turnover (USDTWD spot spread ~0.003)
+    CANDS = [(c, h) for c in S.columns for h in (1, 5, 20)]
+    def pnl(pos, i0, i1):
+        p = pos.iloc[i0:i1]; ret = df["r"].iloc[i0 + 1:i1 + 1].values; cr = df["carry_bp"].iloc[i0:i1].values
+        g = p.values * (ret + cr); tc = np.abs(np.diff(np.r_[0, p.values])) * COST
+        return g - tc
+    def position(c, h, sign):
+        """Hold the sign of the signal (z beyond +-0.5) for h days; long USDTWD = +1."""
+        raw = np.sign(S[c].where(S[c].abs() > 0.5, 0)) * sign
+        return raw.rolling(h, min_periods=1).mean().fillna(0)                                     # overlapping h-day holds, averaged
+    months = sorted({k[:7] for k in dates})
+    WARM = 252
+    choice, strat = [], pd.Series(0.0, index=df.index)
+    for mth in months:
+        i0 = next(i for i, k in enumerate(dates) if k[:7] == mth); i1 = max(i for i, k in enumerate(dates) if k[:7] == mth)
+        if i0 < WARM: continue
+        best = None
+        for c, h in CANDS:
+            for sign in (1, -1):
+                pos = position(c, h, sign); g = pnl(pos, i0 - WARM, i0 - 1)
+                sh = g.mean() / (g.std() + 1e-9) * math.sqrt(252)
+                if best is None or sh > best[0]: best = (sh, c, h, sign)
+        choice.append({"month": mth, "signal": best[1], "h": best[2], "sign": best[3], "train_sharpe": r4(best[0], 2)})
+        pos = position(best[1], best[2], best[3]); strat.iloc[i0:i1 + 1] = pos.iloc[i0:i1 + 1]
+    # one fixed, economically motivated rule for comparison: follow foreign flows (inflow -> long TWD), 5-day sum, 5-day hold
+    fixed = position("flow5", 5, -1)
+    oos0 = next(i for i, k in enumerate(dates) if i >= WARM)
+    def stats(pos, name):
+        g = pnl(pos, oos0, len(dates) - 1); eqc = np.cumsum(g)
+        dd = (eqc - np.maximum.accumulate(eqc)).min() if len(eqc) else 0
+        act = pos.iloc[oos0:len(dates) - 1].values != 0
+        hit = (g[act] > 0).mean() * 100 if act.any() else None
+        t = g.mean() / (g.std(ddof=1) / math.sqrt(len(g))) if len(g) > 2 else None
+        return {"name": name, "ann_bp": r4(g.mean() * 252, 0), "vol_bp": r4(g.std() * math.sqrt(252), 0), "sharpe": r4(g.mean() / (g.std() + 1e-9) * math.sqrt(252), 2),
+                "maxdd_bp": r4(dd, 0), "hit": r4(hit, 0), "t": r4(t, 2), "turnover": r4(np.abs(np.diff(pos.iloc[oos0:].values)).sum() / max(1, (len(dates) - oos0) / 252), 1),
+                "curve": lst(eqc, 1)}
+    bench_long = pd.Series(1.0, index=df.index); bench_short = pd.Series(-1.0, index=df.index)
+    res = [stats(strat, "Walk-forward model"), stats(fixed, "Follow foreign flows (5-day)"), stats(bench_long, "Always long USD (earns carry)"), stats(bench_short, "Always long TWD")]
+    # --- current read
+    k = dates[-1]; cur = {c: r4(S[c].iloc[-1], 2) for c in S.columns}
+    lastc = choice[-1] if choice else None
+    cur_pos = float(position(lastc["signal"], lastc["h"], lastc["sign"]).iloc[-1]) if lastc else 0.0
+    fl5 = float(df["fini"].iloc[-5:].sum()); fl20 = float(df["fini"].iloc[-20:].sum())
+    exp5 = float(beta / 10 * 0)  # placeholder, contemporaneous beta is not a forecast
+    # conditional history: what USDTWD did over the next 5 days when 5-day flows were as weak/strong as now
+    q = S["flow5"].iloc[-1]; band = S["flow5"].between(q - 0.5, q + 0.5) & fwd[5].notna()
+    cond = fwd[5][band]
+    dump("flows", {"asof": k, "d": dates, "futoi": lst(df["foreign_net_oi"], 1) if "foreign_net_oi" in df else None, "usd": lst(df["usd"], 4), "fini": lst(df["fini"], 2), "cum": lst(cum, 1), "taiex": lst(df["taiex"], 1),
+                   "roll60": lst(roll, 3), "beta_bp_per_10bn": r4(beta, 2), "corr0": r4(corr0, 3), "eqcorr": r4(eqcorr, 3), "lags": lags, "ic": ic,
+                   "choice": choice, "results": res, "oos_start": dates[oos0], "current": cur, "pos": r4(cur_pos, 2), "pick": lastc,
+                   "fl5": r4(fl5, 1), "fl20": r4(fl20, 1), "cond": {"n": int(band.sum()), "mean_bp": r4(cond.mean(), 1), "up_pct": r4((cond > 0).mean() * 100, 0)},
+                   "carry_bp_yr": r4(df["carry_bp"].iloc[-1] * 252 / 1.0, 0), "has_futpos": "futpos5" in S.columns})
+    summary["flows"] = {"beta": beta, "corr0": corr0, "pos": cur_pos, "fl5": fl5, "fl20": fl20}
 
+
+if os.path.exists(f"{RAW}/fini.csv"):
+    try: flows_block()
+    except Exception as e: print("flows failed", repr(e))
 # ==================================================================== 2330 futures vs spot
 try:
     rows = json.load(open(f"{RAW}/tsmc_futures.json"))

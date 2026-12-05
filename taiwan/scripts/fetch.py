@@ -193,8 +193,20 @@ def fred():
         except Exception as e:
             log.append(f"FRED {sid} failed: {e}")
         time.sleep(1)
+    if not frames:                                   # fallback: US Treasury daily par yield curve (CSV per year)
+        rows = []
+        for y in range(START.year, TODAY.year + 1):
+            try:
+                t = http(f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv", timeout=60)
+                rows.append(pd.read_csv(io.StringIO(t)))
+            except Exception as e:
+                log.append(f"Treasury {y} failed: {e}")
+        if rows:
+            t = pd.concat(rows); t["date"] = pd.to_datetime(t["Date"]).dt.strftime("%Y-%m-%d")
+            m = {"1 Mo": "DGS1MO", "3 Mo": "DGS3MO", "6 Mo": "DGS6MO", "1 Yr": "DGS1", "2 Yr": "DGS2"}
+            frames.append(t.set_index("date")[[c for c in m if c in t.columns]].rename(columns=m))
     if frames:
-        df = pd.concat(frames, axis=1).sort_index(); df.to_csv(f"{RAW}/us_rates.csv"); log.append(f"FRED US rates {list(df.columns)} to {df.dropna(how='all').index.max()}")
+        df = pd.concat(frames, axis=1).sort_index(); df.to_csv(f"{RAW}/us_rates.csv"); log.append(f"US rates {list(df.columns)} to {df.dropna(how='all').index.max()}")
 
 for f in (curves, lambda: [yahoo("TWD=X", "usdtwd"), yahoo("^TWII", "taiex"), yahoo("2330.TW", "tsmc")], tsmc_futures, fred, fxref, fini, fut_inst):
     t0 = time.time()
