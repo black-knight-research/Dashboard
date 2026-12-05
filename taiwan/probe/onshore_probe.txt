@@ -1,0 +1,4 @@
+investing: ERROR HTTP Error 403: Forbidden
+investing_uk: ERROR HTTP Error 403: Forbidden
+bot_forward: HTTP 200 len=1897 title=Challenge Validation fwdrows=[]
+fxempire: HTTP 200 len=348040 title=USD/TWD Forward Rates | FXEmpire fwdrows=[]
