@@ -1,0 +1,31 @@
+irs E: 0 days nan..nan cols []
+irs B: 0 days nan..nan cols []
+irs I: 0 days nan..nan cols []
+ndf E: 0 days nan..nan cols []
+USD/NTD reference: 759 days to 2026-12-04
+Yahoo TWD=X: 1300 days to 2026-12-04, last 32.918, dividends 0
+Yahoo ^TWII: 1212 days to 2026-12-04, last 40963.461, dividends 0
+Yahoo 2330.TW: 1212 days to 2026-12-04, last 2260.000, dividends 20
+TAIFEX 2330 futures: 43 rows for 20261204
+FRED failed: The read operation timed out
+TAIFEX inst 2023-11-01: html response
+TAIFEX inst 2023-11-30: html response
+TAIFEX inst 2026-11-07: html response
+TAIFEX inst raw: (2067, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
+TWSE FINI: 50 days to 2024-01-09 (units: NT$100m)
+TWSE FINI: 100 days to 2024-03-19 (units: NT$100m)
+TWSE FINI: 150 days to 2024-05-28 (units: NT$100m)
+TWSE FINI: 200 days to 2024-08-06 (units: NT$100m)
+TWSE FINI: 250 days to 2024-10-15 (units: NT$100m)
+TWSE FINI: 300 days to 2024-12-24 (units: NT$100m)
+TWSE FINI: 350 days to 2025-03-04 (units: NT$100m)
+TWSE FINI: 400 days to 2025-05-13 (units: NT$100m)
+TWSE FINI: 450 days to 2025-07-22 (units: NT$100m)
+TWSE FINI: 500 days to 2025-09-30 (units: NT$100m)
+TWSE FINI: 550 days to 2025-12-09 (units: NT$100m)
+TWSE FINI: 600 days to 2026-02-17 (units: NT$100m)
+TWSE FINI: 650 days to 2026-04-28 (units: NT$100m)
+TWSE FINI: 700 days to 2026-07-07 (units: NT$100m)
+TWSE FINI: 750 days to 2026-09-15 (units: NT$100m)
+TWSE FINI: 800 days to 2026-11-24 (units: NT$100m)
+TWSE FINI: 808 days to 2026-12-04 (units: NT$100m)
