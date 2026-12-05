@@ -19,20 +19,37 @@
    "n": 24
   },
   "v3": {
-   "mae": 75.5,
-   "rmse": 90.3,
-   "bias": -10.2,
-   "within50": 10,
-   "sign": 20,
-   "mae_revised": 110.4,
+   "mae": 75.2,
+   "rmse": 90.8,
+   "bias": -13.5,
+   "within50": 9,
+   "sign": 19,
+   "mae_revised": 109.5,
    "n": 24
   }
  },
  "validation_mae": {
   "v1": 90.9,
   "v2": 77.9,
-  "v3": 82.9,
+  "v3": 83.4,
   "trend": 92.4
+ },
+ "dm": {
+  "v3_vs_v1": {
+   "stat": -1.62,
+   "p_one_sided": 0.053,
+   "n": 24
+  },
+  "v3_vs_trend": {
+   "stat": 0.92,
+   "p_one_sided": 0.821,
+   "n": 24
+  }
+ },
+ "band": {
+  "q10": -123.8,
+  "q90": 101.6,
+  "n": 36
  },
  "candidate_mae": {
   "trend": 71.6,
@@ -42,15 +59,19 @@
   "adp_states_flows": 75.3,
   "claims_adp": 77.0,
   "states51": 83.7,
+  "hiring": 77.6,
+  "revision": 73.3,
   "momentum": 84.2
  },
  "now": "2026-12",
  "now_release": "2027-01-08",
  "now_weights": {
-  "trend": 0.29,
-  "claims_states_flows": 0.269,
-  "states51": 0.248,
-  "momentum": 0.193
+  "trend": 0.198,
+  "claims_states_flows": 0.184,
+  "states51": 0.169,
+  "hiring": 0.146,
+  "revision": 0.17,
+  "momentum": 0.132
  },
  "contrib": {
   "base": 45.07697245687348,
@@ -85,10 +106,16 @@
   "jolts_hires": 2.93,
   "jolts_layoffs": -5.086,
   "jolts_quits": 5.016,
+  "cc_z": -1.097,
+  "rev_drift": -7.667,
   "temp3": -0.967,
   "fed3": -3.667,
   "five_week": 0.0,
-  "indeed_chg": 1.574
+  "adp_small_dev": -8.5,
+  "indeed_chg": 1.574,
+  "indeed_breadth": 84.615,
+  "indeed_front": 2.646,
+  "indeed_3m": 3.754
  },
  "ic_ref_known": false,
  "adp_source": "vint_adpmnusnersa.csv",
