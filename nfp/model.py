@@ -129,7 +129,7 @@ def feats(m):
             a = av[m] - av[m - pd.offsets.MonthBegin(1)]
     if (a is None or not np.isfinite(a)) and ADP_CUR is not None and m in ADP_CUR.index and m <= max(rel):
         a = ADP_CUR.get(m) - ADP_CUR.get(m - pd.offsets.MonthBegin(1))      # fallback: current vintage (training years)
-    f["adp"] = a if a is not None else np.nan
+    f["adp"] = a / 1000 if a is not None and np.isfinite(a) else np.nan       # FRED/ALFRED ADP is in persons; payrolls in thousands
     # --- flows: JOLTS hires minus layoffs (two months back, the latest published), Indeed postings, temp help
     j = N[["JTSHIL", "JTSLDL", "JTSQUL"]].dropna().loc[: m - pd.DateOffset(months=2)]
     if len(j) > 15:   # flows relative to their own trend: hiring picking up, layoffs rising, workers quitting (confidence)
