@@ -3,7 +3,8 @@ name: Taiwan (IRS, USDTWD, FINI flows, 2330 futures)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 10 * * 1-5"     # 18:17 SGT, after the Taipei close and TWSE/TAIFEX end-of-day files
+    - cron: "47 10 * * 1-5"     # 18:47 SGT Mon-Fri: full update after the Taipei close and TWSE/TAIFEX end-of-day files
+    - cron: "13 23 * * 1-5"     # 07:13 SGT Tue-Sat: picks up the 2330 futures night session (closes 05:00) and prior-day US Treasury yields
   push:
     branches: [main]
     paths: ["taiwan/scripts/**", ".github/workflows/taiwan.yml"]
