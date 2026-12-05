@@ -99,6 +99,10 @@ def yahoo(sym, name):
 # ---------------------------------------------------------------- TWSE foreign investors' net buying (daily)
 def fini():
     old = load("fini", index_col=0, dtype={"date": str})
+    if old is not None and len(old) > 5:          # guard: identical figures on many days means a bad pull (TWSE answered for another day)
+        dup = old.duplicated(subset=["foreign", "total"], keep=False)
+        if dup.sum() > 3:
+            log.append(f"TWSE cache: dropping {int(dup.sum())} rows with repeated figures"); old = old[~dup]
     have = set() if old is None else set(old.index.astype(str))
     try: skip = set(json.load(open(f"{RAW}/twse_closed.json")))
     except Exception: skip = set()
