@@ -191,10 +191,11 @@ def fred():
     frames = []
     for sid in ["DGS1MO", "DGS3MO", "DGS6MO", "DGS1", "DGS2", "SOFR"]:
         try:
-            t = http("https://fred.stlouisfed.org/graph/fredgraph.csv?" + urllib.parse.urlencode({"id": sid, "cosd": START.isoformat()}), timeout=120)
+            t = http("https://fred.stlouisfed.org/graph/fredgraph.csv?" + urllib.parse.urlencode({"id": sid, "cosd": START.isoformat()}), tries=1, timeout=25)
             df = pd.read_csv(io.StringIO(t)); frames.append(df.rename(columns={df.columns[0]: "date"}).set_index("date").apply(pd.to_numeric, errors="coerce"))
         except Exception as e:
             log.append(f"FRED {sid} failed: {e}")
+            if not frames: break                     # FRED often doesn't answer GitHub runners: go straight to the Treasury fallback
         time.sleep(1)
     if not frames:                                   # fallback: US Treasury daily par yield curve (CSV per year)
         rows = []
