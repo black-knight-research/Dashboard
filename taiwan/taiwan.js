@@ -1,0 +1,237 @@
+/* Taiwan tab: TWD IRS term structure and tenor candles, USDTWD with NDF forwards and implied yields,
+   foreign equity flows vs the dollar (research and walk-forward backtest), 2330 futures vs spot */
+(() => {
+const V = "?v=" + Math.floor(Date.now() / 6e5);
+const get = (f) => fetch("data/" + f + V).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const f = (x, d = 2) => (x == null || !isFinite(x) ? "–" : (+x).toFixed(d));
+const sg = (x, d = 1) => (x == null || !isFinite(x) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
+const num = (x, d = 0) => (x == null || !isFinite(x) ? "–" : (+x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }));
+const ycls = (x) => (x > 0 ? "neg" : x < 0 ? "pos" : "");      // yields up = red
+const fmtD = (s) => (!s ? "–" : new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }));
+const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+let C = {};
+const palette = () => (C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#b7791f", green: "#2f855a", violet: "#7b4fc9" });
+const charts = {};
+function chart(id, cfg) {
+  if (charts[id]) charts[id].destroy();
+  const el = document.getElementById(id); if (!el || !window.Chart) return;
+  const base = {
+    responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Literata", size: 13 } } },
+      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Literata", weight: "600" }, bodyFont: { family: "Literata" } } },
+    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Literata", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
+      y: { ticks: { color: C.mute, font: { family: "Literata", size: 12 } }, grid: { color: C.rule } } },
+    elements: { point: { radius: 0, hoverRadius: 3 }, line: { borderWidth: 1.8, tension: 0 } },
+  };
+  const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
+  charts[id] = new Chart(el, { ...cfg, options: merge(base, cfg.options || {}) });
+}
+const RANGES = { "3M": 66, "6M": 130, "1Y": 260, "2Y": 520, "3Y": 800 };
+function rangeBar(el, def, cb) {
+  el.innerHTML = Object.keys(RANGES).map((k) => `<button type="button" aria-pressed="${k === def}">${k}</button>`).join("");
+  el.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); cb(RANGES[b.textContent]); };
+  return RANGES[def];
+}
+let IRS, FX, FL, TS, SM;
+
+// ---------------------------------------------------------------- view (top of page)
+function view() {
+  const t = Object.fromEntries(IRS.table.map((r) => [r.t, r])), fx = FX, fl = FL;
+  const two = t["2Y"], ten = t["10Y"], s210 = IRS.spreads.find((s) => s.name === "2Y–10Y");
+  $("#figs").innerHTML = [
+    [f(two.y, 3) + "%", `2Y TWD IRS <em class="${ycls(two.d1)}">${sg(two.d1)}bp</em> on the day, ${sg(two.m1)}bp on the month`],
+    [f(ten.y, 3) + "%", `10Y TWD IRS <em class="${ycls(ten.d1)}">${sg(ten.d1)}bp</em>; 2s10s ${sg(s210.now, 0)}bp`],
+    [f(fx.spot, 3), `USDTWD (${esc(fx.spot_src)}, ${fmtD(fx.asof)}); 1Y forward ${sg(fx.term.find((r) => r.t === "1Y")?.pips, 0)} pips`],
+    [`NT$${sg(fl.fl5, 0)}bn`, `Foreign net buying of Taiwan stocks, last 5 sessions (20 sessions: NT$${sg(fl.fl20, 0)}bn)`],
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  $("#asof").innerHTML = `IRS and NDF curves <b>${fmtD(IRS.asof)}</b> (TAIFEX end of day) · flows <b>${fmtD(fl.asof)}</b> (TWSE) · 2330 futures <b>${fmtD(TS?.asof)}</b>`;
+  // the desk view, written from the numbers
+  const fix = t["3M"], one = t["1Y"], five = t["5Y"], imp3 = fx.term.find((r) => r.t === "3M"), wf = fl.results[0], ff = fl.results[1], lng = fl.results[2];
+  const pos = fl.pos, pk = fl.pick, sigName = { flow1: "1-day foreign flow", flow3: "3-day foreign flow", flow5: "5-day foreign flow", flow10: "10-day foreign flow", flow20: "20-day foreign flow", eqmom5: "5-day TAIEX momentum", eqmom20: "20-day TAIEX momentum", fxmom5: "5-day USDTWD momentum", fxmom20: "20-day USDTWD momentum", carry: "USD–TWD carry", futpos5: "foreign TAIEX-futures positioning" };
+  const P = [];
+  P.push(`<p><b>Rates.</b> The 3M point, which sits on the 3M TAIBOR fixing, is ${f(fix.y, 3)}%. The curve then rises to ${f(one.y, 3)}% at 1Y, ${f(two.y, 3)}% at 2Y, ${f(five.y, 3)}% at 5Y and ${f(ten.y, 3)}% at 10Y, so 2s10s is ${sg(s210.now, 0)}bp (${sg(s210.m1, 0)}bp over the month, ${sg(s210.y1, 0)}bp over the year). ` +
+    `Over the past month the 2Y moved ${sg(two.m1)}bp and the 10Y ${sg(ten.m1)}bp, so the curve has ${Math.abs(ten.m1) > Math.abs(two.m1) ? (ten.m1 > 0 ? "bear-steepened" : "bull-flattened") : (two.m1 > 0 ? "bear-flattened" : "bull-steepened")}. ` +
+    `The 2Y sits at the ${f(two.pct, 0)}th percentile of its 1-year range and the 10Y at the ${f(ten.pct, 0)}th. Level shifts explain ${f(IRS.pca.share[0], 0)}% of daily curve moves this year and slope ${f(IRS.pca.share[1], 0)}%, so the curve mostly moves in parallel.</p>`);
+  P.push(`<p><b>The dollar.</b> USDTWD is ${f(fx.spot, 3)}. Forward points are ${imp3.pips < 0 ? "negative" : "positive"} along the whole curve (${sg(imp3.pips, 0)} pips at 3M), because TWD rates are below USD rates. Backing the NDF forwards out against US Treasury bills gives an implied TWD yield of ${f(imp3.implied, 2)}% at 3M, against ${f(imp3.irs, 2)}% for the onshore 3M rate. ` +
+    `That ${sg(imp3.basis_bp, 0)}bp gap is the offshore–onshore basis: ${imp3.basis_bp < 0 ? "offshore TWD is cheaper to borrow than onshore, which usually means offshore demand for USD (hedging, outflows) is pushing forwards down" : "offshore TWD costs more than onshore, which usually means offshore demand for TWD"}. ` +
+    `Holding USD against TWD earns about ${num(fl.carry_bp_yr, 0)}bp a year in carry.</p>`);
+  P.push(`<p><b>Foreign money and the currency.</b> Foreign investors' daily net buying of listed stocks and the TWD move together: NT$10bn of net foreign buying has gone with USDTWD ${sg(fl.beta_bp_per_10bn, 1)}bp on the day (correlation ${f(fl.corr0, 2)}), and the TAIEX return has a ${f(fl.eqcorr, 2)} correlation with USDTWD. ` +
+    `The link is contemporaneous: yesterday's flows say much less about tomorrow's TWD (correlation ${f(fl.lags["1"], 2)} one day ahead, ${f(fl.lags["5"], 2)} five days ahead). The last 5 sessions saw NT$${sg(fl.fl5, 0)}bn of foreign net buying and the last 20 NT$${sg(fl.fl20, 0)}bn.</p>`);
+  P.push(`<p><b>Backtest and recommendation.</b> Out of sample since ${fmtD(fl.oos_start)}, the walk-forward model earned ${sg(wf.ann_bp, 0)}bp a year (Sharpe ${f(wf.sharpe, 2)}, t-stat ${f(wf.t, 2)}, worst drawdown ${num(wf.maxdd_bp, 0)}bp), against ${sg(lng.ann_bp, 0)}bp for simply holding USD and ${sg(ff.ann_bp, 0)}bp for a fixed follow-the-foreign-flow rule. ` +
+    (pk ? `It currently trades the ${sigName[pk.signal] || pk.signal} with a ${pk.h}-day hold, ${pk.sign < 0 ? "with" : "against"} the flow (chosen on the prior year), and is <b>${pos > 0.25 ? "long USDTWD" : pos < -0.25 ? "short USDTWD (long TWD)" : "flat"}</b>. ` : "") +
+    `When 5-day foreign flows have looked like today's, USDTWD rose over the next 5 sessions ${f(fl.cond.up_pct, 0)}% of the time (average ${sg(fl.cond.mean_bp, 1)}bp, ${fl.cond.n} cases). ${Math.abs(wf.t || 0) < 2 ? "The edge is not statistically strong (|t| below 2), so treat it as a tilt that sizes positions, not a stand-alone trade." : "The edge is statistically meaningful (|t| above 2)."}</p>`);
+  $("#view-body").innerHTML = P.join("");
+}
+
+// ---------------------------------------------------------------- IRS: curve and table
+function irsCurve() {
+  const T = IRS.tenors, lab = { now: "Latest", w1: "1 week ago", m1: "1 month ago", m3: "3 months ago", y1: "1 year ago" }, colr = { now: C.red, w1: C.ink, m1: C.blue, m3: C.gold, y1: C.mute };
+  chart("c-curve", { type: "line", data: { labels: T, datasets: Object.keys(IRS.curves).map((k) => ({ label: lab[k], data: IRS.curves[k], borderColor: colr[k], borderDash: k === "y1" ? [4, 3] : undefined, borderWidth: k === "now" ? 2.6 : 1.4, pointRadius: k === "now" ? 3 : 0 })) },
+    options: { scales: { y: { ticks: { callback: (v) => v.toFixed(2) + "%" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${f(it.raw, 3)}%` } } } } });
+  const r = IRS.refs;
+  $("#t-irs thead").innerHTML = `<tr><th>Tenor</th><th class="r">Rate %</th><th class="r">1D bp</th><th class="r">1W</th><th class="r">1M</th><th class="r">3M</th><th class="r">YTD</th><th class="r">1Y</th><th class="r">52-wk range</th><th class="r">Pctile</th></tr>`;
+  $("#t-irs tbody").innerHTML = IRS.table.map((x) => `<tr><td class="t">${x.t}${x.t === "3M" ? ' <small class="mute">≈ 3M TAIBOR fixing</small>' : ""}</td><td class="r num"><b>${f(x.y, 3)}</b></td>` +
+    ["d1", "w1", "m1", "m3", "ytd", "y1"].map((k) => `<td class="r num ${ycls(x[k])}">${sg(x[k])}</td>`).join("") +
+    `<td class="r num">${f(x.lo, 3)}–${f(x.hi, 3)}</td><td class="r num">${f(x.pct, 0)}</td></tr>`).join("");
+  $("#irs-cap").textContent = `TAIFEX end-of-day evaluation curve for cleared TWD IRS (fixed vs 3M TAIBOR). Changes from ${fmtD(r.d1)}, ${fmtD(r.w1)}, ${fmtD(r.m1)}, ${fmtD(r.m3)}, ${fmtD(r.ytd)} and ${fmtD(r.y1)}. Percentile is today's rate within its 52-week range.`;
+  $("#spreads").innerHTML = IRS.spreads.map((s) => `<div><b>${esc(s.name)}</b><span class="num">${sg(s.now, 1)}bp</span><small>${sg(s.m1, 1)}bp 1M · ${sg(s.y1, 1)}bp 1Y</small></div>`).join("") +
+    `<div><b>2s5s10s fly</b><span class="num">${sg(IRS.fly.now, 1)}bp</span><small>2×5Y − 2Y − 10Y</small></div>`;
+  let n = rangeBar($("#r-sp"), "1Y", (k) => { n = k; drawSp(); });
+  const drawSp = () => { const s = Math.max(0, IRS.d.length - n), cs = [C.red, C.blue, C.ink, C.gold];
+    chart("c-sp", { type: "line", data: { labels: IRS.d.slice(s).map(fmtD), datasets: IRS.spreads.map((x, i) => ({ label: x.name, data: x.hist.slice(s), borderColor: cs[i], borderWidth: 1.6 })) },
+      options: { scales: { y: { ticks: { callback: (v) => v + "bp" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${sg(it.raw, 1)}bp` } } } } }); };
+  drawSp();
+  $("#pca").textContent = `Principal components of daily curve changes over the past year: level ${f(IRS.pca.share[0], 0)}%, slope ${f(IRS.pca.share[1], 0)}%, curvature ${f(IRS.pca.share[2], 0)}% of the variance.`;
+}
+
+// ---------------------------------------------------------------- candlestick component (IRS tenor and USDTWD)
+const TA = window.MacroTA;
+const LW_SRC = "https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js";
+const ensureLW = () => new Promise((res, rej) => { if (window.LightweightCharts) return res(window.LightweightCharts); const sc = document.createElement("script"); sc.src = LW_SRC; sc.onload = () => res(window.LightweightCharts); sc.onerror = rej; document.head.appendChild(sc); });
+const alpha = (c, a) => { const r = /rgba?\(([^)]+)\)/.exec(c || ""); if (r) return `rgba(${r[1].split(",").slice(0, 3).join(",")},${a})`; const m = /^#([0-9a-f]{6})$/i.exec(c || ""); if (m) { const n = parseInt(m[1], 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; } return c; };
+const KR = { "3M": 66, "6M": 130, "1Y": 260, "3Y": 9999 };
+function candle(key, get, opts) {
+  const st = { range: "6M", charts: [] };
+  const P = (s) => $(`#${key}-${s}`);
+  P("rng").innerHTML = Object.keys(KR).map((k) => `<button type="button" data-r="${k}" aria-pressed="${k === st.range}">${k}</button>`).join("");
+  P("rng").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; st.range = b.dataset.r; P("rng").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); setR(); };
+  const setR = () => { const c = st.charts[0]; if (!c) return; const n = st.n, k = Math.min(KR[st.range], n); c.timeScale().setVisibleLogicalRange({ from: n - k - 0.5, to: n + 2 }); };
+  async function draw() {
+    let LW; try { LW = await ensureLW(); } catch { P("main").textContent = "Chart library could not load."; return; }
+    st.charts.forEach((c) => c.remove()); st.charts = [];
+    const x = get(), n = (st.n = x.d.length), dp = opts.dp, u = opts.unit || "", fmt = (v) => (v == null ? "–" : v.toFixed(dp) + u);
+    const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Literata, Georgia, serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(dp) } };
+    const main = LW.createChart(P("main"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true });
+    const up = opts.upRed ? C.red : C.blue, dn = opts.upRed ? C.blue : C.red;
+    main.addCandlestickSeries({ upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn }).setData(x.d.map((d, i) => ({ time: d, open: x.o[i], high: x.h[i], low: x.l[i], close: x.c[i] })));
+    const line = (arr, color, extra = {}) => { const l = main.addLineSeries({ color, lineWidth: 1.2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, ...extra }); l.setData(x.d.map((d, i) => (arr[i] == null ? { time: d } : { time: d, value: arr[i] }))); return arr; };
+    const m10 = line(TA.sma(x.c, 10), C.gold), m20 = line(TA.sma(x.c, 20), C.green), m50 = line(TA.sma(x.c, 50), C.ink), m200 = line(TA.sma(x.c, 200), C.mute, { lineStyle: 2 });
+    const p = TA.psar(x.h, x.l, opts.sarStep || 0.02, 0.2);
+    line(p.sar.map((v, i) => (i < 2 ? null : v)), C.violet, { lineVisible: false, pointMarkersVisible: true, pointMarkersRadius: 1.6 });
+    st.charts.push(main);
+    const m = TA.macd(x.c), mc = LW.createChart(P("macd"), { ...base, autoSize: true, localization: { priceFormatter: (v) => v.toFixed(dp + 1) } });
+    mc.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false }).setData(x.d.map((d, i) => (m.hist[i] == null ? { time: d } : { time: d, value: m.hist[i], color: alpha(m.hist[i] >= 0 ? up : dn, 0.55) })));
+    mc.addLineSeries({ color: C.ink, lineWidth: 1.4, priceLineVisible: false, lastValueVisible: false }).setData(x.d.map((d, i) => (m.macd[i] == null ? { time: d } : { time: d, value: m.macd[i] })));
+    mc.addLineSeries({ color: C.red, lineWidth: 1.2, priceLineVisible: false, lastValueVisible: false }).setData(x.d.map((d, i) => (m.signal[i] == null ? { time: d } : { time: d, value: m.signal[i] })));
+    st.charts.push(mc);
+    let busy = false;
+    st.charts.forEach((c) => c.timeScale().subscribeVisibleLogicalRangeChange((lr) => { if (busy || !lr) return; busy = true; st.charts.forEach((o) => o !== c && o.timeScale().setVisibleLogicalRange(lr)); busy = false; }));
+    setR();
+    const leg = (i) => { P("legend").innerHTML = `<span><b>${fmtD(x.d[i])}</b></span><span>O <b>${fmt(x.o[i])}</b> H <b>${fmt(x.h[i])}</b> L <b>${fmt(x.l[i])}</b> C <b>${fmt(x.c[i])}</b></span>` +
+      `<span><i style="background:${C.gold}"></i>MA10 ${fmt(m10[i])}</span><span><i style="background:${C.green}"></i>MA20 ${fmt(m20[i])}</span><span><i style="background:${C.ink}"></i>MA50 ${fmt(m50[i])}</span><span><i style="background:${C.mute}"></i>MA200 ${fmt(m200[i])}</span>` +
+      `<span><i style="background:${C.violet};height:4px;width:4px;border-radius:50%"></i>SAR ${fmt(i < 2 ? null : p.sar[i])}</span><span>MACD ${m.macd[i] == null ? "–" : m.macd[i].toFixed(dp + 1)} / ${m.signal[i] == null ? "–" : m.signal[i].toFixed(dp + 1)}</span>`; };
+    leg(n - 1);
+    const idx = new Map(x.d.map((d, i) => [d, i]));
+    main.subscribeCrosshairMove((pm) => { const i = pm?.time != null ? idx.get(pm.time) : null; leg(i ?? n - 1); });
+    const k = n - 1, last = x.c[k], bp = (a) => (a == null ? "" : opts.unit === "%" ? ` (${sg((last - a) * 100, 1)}bp)` : ` (${sg(last - a, 3)})`);
+    const bits = [`Last <b>${fmt(last)}</b> on ${fmtD(x.d[k])}`];
+    if (m20[k] != null) bits.push(`${last > m20[k] ? "above" : "below"} MA20${bp(m20[k])}`);
+    if (m50[k] != null) bits.push(`${last > m50[k] ? "above" : "below"} MA50${bp(m50[k])}`);
+    if (m200[k] != null) bits.push(`${last > m200[k] ? "above" : "below"} MA200${bp(m200[k])}`);
+    if (p.sar[k] != null) bits.push(`Parabolic SAR ${p.up[k] ? "below the price (uptrend)" : "above the price (downtrend)"}, stop ${fmt(p.sar[k])}`);
+    if (m.hist[k] != null) bits.push(`MACD ${m.hist[k] > 0 ? "above" : "below"} its signal, histogram ${Math.abs(m.hist[k]) > Math.abs(m.hist[k - 1] ?? 0) ? "widening" : "narrowing"}`);
+    const trend = (p.up[k] ? 1 : -1) + (m.hist[k] > 0 ? 1 : -1) + (m50[k] != null ? (last > m50[k] ? 1 : -1) : 0);
+    P("read").innerHTML = bits.join(" · ") + `. Technical score <b>${trend > 0 ? "+" : ""}${trend}</b> of ±3 (${trend >= 2 ? opts.upWord : trend <= -2 ? opts.dnWord : "mixed"}).` + (opts.note ? " " + opts.note(x) : "");
+  }
+  return draw;
+}
+let tenorDraw, tenor = "5Y";
+function tenorInit() {
+  $("#tk-pick").innerHTML = IRS.tenors.map((t) => `<button type="button" data-t="${t}" aria-pressed="${t === tenor}">${t}</button>`).join("");
+  $("#tk-pick").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; tenor = b.dataset.t; $("#tk-pick").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("#tk-sub").textContent = `${tenor} TWD IRS · daily · %`; tenorDraw(); };
+  $("#tk-sub").textContent = `${tenor} TWD IRS · daily · %`;
+  tenorDraw = candle("tk", () => ({ d: IRS.d, ...IRS.candles[tenor] }), { dp: 3, unit: "%", upRed: true, sarStep: 0.02, upWord: "rates trending higher (paying bias)", dnWord: "rates trending lower (receiving bias)",
+    note: () => "Each candle opens at TAIFEX's pre-open curve and closes at its end-of-day curve; highs and lows include the intraday snapshot, so ranges are narrower than full tick ranges." });
+  tenorDraw();
+}
+let fxDraw;
+function fxInit() {
+  const o = FX.ohlc;
+  fxDraw = candle("fk", () => o, { dp: 3, unit: "", upRed: true, upWord: "dollar trending higher (TWD weakening)", dnWord: "dollar trending lower (TWD strengthening)" });
+  fxDraw();
+  $("#t-ndf thead").innerHTML = `<tr><th>Tenor</th><th class="r">Outright</th><th class="r">Points (pips)</th><th class="r">Annualised %</th><th class="r">US yield %</th><th class="r">Implied TWD %</th><th class="r">Onshore IRS %</th><th class="r">Basis bp</th></tr>`;
+  $("#t-ndf tbody").innerHTML = FX.term.map((r) => `<tr><td class="t">${r.t}</td><td class="r num">${f(r.fwd, 4)}</td><td class="r num ${r.pips < 0 ? "neg" : "pos"}">${sg(r.pips, 1)}</td><td class="r num">${sg(r.ann_pct, 2)}</td><td class="r num">${f(r.usd, 2)}</td><td class="r num"><b>${f(r.implied, 3)}</b></td><td class="r num">${f(r.irs, 3)}</td><td class="r num ${r.basis_bp < 0 ? "neg" : "pos"}">${sg(r.basis_bp, 0)}</td></tr>`).join("");
+  $("#ndf-cap").textContent = `TAIFEX end-of-day NDF evaluation curve on ${fmtD(FX.asof)} against the ${esc(FX.spot_src)} of ${f(FX.spot, 3)}. Implied TWD yield = (forward ÷ spot) × (1 + US rate × days/360) − 1, annualised on 365 days; US rates are Treasury bill/note yields interpolated to each tenor. Basis is implied minus onshore IRS at the same tenor.`;
+  chart("c-term", { type: "line", data: { labels: FX.term.map((r) => r.t), datasets: [
+    { label: "NDF-implied TWD yield", data: FX.term.map((r) => r.implied), borderColor: C.red, pointRadius: 3, borderWidth: 2.2 },
+    { label: "Onshore TWD IRS", data: FX.term.map((r) => r.irs), borderColor: C.blue, pointRadius: 3 },
+    { label: "US Treasury yield", data: FX.term.map((r) => r.usd), borderColor: C.mute, borderDash: [4, 3], pointRadius: 2 }] },
+    options: { scales: { y: { ticks: { callback: (v) => v.toFixed(2) + "%" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${f(it.raw, 3)}%` } } } } });
+  let n = rangeBar($("#r-basis"), "1Y", (k) => { n = k; drawB(); });
+  const drawB = () => { const H = FX.hist, s = Math.max(0, H.d.length - n);
+    chart("c-basis", { type: "line", data: { labels: H.d.slice(s).map(fmtD), datasets: [
+      { label: "3M implied (NDF)", data: H.imp3m.slice(s), borderColor: C.red, yAxisID: "y" }, { label: "3M onshore", data: H.irs3m.slice(s), borderColor: C.blue, yAxisID: "y" },
+      { label: "1Y implied (NDF)", data: H.imp1y.slice(s), borderColor: C.gold, yAxisID: "y", borderDash: [4, 3] }, { label: "1Y onshore", data: H.irs1y.slice(s), borderColor: C.ink, yAxisID: "y", borderDash: [4, 3] }] },
+      options: { scales: { y: { ticks: { callback: (v) => v.toFixed(2) + "%" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${f(it.raw, 3)}%` } } } } }); };
+  drawB();
+}
+
+// ---------------------------------------------------------------- flows research
+function flows() {
+  const D = FL.d; let n = rangeBar($("#r-flow"), "3Y", (k) => { n = k; drawF(); });
+  const drawF = () => { const s = Math.max(0, D.length - n), cum0 = FL.cum[s] ?? 0;
+    chart("c-flow", { data: { labels: D.slice(s).map(fmtD), datasets: [
+      { type: "line", label: "USDTWD (right, inverted: up = stronger TWD)", data: FL.usd.slice(s), borderColor: C.red, yAxisID: "y1", borderWidth: 2 },
+      { type: "line", label: "Cumulative foreign net buying, NT$bn (left)", data: FL.cum.slice(s).map((v) => v - cum0), borderColor: C.blue, yAxisID: "y", borderWidth: 2 },
+      { type: "bar", label: "Daily foreign net buying, NT$bn", data: FL.fini.slice(s), backgroundColor: FL.fini.slice(s).map((v) => alpha(v >= 0 ? C.blue : C.red, 0.35)), yAxisID: "y2", borderWidth: 0 }] },
+      options: { scales: { y: { position: "left", ticks: { callback: (v) => v.toFixed(0) } }, y1: { position: "right", reverse: true, grid: { display: false }, ticks: { color: C.mute, callback: (v) => v.toFixed(2) } }, y2: { display: false, position: "left" } },
+        plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label.split(" (")[0]}: ${it.datasetIndex === 0 ? f(it.raw, 3) : sg(it.raw, 1)}` } } } } });
+    chart("c-roll", { type: "line", data: { labels: D.slice(s).map(fmtD), datasets: [{ label: "60-day correlation: daily foreign flow vs USDTWD change", data: FL.roll60.slice(s), borderColor: C.ink, fill: { target: { value: 0 }, above: alpha(C.blue, 0.12), below: alpha(C.red, 0.12) } }] },
+      options: { scales: { y: { min: -1, max: 0.4 } }, plugins: { tooltip: { callbacks: { label: (it) => `corr ${f(it.raw, 2)}` } } } } }); };
+  drawF();
+  const L = Object.entries(FL.lags).map(([k, v]) => [+k, v]).sort((a, b) => a[0] - b[0]);
+  chart("c-lag", { type: "bar", data: { labels: L.map(([k]) => (k === 0 ? "same day" : k > 0 ? `FX ${k}d later` : `FX ${-k}d earlier`)), datasets: [{ label: "correlation", data: L.map(([, v]) => v), backgroundColor: L.map(([k, v]) => alpha(k === 0 ? C.red : v < 0 ? C.blue : C.mute, 0.7)) }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: (it) => `corr ${f(it.raw, 3)}` } } }, scales: { y: { ticks: { callback: (v) => v.toFixed(2) } } } } });
+  const nm = { flow1: "Foreign flow, 1 day", flow3: "Foreign flow, 3 days", flow5: "Foreign flow, 5 days", flow10: "Foreign flow, 10 days", flow20: "Foreign flow, 20 days", eqmom5: "TAIEX momentum, 5 days", eqmom20: "TAIEX momentum, 20 days", fxmom5: "USDTWD momentum, 5 days", fxmom20: "USDTWD momentum, 20 days", carry: "USD–TWD carry", futpos5: "Foreign TAIEX-futures net OI, 5-day change" };
+  $("#t-ic tbody").innerHTML = Object.entries(FL.ic).map(([k, v]) => `<tr><td>${esc(nm[k] || k)}</td>${["1", "5", "20"].map((h) => `<td class="r num ${Math.abs(v[h]) >= 0.1 ? "b" : ""}">${f(v[h], 3)}</td>`).join("")}<td class="r num">${sg(FL.current[k], 2)}</td></tr>`).join("");
+  const R = FL.results, cs = [C.red, C.blue, C.mute, C.gold], dd = FL.d.slice(FL.d.indexOf(FL.oos_start));
+  chart("c-bt", { type: "line", data: { labels: dd.map(fmtD), datasets: R.map((r, i) => ({ label: r.name, data: r.curve, borderColor: cs[i], borderWidth: i === 0 ? 2.6 : 1.4, borderDash: i >= 2 ? [4, 3] : undefined })) },
+    options: { scales: { y: { ticks: { callback: (v) => v + "bp" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${sg(it.raw, 0)}bp` } } } } });
+  $("#t-bt tbody").innerHTML = R.map((r) => `<tr><td>${esc(r.name)}</td><td class="r num">${sg(r.ann_bp, 0)}</td><td class="r num">${num(r.vol_bp, 0)}</td><td class="r num"><b>${f(r.sharpe, 2)}</b></td><td class="r num">${f(r.t, 2)}</td><td class="r num">${num(r.maxdd_bp, 0)}</td><td class="r num">${f(r.hit, 0)}%</td><td class="r num">${f(r.turnover, 0)}×</td></tr>`).join("");
+  const ch = FL.choice.slice(-12).reverse();
+  $("#t-wf tbody").innerHTML = ch.map((c) => `<tr><td>${c.month}</td><td>${esc(nm[c.signal] || c.signal)}</td><td class="r">${c.h}d</td><td>${c.sign < 0 ? "with flow" : "against flow"}</td><td class="r num">${f(c.train_sharpe, 2)}</td></tr>`).join("");
+  const pos = FL.pos, rec = pos > 0.25 ? "Long USDTWD" : pos < -0.25 ? "Short USDTWD (long TWD)" : "Flat";
+  const wf = R[0];
+  $("#rec").innerHTML = `<h3>${rec}</h3><p class="mute">Model position ${sg(pos, 2)} (−1 = fully long TWD, +1 = fully long USD), refreshed after each Taipei close.</p>` +
+    `<ul class="trades"><li><b>Signal in use</b><span>${FL.pick ? `${esc(nm[FL.pick.signal] || FL.pick.signal)}, ${FL.pick.h}-day hold, ${FL.pick.sign < 0 ? "trading with foreign flows" : "fading foreign flows"}; picked on the 12 months to ${esc(FL.pick.month)} (in-sample Sharpe ${f(FL.pick.train_sharpe, 2)})` : "–"}</span></li>` +
+    `<li><b>Flows now</b><span>NT$${sg(FL.fl5, 0)}bn over 5 sessions, NT$${sg(FL.fl20, 0)}bn over 20 (z-score ${sg(FL.current.flow5, 2)} for 5 days)</span></li>` +
+    `<li><b>History in similar flow states</b><span>USDTWD rose over the next 5 sessions ${f(FL.cond.up_pct, 0)}% of the time, average ${sg(FL.cond.mean_bp, 1)}bp (${FL.cond.n} cases)</span></li>` +
+    `<li><b>Carry</b><span>Long USD earns about ${num(FL.carry_bp_yr, 0)}bp a year; a long-TWD view has to beat that</span></li>` +
+    `<li><b>Confidence</b><span>${Math.abs(wf.t || 0) >= 2 ? "Out-of-sample t-stat above 2: a real but modest edge." : `Out-of-sample t-stat ${f(wf.t, 2)}: not statistically significant. Use as a tilt on position size, with the USDTWD Parabolic SAR as the stop.`}</span></li></ul>`;
+}
+
+// ---------------------------------------------------------------- 2330 futures
+function tsmc() {
+  if (!TS) return;
+  $("#ts-spot").innerHTML = `2330 TSMC spot <b>NT$${num(TS.spot, 1)}</b> (TWSE close ${fmtD(TS.spot_date)}) · 3M TWD rate ${f(TS.r3m, 3)}% · expected dividends: ${TS.divs.length ? TS.divs.slice(0, 4).map(([d, a]) => `NT$${f(a, 2)} around ${fmtD(d)}`).join(", ") : "none on file"}`;
+  const rows = TS.rows;
+  $("#t-ts tbody").innerHTML = rows.map((r) => `<tr class="${r.session === "Regular" ? "" : "ah"}"><td class="t">${r.contract} <small class="mute">${r.contract === "CDF" ? "2,000 sh" : "mini, 100 sh"}</small></td><td>${r.month.slice(0, 4)}-${r.month.slice(4)}</td><td>${r.session}</td><td class="r num">${fmtD(r.expiry)} <small class="mute">${r.days}d</small></td>` +
+    `<td class="r num"><b>${num(r.settle ?? r.last, 1)}</b>${r.settle == null ? ' <small class="mute">last</small>' : ""}</td><td class="r num ${r.chg > 0 ? "pos" : r.chg < 0 ? "neg" : ""}">${sg(r.chg, 0)}</td><td class="r num">${sg(r.basis, 1)}</td><td class="r num">${sg(r.basis_pct, 2)}%</td><td class="r num">${r.carry_ann == null ? "–" : sg(r.carry_ann, 2) + "%"}</td>` +
+    `<td class="r num">${num(r.fair, 1)}</td><td class="r num ${r.rich > 0 ? "neg" : "pos"}">${sg(r.rich, 1)}</td><td class="r num">${num(r.volume)}</td><td class="r num">${num(r.oi)}</td></tr>`).join("");
+  const reg = rows.filter((r) => r.contract === "CDF" && r.session === "Regular");
+  chart("c-ts", { type: "line", data: { labels: reg.map((r) => `${r.month.slice(0, 4)}-${r.month.slice(4)}`), datasets: [
+    { label: "CDF settlement", data: reg.map((r) => r.settle ?? r.last), borderColor: C.red, pointRadius: 4, borderWidth: 2 },
+    { label: "Fair value (spot − dividends, carried at the 3M rate)", data: reg.map((r) => r.fair), borderColor: C.blue, borderDash: [4, 3], pointRadius: 3 },
+    { label: "Spot", data: reg.map(() => TS.spot), borderColor: C.mute, borderWidth: 1 }] },
+    options: { scales: { y: { ticks: { callback: (v) => num(v, 0) } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${num(it.raw, 1)}` } } } } });
+  const fr = reg[0], far = reg.at(-1);
+  $("#ts-read").textContent = fr ? `The front CDF contract trades ${sg(fr.basis, 1)} points (${sg(fr.basis_pct, 2)}%) against spot, ${fr.rich > 0 ? "rich" : "cheap"} to fair value by ${sg(fr.rich, 1)}. Further out, ${far.month.slice(0, 4)}-${far.month.slice(4)} prices ${sg(far.carry_ann, 2)}% a year of carry against a ${f(TS.r3m, 2)}% TWD rate${far.rich > 0 ? ", a premium that reflects leveraged long demand for TSMC exposure" : ", a discount that suggests hedging or short demand"}.` : "";
+}
+
+// ---------------------------------------------------------------- boot
+async function boot() {
+  [IRS, FX, FL, TS, SM] = await Promise.all(["irs.json", "fx.json", "flows.json", "tsmc.json", "summary.json"].map(get));
+  palette();
+  if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
+  const run = (fn) => { try { fn(); } catch (e) { console.error(fn.name, e); } };
+  if (IRS && FX && FL) run(view);
+  if (IRS) { run(irsCurve); run(tenorInit); }
+  if (FX) run(fxInit);
+  if (FL) run(flows);
+  run(tsmc);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { palette(); if (IRS) { irsCurve(); tenorDraw && tenorDraw(); } if (FX) fxInit(); if (FL) flows(); tsmc(); });
+}
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
+})();

@@ -97,6 +97,9 @@ jobs:
           mkdir -p _site/china/data
           cp china/index.html china/china.js china/ta.js _site/china/
           cp china/data/*.json _site/china/data/ 2>/dev/null || true
+          mkdir -p _site/taiwan/data
+          cp taiwan/index.html taiwan/*.js _site/taiwan/ 2>/dev/null || true
+          cp taiwan/data/*.json _site/taiwan/data/ 2>/dev/null || true
           mkdir -p _site/korea/data
           cp korea/index.html korea/*.js _site/korea/ 2>/dev/null || true
           cp korea/data/*.json _site/korea/data/ 2>/dev/null || true

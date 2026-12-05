@@ -2,6 +2,8 @@ name: Taiwan (IRS, USDTWD, FINI flows, 2330 futures)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 10 * * 1-5"     # 18:17 SGT, after the Taipei close and TWSE/TAIFEX end-of-day files
   push:
     branches: [main]
     paths: ["taiwan/scripts/**", ".github/workflows/taiwan.yml"]

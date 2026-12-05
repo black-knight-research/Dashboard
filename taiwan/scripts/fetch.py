@@ -35,8 +35,8 @@ def taifex_curve(contract, kind, a, b):
     h = http("https://www.taifex.com.tw/enl/eng5/ccpEvalYieldCurve",
              {"contract": contract, "mkt_type": kind, "queryStartDate": a.strftime("%Y/%m/%d"), "queryEndDate": b.strftime("%Y/%m/%d")})
     i = h.find('id="uForm"'); j = h.find("<table", i)
-    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", h[j:], re.S)
-    cells = [[re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)] for r in rows]
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", h[j:], re.S | re.I)
+    cells = [[re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S | re.I)] for r in rows]
     head = next((c for c in cells if c and c[0] == "Tenor"), None)
     if not head: return pd.DataFrame()
     data = [c for c in cells if c and re.fullmatch(r"\d{8}", c[0]) and len(c) == len(head)]
@@ -177,13 +177,16 @@ def tsmc_futures():
 
 # ---------------------------------------------------------------- FRED US yields (no key)
 def fred():
-    ids = ["DGS1MO", "DGS3MO", "DGS6MO", "DGS1", "DGS2", "SOFR"]
-    try:
-        t = http("https://fred.stlouisfed.org/graph/fredgraph.csv?" + urllib.parse.urlencode({"id": ",".join(ids), "cosd": START.isoformat()}))
-        df = pd.read_csv(io.StringIO(t)); df = df.rename(columns={df.columns[0]: "date"}).set_index("date").apply(pd.to_numeric, errors="coerce")
-        df.to_csv(f"{RAW}/us_rates.csv"); log.append(f"FRED US rates to {df.dropna(how='all').index.max()}")
-    except Exception as e:
-        log.append(f"FRED failed: {e}")
+    frames = []
+    for sid in ["DGS1MO", "DGS3MO", "DGS6MO", "DGS1", "DGS2", "SOFR"]:
+        try:
+            t = http("https://fred.stlouisfed.org/graph/fredgraph.csv?" + urllib.parse.urlencode({"id": sid, "cosd": START.isoformat()}), timeout=120)
+            df = pd.read_csv(io.StringIO(t)); frames.append(df.rename(columns={df.columns[0]: "date"}).set_index("date").apply(pd.to_numeric, errors="coerce"))
+        except Exception as e:
+            log.append(f"FRED {sid} failed: {e}")
+        time.sleep(1)
+    if frames:
+        df = pd.concat(frames, axis=1).sort_index(); df.to_csv(f"{RAW}/us_rates.csv"); log.append(f"FRED US rates {list(df.columns)} to {df.dropna(how='all').index.max()}")
 
 for f in (curves, fxref, lambda: [yahoo("TWD=X", "usdtwd"), yahoo("^TWII", "taiex"), yahoo("2330.TW", "tsmc")], tsmc_futures, fred, fut_inst, fini):
     try: f()
