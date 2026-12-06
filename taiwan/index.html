@@ -390,7 +390,8 @@ td.b,.b{font-weight:600}
   <div class="head"><h2>TWD Flow Regime Signal</h2><p id="rg-when">Loading…</p></div>
   <div class="figs4" id="rg-figs"></div>
   <p style="max-width:86ch">Is foreign equity money pushing the TWD into a rally or a sell-off? The signal averages four daily z-scores, each over the trailing 250 sessions and each pointed so that a positive reading supports the TWD: foreign investors' net buying of TWSE stocks (20-day sum), foreign institutions' TAIEX-futures net open interest (20-day change), TAIEX momentum (20-day return) and the TWD's own trend (20-day USDTWD change, inverted). Above +0.5 is a TWD rally regime, below −0.5 a sell-off regime. The signs are set from the economics and never fitted, so every day of the backtest is out of sample.</p>
-  <div class="bar" style="border:0"><span class="seg" id="rg-inv" role="group" aria-label="USDTWD axis"></span><span class="seg" id="r-rg" role="group" aria-label="Chart range"></span></div>
+  <div class="bar" style="border:0"><span class="seg" id="rg-inv" role="group" aria-label="USDTWD axis"></span><span class="seg" id="rg-zoom" role="group" aria-label="Zoom"><button type="button" data-z="in" title="Zoom in">+</button><button type="button" data-z="out" title="Zoom out">−</button><button type="button" data-z="reset">Reset zoom</button></span><span class="seg" id="r-rg" role="group" aria-label="Chart range"></span></div>
+  <p class="tbl-cap" style="margin:-4px 0 8px">Zoom: drag across either chart to zoom into those dates, Ctrl/⌘ + scroll to zoom in or out, Shift + drag to pan, pinch and swipe on a phone. Both charts stay on the same dates; double-click to reset.</p>
   <div class="pair">
     <figure class="plate"><figcaption><span><b>TWD Flow Regime Signal</b></span><span>blue: TWD rally regime · red: TWD sell-off regime</span></figcaption><div class="cv"><canvas id="c-rg" role="img" aria-label="TWD flow regime signal with rally and sell-off thresholds"></canvas></div></figure>
     <figure class="plate"><figcaption><span><b>Backtest</b>: trade the regime</span><span>cumulative bp, carry in, 1bp costs</span></figcaption><div class="cv"><canvas id="c-rg-bt" role="img" aria-label="Regime backtest against always long TWD"></canvas></div></figure>
@@ -438,8 +439,10 @@ td.b,.b{font-weight:600}
 <footer><div class="wrap"><span>© 2026 Markets Research Dashboard</span><a href="../">Back to overview</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-zoom/2.0.1/chartjs-plugin-zoom.min.js"></script>
 <script src="ta.js?v=1"></script>
-<script src="taiwan.js?v=3"></script>
+<script src="taiwan.js?v=4"></script>
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>

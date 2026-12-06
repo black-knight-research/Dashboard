@@ -274,6 +274,10 @@ function regime() {
   const invBar = () => { $("#rg-inv").innerHTML = [["1", "USDTWD inverted (up = stronger TWD)"], ["0", "USDTWD actual (up = weaker TWD)"]].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${(k === "1") === rgInv}">${t}</button>`).join(""); };
   $("#rg-inv").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; rgInv = b.dataset.k === "1"; try { localStorage.setItem("tw-rg-inv", rgInv ? "1" : "0"); } catch (e) {} invBar(); rgDraw(); };
   invBar();
+  $("#rg-zoom").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const z = b.dataset.z;
+    ["c-rg", "c-rg-bt"].forEach((id) => { const c = charts[id]; if (!c || !c.zoom) return; z === "reset" ? c.resetZoom() : c.zoom(z === "in" ? 1.4 : 1 / 1.4); });
+    rgSync(charts["c-rg"]); };
+  ["c-rg", "c-rg-bt"].forEach((id) => document.getElementById(id).addEventListener("dblclick", () => ["c-rg", "c-rg-bt"].forEach((k) => charts[k]?.resetZoom && charts[k].resetZoom())));
   rgDraw();
   $("#t-rg tbody").innerHTML = R.episodes.map((e) => `<tr><td><b class="${e.reg > 0 ? "pos" : "neg"}">${lbl(e.reg)}</b></td><td>${fmtD(e.start)}</td><td>${e.open ? "<i>open</i>" : fmtD(e.end)}</td><td class="r num">${e.days}</td>` +
     `<td class="r num">${f(e.usd0, 3)} → ${f(e.usd1, 3)}</td><td class="r num ${e.twd_bp > 0 ? "pos" : e.twd_bp < 0 ? "neg" : ""}">${sg(e.twd_bp, 0)}bp</td><td class="r num">${sg(e.flow_bn, 0)}</td>` +
@@ -291,6 +295,18 @@ function regime() {
     `${Math.abs(st.t || 0) < 2 ? `With a t-stat of ${f(st.t, 2)} the result is not statistically significant, so use the regime as a tilt on size and direction, not a stand-alone trade.` : "The t-stat is above 2."}</p>`);
   $("#rg-read").innerHTML = P.join("");
 }
+// zoom/pan on the date axis, both regime charts kept on the same window
+let rgSyncing = false;
+function rgSync(src) {
+  if (!src || rgSyncing) return; rgSyncing = true;
+  const { min, max } = src.scales.x;
+  ["c-rg", "c-rg-bt"].forEach((id) => { const c = charts[id]; if (c && c !== src && c.zoomScale) c.zoomScale("x", { min, max }, "none"); });
+  rgSyncing = false;
+}
+const rgZoom = () => (window.ChartZoom || (window.Chart && Chart.registry.plugins.get("zoom")) ? { zoom: {
+  limits: { x: { minRange: 10 } },
+  zoom: { mode: "x", wheel: { enabled: true, modifierKey: "ctrl" }, pinch: { enabled: true }, drag: { enabled: true, backgroundColor: alpha(C.blue, 0.12), borderColor: C.blue, borderWidth: 1 }, onZoomComplete: ({ chart }) => rgSync(chart) },
+  pan: { enabled: true, mode: "x", modifierKey: "shift", onPanComplete: ({ chart }) => rgSync(chart) } } } : {});
 function rgDraw() {
   const R = FL.regime, n = R.d.length, i0 = Math.max(0, n - rgN), sl = (a) => a.slice(i0), L = sl(R.d).map(fmtD);
   const segC = (x) => (x.p1.parsed.y > 0.5 ? C.blue : x.p1.parsed.y < -0.5 ? C.red : C.mute);
@@ -300,12 +316,12 @@ function rgDraw() {
     { label: "−0.5 sell-off", data: L.map(() => -0.5), borderColor: C.red, borderDash: [4, 4], borderWidth: 1 },
     { label: rgInv ? "USDTWD (right, inverted: up = stronger TWD)" : "USDTWD (right, actual: up = weaker TWD)", data: sl(R.usd), borderColor: alpha(C.ink, 0.35), borderWidth: 1, yAxisID: "y2" }] },
     options: { scales: { y: { ticks: { callback: (v) => v.toFixed(1) } }, y2: { position: "right", reverse: rgInv, grid: { display: false }, ticks: { color: C.mute, callback: (v) => v.toFixed(1) } } },
-      plugins: { legend: { labels: { filter: (l) => !l.text.startsWith("+") && !l.text.startsWith("−") } }, tooltip: { filter: (it) => it.datasetIndex === 0 || it.datasetIndex === 3, callbacks: { label: (it) => it.datasetIndex === 0 ? `Signal ${sg(it.raw, 2)} · ${it.raw > 0.5 ? "TWD rally" : it.raw < -0.5 ? "TWD sell-off" : "neutral"}` : `USDTWD ${f(it.raw, 3)}` } } } } });
+      plugins: { ...rgZoom(), legend: { labels: { filter: (l) => !l.text.startsWith("+") && !l.text.startsWith("−") } }, tooltip: { filter: (it) => it.datasetIndex === 0 || it.datasetIndex === 3, callbacks: { label: (it) => it.datasetIndex === 0 ? `Signal ${sg(it.raw, 2)} · ${it.raw > 0.5 ? "TWD rally" : it.raw < -0.5 ? "TWD sell-off" : "neutral"}` : `USDTWD ${f(it.raw, 3)}` } } } } });
   const b0 = R.cum[i0] ?? 0, h0 = R.bh[i0] ?? 0;
   chart("c-rg-bt", { type: "line", data: { labels: L, datasets: [
     { label: "Trade the regime", data: sl(R.cum).map((v) => v - b0), borderColor: C.red, borderWidth: 2.4 },
     { label: "Always long TWD", data: sl(R.bh).map((v) => v - h0), borderColor: C.mute, borderDash: [4, 3], borderWidth: 1.4 }] },
-    options: { scales: { y: { ticks: { callback: (v) => v + "bp" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${sg(it.raw, 0)}bp` } } } } });
+    options: { scales: { y: { ticks: { callback: (v) => v + "bp" } } }, plugins: { ...rgZoom(), tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${sg(it.raw, 0)}bp` } } } } });
 }
 
 // ---------------------------------------------------------------- 2330 futures
