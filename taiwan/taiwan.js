@@ -69,7 +69,7 @@ function view() {
     `That ${sg(imp3.basis_bp, 0)}bp gap is the offshore–onshore basis: ${imp3.basis_bp < 0 ? "offshore TWD is cheaper to borrow than onshore, which usually means offshore demand for USD (hedging, outflows) is pushing forwards down" : "offshore TWD costs more than onshore, which usually means offshore demand for TWD"}. ` +
     `Holding USD against TWD earns about ${num(fl.carry_bp_yr, 0)}bp a year in carry.</p>`);
   P.push(`<p><b>Foreign money and the currency.</b> Foreign investors' daily net buying of listed stocks and the TWD move together: NT$10bn of net foreign buying has gone with USDTWD ${sg(fl.beta_bp_per_10bn, 1)}bp on the day (correlation ${f(fl.corr0, 2)}), and the TAIEX return has a ${f(fl.eqcorr, 2)} correlation with USDTWD. ` +
-    `The link is contemporaneous: yesterday's flows say much less about tomorrow's TWD (correlation ${f(fl.lags["1"], 2)} one day ahead, ${f(fl.lags["5"], 2)} five days ahead). The last 5 sessions saw NT$${sg(fl.fl5, 0)}bn of foreign net buying and the last 20 NT$${sg(fl.fl20, 0)}bn.</p>`);
+    `The link is contemporaneous: yesterday's flows say much less about tomorrow's TWD (correlation ${f(fl.lags["1"], 2)} one day ahead, ${f(fl.lags["5"], 2)} five days ahead). ${fl.regime ? `The TWD Flow Regime Signal reads ${sg(fl.regime.now.sig, 2)}: <b>${esc(fl.regime.now.label.toLowerCase())}</b>${fl.regime.now.reg === 0 ? "" : ` for ${fl.regime.now.streak} session${fl.regime.now.streak === 1 ? "" : "s"}`}.` : ""}</p>`);
   P.push(`<p><b>Backtest and recommendation.</b> Out of sample since ${fmtD(fl.oos_start)}, the walk-forward model earned ${sg(wf.ann_bp, 0)}bp a year (Sharpe ${f(wf.sharpe, 2)}, t-stat ${f(wf.t, 2)}, worst drawdown ${num(wf.maxdd_bp, 0)}bp), against ${sg(lng.ann_bp, 0)}bp for simply holding USD and ${sg(ff.ann_bp, 0)}bp for a fixed follow-the-foreign-flow rule. ` +
     (pk ? `It currently trades the ${sigName[pk.signal] || pk.signal} with a ${pk.h}-day hold, ${pk.sign < 0 ? "with" : "against"} the flow (chosen on the prior year), and is <b>${pos > 0.25 ? "long USDTWD" : pos < -0.25 ? "short USDTWD (long TWD)" : "flat"}</b>. ` : "") +
     `When 5-day foreign flows have looked like today's, USDTWD rose over the next 5 sessions ${f(fl.cond.up_pct, 0)}% of the time (average ${sg(fl.cond.mean_bp, 1)}bp, ${fl.cond.n} cases). ${Math.abs(wf.t || 0) < 2 ? "The edge is not statistically strong (|t| below 2), so treat it as a tilt that sizes positions, not a stand-alone trade." : "The edge is statistically meaningful (|t| above 2)."}</p>`);
@@ -247,16 +247,61 @@ function flows() {
   chart("c-bt", { type: "line", data: { labels: dd.map(fmtD), datasets: R.map((r, i) => ({ label: r.name, data: r.curve, borderColor: cs[i], borderWidth: i === 0 ? 2.6 : 1.4, borderDash: i >= 2 ? [4, 3] : undefined })) },
     options: { scales: { y: { ticks: { callback: (v) => v + "bp" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${sg(it.raw, 0)}bp` } } } } });
   $("#t-bt tbody").innerHTML = R.map((r) => `<tr><td>${esc(r.name)}</td><td class="r num">${sg(r.ann_bp, 0)}</td><td class="r num">${num(r.vol_bp, 0)}</td><td class="r num"><b>${f(r.sharpe, 2)}</b></td><td class="r num">${f(r.t, 2)}</td><td class="r num">${num(r.maxdd_bp, 0)}</td><td class="r num">${f(r.hit, 0)}%</td><td class="r num">${f(r.turnover, 0)}×</td></tr>`).join("");
-  const ch = FL.choice.slice(-12).reverse();
-  $("#t-wf tbody").innerHTML = ch.map((c) => `<tr><td>${c.month}</td><td>${esc(nm[c.signal] || c.signal)}</td><td class="r">${c.h}d</td><td>${c.sign < 0 ? "with flow" : "against flow"}</td><td class="r num">${f(c.train_sharpe, 2)}</td></tr>`).join("");
   const pos = FL.pos, rec = pos > 0.25 ? "Long USDTWD" : pos < -0.25 ? "Short USDTWD (long TWD)" : "Flat";
   const wf = R[0];
   $("#rec").innerHTML = `<h3>${rec}</h3><p class="mute">Model position ${sg(pos, 2)} (−1 = fully long TWD, +1 = fully long USD), refreshed after each Taipei close.</p>` +
     `<ul class="trades"><li><b>Signal in use</b><span>${FL.pick ? `${esc(nm[FL.pick.signal] || FL.pick.signal)}, ${FL.pick.h}-day hold, ${FL.pick.sign < 0 ? "trading with foreign flows" : "fading foreign flows"}; picked on the 12 months to ${esc(FL.pick.month)} (in-sample Sharpe ${f(FL.pick.train_sharpe, 2)})` : "–"}</span></li>` +
-    `<li><b>Flows now</b><span>NT$${sg(FL.fl5, 0)}bn over 5 sessions, NT$${sg(FL.fl20, 0)}bn over 20 (z-score ${sg(FL.current.flow5, 2)} for 5 days)</span></li>` +
-    `<li><b>History in similar flow states</b><span>USDTWD rose over the next 5 sessions ${f(FL.cond.up_pct, 0)}% of the time, average ${sg(FL.cond.mean_bp, 1)}bp (${FL.cond.n} cases)</span></li>` +
+    (FL.regime ? `<li><b>Flow regime</b><span>${esc(FL.regime.now.label)} (signal ${sg(FL.regime.now.sig, 2)}, ${FL.regime.now.streak} session${FL.regime.now.streak === 1 ? "" : "s"}); <a href="#regime">${FL.regime.now.reg === 0 ? "no regime trade on" : FL.regime.now.reg > 0 ? "regime rule is short USDTWD" : "regime rule is long USDTWD"}</a></span></li>` : "") +
     `<li><b>Carry</b><span>Long USD earns about ${num(FL.carry_bp_yr, 0)}bp a year; a long-TWD view has to beat that</span></li>` +
     `<li><b>Confidence</b><span>${Math.abs(wf.t || 0) >= 2 ? "Out-of-sample t-stat above 2: a real but modest edge." : `Out-of-sample t-stat ${f(wf.t, 2)}: not statistically significant. Use as a tilt on position size, with the USDTWD Parabolic SAR as the stop.`}</span></li></ul>`;
+}
+
+// ---------------------------------------------------------------- TWD flow regime signal
+let rgN = 800;
+function regime() {
+  const R = FL.regime; if (!R) return;
+  const st = R.stats, nw = R.now, hr = st.hit;
+  const lbl = (k) => (k > 0 ? "TWD rally" : k < 0 ? "TWD sell-off" : "Neutral");
+  $("#rg-when").innerHTML = `<b>Last updated: ${fmtD(R.asof)}</b> · recalculated after each Taipei close · backtest from ${fmtD(st.from)} (${f(st.years, 1)} years)`;
+  $("#rg-figs").innerHTML = [
+    [sg(nw.sig, 2), `Signal · <em class="${nw.reg > 0 ? "pos" : nw.reg < 0 ? "neg" : ""}">${esc(nw.label)}</em> for ${nw.streak} session${nw.streak === 1 ? "" : "s"}`],
+    [hr.rally.hit != null ? hr.rally.hit + "%" : "–", `Rally days right on the next ${st.H} sessions (n=${hr.rally.n}, avg ${sg(hr.rally.avg_bp, 0)}bp)`],
+    [hr.selloff.hit != null ? hr.selloff.hit + "%" : "–", `Sell-off days right (n=${hr.selloff.n}, avg ${sg(hr.selloff.avg_bp, 0)}bp)`],
+    [`${sg(st.ann_bp, 0)}bp`, `a year trading the regime (Sharpe ${f(st.sharpe, 2)}, t ${f(st.t, 2)}) vs ${sg(st.bh_bp, 0)}bp total always long TWD`],
+  ].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("");
+  rgN = rangeBar($("#r-rg"), "3Y", (n) => { rgN = n; rgDraw(); });
+  rgDraw();
+  $("#t-rg tbody").innerHTML = R.episodes.map((e) => `<tr><td><b class="${e.reg > 0 ? "pos" : "neg"}">${lbl(e.reg)}</b></td><td>${fmtD(e.start)}</td><td>${e.open ? "<i>open</i>" : fmtD(e.end)}</td><td class="r num">${e.days}</td>` +
+    `<td class="r num">${f(e.usd0, 3)} → ${f(e.usd1, 3)}</td><td class="r num ${e.twd_bp > 0 ? "pos" : e.twd_bp < 0 ? "neg" : ""}">${sg(e.twd_bp, 0)}bp</td><td class="r num">${sg(e.flow_bn, 0)}</td>` +
+    `<td class="r num"><b class="${e.pnl_bp > 0 ? "pos" : e.pnl_bp < 0 ? "neg" : ""}">${sg(e.pnl_bp, 0)}bp</b></td><td>${e.open ? "running" : e.right ? "✓ right" : "✗ wrong"}</td></tr>`).join("");
+  const nm = { flow: "Foreign net buying, 20d", fut: "Foreign TAIEX-futures net OI, 20d change", eq: "TAIEX momentum, 20d", fx: "TWD trend, 20d" };
+  $("#t-rgc tbody").innerHTML = Object.keys(R.comp).map((k) => { const a = R.alone[k]; return `<tr><td>${nm[k] || k}</td><td class="r num">${sg(nw.comp[k], 2)}</td><td class="r num ${a.ann_bp > 0 ? "pos" : "neg"}">${sg(a.ann_bp, 0)}</td><td class="r num">${f(a.sharpe, 2)}</td><td class="r num ${Math.abs(a.corr10) >= 0.1 ? "b" : ""}">${sg(a.corr10, 2)}</td></tr>`; }).join("");
+  const last = R.episodes.find((e) => !e.open), best = Object.entries(R.alone).sort((a, b) => b[1].sharpe - a[1].sharpe), worst = best.at(-1);
+  const P = [];
+  P.push(`<p style="margin-top:14px"><b>Read.</b> ${nw.reg === 0 ? `No regime today: the signal is ${sg(nw.sig, 2)}, inside ±0.5, so the rule is flat.` : `The signal is ${sg(nw.sig, 2)}, a <b>${esc(nw.label.toLowerCase())}</b> regime, and the rule is ${nw.reg > 0 ? "short" : "long"} USDTWD.`} ` +
+    (last ? `The last finished call was a ${lbl(last.reg).toLowerCase()} from ${fmtD(last.start)} to ${fmtD(last.end)}: the TWD moved ${sg(last.twd_bp, 0)}bp and the trade made ${sg(last.pnl_bp, 0)}bp. ` : "") +
+    `Of ${st.eps} finished calls, ${st.eps_right} got the TWD direction right and ${st.eps_win} made money (average ${sg(st.eps_avg_bp, 0)}bp).</p>`);
+  P.push(`<p><b>Where the edge comes from.</b> ${(hr.selloff.hit ?? 0) >= (hr.rally.hit ?? 0) ? `Sell-off calls have worked better than rally calls (${hr.selloff.hit}% vs ${hr.rally.hit}% right over ${st.H} sessions), and the sell-off side also earns the ${num(FL.carry_bp_yr, 0)}bp a year of USD carry.` : `Rally calls have worked better than sell-off calls (${hr.rally.hit}% vs ${hr.selloff.hit}% right over ${st.H} sessions), even though a long-TWD position gives up ${num(FL.carry_bp_yr, 0)}bp a year of carry.`} ` +
+    `Alone, ${nm[best[0][0]]} has been the strongest ingredient (Sharpe ${f(best[0][1].sharpe, 2)}) and ${nm[worst[0]]} the weakest (${f(worst[1].sharpe, 2)}): strong cash-equity buying has tended to fade in the TWD rather than extend it. ` +
+    `The total is concentrated: the two biggest days (${st.top.map((x) => `${fmtD(x.d)}, ${sg(x.bp, 0)}bp`).join("; ")}) carry much of the ${sg(st.total_bp, 0)}bp, and without the best five days the regime made ${sg(st.ex_top5_bp, 0)}bp. ` +
+    `${Math.abs(st.t || 0) < 2 ? `With a t-stat of ${f(st.t, 2)} the result is not statistically significant, so use the regime as a tilt on size and direction, not a stand-alone trade.` : "The t-stat is above 2."}</p>`);
+  $("#rg-read").innerHTML = P.join("");
+}
+function rgDraw() {
+  const R = FL.regime, n = R.d.length, i0 = Math.max(0, n - rgN), sl = (a) => a.slice(i0), L = sl(R.d).map(fmtD);
+  const segC = (x) => (x.p1.parsed.y > 0.5 ? C.blue : x.p1.parsed.y < -0.5 ? C.red : C.mute);
+  chart("c-rg", { type: "line", data: { labels: L, datasets: [
+    { label: "TWD Flow Regime Signal", data: sl(R.sig), borderColor: C.red, borderWidth: 2, segment: { borderColor: segC } },
+    { label: "+0.5 rally", data: L.map(() => 0.5), borderColor: C.blue, borderDash: [4, 4], borderWidth: 1 },
+    { label: "−0.5 sell-off", data: L.map(() => -0.5), borderColor: C.red, borderDash: [4, 4], borderWidth: 1 },
+    { label: "USDTWD (right, inverted)", data: sl(R.usd), borderColor: alpha(C.ink, 0.35), borderWidth: 1, yAxisID: "y2" }] },
+    options: { scales: { y: { ticks: { callback: (v) => v.toFixed(1) } }, y2: { position: "right", reverse: true, grid: { display: false }, ticks: { color: C.mute, callback: (v) => v.toFixed(1) } } },
+      plugins: { legend: { labels: { filter: (l) => !l.text.startsWith("+") && !l.text.startsWith("−") } }, tooltip: { filter: (it) => it.datasetIndex === 0 || it.datasetIndex === 3, callbacks: { label: (it) => it.datasetIndex === 0 ? `Signal ${sg(it.raw, 2)} · ${it.raw > 0.5 ? "TWD rally" : it.raw < -0.5 ? "TWD sell-off" : "neutral"}` : `USDTWD ${f(it.raw, 3)}` } } } } });
+  const b0 = R.cum[i0] ?? 0, h0 = R.bh[i0] ?? 0;
+  chart("c-rg-bt", { type: "line", data: { labels: L, datasets: [
+    { label: "Trade the regime", data: sl(R.cum).map((v) => v - b0), borderColor: C.red, borderWidth: 2.4 },
+    { label: "Always long TWD", data: sl(R.bh).map((v) => v - h0), borderColor: C.mute, borderDash: [4, 3], borderWidth: 1.4 }] },
+    options: { scales: { y: { ticks: { callback: (v) => v + "bp" } } }, plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${sg(it.raw, 0)}bp` } } } } });
 }
 
 // ---------------------------------------------------------------- 2330 futures
@@ -288,9 +333,9 @@ async function boot() {
   if (IRS && FX && FL) run(view);
   if (IRS) { run(irsCurve); run(tenorInit); }
   if (FX) run(fxInit);
-  if (FL) run(flows);
+  if (FL) { run(flows); run(regime); }
   run(tsmc);
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { palette(); if (IRS) { irsCurve(); tenorDraw && tenorDraw(); } if (FX) fxInit(); if (FL) flows(); tsmc(); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { palette(); if (IRS) { irsCurve(); tenorDraw && tenorDraw(); } if (FX) fxInit(); if (FL) { flows(); regime(); } tsmc(); });
 }
 document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
 })();

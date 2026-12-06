@@ -186,12 +186,89 @@ def flows_block():
     # conditional history: what USDTWD did over the next 5 days when 5-day flows were as weak/strong as now
     q = S["flow5"].iloc[-1]; band = S["flow5"].between(q - 0.5, q + 0.5) & fwd[5].notna()
     cond = fwd[5][band]
+    regime = regime_block(df, COST)
     dump("flows", {"asof": k, "d": dates, "futoi": lst(df["foreign_net_oi"], 1) if "foreign_net_oi" in df else None, "usd": lst(df["usd"], 4), "fini": lst(df["fini"], 2), "cum": lst(cum, 1), "taiex": lst(df["taiex"], 1),
                    "roll60": lst(roll, 3), "beta_bp_per_10bn": r4(beta, 2), "corr0": r4(corr0, 3), "eqcorr": r4(eqcorr, 3), "lags": lags, "ic": ic,
                    "choice": choice, "results": res, "oos_start": dates[oos0], "current": cur, "pos": r4(cur_pos, 2), "pick": lastc,
                    "fl5": r4(fl5, 1), "fl20": r4(fl20, 1), "cond": {"n": int(band.sum()), "mean_bp": r4(cond.mean(), 1), "up_pct": r4((cond > 0).mean() * 100, 0)},
-                   "carry_bp_yr": r4(df["carry_bp"].iloc[-1] * 252 / 1.0, 0), "has_futpos": "futpos5" in S.columns})
-    summary["flows"] = {"beta": beta, "corr0": corr0, "pos": cur_pos, "fl5": fl5, "fl20": fl20}
+                   "carry_bp_yr": r4(df["carry_bp"].iloc[-1] * 252 / 1.0, 0), "has_futpos": "futpos5" in S.columns, "regime": regime})
+    summary["flows"] = {"beta": beta, "corr0": corr0, "pos": cur_pos, "fl5": fl5, "fl20": fl20,
+                        "regime_sig": regime["sig"][-1] if regime else None, "regime": regime["now"]["label"] if regime else None}
+
+
+def regime_block(df, COST, N=20, WIN=250, TH=0.5, H=10, GAP=3):
+    """TWD Flow Regime Signal: TWD rally vs sell-off regime from foreign equity money.
+    Average of four z-scores (trailing WIN days, data known by the close of day t), each oriented so + = supports TWD:
+      flow  foreign net buying of TWSE stocks, N-day sum
+      fut   foreign institutions' TAIEX-futures net open interest, N-day change
+      eq    TAIEX N-day return
+      fx    USDTWD N-day change, inverted (TWD trend)
+    Above +TH = TWD rally regime (short USDTWD), below -TH = sell-off regime (long USDTWD), flat in between.
+    Signs are fixed in advance from the economics, never fitted, so the whole history is out of sample."""
+    zz = lambda s: (s - s.rolling(WIN, min_periods=60).mean()) / s.rolling(WIN, min_periods=60).std()
+    comp = pd.DataFrame({"flow": zz(df["fini"].rolling(N).sum()), "eq": zz(np.log(df["taiex"]).diff(N)), "fx": zz(-np.log(df["usd"]).diff(N))}, index=df.index)
+    if "foreign_net_oi" in df: comp["fut"] = zz(df["foreign_net_oi"].diff(N))
+    comp = comp[[c for c in ("flow", "fut", "eq", "fx") if c in comp]]
+    sig = comp.mean(axis=1).where(comp.notna().sum(axis=1) >= 3)
+    reg = pd.Series(np.where(sig > TH, 1, np.where(sig < -TH, -1, 0)), index=df.index).where(sig.notna())
+    dates = list(df.index); i0 = int(np.argmax(sig.notna().values)); n = len(dates)
+    # position decided at the Taipei close of t, earns t+1 USDTWD move plus carry; +1 = long USDTWD
+    pos = (-reg).fillna(0)
+    r, cr = df["r"].values, df["carry_bp"].values
+    g = np.zeros(n)
+    for i in range(i0 + 1, n):
+        g[i] = pos.iloc[i - 1] * (r[i] + cr[i - 1]) - abs(pos.iloc[i - 1] - (pos.iloc[i - 2] if i >= 2 else 0)) * COST
+    gl = g[i0 + 1:]; cum = np.r_[np.zeros(i0 + 1), np.cumsum(gl)]
+    bh = np.r_[np.zeros(i0 + 1), np.cumsum(-(r[i0 + 1:]) - cr[i0:n - 1])]           # always long TWD, the regime's natural benchmark
+    act = pos.iloc[i0:n - 1].values != 0
+    gact = gl[act]
+    # hit rates: TWD move over the next H sessions after each regime day
+    twd = -df["r"]; fwdH = twd.rolling(H).sum().shift(-H)
+    hr = {}
+    for k, nm in ((1, "rally"), (-1, "selloff")):
+        m = (reg == k) & fwdH.notna(); hr[nm] = {"n": int(m.sum()), "hit": r4(((fwdH[m] * k) > 0).mean() * 100, 0) if m.any() else None, "avg_bp": r4((fwdH[m] * k).mean(), 1) if m.any() else None}
+    # episodes: runs of one regime, bridging up to GAP neutral sessions; P&L from the day after entry to the day after the last regime day
+    eps, cur, gap = [], None, 0
+    for i in range(i0, n):
+        v = reg.iloc[i]
+        if cur and v == cur["reg"]: cur["e"] = i; gap = 0; continue
+        if cur and v == 0 and gap < GAP: gap += 1; continue
+        if cur: eps.append(cur); cur = None
+        gap = 0
+        if v in (1, -1): cur = {"reg": int(v), "s": i, "e": i}
+    if cur: eps.append(cur)
+    out_eps = []
+    for e in eps:
+        s, e_ = e["s"], e["e"]; x = min(e_ + 1, n - 1); open_ = e is eps[-1] and reg.iloc[-1] == e["reg"]
+        move = (np.log(df["usd"].iloc[x]) - np.log(df["usd"].iloc[s])) * -1e4              # + = TWD stronger
+        pl = float(g[s + 1:x + 1].sum())
+        out_eps.append({"reg": e["reg"], "start": dates[s], "end": dates[e_], "exit": dates[x], "days": int(sum(reg.iloc[s:e_ + 1] == e["reg"])), "span": e_ - s + 1,
+                        "usd0": r4(df["usd"].iloc[s], 3), "usd1": r4(df["usd"].iloc[x], 3), "twd_bp": r4(move, 0), "pnl_bp": r4(pl, 0),
+                        "flow_bn": r4(df["fini"].iloc[s:e_ + 1].sum(), 0), "peak": r4(sig.iloc[s:e_ + 1].abs().max() * e["reg"], 2),
+                        "right": bool(move * e["reg"] > 0), "open": bool(open_)})
+    closed = [e for e in out_eps if not e["open"]]
+    # how each ingredient fares alone with the same rule (for attribution, not selection)
+    def alone(s):
+        rg = pd.Series(np.where(s > TH, 1, np.where(s < -TH, -1, 0)), index=df.index).where(s.notna()); p = (-rg).shift(1).fillna(0)
+        x = (p * (df["r"] + df["carry_bp"].shift(1).fillna(0))).iloc[i0 + 1:]
+        return {"ann_bp": r4(x.mean() * 252, 0), "sharpe": r4(x.mean() / (x.std() + 1e-9) * math.sqrt(252), 2), "corr10": r4(s.corr(fwdH), 3)}
+    k = sig.iloc[-1]; now = int(reg.iloc[-1]); streak = 0
+    for v in reversed(reg.values):
+        if v == now: streak += 1
+        else: break
+    label = {1: "TWD rally", -1: "TWD sell-off", 0: "Neutral"}[now]
+    yrs = len(gl) / 252
+    stats = {"from": dates[i0 + 1], "ann_bp": r4(gl.mean() * 252, 0), "vol_bp": r4(gl.std() * math.sqrt(252), 0), "sharpe": r4(gl.mean() / (gl.std() + 1e-9) * math.sqrt(252), 2),
+             "t": r4(gl.mean() / (gl.std(ddof=1) / math.sqrt(len(gl))), 2), "maxdd_bp": r4((cum - np.maximum.accumulate(cum)).min(), 0), "total_bp": r4(cum[-1], 0),
+             "bh_bp": r4(bh[-1], 0), "in_mkt": r4(act.mean() * 100, 0), "day_hit": r4((gact > 0).mean() * 100, 0) if len(gact) else None,
+             "eps": len(closed), "eps_right": sum(e["right"] for e in closed), "eps_win": sum(e["pnl_bp"] > 0 for e in closed),
+             "eps_avg_bp": r4(np.mean([e["pnl_bp"] for e in closed]), 0) if closed else None, "hit": hr, "H": H, "years": r4(yrs, 1),
+             "top": [{"d": dates[i0 + 1 + j], "bp": r4(gl[j], 0)} for j in np.argsort(np.abs(gl))[::-1][:2]], "ex_top5_bp": r4(cum[-1] - np.sort(gl)[::-1][:5].sum(), 0)}
+    return {"asof": dates[-1], "d": dates[i0:], "sig": lst(sig.iloc[i0:], 3), "usd": lst(df["usd"].iloc[i0:], 3),
+            "comp": {c: lst(comp[c].iloc[i0:], 2) for c in comp}, "cum": lst(cum[i0:], 1), "bh": lst(bh[i0:], 1),
+            "now": {"sig": r4(k, 2), "reg": now, "label": label, "streak": streak, "comp": {c: r4(comp[c].iloc[-1], 2) for c in comp}},
+            "stats": stats, "episodes": out_eps[-10:][::-1], "alone": {c: alone(comp[c]) for c in comp},
+            "params": {"N": N, "WIN": WIN, "TH": TH, "GAP": GAP, "cost_bp": COST}}
 
 
 if os.path.exists(f"{RAW}/fini.csv"):

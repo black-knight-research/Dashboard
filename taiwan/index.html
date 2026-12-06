@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taiwan · Markets Research Dashboard</title>
-<meta name="description" content="Taiwan: TWD IRS term structure and tenor candles, USDTWD NDF forwards and implied yields, foreign equity flows vs the dollar with a walk-forward backtest, and TSMC (2330) futures vs spot.">
+<meta name="description" content="Taiwan: TWD IRS term structure and tenor candles, USDTWD NDF forwards and implied yields, foreign equity flows vs the dollar with a walk-forward backtest, a TWD rally/sell-off regime signal from foreign equity flows, and TSMC (2330) futures vs spot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
@@ -317,6 +317,7 @@ td.b,.b{font-weight:600}
     <a href="#tenor">Tenor chart</a>
     <a href="#fx">USDTWD</a>
     <a href="#flows">Foreign flows</a>
+    <a href="#regime">Flow regime</a>
     <a href="#tsmc">2330 futures</a>
   </nav>
 </div></header>
@@ -383,12 +384,33 @@ td.b,.b{font-weight:600}
       <div class="scroll"><table class="mini" id="t-bt"><thead><tr><th>Strategy</th><th class="r">bp/yr</th><th class="r">Vol</th><th class="r">Sharpe</th><th class="r">t</th><th class="r">Max DD</th><th class="r">Hit</th><th class="r">Turnover</th></tr></thead><tbody></tbody></table></div></figure>
     <div class="rec" id="rec"></div>
   </div>
-  <h3 class="sub">What the model chose each month</h3>
-  <div class="scroll"><table class="mini" id="t-wf"><thead><tr><th>Month</th><th>Signal</th><th class="r">Hold</th><th>Direction</th><th class="r">Prior-year Sharpe</th></tr></thead><tbody></tbody></table></div>
-  <p class="tbl-cap">Each month the model re-ranks every signal, holding period (1, 5 or 20 days) and direction on the previous 252 trading days only, then trades the winner for the month. A signal acts only when its z-score is beyond ±0.5. Positions are taken at the Taipei close after the day's flow data are out and earn the next day's USDTWD move plus the USD–TWD carry, less 1bp per unit traded.</p>
 </div></section>
 
-<section class="band paper" id="tsmc"><div class="wrap">
+<section class="band paper" id="regime"><div class="wrap">
+  <div class="head"><h2>TWD Flow Regime Signal</h2><p id="rg-when">Loading…</p></div>
+  <div class="figs4" id="rg-figs"></div>
+  <p style="max-width:86ch">Is foreign equity money pushing the TWD into a rally or a sell-off? The signal averages four daily z-scores, each over the trailing 250 sessions and each pointed so that a positive reading supports the TWD: foreign investors' net buying of TWSE stocks (20-day sum), foreign institutions' TAIEX-futures net open interest (20-day change), TAIEX momentum (20-day return) and the TWD's own trend (20-day USDTWD change, inverted). Above +0.5 is a TWD rally regime, below −0.5 a sell-off regime. The signs are set from the economics and never fitted, so every day of the backtest is out of sample.</p>
+  <div class="bar" style="border:0"><span></span><span class="seg" id="r-rg" role="group" aria-label="Chart range"></span></div>
+  <div class="pair">
+    <figure class="plate"><figcaption><span><b>TWD Flow Regime Signal</b></span><span>blue: TWD rally regime · red: TWD sell-off regime</span></figcaption><div class="cv"><canvas id="c-rg" role="img" aria-label="TWD flow regime signal with rally and sell-off thresholds"></canvas></div></figure>
+    <figure class="plate"><figcaption><span><b>Backtest</b>: trade the regime</span><span>cumulative bp, carry in, 1bp costs</span></figcaption><div class="cv"><canvas id="c-rg-bt" role="img" aria-label="Regime backtest against always long TWD"></canvas></div></figure>
+  </div>
+  <div class="grid3 gap">
+    <div>
+      <h3 class="sub" style="margin-top:0">Last 10 regime calls</h3>
+      <div class="scroll"><table class="mini" id="t-rg"><thead><tr><th>Regime</th><th>From</th><th>To</th><th class="r">Sessions</th><th class="r">USDTWD</th><th class="r">TWD move</th><th class="r">Foreign flow</th><th class="r">P&amp;L</th><th>Call</th></tr></thead><tbody></tbody></table></div>
+      <p class="tbl-cap">A call runs while the signal stays beyond ±0.5, bridging up to 3 neutral sessions. USDTWD runs from the close on the first regime day to the close the day after the last. TWD move: + = TWD stronger, bp. P&amp;L: short USDTWD in the rally regime, long in the sell-off regime, from the next session, counting only regime days, plus the USD–TWD carry, less 1bp each way. Foreign flow: net TWSE buying during the call, NT$bn.</p>
+    </div>
+    <div>
+      <h3 class="sub" style="margin-top:0">What is in the signal</h3>
+      <div class="scroll"><table class="mini" id="t-rgc"><thead><tr><th>Ingredient</th><th class="r">Now</th><th class="r">Alone, bp/yr</th><th class="r">Sharpe</th><th class="r">Corr, next 10d</th></tr></thead><tbody></tbody></table></div>
+      <p class="tbl-cap">"Alone" runs the same ±0.5 rule on one ingredient. Corr, next 10d: correlation with the TWD move over the following 10 sessions (+ = the ingredient has called the TWD the right way). Shown for attribution only; the signal's weights stay equal.</p>
+      <div id="rg-read" style="font-size:16px"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="tsmc"><div class="wrap">
   <div class="head"><h2>2330 TSMC: futures across every bucket vs spot</h2><p>TAIFEX single-stock futures on TSMC: the standard contract (CDF, 2,000 shares) and the mini (QFF, 100 shares), every listed month, regular and after-hours sessions.</p></div>
   <p class="kc-read" id="ts-spot"></p>
   <div class="scroll"><table id="t-ts"><thead><tr><th>Contract</th><th>Month</th><th>Session</th><th class="r">Expiry</th><th class="r">Price</th><th class="r">Chg</th><th class="r">Basis</th><th class="r">Basis %</th><th class="r">Carry, ann.</th><th class="r">Fair value</th><th class="r">Rich / cheap</th><th class="r">Volume</th><th class="r">OI</th></tr></thead><tbody></tbody></table></div>
@@ -399,13 +421,14 @@ td.b,.b{font-weight:600}
   <div class="pair gap"><figure class="plate"><figcaption><span><b>CDF term structure</b></span><span>settlement vs fair value</span></figcaption><div class="cv short"><canvas id="c-ts" role="img" aria-label="TSMC futures term structure"></canvas></div></figure><div><p id="ts-read" style="font-size:16.5px"></p></div></div>
 </div></section>
 
-<section class="band" id="method"><div class="wrap two">
+<section class="band paper" id="method"><div class="wrap two">
   <div><h2>Sources and method</h2></div>
   <div class="wt">
     <div><b>TWD IRS</b><em></em><span>TAIFEX OTC clearing, Evaluation Yield Curve (TWD IRS): end-of-day, pre-open and intraday curves, 1W to 15Y. Candle open = pre-open curve, close = end of day, high/low across the day's snapshots.</span></div>
     <div><b>Fixing</b><em></em><span>The curve's 3M point, which sits on 3M TAIBOR (the swap's floating leg).</span></div>
     <div><b>USDTWD</b><em></em><span>TAIFEX USD/NTD reference rate (spot for implied yields); Yahoo Finance daily OHLC for the candles. NDF forwards from TAIFEX's TWD NDF evaluation curve. US yields from FRED.</span></div>
     <div><b>Foreign flows</b><em></em><span>TWSE trading value by type of investor (foreign investors incl. mainland area investors, ex foreign dealers), daily, NT$.</span></div>
+    <div><b>Flow regime</b><em></em><span>Built from the same TWSE flows, TAIFEX foreign TAIEX-futures positioning, TAIEX and USDTWD series; recalculated with every refresh.</span></div>
     <div><b>2330</b><em></em><span>TAIFEX open API daily futures report (CDF, QFF); TWSE daily close; Yahoo Finance dividend history.</span></div>
     <div><b>Refresh</b><em></em><span>Every weekday after the Taipei close, 18:17 SGT.</span></div>
   </div>
@@ -416,7 +439,7 @@ td.b,.b{font-weight:600}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="ta.js?v=1"></script>
-<script src="taiwan.js?v=1"></script>
+<script src="taiwan.js?v=2"></script>
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>
