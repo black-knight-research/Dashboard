@@ -1,0 +1,323 @@
+/* FX tab: commentary, dollar-top scorecard, candlestick chart with MA/SAR/MACD/RSI, SOFR and payrolls overlays,
+   carry board, cross relative value, trade ideas and a Garman-Kohlhagen option pricer (vanilla, digital, touch) */
+(() => {
+const TA = window.MacroTA, RM = window.RatesModel;
+const V = "?v=" + Math.floor(Date.now() / 6e5);
+const get = (p) => fetch(p + V).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const f = (x, d = 2) => (x == null || !isFinite(x) ? "–" : (+x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }));
+const sgn = (x, d = 1) => (x == null || !isFinite(x) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
+const fmtD = (s, y = true) => (s ? new Date(s.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(y ? { year: "numeric" } : {}), timeZone: "UTC" }) : "–");
+const ord = (n) => n + ([, "st", "nd", "rd"][(n % 100 >> 3 ^ 1) && n % 10] || "th");
+const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+const alpha = (c, a) => c.replace(/^rgb\(/, "rgba(").replace(/\)$/, `, ${a})`);
+const seg = (el, keys, def, cb) => { el.innerHTML = keys.map((k) => `<button type="button" data-k="${k}" aria-pressed="${k === def}">${k}</button>`).join(""); el.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); cb(b.dataset.k); }; };
+
+let D, CM, IT = {}, YL = {}, C = {};
+const GROUPS = [["idx", "Dollar index"], ["g10", "G10 dollar pairs"], ["asia", "Asia"], ["em", "Emerging markets"], ["cross", "Crosses"]];
+const at = (h, d) => { let i = h.d.length - 1; while (i >= 0 && h.d[i] > d) i--; return i >= 0 ? h.c[i] : null; };
+const back = (h, n) => h.c[Math.max(0, h.c.length - 1 - n)];
+const pct = (a, b) => (a == null || b == null ? null : (a / b - 1) * 100);
+const dpOf = (x) => (x.k === "dxy" ? 3 : x.quote === "JPY" ? 3 : x.quote === "KRW" ? 2 : 4);
+
+// ---------------------------------------------------------------- maths
+const Ncdf = (x) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
+function rvol(h, n) { const r = []; for (let i = h.c.length - n; i < h.c.length; i++) r.push(Math.log(h.c[i] / h.c[i - 1])); const m = r.reduce((a, b) => a + b, 0) / r.length; return Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / (r.length - 1) * 252) * 100; }
+const yld = (ccy) => YL[ccy]?.live?.px ?? YL[ccy]?.hist?.c?.at(-1) ?? null;
+function carry(x) { const b = yld(x.base), q = yld(x.quote); return b == null || q == null ? null : b - q; }
+function fwd(x, T) { const b = yld(x.base), q = yld(x.quote); return b == null || q == null ? null : x.hist.c.at(-1) * Math.exp(((q - b) / 100) * T); }
+// Garman-Kohlhagen. rd = quote-currency rate, rf = base-currency rate (decimals). Prices in quote currency per 1 base.
+function gk({ S, K, K2, H, T, rd, rf, v, type }) {
+  const F = S * Math.exp((rd - rf) * T), sv = v * Math.sqrt(T), df = Math.exp(-rd * T);
+  const call = (k) => { const d1 = (Math.log(F / k) + sv * sv / 2) / sv; return df * (F * Ncdf(d1) - k * Ncdf(d1 - sv)); };
+  const put = (k) => { const d1 = (Math.log(F / k) + sv * sv / 2) / sv; return df * (k * Ncdf(-(d1 - sv)) - F * Ncdf(-d1)); };
+  const dig = (k, c) => { const d2 = (Math.log(F / k) - sv * sv / 2) / sv; return df * (c ? Ncdf(d2) : Ncdf(-d2)); };
+  const touch = (h) => { const mu = rd - rf - v * v / 2, up = h > S, b = up ? Math.log(h / S) : Math.log(S / h), m = up ? mu : -mu; return Math.min(1, Ncdf((-b + m * T) / sv) + Math.exp(2 * m * b / (v * v)) * Ncdf((-b - m * T) / sv)); };
+  switch (type) {
+    case "call": return { px: call(K), F };
+    case "put": return { px: put(K), F };
+    case "cs": return { px: call(K) - call(K2), max: (K2 - K) * df, F };
+    case "ps": return { px: put(K) - put(K2), max: (K - K2) * df, F };
+    case "dcall": return { px: dig(K, true), digital: true, F };
+    case "dput": return { px: dig(K, false), digital: true, F };
+    case "ot": return { px: df * touch(H), prob: touch(H), digital: true, F };
+    case "nt": return { px: df * (1 - touch(H)), prob: 1 - touch(H), digital: true, F };
+  }
+}
+function optInputs(x, expiry, vol) {
+  const T = Math.max(1, (Date.parse(expiry) - Date.parse(x.hist.d.at(-1))) / 864e5) / 365;
+  const v = vol ?? Math.max(rvol(x.hist, 21), rvol(x.hist, 63)) + 1;
+  return { S: x.hist.c.at(-1), T, rd: (yld(x.quote) ?? 0) / 100, rf: (yld(x.base) ?? 0) / 100, v: v / 100, volPct: v };
+}
+const TYPE = { call: "Call", put: "Put", cs: "Call spread", ps: "Put spread", dcall: "Digital call", dput: "Digital put", ot: "One-touch", nt: "No-touch" };
+
+// ---------------------------------------------------------------- commentary and figures
+function recap() {
+  const dx = IT.dxy, eu = IT.eurusd, jp = IT.usdjpy, last = (x) => x.hist.c.at(-1);
+  const wk = (x) => pct(last(x), back(x.hist, 5));
+  const figs = [
+    ["Dollar index", f(last(dx), 2), `${sgn(pct(last(dx), back(dx.hist, 1)), 2)}% 1D · ${sgn(wk(dx), 2)}% 1W`],
+    ["EUR/USD", f(last(eu), 4), `${sgn(pct(last(eu), back(eu.hist, 1)), 2)}% 1D · ${sgn(wk(eu), 2)}% 1W`],
+    ["USD/JPY", f(last(jp), 2), `${sgn(pct(last(jp), back(jp.hist, 1)), 2)}% 1D · ${sgn(wk(jp), 2)}% 1W`],
+    ["Dollar-top score", CM?.top ? `${CM.top.score} / 100` : "–", CM?.top?.zone || ""],
+  ];
+  $("#recap-figs").innerHTML = figs.map(([a, b, c]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b><span>${esc(c)}</span></div>`).join("");
+  const ts = new Date(D.updated);
+  $("#data-when").innerHTML = `Closes as of <b>${fmtD(dx.hist.d.at(-1))}</b>, refreshed ${ts.toLocaleString("en-GB", { timeZone: "Asia/Singapore", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} SGT.`;
+  if (!CM) { $("#recap-when").textContent = "Commentary not available."; return; }
+  $("#recap-when").innerHTML = `<b>${esc(CM.session)}</b> · written ${esc(CM.written)}`;
+  const h = $("#recap-head"); let s = document.getElementById("recap-stamp");
+  if (h && !s) { s = document.createElement("p"); s.id = "recap-stamp"; s.className = "when"; s.style.margin = "0 0 6px"; h.parentNode.insertBefore(s, h); }
+  if (s) s.innerHTML = $("#recap-when").innerHTML;
+  h.textContent = CM.headline;
+  $("#recap-body").innerHTML = (CM.sections || []).map((x) => `${x.h ? `<h4>${esc(x.h)}</h4>` : ""}${(x.p || []).map((p) => `<p>${p}</p>`).join("")}${x.list ? `<ul class="trades">${x.list.map((y) => `<li>${y}</li>`).join("")}</ul>` : ""}`).join("");
+}
+function top() {
+  const T = CM?.top; if (!T) { $("#top-gauge").textContent = "Not available."; return; }
+  $("#top-gauge").innerHTML = `<span class="mute" style="font-size:14px">Dollar-top score, ${esc(T.asof || "")}</span><b class="big">${T.score}</b><div class="meter"><i style="left:calc(${T.score}% - 1px)"></i></div><div class="ticks"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div><p class="zone"><b>${esc(T.zone)}</b></p><p style="font-size:15.5px">${T.verdict}</p>`;
+  $("#t-top tbody").innerHTML = T.components.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td class="r num">${c.weight}%</td><td class="num"><span class="bar5"><i style="width:${c.score}%"></i></span>${c.score}</td><td class="w">${c.read}</td></tr>`).join("");
+  $("#top-trig").innerHTML = (T.triggers || []).map((x) => `<li>${x}</li>`).join("");
+  $("#scen").innerHTML = (CM.scenarios || []).map((x) => `<div><b>${esc(x.name)} <em>${x.prob}%</em></b><span class="mute" style="font-size:14.5px">${esc(x.range)}</span><p>${x.story}</p></div>`).join("");
+}
+
+// ---------------------------------------------------------------- board and relative value
+function signals(r) {
+  const s = [["50d", r.last > r.sma50], ["200d", r.sma200 == null ? null : r.last > r.sma200], ["MACD", r.macdUp], ["SAR", r.sarUp], ["RSI", r.rsi > 50]].filter((z) => z[1] != null);
+  return { s, n: s.filter((z) => z[1]).length, of: s.length };
+}
+function board() {
+  $("#t-board thead").innerHTML = `<tr><th>Pair</th><th class="r">Last</th><th class="r">1D</th><th class="r">1M</th><th class="r">3M</th><th class="r">Carry, long base</th><th class="r">3M forward</th><th class="r">Vol 3M</th><th class="r">Carry / vol</th><th class="r">RSI</th><th>Signals (bull for the pair as quoted)</th></tr>`;
+  let html = "";
+  for (const [g, gn] of GROUPS) {
+    const xs = D.items.filter((z) => z.grp === g); if (!xs.length) continue;
+    html += `<tr class="grp"><td colspan="11">${gn}</td></tr>`;
+    for (const x of xs) {
+      const r = TA.read(x), sg = signals(r), h = x.hist, dp = dpOf(x), cy = x.k === "dxy" ? null : carry(x), fw = x.k === "dxy" ? null : fwd(x, 0.25), vol = rvol(h, 63);
+      const cc = (v) => (v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "");
+      html += `<tr data-k="${x.k}"><td class="c"><b>${esc(x.name)}</b></td><td class="r num">${f(r.last, dp)}</td>
+        ${[1, 21, 63].map((n) => { const v = pct(r.last, back(h, n)); return `<td class="r num ${cc(v)}">${sgn(v, 2)}%</td>`; }).join("")}
+        <td class="r num ${cc(cy)}">${cy == null ? "–" : sgn(cy, 2) + "%"}</td><td class="r num">${fw == null ? "–" : f(fw, dp)}</td><td class="r num">${f(vol, 1)}%</td>
+        <td class="r num ${cc(cy)}">${cy == null ? "–" : sgn(cy / vol, 2)}</td><td class="r num">${f(r.rsi, 0)}</td>
+        <td><b class="num">${sg.n}/${sg.of}</b> ${sg.s.map(([n, b]) => `<span class="sig ${b ? "b" : "s"}">${n}</span>`).join("")}</td></tr>`;
+    }
+  }
+  $("#t-board tbody").innerHTML = html;
+  $("#board-cap").textContent = "Positive carry (blue) means holding the base currency against the quote currency earns the yield gap. Forwards use the same 2-year yields, so they are a proxy for dealer forward points. Click a row to chart it.";
+  $("#t-board tbody").onclick = (e) => { const t = e.target.closest("tr[data-k]"); if (t) { pick(t.dataset.k); $("#chart").scrollIntoView(); } };
+}
+const CROSSES = [["AUD/NZD", "AUD", "NZD", ["audusd", 1], ["nzdusd", -1]], ["AUD/CAD", "AUD", "CAD", ["audusd", 1], ["usdcad", 1]], ["EUR/SGD", "EUR", "SGD", ["eurusd", 1], ["usdsgd", 1]],
+  ["CHF/JPY", "CHF", "JPY", ["usdjpy", 1], ["usdchf", -1]], ["GBP/JPY", "GBP", "JPY", ["gbpusd", 1], ["usdjpy", 1]], ["GBP/CHF", "GBP", "CHF", ["gbpusd", 1], ["usdchf", 1]],
+  ["EUR/AUD", "EUR", "AUD", ["eurusd", 1], ["audusd", -1]], ["CAD/JPY", "CAD", "JPY", ["usdjpy", 1], ["usdcad", -1]], ["SGD/JPY", "SGD", "JPY", ["usdjpy", 1], ["usdsgd", -1]],
+  ["EUR/GBP", "EUR", "GBP", ["eurgbp", 1]], ["EUR/CHF", "EUR", "CHF", ["eurchf", 1]], ["EUR/JPY", "EUR", "JPY", ["eurjpy", 1]], ["AUD/JPY", "AUD", "JPY", ["audjpy", 1]]];
+function crossSeries([name, b, q, ...legs]) {
+  if (legs.length === 1 && legs[0][1] === 1) return IT[legs[0][0]];   // a quoted cross: use its real candles
+  const maps = legs.map(([k]) => new Map(IT[k].hist.d.map((d, i) => [d, i])));
+  const d = IT[legs[0][0]].hist.d.filter((x) => maps.every((m) => m.has(x)));
+  const val = (fld) => d.map((x) => legs.reduce((a, [k, p], j) => a * IT[k].hist[fld][maps[j].get(x)] ** p, 1));
+  const c = val("c");
+  // highs/lows of a synthetic cross are not observable; use the close for all four so indicators stay honest
+  return { k: "x:" + name, name, base: b, quote: q, grp: "cross", hist: { d, o: c, h: c, l: c, c }, line: legs.length > 1 };
+}
+function rv() {
+  $("#t-rv thead").innerHTML = `<tr><th>Cross</th><th class="r">Last</th><th class="r">1M</th><th class="r">z (1Y)</th><th class="r">z (3M)</th><th class="r">Vol 3M</th><th class="r">Carry, long</th><th class="r">Carry / vol</th><th class="r">RSI</th><th>Setup</th></tr>`;
+  $("#t-rv tbody").innerHTML = CROSSES.map((cx) => {
+    const x = crossSeries(cx), c = x.hist.c, n = c.length - 1, dp = x.quote === "JPY" ? 2 : 4;
+    const z = (k) => { const y = c.slice(-k), m = y.reduce((a, b) => a + b, 0) / y.length, s = Math.sqrt(y.reduce((a, b) => a + (b - m) ** 2, 0) / (y.length - 1)); return (c[n] - m) / s; };
+    const z1 = z(252), z3 = z(63), vol = rvol(x.hist, 63), cy = (yld(x.base) ?? NaN) - (yld(x.quote) ?? NaN), r = TA.rsi(c)[n];
+    let setup = "";
+    if (z1 <= -1.5) setup = cy > 0 ? "Stretched low, carry pays to buy: long" : "Stretched low, but buying pays carry";
+    else if (z1 >= 1.5) setup = cy < 0 ? "Stretched high, carry pays to sell: short" : "Stretched high, but selling pays carry";
+    else setup = Math.abs(cy / vol) > 0.5 ? (cy > 0 ? "Carry trade: long" : "Carry trade: short") : "No edge";
+    const cc = (v) => (v > 0 ? "pos" : v < 0 ? "neg" : "");
+    return `<tr data-k="${x.k}"><td class="c"><b>${esc(x.name)}</b></td><td class="r num">${f(c[n], dp)}</td><td class="r num ${cc(pct(c[n], c[n - 21]))}">${sgn(pct(c[n], c[n - 21]), 2)}%</td><td class="r num">${sgn(z1, 2)}</td><td class="r num">${sgn(z3, 2)}</td><td class="r num">${f(vol, 1)}%</td><td class="r num ${cc(cy)}">${sgn(cy, 2)}%</td><td class="r num ${cc(cy)}">${sgn(cy / vol, 2)}</td><td class="r num">${f(r, 0)}</td><td class="mut">${setup}</td></tr>`;
+  }).join("");
+  $("#t-rv tbody").onclick = (e) => { const t = e.target.closest("tr[data-k]"); if (t) { pick(t.dataset.k); $("#chart").scrollIntoView(); } };
+}
+
+// ---------------------------------------------------------------- chart
+const LW_SRC = "https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js";
+let LW = null, charts = [], cur = null, range = "6M";
+const RANGES = { "1M": 22, "3M": 66, "6M": 130, "1Y": 252, "2Y": 9999 };
+const ensureLW = () => new Promise((res, rej) => { if (window.LightweightCharts) return res(window.LightweightCharts); const s = document.createElement("script"); s.src = LW_SRC; s.onload = () => res(window.LightweightCharts); s.onerror = rej; document.head.appendChild(s); });
+const series = (k) => (k.startsWith("x:") ? crossSeries(CROSSES.find((c) => c[0] === k.slice(2))) : IT[k]);
+const base = () => ({ layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Literata, Georgia, serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 } });
+function pick(k) { cur = k; const sel = $("#ch-sel"); if ([...sel.options].some((o) => o.value === k)) sel.value = k; document.querySelectorAll("#t-board tr[data-k], #t-rv tr[data-k]").forEach((t) => t.classList.toggle("on", t.dataset.k === k)); draw(); techRead(); }
+async function draw() {
+  try { LW = await ensureLW(); } catch (e) { $("#ch-main").textContent = "Chart library could not load."; return; }
+  charts.forEach((c) => c.remove()); charts = [];
+  const x = series(cur), h = x.hist, n = h.d.length, dp = x.quote === "JPY" ? 3 : x.k === "dxy" ? 3 : x.quote === "KRW" ? 2 : 4;
+  $("#chart-h").textContent = x.name;
+  const B = base();
+  const main = LW.createChart($("#ch-main"), { ...B, timeScale: { ...B.timeScale, visible: false }, autoSize: true, localization: { priceFormatter: (p) => p.toFixed(dp) } });
+  const up = C.blue, dn = C.red;
+  const ps = x.line ? main.addLineSeries({ color: C.ink, lineWidth: 2, priceLineVisible: false })
+    : main.addCandlestickSeries({ upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn });
+  ps.setData(x.line ? h.d.map((d, i) => ({ time: d, value: h.c[i] })) : h.d.map((d, i) => ({ time: d, open: h.o[i], high: h.h[i], low: h.l[i], close: h.c[i] })));
+  const ma = (len, color) => { const s = TA.sma(h.c, len); const l = main.addLineSeries({ color, lineWidth: 1.2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }); l.setData(h.d.map((d, i) => (s[i] == null ? { time: d } : { time: d, value: s[i] }))); return s; };
+  const s20 = ma(20, C.gold), s50 = ma(50, C.green), s200 = ma(200, C.ink);
+  const p = TA.psar(h.h, h.l);
+  if (!x.line) { const sar = main.addLineSeries({ color: C.violet, lineVisible: false, pointMarkersVisible: true, pointMarkersRadius: 1.6, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }); sar.setData(h.d.map((d, i) => (i < 2 ? { time: d } : { time: d, value: p.sar[i] }))); }
+  charts.push(main);
+  const m = TA.macd(h.c), mc = LW.createChart($("#ch-macd"), { ...B, timeScale: { ...B.timeScale, visible: false }, autoSize: true, localization: { priceFormatter: (v) => v.toFixed(dp) } });
+  const hs = mc.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false });
+  hs.setData(h.d.map((d, i) => (m.hist[i] == null ? { time: d } : { time: d, value: m.hist[i], color: m.hist[i] >= 0 ? alpha(C.blue, 0.55) : alpha(C.red, 0.55) })));
+  const ml = mc.addLineSeries({ color: C.ink, lineWidth: 1.4, priceLineVisible: false, lastValueVisible: false }), sl = mc.addLineSeries({ color: C.red, lineWidth: 1.2, priceLineVisible: false, lastValueVisible: false });
+  ml.setData(h.d.map((d, i) => (m.macd[i] == null ? { time: d } : { time: d, value: m.macd[i] })));
+  sl.setData(h.d.map((d, i) => (m.signal[i] == null ? { time: d } : { time: d, value: m.signal[i] })));
+  charts.push(mc);
+  const r = TA.rsi(h.c), rc = LW.createChart($("#ch-rsi"), { ...B, autoSize: true, localization: { priceFormatter: (v) => v.toFixed(0) } });
+  const rl = rc.addLineSeries({ color: C.violet, lineWidth: 1.4, priceLineVisible: false });
+  rl.setData(h.d.map((d, i) => (r[i] == null ? { time: d } : { time: d, value: r[i] })));
+  [70, 50, 30].forEach((v) => rl.createPriceLine({ price: v, color: v === 50 ? alpha(C.mute, 0.5) : alpha(C.red, 0.5), lineWidth: 1, lineStyle: 2, axisLabelVisible: false }));
+  charts.push(rc);
+  let busy = false;
+  charts.forEach((c) => c.timeScale().subscribeVisibleLogicalRangeChange((lr) => { if (busy || !lr) return; busy = true; charts.forEach((o) => o !== c && o.timeScale().setVisibleLogicalRange(lr)); busy = false; }));
+  const setRange = () => { const k = Math.min(RANGES[range], n); charts[0].timeScale().setVisibleLogicalRange({ from: n - k, to: n + 2 }); };
+  setRange(); draw.setRange = setRange;
+  const ok = (v) => (v == null ? "–" : v.toFixed(dp));
+  const leg = (i) => {
+    $("#ch-legend").innerHTML = `<span><b>${fmtD(h.d[i])}</b></span>${x.line ? `<span>Close <b>${ok(h.c[i])}</b></span>` : `<span>O <b>${ok(h.o[i])}</b> H <b>${ok(h.h[i])}</b> L <b>${ok(h.l[i])}</b> C <b>${ok(h.c[i])}</b></span>`}
+      <span><i style="background:${C.gold}"></i>MA20 ${ok(s20[i])}</span><span><i style="background:${C.green}"></i>MA50 ${ok(s50[i])}</span><span><i style="background:${C.ink}"></i>MA200 ${ok(s200[i])}</span>
+      ${x.line ? "" : `<span><i style="background:${C.violet};height:4px;width:4px;border-radius:50%"></i>SAR ${ok(p.sar[i])}</span>`}<span>MACD ${m.macd[i] == null ? "–" : m.macd[i].toFixed(dp)} / ${m.signal[i] == null ? "–" : m.signal[i].toFixed(dp)}</span><span>RSI ${r[i] == null ? "–" : r[i].toFixed(0)}</span>`;
+  };
+  leg(n - 1);
+  const idx = new Map(h.d.map((d, i) => [d, i]));
+  main.subscribeCrosshairMove((pm) => { const i = pm?.time != null ? idx.get(pm.time) : null; leg(i ?? n - 1); });
+}
+function techRead() {
+  const x = series(cur), r = TA.read(x), dp = x.quote === "JPY" || x.k === "dxy" ? 3 : 4, lv = (v) => f(v, dp), dist = (a) => sgn((r.last / a - 1) * 100, 2) + "%";
+  const trend = r.sma200 == null ? "" : r.last > r.sma50 && r.last > r.sma200 ? "above both its 50 and 200-day averages, an uptrend" : r.last < r.sma50 && r.last < r.sma200 ? "below both its 50 and 200-day averages, a downtrend" : "between its 50 and 200-day averages, a trend in transition";
+  const histTrend = r.hist > r.histPrev ? "rising" : "falling";
+  const rsiTxt = r.rsi >= 70 ? "overbought" : r.rsi <= 30 ? "oversold" : r.rsi > 50 ? "on the buyers' side of 50" : "on the sellers' side of 50";
+  $("#ch-read").innerHTML = `<p>${esc(x.name)} closed at <b>${lv(r.last)}</b> on ${fmtD(r.d)}, ${trend} (50-day ${lv(r.sma50)}, ${dist(r.sma50)}; 200-day ${r.sma200 == null ? "–" : lv(r.sma200) + ", " + dist(r.sma200)}). MACD is ${r.macdUp ? "above" : "below"} its signal line since ${fmtD(r.macdSince, false)} with the histogram ${histTrend}. RSI is ${f(r.rsi, 0)}, ${rsiTxt}.${x.line ? "" : ` Parabolic SAR is ${r.sarUp ? "below price (uptrend)" : "above price (downtrend)"} since ${fmtD(r.sarSince, false)}; the stop is ${lv(r.sar)}.`}</p>
+    <p>Over the past year it ranged ${lv(r.lo52)} to ${lv(r.hi52)}; today sits at the ${ord(Math.round(r.pct52))} percentile.${r.atr == null || x.line ? "" : ` The 14-day average true range is ${lv(r.atr)}, so a one-day move beyond ${lv(2 * r.atr)} would be unusual.`}</p>`;
+  const rows = [["Trend vs 50-day", r.last > r.sma50 ? "Above" : "Below", dist(r.sma50)], ["Trend vs 200-day", r.sma200 == null ? "–" : r.last > r.sma200 ? "Above" : "Below", r.sma200 == null ? "" : dist(r.sma200)],
+    ["MACD", r.macdUp ? "Above signal" : "Below signal", `since ${fmtD(r.macdSince, false)}, hist ${histTrend}`], ["RSI 14", f(r.rsi, 0), rsiTxt],
+    ...(x.line ? [] : [["Parabolic SAR", r.sarUp ? "Up" : "Down", `stop ${lv(r.sar)}, since ${fmtD(r.sarSince, false)}`]]), ["52-week position", ord(Math.round(r.pct52)) + " pct", `${lv(r.lo52)} – ${lv(r.hi52)}`]];
+  $("#sigtab tbody").innerHTML = rows.map(([a, b, c]) => `<tr><td class="mut">${a}</td><td><b>${b}</b></td><td class="mut">${c}</td></tr>`).join("");
+}
+
+// ---------------------------------------------------------------- SOFR and payrolls overlays
+async function overlaySofr(S) {
+  if (!S || !RM) { $("#ov-foot").textContent = "SOFR futures data not available."; return; }
+  try { LW = await ensureLW(); } catch (e) { return; }
+  const TD = RM.tradeDates(S).filter((d) => d >= IT.dxy.hist.d[Math.max(0, IT.dxy.hist.d.length - 140)]);
+  const pts = [];
+  for (const d of TD) { try { const m = RM.marketPath(S, d), fo = m.path.filter((n) => n.kind === "fomc").slice(0, 10), by = Object.fromEntries(m.path.map((n) => [n.label, n.mid])); pts.push({ d, peak: Math.max(...fo.map((n) => n.mid)), ease: (Math.max(...fo.map((n) => n.mid)) - (by["Dec 28"] ?? NaN)) * 100 }); } catch (e) {} }
+  const dx = new Map(IT.dxy.hist.d.map((d, i) => [d, IT.dxy.hist.c[i]]));
+  const P = pts.filter((p) => dx.has(p.d) && isFinite(p.peak) && p.peak < 8);
+  if (P.length < 5) return;
+  const B = base(), ch = LW.createChart($("#ov-sofr"), { ...B, autoSize: true, leftPriceScale: { visible: true, borderColor: C.rule }, rightPriceScale: { ...B.rightPriceScale, visible: true } });
+  const a = ch.addLineSeries({ color: C.ink, lineWidth: 2, priceScaleId: "left", title: "DXY", priceFormat: { type: "price", precision: 2, minMove: 0.01 } });
+  const b = ch.addLineSeries({ color: C.red, lineWidth: 2, priceScaleId: "right", title: "Fed peak %", priceFormat: { type: "price", precision: 2, minMove: 0.01 } });
+  a.setData(P.map((p) => ({ time: p.d, value: dx.get(p.d) }))); b.setData(P.map((p) => ({ time: p.d, value: p.peak })));
+  ch.timeScale().fitContent();
+  const L = P.at(-1), mx = P.reduce((m, p) => (p.peak > m.peak ? p : m), P[0]), p20 = P[Math.max(0, P.length - 21)];
+  const xs = P.slice(-60).map((p) => dx.get(p.d)), ys = P.slice(-60).map((p) => p.peak), mxv = xs.reduce((s, v) => s + v, 0) / xs.length, myv = ys.reduce((s, v) => s + v, 0) / ys.length;
+  const corr = xs.reduce((s, v, i) => s + (v - mxv) * (ys[i] - myv), 0) / Math.sqrt(xs.reduce((s, v) => s + (v - mxv) ** 2, 0) * ys.reduce((s, v) => s + (v - myv) ** 2, 0));
+  $("#ov-cap").textContent = `${fmtD(P[0].d, false)} – ${fmtD(L.d, false)}`;
+  $("#ov-foot").innerHTML = `Black: dollar index (left). Red: highest Fed rate priced at any meeting to January 2028 (right). The priced peak is <b>${f(L.peak, 3)}%</b>, ${sgn((L.peak - mx.peak) * 100, 1)}bp from its high of ${f(mx.peak, 3)}% on ${fmtD(mx.d, false)}; easing priced after the peak is <b>${f(L.ease, 1)}bp</b> against ${f(p20.ease, 1)}bp a month ago. 60-day correlation of the two levels: ${sgn(corr, 2)}.`;
+}
+function nfpTable(B, M) {
+  if (!B) return;
+  const dx = IT.dxy.hist, jp = IT.usdjpy.hist, chg = (h, d) => { const i = h.d.indexOf(d); return i > 0 ? (h.c[i] / h.c[i - 1] - 1) * 100 : null; };
+  const rows = B.filter((r) => r.actual != null).map((r) => ({ ...r, surp: r.actual - r.v3, dxy: chg(dx, r.release), jpy: chg(jp, r.release) })).filter((r) => r.dxy != null);
+  $("#t-nfp tbody").innerHTML = rows.slice().reverse().map((r) => `<tr><td>${fmtD(r.month + "-01", true).replace(/^1 /, "")}</td><td>${fmtD(r.release, false)}</td><td class="r num">${sgn(r.actual, 0)}k</td><td class="r num">${sgn(r.v3, 0)}k</td><td class="r num ${r.surp > 0 ? "pos" : "neg"}">${sgn(r.surp, 0)}k</td><td class="r num ${r.dxy > 0 ? "pos" : "neg"}">${sgn(r.dxy, 2)}%</td><td class="r num ${r.jpy > 0 ? "pos" : "neg"}">${sgn(r.jpy, 2)}%</td></tr>`).join("");
+  const n = rows.length, mx = rows.reduce((s, r) => s + r.surp, 0) / n, my = rows.reduce((s, r) => s + r.dxy, 0) / n;
+  const beta = rows.reduce((s, r) => s + (r.surp - mx) * (r.dxy - my), 0) / rows.reduce((s, r) => s + (r.surp - mx) ** 2, 0);
+  const corr = rows.reduce((s, r) => s + (r.surp - mx) * (r.dxy - my), 0) / Math.sqrt(rows.reduce((s, r) => s + (r.surp - mx) ** 2, 0) * rows.reduce((s, r) => s + (r.dxy - my) ** 2, 0));
+  const L = rows.at(-1), implied = my + beta * (L.surp - mx);
+  $("#nfp-foot").innerHTML = `Over ${n} reports the dollar index moved <b>${sgn(beta * 100, 2)}%</b> per 100k of surprise (correlation ${f(corr, 2)}). The latest print (${sgn(L.actual, 0)}k, ${sgn(L.surp, 0)}k against the nowcast) implied ${sgn(implied, 2)}%; the dollar moved ${sgn(L.dxy, 2)}%.` +
+    (M ? ` Next report ${fmtD(M.now_release, false)}: nowcast <b>${sgn(M.now_v3, 0)}k</b> (80% range ${sgn(M.now_v3 + M.band.q10, 0)}k to ${sgn(M.now_v3 + M.band.q90, 0)}k)${M.rev_next ? `, with about ${sgn(M.rev_next.expected, 0)}k of revisions expected to the two prior months` : ""}.` : "");
+}
+
+// ---------------------------------------------------------------- ideas and options
+function ideas() {
+  $("#i-spot").innerHTML = (CM?.ideas?.spot || []).map((x) => {
+    const s = x.k && (x.k.startsWith("x:") ? crossSeries(CROSSES.find((c) => c[0] === x.k.slice(2))) : IT[x.k]);
+    const last = s ? s.hist.c.at(-1) : null, cy = s && s.base && s.quote ? (yld(s.base) ?? NaN) - (yld(s.quote) ?? NaN) : null, sign = x.side === "short" ? -1 : 1;
+    const dp = s && (s.quote === "JPY" ? 2 : 4);
+    return `<li><div><b>${esc(x.title)}</b><span class="k">${esc(x.kind)}${last != null ? ` · now ${f(last, dp)}` : ""}${cy != null && isFinite(cy) ? ` · carry ${sgn(sign * cy, 2)}% a year` : ""}</span><span class="k">${esc(x.levels || "")}</span></div><p>${x.why}</p></li>`;
+  }).join("");
+  const O = CM?.ideas?.options || [];
+  $("#t-opt thead").innerHTML = `<tr><th>Structure</th><th>Pair</th><th class="r">Strike / barrier</th><th>Expiry</th><th class="r">Spot</th><th class="r">Forward</th><th class="r">Vol used</th><th class="r">Price</th><th class="r">Payout ratio</th><th>Why</th></tr>`;
+  $("#t-opt tbody").innerHTML = O.map((o) => {
+    const x = IT[o.k]; if (!x) return "";
+    const inp = optInputs(x, o.expiry), g = gk({ ...inp, K: o.K, K2: o.K2, H: o.H, type: o.type }), dp = x.quote === "JPY" ? 2 : 4;
+    const price = g.digital ? `${f(g.px * 100, 1)}%` : `${f(g.px / inp.S * 100, 2)}% of notional`;
+    const ratio = g.digital ? `${f(1 / g.px, 1)}x` : g.max ? `${f(g.max / g.px, 1)}x` : "–";
+    const strike = o.type === "cs" || o.type === "ps" ? `${f(o.K, dp)} / ${f(o.K2, dp)}` : f(o.K ?? o.H, dp);
+    return `<tr><td><b>${o.side === "sell" ? "Sell " : "Buy "}${TYPE[o.type]}</b></td><td>${esc(x.name)}</td><td class="r num">${strike}</td><td>${fmtD(o.expiry, false)}</td><td class="r num">${f(inp.S, dp)}</td><td class="r num">${f(g.F, dp)}</td><td class="r num">${f(inp.volPct, 1)}%</td><td class="r num"><b>${price}</b></td><td class="r num">${ratio}</td><td class="w2" style="white-space:normal;min-width:260px">${o.why}</td></tr>`;
+  }).join("");
+  $("#opt-foot").innerHTML = "Digital and touch prices are the cost per unit of payout (25% = pay 25 to receive 100). Payout ratio is payout ÷ cost (for spreads, the maximum value ÷ cost). " + (CM?.ideas?.optNote || "");
+}
+function pricer() {
+  const pairs = D.items.filter((x) => x.k !== "dxy");
+  const sel = (id, opts, v) => `<select id="${id}">${opts.map(([k, t]) => `<option value="${k}"${k === v ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+  $("#pr-in").innerHTML = `<label>Pair${sel("p-k", pairs.map((x) => [x.k, x.name]), "usdjpy")}</label><label>Type${sel("p-t", Object.entries(TYPE), "dput")}</label>
+    <label>Strike / barrier<input id="p-K" type="number" step="any"></label><label>Second strike<input id="p-K2" type="number" step="any"></label>
+    <label>Expiry<input id="p-e" type="date"></label><label>Volatility %<input id="p-v" type="number" step="0.1"></label>
+    <label>Quote ccy rate %<input id="p-rd" type="number" step="0.01"></label><label>Base ccy rate %<input id="p-rf" type="number" step="0.01"></label><label>Notional or payout<input id="p-n" type="number" step="any" value="1000000"></label>`;
+  const set = () => {
+    const x = IT[$("#p-k").value], inp = optInputs(x, $("#p-e").value || addDays(91));
+    $("#p-v").value = inp.volPct.toFixed(1); $("#p-rd").value = (inp.rd * 100).toFixed(2); $("#p-rf").value = (inp.rf * 100).toFixed(2);
+    const s = x.hist.c.at(-1), t = $("#p-t").value, dn = t === "put" || t === "dput" || t === "ps" ? -1 : 1;
+    $("#p-K").value = (s * (1 + dn * 0.03)).toFixed(x.quote === "JPY" ? 2 : 4); $("#p-K2").value = (s * (1 + dn * 0.06)).toFixed(x.quote === "JPY" ? 2 : 4);
+    calc();
+  };
+  const addDays = (n) => new Date(Date.parse(IT.dxy.hist.d.at(-1)) + n * 864e5).toISOString().slice(0, 10);
+  $("#p-e").value = addDays(91);
+  const calc = () => {
+    const x = IT[$("#p-k").value], t = $("#p-t").value, K = +$("#p-K").value, K2 = +$("#p-K2").value, S = x.hist.c.at(-1), dp = x.quote === "JPY" ? 2 : 4;
+    const T = Math.max(1, (Date.parse($("#p-e").value) - Date.parse(x.hist.d.at(-1))) / 864e5) / 365, N = +$("#p-n").value || 0;
+    const g = gk({ S, K, K2, H: K, T, rd: +$("#p-rd").value / 100, rf: +$("#p-rf").value / 100, v: +$("#p-v").value / 100, type: t });
+    const cost = g.digital ? g.px * N : g.px * N; // quote currency
+    const out = [
+      ["Price", g.digital ? f(g.px * 100, 2) + "%" : f(g.px, dp + 1) + " " + x.quote, g.digital ? "cost per 100 of payout" : `${f(g.px / S * 100, 3)}% of base notional`],
+      ["Premium", f(cost, 0) + " " + x.quote, g.digital ? `for a payout of ${f(N, 0)} ${x.quote}` : `on ${f(N, 0)} ${x.base}`],
+      ["Forward", f(g.F, dp), `spot ${f(S, dp)}; ${sgn((g.F - S) * (x.quote === "JPY" ? 100 : 1e4), 1)} pips`],
+      [g.prob != null ? "Probability" : g.digital ? "Risk-neutral prob." : g.max ? "Max payout ÷ cost" : "Breakeven", g.prob != null ? f(g.prob * 100, 1) + "%" : g.digital ? f(g.px / Math.exp(-(+$("#p-rd").value / 100) * T) * 100, 1) + "%" : g.max ? f(g.max / g.px, 2) + "x" : f(t === "call" ? K + g.px : K - g.px, dp), g.prob != null ? (t === "ot" ? "of touching before expiry" : "of never touching") : g.digital ? "of finishing in the money" : g.max ? "if spot finishes beyond the second strike" : "at expiry"],
+    ];
+    $("#pr-out").innerHTML = out.map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join("");
+    $("#pr-foot").textContent = `${TYPE[t]} on ${x.name}, ${f(T * 365, 0)} days. Digitals and touches pay in ${x.quote}. The second strike is used only by spreads. Indicative model value, not a dealer quote.`;
+  };
+  ["#p-k", "#p-t"].forEach((s) => ($(s).onchange = set));
+  ["#p-K", "#p-K2", "#p-e", "#p-v", "#p-rd", "#p-rf", "#p-n"].forEach((s) => ($(s).oninput = calc));
+  $("#p-e").onchange = () => { const x = IT[$("#p-k").value]; $("#p-v").value = optInputs(x, $("#p-e").value).volPct.toFixed(1); calc(); };
+  set();
+}
+
+// ---------------------------------------------------------------- live quotes
+function liveQuotes() {
+  const rows = GROUPS.map(([g, gn]) => {
+    const xs = D.items.filter((x) => x.grp === g && x.live?.px != null); if (!xs.length) return "";
+    return `<tr class="g"><th colspan="3">${esc(gn)}</th></tr>` + xs.map((x) => {
+      const dp = dpOf(x), h = x.hist, day = x.live.time ? new Date(x.live.time).toLocaleDateString("en-CA", { timeZone: "America/New_York" }) : null;
+      let i = h.d.length - 1; if (day) while (i >= 0 && h.d[i] >= day) i--;
+      const pc = i >= 0 ? h.c[i] : null, d = pc ? (x.live.px / pc - 1) * 100 : null;
+      const t = x.live.time ? new Date(x.live.time).toLocaleString("en-GB", { timeZone: "Asia/Singapore", hour: "2-digit", minute: "2-digit" }) : "";
+      return `<tr data-k="${x.k}"><td>${esc(x.name)}${t ? `<small>${t} SGT</small>` : ""}</td><td class="r">${f(x.live.px, dp)}</td><td class="r ${d > 0 ? "pos" : d < 0 ? "neg" : ""}">${d == null ? "–" : sgn(d, 2) + "%"}</td></tr>`;
+    }).join("");
+  }).join("");
+  $("#lq-body").innerHTML = rows || `<tr><td colspan="3">Quotes not available yet.</td></tr>`;
+  $("#lq-when").innerHTML = `<b>Refreshed ${new Date(D.updated).toLocaleString("en-GB", { timeZone: "Asia/Singapore", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} SGT</b>`;
+  $("#lq-body").onclick = (e) => { const r = e.target.closest("tr[data-k]"); if (!r) return; pick(r.dataset.k); $("#chart").scrollIntoView({ behavior: "smooth" }); };
+}
+
+function palette() { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#b7791f", green: "#2f855a", violet: "#7b4fa8" }; }
+Promise.all([get("data/fx.json"), get("data/commentary.json"), get("../us-rates/data/sofr.json"), get("../payrolls/data/backtest.json"), get("../payrolls/data/meta.json")]).then(([d, c, s, b, m]) => {
+  if (!d) { $("#recap-when").textContent = "Data not available yet."; return; }
+  D = d; CM = c; IT = Object.fromEntries(d.items.map((x) => [x.k, x])); YL = Object.fromEntries((d.yields || []).map((y) => [y.ccy, y]));
+  palette();
+  const run = (fn, ...a) => { try { return fn(...a); } catch (e) { console.error(e); } };
+  run(recap); run(top); run(board); run(rv); run(liveQuotes); run(nfpTable, b, m); run(ideas); run(pricer);
+  $("#ch-sel").innerHTML = GROUPS.map(([g, gn]) => `<optgroup label="${gn}">${d.items.filter((x) => x.grp === g).map((x) => `<option value="${x.k}">${esc(x.name)}</option>`).join("")}</optgroup>`).join("") +
+    `<optgroup label="Synthetic crosses">${CROSSES.filter((cx) => cx.length > 4).map((cx) => `<option value="x:${cx[0]}">${esc(cx[0])}</option>`).join("")}</optgroup>`;
+  $("#ch-sel").onchange = (e) => pick(e.target.value);
+  seg($("#ch-range"), Object.keys(RANGES), range, (k) => { range = k; draw.setRange && draw.setRange(); });
+  pick(c?.focus && (IT[c.focus] || c.focus.startsWith("x:")) ? c.focus : "dxy");
+  run(overlaySofr, s);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { palette(); draw(); });
+});
+})();

@@ -1,0 +1,84 @@
+{
+  "session": "Fri 04 Dec 2026 session",
+  "written": "Sun 06 Dec 2026, 13:30 SGT",
+  "focus": "dxy",
+  "headline": "The dollar index printed its highest level since March 2025 at 105.31 on payrolls day, then closed lower in a bearish outside day. The top looks close but is not confirmed: a close below 104.17 flips the Parabolic SAR and would open 102.7.",
+  "sections": [
+    {
+      "h": "Where we are",
+      "p": [
+        "The dollar index closed Friday at <b>104.90</b> (CNBC daily bar), its sixth straight weekly gain. It is 9.0% above January's low of 96.22, 4.5% above its 200-day average (100.42) and 8.6 average true ranges above it, which is stretched for a currency index. RSI is 70.5.",
+        "Friday's candle matters. On the payrolls release the index made a new high at 105.31, then closed at 104.90, below Thursday's close of 105.04, with a low (104.65) under Thursday's low. That is a bearish outside day at a 52-week high. MACD is still above its signal line, though the histogram dipped on Friday (0.088 to 0.077), the first loss of upward momentum in this leg. Parabolic SAR is still below price at 104.17, so the uptrend is intact until that breaks."
+      ]
+    },
+    {
+      "h": "Fed pricing: the cycle is ending, and the market knows it",
+      "p": [
+        "SOFR futures price a 25bp hike on 9 December (+24bp), then about +17bp in January and +16bp in March. The highest rate priced at any meeting fell from 4.74% on 2 December to <b>4.67%</b> on Friday, and the easing priced after that peak has grown from 8bp a month ago to <b>28bp</b>. The dollar usually peaks when the market stops adding hikes and starts adding cuts, not on the day of the last hike; that turn is happening now. There is also a divergence worth flagging: the priced peak topped at 5.06% on 28 September and has fallen about 39bp since, while the dollar index rose from 101.2 to 104.9 (+3.7%). Since October the dollar has been rising on haven demand and positioning, not on Fed pricing, and a rally that has lost its rates support is the kind that reverses.",
+        "Rate gaps are near their widest but no longer widening. US minus German 2-year is 173bp (one-year high 178bp on 5 October); US minus Japanese 2-year is 295bp, just off a one-year high of 302bp on 1 December. Both the ECB (17 December, to about 2.75%) and the BoJ (17–18 December, to 1.5%) are expected to hike within ten days of the Fed, so the gaps should narrow from here. Over the past 60 days USD/JPY has tracked the US–Japan 2-year gap with a daily correlation of 0.52; EUR/USD has tracked the US–German gap with −0.34."
+      ]
+    },
+    {
+      "h": "Payrolls: bad news, small dollar move",
+      "p": [
+        "November payrolls came in at −6k against this dashboard's nowcast of about +81k, with 78k of downward revisions to September and October. Over the past 24 reports the dollar index has moved about +0.28% per 100k of surprise (correlation 0.60), so an 87k miss implied about −0.25%. The dollar fell only 0.13%. A currency that half-reacts to bad home data is still being bought, here for safety: the AI sell-off after the OpenAI revenue report and oil risk around Hormuz both pulled money into dollars.",
+        "The December report is on 8 January. The nowcast is +64k, with about −14k of revisions expected to October and November. A second weak print after the Fed has hiked would be the cleanest catalyst for a dollar top."
+      ]
+    },
+    {
+      "h": "Verdict",
+      "p": [
+        "Score <b>68/100: high risk of a top, not yet confirmed.</b> The rates driver has turned (falling priced peak, more easing priced after it, ECB and BoJ hiking), momentum is stretched and Friday's candle is a classic exhaustion signal. Against that, the trend indicators have not flipped and safe-haven demand is still supporting the dollar. My base case (55%) is that the dollar peaks between now and the 17–18 December ECB and BoJ meetings in a 105–106 zone, then falls back to 102.7 (the 50-day average) and the October breakout near 102 by the end of the first quarter."
+      ]
+    },
+    {
+      "h": "Carry: why the expression matters",
+      "p": [
+        "Being short the dollar in spot costs money almost everywhere. Holding JPY against USD gives up about 2.95% a year, CHF 4.44% and EUR 1.73%. The exceptions are GBP (+0.10%) and AUD (−0.07%), where carry is roughly flat. So the cheapest ways to position for a dollar top are GBP/USD in spot, crosses where the carry runs in your favour, and options, whose forwards already price the carry: USD/JPY's 3-month forward is about 159.4, 1.3 yen below spot."
+      ]
+    }
+  ],
+  "top": {
+    "score": 68,
+    "zone": "High risk of a top, not confirmed",
+    "asof": "4 Dec 2026 close",
+    "verdict": "The rates driver has turned and Friday's candle is an exhaustion signal, but MACD is still above its signal line and Parabolic SAR still points up. Treat this as a topping zone: fade strength into 105.5–106, add on confirmation below 104.17.",
+    "components": [
+      { "name": "Momentum stretch", "weight": 25, "score": 80, "read": "RSI 70.5; 4.5% and 8.6 ATRs above the 200-day; six straight weekly gains, the longest run in about two years." },
+      { "name": "Price action at the high", "weight": 20, "score": 60, "read": "Bearish outside day on 4 Dec: new high 105.31, close 104.90 below the prior close and low. Not confirmed: MACD still above its signal (histogram just ticked down), SAR up with the stop at 104.17." },
+      { "name": "Rates driver (SOFR and 2-year spreads)", "weight": 25, "score": 70, "read": "Priced Fed peak down 39bp from its 5.06% high on 28 Sep while the dollar rose 3.7% (divergence), and down 7bp since 2 Dec; easing after the peak up from 8bp to 28bp in a month; US–JGB 2-year off its high (302bp to 295bp); US–Bund 2-year 173bp, near its 178bp high." },
+      { "name": "Reaction to payrolls", "weight": 10, "score": 30, "read": "An 87k miss against the nowcast implied −0.25% on the past 24 reports; the dollar fell only 0.13%. Haven demand is still absorbing bad US news, which argues against a top." },
+      { "name": "Policy and event risk", "weight": 20, "score": 75, "read": "ECB (17 Dec) and BoJ (17–18 Dec) both expected to hike; USD/JPY at 160.7, inside the 160–162 zone where Japan intervened in 2024." }
+    ],
+    "triggers": [
+      "<b>Confirms the top:</b> a daily close below <b>104.17</b> (Parabolic SAR flips down), followed by a MACD cross below its signal line. Then 103.77 (20-day) and 102.67 (50-day).",
+      "<b>Confirms the top:</b> Fed dots on 9 Dec showing at most one more hike, with cuts in 2027–28, and the priced peak falling below 4.60%.",
+      "<b>Confirms the top:</b> BoJ hike plus a hawkish tone, or Japanese intervention, taking USD/JPY below 157.",
+      "<b>Kills the call:</b> a daily close above <b>105.6</b>, or dots showing two or more further hikes. Above that, 106.5 and the 2025 high zone near 108 come into play.",
+      "<b>Kills the call:</b> a deeper AI and credit sell-off. Haven buying can lift the dollar even as Fed pricing falls."
+    ]
+  },
+  "scenarios": [
+    { "name": "Top in, grind lower", "prob": 55, "range": "103.5 by end-Dec; 102–102.7 by end-Q1 2027", "story": "Fed hikes on 9 Dec but signals it is close to done; ECB and BoJ hike the following week; USD/JPY slips back under 157. The dollar gives back the October–December leg." },
+    { "name": "One more leg up", "prob": 25, "range": "105.5–106.5, then reverse", "story": "Hawkish dots or a sharper AI and credit sell-off keep the haven bid. The top comes later, around January payrolls and the January Fed decision." },
+    { "name": "Sharp reversal", "prob": 20, "range": "100.5–101.5 by end-Q1", "story": "Japanese intervention near 161–162 coincides with a dovish Fed and a weak January payrolls print. Crowded long-dollar positions unwind fast." }
+  ],
+  "ideas": {
+    "spot": [
+      { "k": "gbpusd", "side": "long", "title": "Long GBP/USD", "kind": "Outright, dollar-top expression with neutral carry", "levels": "Scale in near 1.2970–1.3000; stop on a close below 1.2880; targets 1.3240 (50-day) then 1.3375 (200-day)", "why": "GBP is the one major where being short the dollar does not cost carry (UK 2-year 4.91% vs US 4.81%). The pair is at its 52-week low with RSI 32 and a −0.91 correlation to the dollar index over three months, so it captures the top without paying to wait. Add the second half on a dollar index close below 104.17." },
+      { "k": "x:CHF/JPY", "side": "short", "title": "Short CHF/JPY (long yen against franc)", "kind": "Pair trade, positive carry, haven-neutral", "levels": "Now near 188.5; stop above 192.7 (20-day high); target 184", "why": "The cheapest way to be long yen. Japanese 2-year yields (1.85%) are above Swiss (0.36%), so the trade earns about 1.5% a year, and the BoJ is hiking on 18 Dec while the SNB sits near zero. Both are haven currencies, so an AI sell-off should not hurt it the way it hurts AUD/JPY. Risk: it is already at a one-year low (z −1.9), so size for a bounce." },
+      { "k": "x:EUR/SGD", "side": "long", "title": "Long EUR/SGD", "kind": "Pair trade, mean reversion with positive carry", "levels": "Now near 1.4021, at its one-year low; stop on a close below 1.3930; target 1.4250 (50-day)", "why": "The most stretched cross on the board (z −2.7 over a year, RSI 30) and it pays about 1.1% a year to hold. When the dollar turns, EUR usually has a higher beta than SGD, which MAS manages against a basket. A clean way for a Singapore-based book to play a dollar top." },
+      { "k": "x:AUD/CAD", "side": "long", "title": "Long AUD/CAD", "kind": "Pair trade, oversold with positive carry", "levels": "Now near 0.9370; stop on a close below 0.9290; target 0.9520", "why": "Oversold (RSI 25, three-month z −2.3) with about 1.4% of carry in favour. Risk: AUD carries more AI and China beta than CAD, and Hormuz oil risk supports CAD, so keep it small and treat it as a tactical bounce." },
+      { "k": "usdjpy", "side": "short", "title": "Avoid: short USD/JPY or USD/CHF in spot", "kind": "Use options instead", "levels": "Spot short costs about 2.95% (JPY) and 4.44% (CHF) a year", "why": "The direction fits the view, but negative carry eats the edge if the top takes weeks. Options price the carry into the forward, cap the loss at the premium and give the convexity you want around the BoJ and any intervention." }
+    ],
+    "options": [
+      { "k": "usdjpy", "type": "dput", "K": 155, "expiry": "2027-03-19", "side": "buy", "why": "Digital at the top. Pays in full if USD/JPY is below 155 on 19 Mar, after the BoJ, January and March Fed meetings. The forward (about 159.4) already prices the carry." },
+      { "k": "usdjpy", "type": "ot", "H": 155, "expiry": "2027-02-05", "side": "buy", "why": "Intervention or BoJ-shock trade: pays if USD/JPY trades 155 at any time before 5 Feb. Japan's 2024 interventions moved the pair about 4–6 yen within days." },
+      { "k": "usdjpy", "type": "nt", "H": 164, "expiry": "2027-01-08", "side": "buy", "why": "A bet that the top holds: pays if USD/JPY never trades 164, above the 163.85 one-year high, before January payrolls. Expensive in probability terms, but a clean way to own 'no new highs'." },
+      { "k": "eurusd", "type": "dcall", "K": 1.1, "expiry": "2027-03-19", "side": "buy", "why": "Digital at the top via the euro (−0.94 correlation to the dollar index). Pays if EUR/USD is above 1.10 on 19 Mar, roughly the dollar index back near 102.5–103." },
+      { "k": "usdjpy", "type": "ps", "K": 158, "K2": 152, "expiry": "2027-03-19", "side": "buy", "why": "Vanilla version of the yen view: 158/152 put spread, about 4x maximum payout to cost." },
+      { "k": "eurusd", "type": "cs", "K": 1.09, "K2": 1.12, "expiry": "2027-03-19", "side": "buy", "why": "Vanilla version of the euro view: 1.09/1.12 call spread, capped where the 50-day and 200-day averages sit (1.1116 and 1.1456)." }
+    ],
+    "optNote": "Volatility used is the larger of 1-month and 3-month realised plus one point (about 6.5–7%). USD/JPY implied volatility near 160 typically trades several points above realised, which makes out-of-the-money digitals and touches dearer than shown; get dealer quotes before trading."
+  }
+}

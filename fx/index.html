@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX · Markets Research Dashboard</title>
+<meta name="description" content="Dollar index and currency pairs: candlestick charts with Parabolic SAR, MACD and moving averages, a dollar-top scorecard, SOFR futures and payrolls overlays, carry, pair trades and an FX option pricer with digitals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: FX strategy desk note; numbers first, sourced, calm
+   LAYOUT: masthead, commentary, market board, chart with indicators, spreads, method */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#f7f6f3,#151920);--ink:light-dark(#10131a,#e9e7e2);
+--mute:light-dark(#5c6170,#9aa0ad);--rule:light-dark(#dcdad4,#2a2f38);--hair:light-dark(#ebe9e4,#1e232b);
+--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fa8e0);--pos:light-dark(#0b4f8a,#6fa8e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.8vw,50px);letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0 0 16px;max-width:66ch}
+.mute{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+header.mast{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;padding:16px max(5vw,18px)}
+.brand{font-size:19px;font-weight:600;text-decoration:none;margin-right:auto}
+.brand i{color:var(--red);font-style:normal}
+header.mast nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+header.mast nav a{text-decoration:none;font-size:15.5px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+header.mast nav a:hover,header.mast nav a[aria-current]{color:var(--ink)}
+header.mast nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--red)}
+/* hero */
+.dateline{font-size:15px;color:var(--mute);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.lede{font-size:18px;margin-top:22px;color:light-dark(#2b2f3a,#c9ccd3)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:28px}
+.figs div{padding:14px 0 14px;border-bottom:1px solid var(--rule)}
+.figs div:nth-child(odd){padding-right:16px;border-right:1px solid var(--rule)}
+.figs div:nth-child(even){padding-left:16px}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.plate{background:var(--paper);border:1px solid var(--rule);padding:clamp(14px,2vw,24px);margin:0}
+.plate figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:10px}
+.fig{position:relative;min-height:470px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.plate .foot{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+/* table */
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,5vw,72px);margin-bottom:clamp(22px,3vw,40px);align-items:end}
+.head p{margin:0;color:var(--mute)}
+.paper{background:var(--paper);border-block:1px solid var(--rule)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+thead th{border-bottom:2px solid var(--ink);border-top:1px solid var(--ink);padding:0;font-weight:500;color:var(--mute);font-size:14px;vertical-align:bottom}
+thead th button{all:unset;cursor:pointer;display:block;width:100%;padding:12px 10px;min-height:44px;box-sizing:border-box;text-align:inherit;white-space:nowrap}
+thead th button:hover{color:var(--ink)}
+thead th button[aria-sort]::after{content:" ↓";color:var(--red)}
+thead th button[aria-sort=ascending]::after{content:" ↑"}
+td{padding:11px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td.r,th.r{text-align:right}
+tbody tr:hover{background:color-mix(in srgb,var(--red) 4%,transparent)}
+td.t a{font-weight:600;text-decoration:none}
+td.n{white-space:normal;min-width:170px;color:var(--mute)}
+.neg{color:var(--red)}.pos{color:var(--pos)}
+.sc{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.sc i{display:block;height:6px;background:var(--ink);border-radius:1px}
+.sc b{font-weight:600;min-width:2ch;text-align:right}
+/* notes */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);border-top:1px solid var(--ink)}
+.note{padding:26px 0 24px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:3em minmax(0,1fr);gap:0 4px}
+.note .rk{font-size:21px;font-weight:600;color:var(--red);line-height:1.1}
+.note h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.note h3 small{font-size:15px;font-weight:400;color:var(--mute)}
+.note .line{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--mute);margin:8px 0 12px}
+.note .line b{color:var(--ink);font-weight:500}
+.note p{font-size:16px;margin:0 0 14px}
+.note p.open{font-size:15px;margin:-4px 0 14px}.note p.open a{color:var(--blue);text-decoration:none}.note p.open a:hover{color:var(--red)}
+.note h3 a{text-decoration:none}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:13px;color:var(--mute)}
+.bars div span{display:block;height:5px;background:var(--hair);margin-top:4px;position:relative}
+.bars div span i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bars b{color:var(--ink);font-weight:500}
+/* method */
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,5vw,72px)}
+.wt{border-top:1px solid var(--ink)}
+.wt div{display:grid;grid-template-columns:minmax(0,9em) 3.2em minmax(0,1fr);gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.wt b{font-weight:600}.wt em{font-style:normal;color:var(--red);font-weight:600;text-align:right}
+.wt span{color:var(--mute)}
+.disc{border-top:3px double var(--ink)}
+.disc .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,72px)}
+.disc h2{font-size:clamp(22px,2.4vw,28px)}
+.disc p{color:var(--mute);font-size:16px}
+footer{padding:22px max(5vw,18px) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--mute)}
+
+/* commentary */
+.brief{border-bottom:1px solid var(--rule)}
+.brief .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.brief h2{font-size:clamp(24px,2.6vw,30px)}
+.brief .when{font-size:14px;color:var(--mute);margin-top:10px}
+.brief ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.brief li{padding:10px 0;border-bottom:1px solid var(--rule);position:relative;font-size:16.5px;line-height:1.5}
+.brief li b{font-weight:600}
+
+@media(max-width:900px){.hero .wrap,.head,.two,.disc .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ body{font-size:16.5px}
+ .fig{min-height:380px}
+ table{font-size:14px}
+ .bars{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wt div{grid-template-columns:minmax(0,1fr) 3em}.wt span{grid-column:1/-1}
+ .note{grid-template-columns:2.2em minmax(0,1fr)}}
+
+/* China tab additions */
+.figs4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin:0 0 26px}
+.figs4 div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.figs4 div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.figs4 b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs4 span{font-size:14px;color:var(--mute)}.figs4 em{font-style:normal}
+.recap .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.recap h2{font-size:clamp(24px,2.6vw,30px)}
+.when{font-size:14.5px;color:var(--mute);margin-top:10px}.when b{color:var(--ink);font-weight:600}
+#recap-body p{max-width:74ch;font-size:16.5px}
+h3.sub{font-size:18px;margin:26px 0 10px;padding-top:12px;border-top:1px solid var(--ink)}
+table.mini{font-size:14.5px}table.mini td,table.mini th{padding:8px 10px;text-align:left}table.mini th{padding:10px;color:var(--mute);font-weight:500}
+table.mini td.r,table.mini th.r{text-align:right}
+table.mini td.n{white-space:normal;min-width:240px;max-width:420px}table.mini td.w{white-space:normal;min-width:180px}table.mini td.w2{white-space:normal;min-width:110px;max-width:200px}
+.buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+.buckets div{padding:10px 0;border-bottom:1px solid var(--rule)}.buckets b{font-weight:600;margin-right:8px}.buckets p{font-size:15px;margin:4px 0 0}
+.tag{font-size:13px;border:1px solid currentColor;padding:1px 7px;border-radius:2px}
+.trades{list-style:none;margin:0;padding:0}.trades li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px}.trades li span{display:block;font-size:14px;margin-top:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:10px;font-size:14.5px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button,.btn{font:inherit;font-size:14px;min-height:36px;min-width:44px;padding:0 10px;background:transparent;border:1px solid var(--rule);color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover,.seg button:hover{border-color:var(--ink);color:var(--ink)}
+.cv{position:relative;height:360px}.cv.tall{height:420px}.cv.short{height:300px}
+select,input[type=search]{font:inherit;font-size:14.5px;min-height:38px;padding:4px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);max-width:100%}
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.lines label{font-size:13.5px;color:var(--mute);display:grid;gap:4px}
+.lines label b{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.filters label{font-size:14.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
+#t-bonds td{padding:8px 10px;font-size:14.5px}#t-bonds td.nm{font-weight:500}
+.tbl-cap{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);padding:14px 16px;display:grid;gap:2px;background:var(--bg)}
+.tile[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
+.tile:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tile b{font-size:18px}.tile span,.tile small{font-size:13.5px;color:var(--mute)}.tile strong{font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}.tile em{font-style:normal;font-size:14.5px;font-variant-numeric:tabular-nums}
+.gap{margin-top:22px}
+@media(max-width:900px){.recap .wrap,.pair{grid-template-columns:minmax(0,1fr)}.buckets{grid-template-columns:minmax(0,1fr)}.figs4,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.figs4 div:nth-child(3){border-left:0;padding-left:0}.lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cv{height:300px}.cv.tall{height:340px}}
+
+/* US Rates additions */
+.strip-tabs{margin-bottom:12px}
+#t-strip td,#t-spreads td,#t-path td,#t-fv td{padding:8px 10px;font-size:14.5px}
+#t-strip td.c,#t-spreads td.c{font-weight:600}
+#t-strip tr.sep td{border-top:1px solid var(--ink)}
+td.mut{color:var(--mute)}
+.pill{display:inline-block;font-size:12.5px;border:1px solid var(--rule);padding:0 6px;border-radius:2px;color:var(--mute);margin-left:6px}
+.pill.est{border-style:dashed}
+.prob{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.prob i{display:block;height:6px;border-radius:1px;background:var(--red)}
+.prob i.c{background:var(--blue)}
+.lab{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(18px,3vw,36px);align-items:start}
+.ctl{border-top:1px solid var(--ink)}
+.ctl fieldset{border:0;margin:0;padding:12px 0;border-bottom:1px solid var(--rule)}
+.ctl legend{font-weight:600;font-size:15.5px;padding:0;margin-bottom:6px}
+.ctl p{font-size:14.5px;color:var(--mute);margin:6px 0 0}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 8px;align-items:center;font-size:14.5px}
+.mv span{color:var(--mute)}.mv b{font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right;font-weight:600}
+.mv button{font:inherit;font-size:14px;min-height:32px;min-width:36px;background:transparent;border:1px solid var(--rule);color:var(--ink);cursor:pointer}
+.mv button:hover{border-color:var(--ink)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:2px 10px;align-items:center;font-size:14px;color:var(--mute);margin:6px 0}
+.sl input{width:100%;accent-color:var(--red)}
+.sl output{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.verdict{font-size:16px;margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--red);background:var(--bg);max-width:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);margin-top:12px}
+.kpis div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--mute)}
+.kpis div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.kpis b{display:block;font-size:20px;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+#recap-body h4{font-size:17px;margin:24px 0 8px;padding-top:12px;border-top:1px solid var(--rule);color:var(--red)}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border-left:0;padding-left:0}}
+
+/* Macro additions */
+#t-board td,#t-spr td{padding:8px 10px;font-size:14.5px}
+#t-board tr[data-k],#t-spr tr[data-k]{cursor:pointer}
+#t-board tr[data-k]:hover td,#t-spr tr[data-k]:hover td{background:var(--bg)}
+#t-board tr.on td,#t-spr tr.on td{background:var(--bg)}#t-board tr.on td:first-child,#t-spr tr.on td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+#t-board tr.grp td{font-weight:600;border-top:1px solid var(--ink);padding-top:14px;color:var(--ink);font-size:15px;background:transparent;cursor:default}
+.rng{display:inline-block;position:relative;width:90px;height:6px;background:var(--rule);vertical-align:middle;border-radius:1px}
+.rng i{position:absolute;top:-3px;width:3px;height:12px;background:var(--ink)}
+.sig{display:inline-block;font-size:12.5px;padding:0 6px;border:1px solid var(--rule);border-radius:2px;margin-right:4px;white-space:nowrap}
+.sig.b{color:var(--blue);border-color:currentColor}.sig.s{color:var(--red);border-color:currentColor}
+.ch-wrap{border:1px solid var(--rule);background:var(--bg)}
+.ch-main{height:440px}.ch-sub{height:120px;border-top:1px solid var(--rule)}
+.ch-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);padding:8px 12px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.ch-legend b{color:var(--ink);font-weight:600}
+.ch-legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:4px}
+.ch-label{position:relative}.ch-label span{position:absolute;left:10px;top:6px;font-size:12px;color:var(--mute);z-index:3}
+.tread{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,36px);margin-top:22px}
+.tread p{max-width:none}
+#sigtab td{padding:7px 8px;font-size:14px}
+.focus-note{font-size:14px;color:var(--mute);margin:0 0 10px}
+@media(max-width:900px){.tread{grid-template-columns:minmax(0,1fr)}.ch-main{height:340px}}
+
+/* ── Spacing pass v2 (30 Nov 2026): dense layout — wider container, full-width text, tight vertical rhythm, one-row phone nav ── */
+:root{--sp-band:clamp(22px,2.6vw,38px);--sp-head:clamp(12px,1.4vw,20px);--sp-x:max(2.5vw,14px)}
+body{line-height:1.55}
+.wrap{max-width:1440px}
+p{margin-bottom:10px;max-width:none}
+p:last-child{margin-bottom:0}
+/* masthead */
+header.mast .wrap{padding:4px var(--sp-x);row-gap:0;column-gap:24px;align-items:center}
+header.mast nav{gap:0 18px}
+header.mast nav a{min-height:34px;white-space:nowrap}
+/* bands and heads */
+.band{padding:var(--sp-band) var(--sp-x)}
+.band.disc{padding-block:clamp(18px,2vw,28px)}
+.head{margin-bottom:var(--sp-head);gap:8px clamp(16px,3vw,48px);align-items:end}
+.head p{max-width:none}
+h2{font-size:clamp(24px,2.6vw,32px)}
+.dateline{margin-bottom:12px;padding-top:8px}
+.hero .wrap{gap:clamp(20px,3vw,44px)}
+.hero .lede,.lede{margin-top:12px}
+.links{gap:4px 22px;margin-top:14px}
+.figs,.figs4,.inf-figs{margin-top:14px;margin-bottom:14px}
+.figs div,.figs4 div,.inf-figs div,.kpis div{padding-block:8px}
+/* commentary / recap: text uses the full column; side column stays in view */
+.recap .wrap,.brief .wrap{gap:clamp(16px,2.4vw,36px);grid-template-columns:minmax(200px,2.4fr) minmax(0,9.6fr)}
+.recap .wrap>:first-child,.brief .wrap>:first-child{position:sticky;top:64px}
+#recap-body p,.oc p,.oc-main p,.brief li{max-width:none}
+#recap-body h4,.oc h4{margin:14px 0 6px;padding-top:8px}
+h3.sub{margin:16px 0 8px;padding-top:8px}
+.oc h3.oc-h{margin:8px 0 10px}
+.oc-grid h4:first-child,.oc-side>h4:first-child{margin-top:10px}
+.oc-scen{margin-top:16px}
+.oc-l li,.brief li,.trades li{padding-block:6px}
+/* tables */
+table td,table th{line-height:1.4}
+td{padding-block:7px}
+thead th button{padding-block:8px;min-height:36px}
+.oc-t th,.oc-t td,.inf-t th,.inf-t td{padding-block:5px}
+/* plates, charts, grids */
+.plate,.fg-plate{padding:clamp(10px,1.3vw,16px)}
+.plate figcaption{padding-bottom:6px}
+.inf-grid,.pair,.tread,.lab{gap:clamp(12px,1.6vw,20px)}
+.inf-grid{margin-top:12px}
+.inf-method{margin-top:14px;padding-top:8px}
+.tiles{gap:8px;margin-bottom:10px}.tile{padding:10px 12px}
+.bar,.fg-bar{padding-bottom:6px;margin-bottom:6px}
+.filters,.lines{margin-bottom:8px}
+.gap{margin-top:14px}
+.fg-top{gap:12px;margin-bottom:12px}
+/* lists of desks, notes, schedule, method */
+.desk{padding:14px 0 12px}
+.desk .it{margin:2px 0 6px}
+.desk li{padding-block:4px}
+.note{padding:14px 0 12px}
+.note .line{margin:4px 0 8px}
+.note p{margin-bottom:8px}
+.sched li{padding:10px 0;gap:4px 24px}
+.facts div,.wt div{padding:10px 0}
+.buckets div{padding:6px 0}
+.ctl fieldset{padding:8px 0}
+/* footer */
+footer{padding:10px var(--sp-x) 20px}
+footer .wrap{padding-top:10px}
+@media(max-width:900px){
+ .head,.two,.disc .wrap,.recap .wrap,.brief .wrap{row-gap:8px!important;grid-template-columns:minmax(0,1fr)}
+ .recap .wrap>:first-child,.brief .wrap>:first-child{position:static}
+ .hero .wrap{row-gap:18px}}
+@media(max-width:600px){
+ html{scroll-padding-top:84px}
+ body{line-height:1.5}
+ header.mast .wrap{padding:4px 0 0;column-gap:0}
+ header.mast .brand{padding-inline:14px;line-height:28px}
+ header.mast nav{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:0 16px;padding:0 14px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ header.mast nav::-webkit-scrollbar{display:none}
+ header.mast nav a{min-height:36px;flex:none}
+ .band{padding:20px 14px}
+ .band.disc{padding-block:18px}
+ .links{gap:0 18px;margin-top:10px}.links a{min-height:36px}
+ td{padding-block:6px}
+ footer{padding-inline:14px}}
+.fq{margin-top:16px;border-top:2px solid var(--ink);padding-top:8px}
+.fq h3{font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.fq h3 small{font-size:12.5px;font-weight:400;color:var(--mute);letter-spacing:.04em}
+.fq-when{font-size:13px;color:var(--mute);margin:2px 0 6px}.fq-when b{color:var(--ink);font-weight:600}
+table.fq-t{width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+table.fq-t thead th{padding:5px 4px;font-size:12px;border-top:0;text-align:right}table.fq-t thead th:first-child{text-align:left;padding-left:0}table.fq-t thead th:last-child{padding-right:0}
+table.fq-t td{padding:4px 4px;vertical-align:top}
+table.fq-t td:first-child{padding-left:0}table.fq-t td:last-child,table.fq-t th:last-child{padding-right:0}
+table.fq-t tr.g th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);padding:9px 0 3px;border-bottom:1px solid var(--ink)}
+table.fq-t td small{display:block;font-size:11.5px;color:var(--mute);line-height:1.25}
+table.fq-t .neg{color:var(--red)}table.fq-t .pos{color:var(--pos)}
+table.fq-t tbody tr[data-k]{cursor:pointer}table.fq-t tbody tr[data-k]:hover td{background:var(--paper,rgba(0,0,0,.03))}
+.fq-note{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.45}
+@media(max-width:900px){.recap .wrap>:first-child{max-height:none}}
+@media(min-width:901px){.recap .wrap>:first-child{max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}}
+
+/* FX tab additions */
+.score{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:start}
+.gauge{border-top:2px solid var(--ink);padding-top:12px}
+.gauge b.big{display:block;font-size:clamp(46px,6vw,64px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.gauge .zone{font-size:15px;margin-top:6px}
+.gauge .meter{height:8px;background:linear-gradient(90deg,#2f855a 0 20%,#b7791f 20% 40%,#dd6b20 40% 60%,var(--red) 60% 80%,#7b1e26 80% 100%);position:relative;margin:14px 0 4px;border-radius:1px}
+.gauge .meter i{position:absolute;top:-5px;width:3px;height:18px;background:var(--ink)}
+.gauge .ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:14.5px}
+.bar5{display:inline-block;width:80px;height:6px;background:var(--hair);position:relative;vertical-align:middle;margin-right:6px}
+.bar5 i{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--ink)}
+.scen div{padding:14px 0;border-bottom:1px solid var(--rule)}.scen b{display:block;font-size:18px}.scen em{font-style:normal;color:var(--red);font-weight:600}.scen p{font-size:15px;margin:6px 0 0}
+.ov{height:360px;border:1px solid var(--rule);background:var(--bg)}
+.ideas{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.ideas li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:6px 24px}
+.ideas li b{font-size:17px}.ideas li .k{font-size:14px;color:var(--mute);display:block;margin-top:4px}.ideas li p{font-size:15.5px;margin:0}
+.pricer{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 14px;align-items:end}
+.pricer label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.pricer input,.pricer select{font:inherit;font-size:15px;padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);width:100%}
+.pout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:16px}
+.pout div{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}.pout div+div{padding-left:14px;border-left:1px solid var(--rule)}
+.pout b{display:block;font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}.pout span{font-size:13.5px;color:var(--mute)}
+#recap-body h4{font-size:18px;margin:22px 0 8px;padding-top:10px;border-top:1px solid var(--rule)}
+@media(max-width:900px){.score,.ideas li{grid-template-columns:minmax(0,1fr)}.scen{grid-template-columns:minmax(0,1fr)}.pricer{grid-template-columns:repeat(2,minmax(0,1fr))}.pout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="wrap">
+  <a class="brand" href="../">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Sections">
+    <a href="../">Overview</a>
+    <a href="../equity/">Equity research</a>
+    <a href="../china/">China</a>
+    <a href="../korea/">Korea</a>
+    <a href="../taiwan/">Taiwan</a>
+    <a href="../indonesia/">Indonesia</a>
+    <a href="../malaysia/">Malaysia</a>
+    <a href="../us-rates/">US Rates</a>
+    <a href="../macro/">Macro</a>
+    <a href="./" aria-current="page">FX</a>
+    <a href="#recap">Commentary</a>
+    <a href="#top">Top call</a>
+    <a href="#chart">Chart</a>
+    <a href="#ideas">Trades</a>
+    <a href="#pricer">Options</a>
+  </nav>
+</div></header>
+
+<section class="band recap" id="recap"><div class="wrap">
+  <div>
+    <h2>FX: the dollar and its pairs</h2>
+    <p class="when" id="recap-when">Loading…</p>
+    <p class="when">The dollar index and the main dollar pairs read through Fed pricing in SOFR futures, payrolls, rate differentials and carry, written as an FX strategist. Prices refresh every two hours on weekdays.</p>
+    <p class="when" id="data-when"></p>
+    <div class="fq" id="lq">
+      <h3>Live prices <small>DELAYED</small></h3>
+      <p class="fq-when" id="lq-when">Loading…</p>
+      <table class="fq-t">
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="r">Last</th><th scope="col" class="r">DoD</th></tr></thead>
+        <tbody id="lq-body"></tbody>
+      </table>
+      <p class="fq-note">Change is against the previous New York close. Tap a row to chart it.</p>
+    </div>
+  </div>
+  <div>
+    <div class="figs4" id="recap-figs"></div>
+    <h1 id="recap-head" style="font-size:clamp(26px,3.2vw,36px);margin-bottom:18px"></h1>
+    <div id="recap-body"></div>
+  </div>
+</div></section>
+
+<section class="band paper" id="top"><div class="wrap">
+  <div class="head">
+    <h2>Has the dollar topped?</h2>
+    <p>A dollar-top scorecard built on the market-top method (O'Neil, Minervini, Monty) and adapted to currencies: momentum stretch, price action at the high, the rates driver from SOFR futures and 2-year spreads, the reaction to payrolls, and policy and event risk. 0 means no sign of a top, 100 means a top is very likely in place. It is a judgement score, not a probability.</p>
+  </div>
+  <div class="score">
+    <div class="gauge" id="top-gauge"></div>
+    <div><div class="scroll"><table class="mini comp" id="t-top"><thead><tr><th>Component</th><th class="r">Weight</th><th>Score</th><th>Reading</th></tr></thead><tbody></tbody></table></div>
+      <h3 class="sub">What would confirm or kill the call</h3><ul class="trades" id="top-trig"></ul></div>
+  </div>
+  <h3 class="sub">Forecast scenarios for the dollar index</h3>
+  <div class="scen" id="scen"></div>
+</div></section>
+
+<section class="band" id="chart"><div class="wrap">
+  <div class="head">
+    <h2 id="chart-h">Chart</h2>
+    <p>Daily candlesticks with 20, 50 and 200-day moving averages and Parabolic SAR (0.02, 0.2) dots, MACD (12, 26, 9) and RSI (14) below. Pick the dollar index or any pair.</p>
+  </div>
+  <div class="bar">
+    <label class="mute" style="font-size:14px">Instrument <select id="ch-sel" style="font:inherit;font-size:14.5px;margin-left:6px;padding:4px 6px;background:var(--bg);color:var(--ink);border:1px solid var(--rule)"></select></label>
+    <span class="seg" id="ch-range"></span>
+  </div>
+  <div class="ch-wrap">
+    <div class="ch-legend" id="ch-legend"></div>
+    <div class="ch-main" id="ch-main" role="img" aria-label="Candlestick chart with moving averages and Parabolic SAR"></div>
+    <div class="ch-label"><span>MACD 12, 26, 9</span><div class="ch-sub" id="ch-macd"></div></div>
+    <div class="ch-label"><span>RSI 14</span><div class="ch-sub" id="ch-rsi"></div></div>
+  </div>
+  <div class="tread">
+    <div><h3 style="font-size:19px;margin:0 0 8px">Technical read</h3><div id="ch-read"></div></div>
+    <div><h3 style="font-size:19px;margin:0 0 8px">Signals now</h3><table id="sigtab" class="mini"><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band paper" id="overlay"><div class="wrap">
+  <div class="head">
+    <h2>The dollar against Fed pricing and payrolls</h2>
+    <p>Left: the dollar index against the highest Fed rate priced in SOFR futures and the easing priced after that peak, from the US Rates tab's bootstrap. Right: how the dollar index moved on each payroll day against the surprise versus this dashboard's payroll nowcast.</p>
+  </div>
+  <div class="pair">
+    <figure class="plate"><figcaption><span><b>Dollar index vs SOFR-implied Fed peak</b></span><span id="ov-cap"></span></figcaption><div class="ov" id="ov-sofr"></div><p class="foot" id="ov-foot"></p></figure>
+    <figure class="plate"><figcaption><span><b>Payroll surprise vs dollar reaction</b></span><span>first print minus nowcast, k; DXY 1-day %</span></figcaption>
+      <div class="scroll" style="max-height:360px;overflow-y:auto"><table class="mini" id="t-nfp"><thead><tr><th>Month</th><th>Released</th><th class="r">First print</th><th class="r">Nowcast</th><th class="r">Surprise</th><th class="r">DXY 1D</th><th class="r">USD/JPY 1D</th></tr></thead><tbody></tbody></table></div>
+      <p class="foot" id="nfp-foot"></p></figure>
+  </div>
+</div></section>
+
+<section class="band" id="board"><div class="wrap">
+  <div class="head">
+    <h2>Pairs, carry and trend</h2>
+    <p>Carry is the annual yield pick-up from holding the base currency against the quote currency, using 2-year government yields as a proxy for deposit rates; the 3-month forward follows from the same rates. Carry-to-volatility divides carry by 3-month realised volatility: above 0.5 the carry pays well for the risk. Signals read the daily trend for the pair as quoted.</p>
+  </div>
+  <div class="scroll"><table id="t-board"><thead></thead><tbody></tbody></table></div>
+  <p class="tbl-cap" id="board-cap"></p>
+  <h3 class="sub">Relative value: crosses</h3>
+  <p class="mute" style="font-size:15px">Crosses built from the dollar pairs. z-scores compare today with the past year and the past three months; a stretched z-score with positive carry on the reversal side is the best pair-trade setup.</p>
+  <div class="scroll"><table class="mini" id="t-rv"><thead></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band paper" id="ideas"><div class="wrap">
+  <div class="head">
+    <h2>Trade ideas</h2>
+    <p>Outright views, pair trades and option structures, each with the carry it earns or pays. Option prices are indicative and recomputed on this page from today's spot, 2-year yields and realised volatility plus one vol point; real dealer quotes will differ, especially near USD/JPY 160 where implied volatility trades well above realised.</p>
+  </div>
+  <h3 class="sub">Outright and pair trades</h3><ul class="ideas" id="i-spot"></ul>
+  <h3 class="sub">Options, including digitals at the top</h3>
+  <div class="scroll"><table class="mini" id="t-opt"><thead></thead><tbody></tbody></table></div>
+  <p class="foot" id="opt-foot" style="max-width:none"></p>
+</div></section>
+
+<section class="band" id="pricer"><div class="wrap">
+  <div class="head">
+    <h2>FX option pricer</h2>
+    <p>Garman–Kohlhagen pricing for vanillas, European digitals and one-touch or no-touch options (paid at expiry). Domestic and foreign rates default to the 2-year yields of the quote and base currencies; volatility defaults to 3-month realised plus one point. Change any input.</p>
+  </div>
+  <div class="pricer" id="pr-in"></div>
+  <div class="pout" id="pr-out"></div>
+  <p class="foot" id="pr-foot" style="max-width:none"></p>
+</div></section>
+
+<section class="band" id="method"><div class="wrap two">
+  <div>
+    <h2>Method and sources</h2>
+    <p style="margin-top:22px">Prices: CNBC's chart and quote services (daily open, high, low and close; delayed quotes), with TradingView as a fallback. Fed pricing: the SOFR futures bootstrap on the US Rates tab. Payrolls: the nowcast on the main page. Commentary is written after the New York close with every number checked against this page's data.</p>
+  </div>
+  <div class="wt">
+    <div><b>Indicators</b><em>1</em><span>Simple moving averages 20/50/200; MACD 12/26/9; Wilder RSI 14; Parabolic SAR with step 0.02 and maximum 0.2; ATR 14.</span></div>
+    <div><b>Carry</b><em>2</em><span>2-year government yield of the base currency minus the quote currency. Forward = spot × e<sup>(r quote − r base) × T</sup>. Realised volatility: annualised standard deviation of daily log changes.</span></div>
+    <div><b>Top score</b><em>3</em><span>Five components scored 0–100 and weighted: momentum stretch 25%, price action at the high 20%, rates driver 25%, payroll reaction 10%, policy and event risk 20%.</span></div>
+    <div><b>Options</b><em>4</em><span>Garman–Kohlhagen. Digitals pay one unit of the quote currency. Touch probabilities use the reflection formula with the risk-neutral drift. Indicative only.</span></div>
+  </div>
+</div></section>
+
+<section class="band disc" id="disclosure"><div class="wrap">
+  <h2>For research and education only</h2>
+  <div><p>Nothing here is investment advice or a recommendation to trade. Data are delayed and may contain errors. Option prices are model estimates, not quotes.</p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Markets Research Dashboard · FX</span><span>Research and education only</span></div></footer>
+
+<script src="../macro/ta.js?v=1"></script>
+<script src="../us-rates/model.js?v=1"></script>
+<script src="fx.js?v=1"></script>
+
+<script>/* keep the current tab visible in the scrolling phone nav */
+(function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
+</body>
+</html>
