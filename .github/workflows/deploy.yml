@@ -112,6 +112,9 @@ jobs:
           mkdir -p _site/macro/data
           cp macro/index.html macro/*.js _site/macro/ 2>/dev/null || true
           cp macro/data/*.json _site/macro/data/ 2>/dev/null || true
+          mkdir -p _site/fx/data
+          cp fx/index.html fx/*.js _site/fx/ 2>/dev/null || true
+          cp fx/data/*.json _site/fx/data/ 2>/dev/null || true
           mkdir -p _site/us-rates/data
           cp us-rates/index.html us-rates/*.js _site/us-rates/ 2>/dev/null || true
           cp us-rates/data/*.json _site/us-rates/data/ 2>/dev/null || true
