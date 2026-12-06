@@ -13,10 +13,10 @@ FRED DGS1MO failed: The read operation timed out
 US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-03
   [fred took 29s]
 USD/NTD reference: 759 days to 2026-12-04
-  [fxref took 2s]
+  [fxref took 1s]
 TWSE FINI: 751 days to 2026-12-04 (units: NT$100m)
   [fini took 0s]
 TAIFEX inst raw: (2127, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
-  [fut_inst took 4s]
-news: 120 relevant headlines (12 English), kept 5
+  [fut_inst took 7s]
+news: 118 relevant headlines (12 English), kept 5
   [news took 23s]
