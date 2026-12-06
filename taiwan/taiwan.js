@@ -257,7 +257,7 @@ function flows() {
 }
 
 // ---------------------------------------------------------------- TWD flow regime signal
-let rgN = 800;
+let rgN = 800, rgInv = true;
 function regime() {
   const R = FL.regime; if (!R) return;
   const st = R.stats, nw = R.now, hr = st.hit;
@@ -270,6 +270,10 @@ function regime() {
     [`${sg(st.ann_bp, 0)}bp`, `a year trading the regime (Sharpe ${f(st.sharpe, 2)}, t ${f(st.t, 2)}) vs ${sg(st.bh_bp, 0)}bp total always long TWD`],
   ].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("");
   rgN = rangeBar($("#r-rg"), "3Y", (n) => { rgN = n; rgDraw(); });
+  try { rgInv = localStorage.getItem("tw-rg-inv") !== "0"; } catch (e) {}
+  const invBar = () => { $("#rg-inv").innerHTML = [["1", "USDTWD inverted (up = stronger TWD)"], ["0", "USDTWD actual (up = weaker TWD)"]].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${(k === "1") === rgInv}">${t}</button>`).join(""); };
+  $("#rg-inv").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; rgInv = b.dataset.k === "1"; try { localStorage.setItem("tw-rg-inv", rgInv ? "1" : "0"); } catch (e) {} invBar(); rgDraw(); };
+  invBar();
   rgDraw();
   $("#t-rg tbody").innerHTML = R.episodes.map((e) => `<tr><td><b class="${e.reg > 0 ? "pos" : "neg"}">${lbl(e.reg)}</b></td><td>${fmtD(e.start)}</td><td>${e.open ? "<i>open</i>" : fmtD(e.end)}</td><td class="r num">${e.days}</td>` +
     `<td class="r num">${f(e.usd0, 3)} → ${f(e.usd1, 3)}</td><td class="r num ${e.twd_bp > 0 ? "pos" : e.twd_bp < 0 ? "neg" : ""}">${sg(e.twd_bp, 0)}bp</td><td class="r num">${sg(e.flow_bn, 0)}</td>` +
@@ -294,8 +298,8 @@ function rgDraw() {
     { label: "TWD Flow Regime Signal", data: sl(R.sig), borderColor: C.red, borderWidth: 2, segment: { borderColor: segC } },
     { label: "+0.5 rally", data: L.map(() => 0.5), borderColor: C.blue, borderDash: [4, 4], borderWidth: 1 },
     { label: "−0.5 sell-off", data: L.map(() => -0.5), borderColor: C.red, borderDash: [4, 4], borderWidth: 1 },
-    { label: "USDTWD (right, inverted)", data: sl(R.usd), borderColor: alpha(C.ink, 0.35), borderWidth: 1, yAxisID: "y2" }] },
-    options: { scales: { y: { ticks: { callback: (v) => v.toFixed(1) } }, y2: { position: "right", reverse: true, grid: { display: false }, ticks: { color: C.mute, callback: (v) => v.toFixed(1) } } },
+    { label: rgInv ? "USDTWD (right, inverted: up = stronger TWD)" : "USDTWD (right, actual: up = weaker TWD)", data: sl(R.usd), borderColor: alpha(C.ink, 0.35), borderWidth: 1, yAxisID: "y2" }] },
+    options: { scales: { y: { ticks: { callback: (v) => v.toFixed(1) } }, y2: { position: "right", reverse: rgInv, grid: { display: false }, ticks: { color: C.mute, callback: (v) => v.toFixed(1) } } },
       plugins: { legend: { labels: { filter: (l) => !l.text.startsWith("+") && !l.text.startsWith("−") } }, tooltip: { filter: (it) => it.datasetIndex === 0 || it.datasetIndex === 3, callbacks: { label: (it) => it.datasetIndex === 0 ? `Signal ${sg(it.raw, 2)} · ${it.raw > 0.5 ? "TWD rally" : it.raw < -0.5 ? "TWD sell-off" : "neutral"}` : `USDTWD ${f(it.raw, 3)}` } } } } });
   const b0 = R.cum[i0] ?? 0, h0 = R.bh[i0] ?? 0;
   chart("c-rg-bt", { type: "line", data: { labels: L, datasets: [
