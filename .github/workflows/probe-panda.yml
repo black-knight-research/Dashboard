@@ -3,32 +3,14 @@ on:
   push:
     branches: [probe-panda-bonds]
 permissions:
-  contents: write
+  contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Pandas and bonds sections only
-        env:
-          ONLY: pandas,bonds
-        run: node china/scripts/fetch-china.mjs china/data
-      - name: Check the output
-        run: |
-          node -e '
-          const p=require("./china/data/pandas.json"), b=require("./china/data/bonds.json");
-          const ps=Object.values(p.b); console.log("pandas.json", ps.length, "full", p.full, "gone", p.gone.length);
-          for (const o of ps.slice(0,6)) console.log(JSON.stringify(o));
-          const r=Object.values(b.reg).filter(x=>x.cat==="Panda"); console.log("registry pandas", r.length, "list", b.pandas.length, "asOf", b.asOf);
-          for (const o of r.slice(0,8)) console.log(o.code,o.name,o.pk,o.issuer,o.y,o.vs,o.mat,o.date);
-          console.log("issues with Panda:", Object.values(b.issues).filter(x=>/Panda/.test(x.type)).length);'
-      - name: Keep the output on this branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add china/data/pandas.json china/data/bonds.json
-          git commit -q -m "probe output" && git push -q origin HEAD:probe-panda-bonds
+      - run: node probe/hist.mjs
