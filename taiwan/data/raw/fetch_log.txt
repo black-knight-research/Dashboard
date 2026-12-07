@@ -2,8 +2,8 @@ irs E: 760 days 2023-11-01..2026-12-07 cols ['1W', '2W', '1M', '2M', '3M', '6M',
 irs B: 760 days 2023-11-01..2026-12-07 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
 irs I: 760 days 2023-11-01..2026-12-07 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
 ndf E: 760 days 2023-11-01..2026-12-07 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
-  [curves took 14s]
-Yahoo TWD=X: 1300 days to 2026-12-07, last 32.965, dividends 0
+  [curves took 8s]
+Yahoo TWD=X: 1300 days to 2026-12-07, last 32.966, dividends 0
 Yahoo ^TWII: 1212 days to 2026-12-07, last 38886.281, dividends 0
 Yahoo 2330.TW: 1212 days to 2026-12-07, last 2140.000, dividends 20
   [<lambda> took 0s]
@@ -15,6 +15,6 @@ US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-03
 USD/NTD reference: 760 days to 2026-12-07
   [fxref took 2s]
 TWSE FINI: 752 days to 2026-12-07 (units: NT$100m)
-  [fini took 3s]
+  [fini took 0s]
 TAIFEX inst raw: (2130, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
-  [fut_inst took 3s]
+  [fut_inst took 2s]
