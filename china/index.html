@@ -150,6 +150,22 @@ select,input[type=search]{font:inherit;font-size:14.5px;min-height:38px;padding:
 .lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .lines label{font-size:13.5px;color:var(--mute);display:grid;gap:4px}
 .lines label b{color:var(--ink)}
+.lines .pk{font-size:13.5px;color:var(--mute);display:grid;gap:4px;position:relative}
+.lines .pk>b{color:var(--ink)}
+.pick{position:relative;display:flex}
+.pick input{flex:1;min-width:0;font:inherit;font-size:14.5px;min-height:38px;padding:4px 30px 4px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:0;text-overflow:ellipsis}
+.pick input:focus{outline:2px solid var(--red);outline-offset:-1px}
+.pick>button{position:absolute;right:1px;top:1px;bottom:1px;width:30px;border:0;background:transparent;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}
+.pick>button:hover{color:var(--ink)}
+.pick ul{position:absolute;z-index:20;top:calc(100% + 2px);left:0;width:max(100%,min(380px,92vw));max-height:min(60vh,440px);overflow:auto;margin:0;padding:4px 0;list-style:none;background:var(--bg);border:1px solid var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.pick li{padding:6px 10px;font-size:14px;color:var(--ink);cursor:pointer;line-height:1.35}
+.pick li small{display:block;font-size:12px;color:var(--mute)}
+.pick li.g{cursor:default;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:9px 10px 3px;border-top:1px solid var(--rule)}
+.pick li.g:first-child{border-top:0}
+.pick li.hint{cursor:default;color:var(--mute);font-size:13px}
+.pick li[aria-selected=true],.pick li[role=option]:hover{background:color-mix(in srgb,var(--red) 9%,transparent)}
+@media(min-width:901px){.lines .pk:nth-child(4n) .pick ul{left:auto;right:0}}
+@media(max-width:900px){.lines .pk:nth-child(2n) .pick ul{left:auto;right:0}}
 .filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
 .filters label{font-size:14.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
 #t-bonds td{padding:8px 10px;font-size:14.5px}#t-bonds td.nm{font-weight:500}
@@ -359,22 +375,22 @@ table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hov
 <section class="band" id="history"><div class="wrap">
   <div class="head">
     <h2>Tenor history</h2>
-    <p>Pick up to four lines: any CCDC curve and tenor (CGB, CDB, ADBC, EXIM, NCD, financial and SOE credit), or a spread. Spreads plot on the right axis in basis points.</p>
+    <p>Pick up to four lines: any CCDC curve and tenor, a spread, a CGB future (price or implied yield), or any bond by code, ISIN or name: tap a line and type to search. Spreads plot on a right axis in basis points, futures prices on another.</p>
   </div>
   <div class="lines">
-    <label><b>Line A</b><select id="hA"></select></label>
-    <label><b>Line B</b><select id="hB"></select></label>
-    <label><b>Line C</b><select id="hC"></select></label>
-    <label><b>Line D</b><select id="hD"></select></label>
+    <div class="pk"><b id="hA-l">Line A</b><span class="pick" id="pA"><input id="hA" type="text" role="combobox" aria-labelledby="hA-l" aria-controls="hA-list" aria-autocomplete="list" aria-expanded="false" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Curve, future, bond code or ISIN"><button type="button" aria-label="Clear line A">×</button><ul id="hA-list" role="listbox" aria-labelledby="hA-l" hidden></ul></span></div>
+    <div class="pk"><b id="hB-l">Line B</b><span class="pick" id="pB"><input id="hB" type="text" role="combobox" aria-labelledby="hB-l" aria-controls="hB-list" aria-autocomplete="list" aria-expanded="false" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Curve, future, bond code or ISIN"><button type="button" aria-label="Clear line B">×</button><ul id="hB-list" role="listbox" aria-labelledby="hB-l" hidden></ul></span></div>
+    <div class="pk"><b id="hC-l">Line C</b><span class="pick" id="pC"><input id="hC" type="text" role="combobox" aria-labelledby="hC-l" aria-controls="hC-list" aria-autocomplete="list" aria-expanded="false" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Curve, future, bond code or ISIN"><button type="button" aria-label="Clear line C">×</button><ul id="hC-list" role="listbox" aria-labelledby="hC-l" hidden></ul></span></div>
+    <div class="pk"><b id="hD-l">Line D</b><span class="pick" id="pD"><input id="hD" type="text" role="combobox" aria-labelledby="hD-l" aria-controls="hD-list" aria-autocomplete="list" aria-expanded="false" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Curve, future, bond code or ISIN"><button type="button" aria-label="Clear line D">×</button><ul id="hD-list" role="listbox" aria-labelledby="hD-l" hidden></ul></span></div>
   </div>
   <figure class="plate">
-    <div class="bar"><span>Daily CCDC closes</span><span class="seg" id="r-hist" role="group" aria-label="Chart range"></span></div>
+    <div class="bar"><span>Daily closes</span><span class="seg" id="r-hist" role="group" aria-label="Chart range"></span></div>
     <div class="cv tall"><canvas id="c-hist" aria-label="Tenor history chart"></canvas></div>
   </figure>
   <div class="scroll gap">
-    <table id="t-hist" class="mini"><thead><tr><th>Line</th><th class="r">Latest</th><th class="r">1D bp</th><th class="r">1W bp</th><th class="r">1M bp</th><th class="r">3M bp</th><th class="r">1Y range</th></tr></thead><tbody></tbody></table>
+    <table id="t-hist" class="mini"><thead><tr><th>Line</th><th class="r">Latest</th><th class="r">1D</th><th class="r">1W</th><th class="r">1M</th><th class="r">3M</th><th class="r">1Y range</th></tr></thead><tbody></tbody></table>
   </div>
-  <p class="tbl-cap">1Y range shows where the latest reading sits between its 1-year low (0%) and high (100%).</p>
+  <p class="tbl-cap">Changes are in basis points for yields and spreads and in price points for futures prices; 1D is the move since the previous print. 1Y range shows where the latest reading sits between its 1-year low (0%) and high (100%). A bond line is the bond's own CFETS traded yield, one point for each day it trades, collected since 27 Nov 2026 and growing every day; the dashed line beside it is its CCDC curve at the same remaining maturity, which gives the longer history and shows whether the bond trades rich or cheap to the curve. Futures yields are CTD-proxy implied yields, as in the futures section.</p>
 </div></section>
 
 <section class="band paper" id="bonds"><div class="wrap">
@@ -502,7 +518,7 @@ table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hov
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="ta.js?v=1"></script>
-<script src="china.js?v=3"></script>
+<script src="china.js?v=4"></script>
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>

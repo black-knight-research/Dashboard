@@ -130,6 +130,8 @@ function curveCharts() {
 }
 
 // ---------------------------------------------------------------- tenor history (Line A–D)
+// Lines can be any CCDC curve tenor, a spread, a CGB future (price or CTD-proxy implied yield),
+// or any bond by code, ISIN or name (its own CFETS traded yields, with its CCDC curve at the same maturity dashed).
 const SERIES = [];
 function buildSeries() {
   SERIES.length = 0;
@@ -137,34 +139,151 @@ function buildSeries() {
   for (const pb of ["cdb", "adbc", "exim"]) for (const t of [1, 3, 5, 7, 10, 30]) SERIES.push({ id: `sp:${pb}:cgb:${t}`, label: `${CV.curves[pb].name} ${tenLab(t)} − CGB ${tenLab(t)} (bp)`, grp: "Spreads" });
   for (const [a, b] of [[2, 10], [5, 10], [10, 30], [1, 10]]) SERIES.push({ id: `cs:cgb:${a}:${b}`, label: `CGB ${a}s${b}s (bp)`, grp: "Spreads" });
   for (const k of ["ncd", "bank", "mtn"]) SERIES.push({ id: `sp:${k}:cgb:${k === "ncd" ? 1 : 5}`, label: `${CV.curves[k].name} ${k === "ncd" ? "1Y" : "5Y"} − CGB (bp)`, grp: "Spreads" });
+  for (const s of ["TS", "TF", "T", "TL"]) {
+    if (!FU?.c?.[s]) continue;
+    const nm = `${s} ${FU.spec[s].name} futures`;
+    SERIES.push({ id: `fu:${s}:y`, label: `${nm}, main contract, implied yield`, grp: "CGB futures" });
+    SERIES.push({ id: `fu:${s}:px`, label: `${nm}, main contract, price`, grp: "CGB futures" });
+    for (const q of FQ?.c?.[s] || []) if (q.bars?.d?.length) {
+      SERIES.push({ id: `fc:${s}:${q.code}:y`, label: `${q.code} implied yield${q.role ? ` (${q.role.toLowerCase()})` : ""}`, grp: "CGB futures" });
+      SERIES.push({ id: `fc:${s}:${q.code}:px`, label: `${q.code} price${q.role ? ` (${q.role.toLowerCase()})` : ""}`, grp: "CGB futures" });
+    }
+  }
+}
+// per-bond history shards (bh-NN.json), loaded when a bond is picked
+const BH = {}, BH_N = 64, DAY0 = Date.UTC(2020, 0, 1);
+const bhShard = (code) => { let h = 5381; for (const ch of String(code)) h = (Math.imul(h, 33) ^ ch.charCodeAt(0)) >>> 0; return String(h % BH_N).padStart(2, "0"); };
+const dstr = (n) => new Date(DAY0 + n * 864e5).toISOString().slice(0, 10);
+function bondSeries(code) {
+  const k = bhShard(code);
+  if (!BH[k]) { BH[k] = get(`bh-${k}.json`).then((j) => { BH[k] = j?.h || {}; histDraw(); }); return null; }
+  if (BH[k] instanceof Promise) return null;
+  const a = BH[k][code] || [];
+  return { d: a.map((x) => dstr(x[0])), v: a.map((x) => x[1] / 1e4), bond: 1 };
+}
+function bondCurve(code) { // the bond's CCDC curve at its remaining maturity, every curve date
+  const b = BD?.reg?.[code], c = b?.mat && b.curve ? CV?.curves?.[b.curve] : null; if (!c) return null;
+  const m = Date.parse(b.mat), d = [], v = [];
+  for (const dd of c.hist.d) { const t = (m - Date.parse(dd)) / 864e5 / 365.25; if (t <= 0) break; const y = curveAt(b.curve, dd, t); d.push(dd); v.push(y == null ? null : +y.toFixed(4)); }
+  return { d, v, name: c.name };
 }
 function series(id) {
   const p = id.split(":");
   if (p[0] === "sp") { const a = ser(p[1], p[3]), b = ser(p[2], p[3]); return a && b && { d: a.d, v: a.d.map((d, i) => { const j = b.d.indexOf(d); return a.v[i] != null && j >= 0 && b.v[j] != null ? +((a.v[i] - b.v[j]) * 100).toFixed(2) : null; }), bp: 1 }; }
   if (p[0] === "cs") { const a = ser(p[1], p[3]), b = ser(p[1], p[2]); return { d: a.d, v: a.v.map((x, i) => (x != null && b.v[i] != null ? +((x - b.v[i]) * 100).toFixed(2) : null)), bp: 1 }; }
+  if (p[0] === "fu" || p[0] === "fc") {
+    const s = p[1], src = p[0] === "fu" ? FU?.c?.[s] : (FQ?.c?.[s] || []).find((q) => q.code === p[2])?.bars;
+    if (!src?.d?.length) return null;
+    const d = [...src.d], c = [...src.c];
+    if (p[0] === "fu" && src.last?.px && src.last.date > d.at(-1)) { d.push(src.last.date); c.push(src.last.px); } // today's delayed price
+    if (p.at(-1) === "px") return { d, v: c, px: 1 };
+    return { d, v: c.map((x, i) => { const y = futYield(s, d[i], x); return y == null ? null : +y.toFixed(4); }) };
+  }
+  if (p[0] === "b") return bondSeries(p[1]);
   return ser(p[0], p[1]);
 }
+const bondOf = (id) => (id?.startsWith("b:") ? BD?.reg?.[id.slice(2)] : null);
+function labelOf(id) {
+  if (!id) return "";
+  const b = bondOf(id); if (b) return `${b.name} (${b.code})`;
+  return SERIES.find((x) => x.id === id)?.label || (id.startsWith("b:") ? id.slice(2) : id);
+}
+const sel = { A: "cgb:10", B: "cdb:10", C: "cgb:30", D: "sp:cdb:cgb:10" };
 let histN = 260;
 function histDraw() {
-  const ids = ["A", "B", "C", "D"].map((x) => $("#h" + x).value).filter(Boolean);
-  const S = ids.map((id) => ({ id, s: series(id), lab: SERIES.find((x) => x.id === id)?.label }));
-  const dates = [...new Set(S.flatMap((x) => x.s?.d || []))].sort().slice(-histN);
-  const anyBp = S.some((x) => x.s?.bp), anyYld = S.some((x) => !x.s?.bp);
-  chart("c-hist", { type: "line", data: { labels: dates.map(fmtD), datasets: S.map((x, i) => {
-    const m = new Map(x.s.d.map((d, j) => [d, x.s.v[j]]));
-    return { label: x.lab, data: dates.map((d) => m.get(d) ?? null), borderColor: PAL[i], spanGaps: true, yAxisID: x.s.bp && anyYld ? "y2" : "y" };
-  }) }, options: { scales: { y: { title: { display: true, text: anyYld ? "yield %" : "bp", color: C.mute } }, ...(anyBp && anyYld ? { y2: { position: "right", grid: { display: false }, ticks: { color: C.mute }, title: { display: true, text: "bp", color: C.mute } } } : {}) } } });
-  // change table
-  $("#t-hist tbody").innerHTML = S.map((x) => { const v = x.s.v.filter((z) => z != null), last = v.at(-1), m = x.s.bp ? 1 : 100;
-    const c = (n) => (v.length > n ? (last - v.at(-1 - n)) * m : null); const win = v.slice(-260), lo = Math.min(...win), hi = Math.max(...win);
-    return `<tr><td>${esc(x.lab)}</td><td class="r">${f2(last, x.s.bp ? 1 : 4)}</td>${[1, 5, 21, 63].map((n) => `<td class="r ${cls(c(n))}">${sgn(c(n))}</td>`).join("")}<td class="r">${win.length ? Math.round(((last - lo) / (hi - lo || 1)) * 100) + "%" : "–"}</td></tr>`; }).join("");
+  const S = "ABCD".split("").map((k) => sel[k]).filter(Boolean).map((id) => ({ id, s: series(id), lab: labelOf(id), b: bondOf(id) }));
+  const comp = S.map((x) => (x.b ? bondCurve(x.b.code) : null));
+  const unit = (s) => (s?.px ? "px" : s?.bp ? "bp" : "%");
+  const dates = [...new Set([...S.flatMap((x) => x.s?.d || []), ...comp.flatMap((c) => c?.d || [])])].sort().slice(-histN);
+  const units = new Set(S.filter((x) => x.s).map((x) => unit(x.s)));
+  if (comp.some(Boolean)) units.add("%");
+  const order = ["%", "bp", "px"].filter((u) => units.has(u)), axis = (u) => ["y", "y2", "y3"][Math.max(0, order.indexOf(u))];
+  const ttl = { "%": "yield %", bp: "bp", px: "futures price" };
+  const ds = [];
+  S.forEach((x, i) => {
+    if (x.s) { const m = new Map(x.s.d.map((d, j) => [d, x.s.v[j]]));
+      ds.push({ label: x.lab, data: dates.map((d) => m.get(d) ?? null), borderColor: PAL[i], backgroundColor: PAL[i], spanGaps: true, yAxisID: axis(unit(x.s)), ...(x.b ? { pointRadius: 2.5, borderWidth: 2 } : {}) }); }
+    const c = comp[i];
+    if (c) { const m = new Map(c.d.map((d, j) => [d, c.v[j]]));
+      ds.push({ label: `${x.lab}: CCDC ${c.name} curve at its maturity`, data: dates.map((d) => m.get(d) ?? null), borderColor: PAL[i], borderDash: [5, 4], borderWidth: 1.2, spanGaps: true, yAxisID: axis("%") }); }
+  });
+  const scales = { y: { title: { display: true, text: ttl[order[0] || "%"], color: C.mute } } };
+  order.slice(1).forEach((u) => (scales[axis(u)] = { position: "right", grid: { display: false }, ticks: { color: C.mute }, title: { display: true, text: ttl[u], color: C.mute } }));
+  chart("c-hist", { type: "line", data: { labels: dates.map(fmtD), datasets: ds }, options: { scales } });
+  // change table: by calendar date, so bonds that trade on some days only compare like with like
+  $("#t-hist tbody").innerHTML = S.map((x) => {
+    const pts = (x.s?.d || []).map((d, i) => [Date.parse(d), x.s.v[i]]).filter((q) => q[1] != null);
+    const u = unit(x.s), m = u === "%" ? 100 : 1, dp = u === "px" ? 3 : 1;
+    if (!pts.length) return `<tr><td>${esc(x.lab)}</td><td class="r" colspan="6">${x.b && !x.s ? "Loading…" : x.b ? "No prints in the history yet" : "No data"}</td></tr>`;
+    const [lt, lv] = pts.at(-1), D = 864e5;
+    const back = (days, tol) => { const tg = lt - days * D; for (let i = pts.length - 2; i >= 0; i--) if (pts[i][0] <= tg) return tg - pts[i][0] <= tol * D ? pts[i][1] : null; return null; };
+    const prev = pts.length > 1 && lt - pts.at(-2)[0] <= 6 * D ? pts.at(-2)[1] : null;
+    const cs = [prev, back(7, 6), back(30, 10), back(91, 15)].map((b) => (b == null ? null : (lv - b) * m));
+    const win = pts.filter((q) => q[0] >= lt - 365 * D).map((q) => q[1]), lo = Math.min(...win), hi = Math.max(...win);
+    const asof = x.b ? ` <span class="mute">· ${fmtD(new Date(lt).toISOString().slice(0, 10))}</span>` : "";
+    return `<tr><td>${esc(x.lab)}${asof}</td><td class="r">${f2(lv, u === "%" ? 4 : dp)}</td>${cs.map((c) => `<td class="r ${u === "px" ? (c > 0 ? "pos" : c < 0 ? "neg" : "") : cls(c)}">${sgn(c, dp)}</td>`).join("")}<td class="r">${win.length > 1 ? Math.round(((lv - lo) / (hi - lo || 1)) * 100) + "%" : "–"}</td></tr>`;
+  }).join("");
+}
+
+// line pickers: type to search curves, spreads, futures and every bond by code, ISIN or name
+let BIDX = null;
+const bondIdx = () => (BIDX ||= Object.values(BD?.reg || {}).map((b) => ({ code: b.code, isin: b.isin && b.isin !== "---" ? b.isin : "", name: b.name || "", cat: b.cat === "Panda" ? `Panda · ${b.pk || ""}` : b.cat, mat: b.mat, amt: b.amt || 0, date: b.date || "", k: `${b.code} ${b.isin && b.isin !== "---" ? b.isin : ""} ${b.name || ""} ${b.mat || ""} ${b.cat || ""}`.toUpperCase() })));
+function pickFind(q) {
+  const Q = q.trim().toUpperCase(), toks = Q.split(/\s+/).filter(Boolean);
+  if (!toks.length) return { cur: SERIES, bonds: [], total: 0 };
+  const cur = SERIES.filter((s) => toks.every((t) => `${s.label} ${s.grp}`.toUpperCase().includes(t))).slice(0, 24);
+  const hits = [];
+  for (const b of bondIdx()) {
+    const r = b.code.startsWith(Q) ? 0 : b.isin.startsWith(Q) ? 1 : toks.every((t) => b.k.includes(t)) ? 2 : -1;
+    if (r >= 0) hits.push([r, b]);
+  }
+  hits.sort((a, b) => a[0] - b[0] || b[1].date.localeCompare(a[1].date) || b[1].amt - a[1].amt);
+  return { cur, bonds: hits.slice(0, 40).map((h) => h[1]), total: hits.length };
+}
+function pickInit(k) {
+  const box = $("#p" + k), inp = $("input", box), list = $("ul", box);
+  let opts = [], act = -1;
+  const PH = inp.placeholder;
+  const close = () => { list.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); inp.placeholder = PH; act = -1; };
+  const choose = (id) => { sel[k] = id || null; inp.value = labelOf(sel[k]); close(); histDraw(); };
+  const mark = (i) => {
+    act = Math.max(0, Math.min(opts.length - 1, i));
+    list.querySelectorAll("li[role=option]").forEach((li, j) => li.setAttribute("aria-selected", j === act));
+    const li = $(`#h${k}-o${act}`); if (li) { li.scrollIntoView({ block: "nearest" }); inp.setAttribute("aria-activedescendant", li.id); }
+  };
+  const render = () => {
+    const q = inp.value, r = pickFind(q);
+    opts = []; let h = "";
+    const opt = (id, main, sub) => { const i = opts.push(id) - 1; return `<li role="option" id="h${k}-o${i}" data-i="${i}" aria-selected="false">${main}${sub ? `<small>${sub}</small>` : ""}</li>`; };
+    if (!q) h += `<li class="hint">Type a bond code, ISIN or name to search ${bondIdx().length.toLocaleString()} bonds</li>`;
+    let g = null;
+    for (const s of r.cur) { if (s.grp !== g) { g = s.grp; h += `<li class="g" role="presentation">${esc(g)}</li>`; } h += opt(s.id, esc(s.label)); }
+    if (q) {
+      h += `<li class="g" role="presentation">Bonds · ${r.total.toLocaleString()} match${r.total === 1 ? "" : "es"}${r.total > r.bonds.length ? `, top ${r.bonds.length}` : ""}</li>`;
+      for (const b of r.bonds) h += opt("b:" + b.code, `${esc(b.code)} · ${esc(b.name)}`, [b.isin, b.cat, b.mat ? "matures " + fmtD(b.mat) : "", b.date ? "last traded " + fmtD(b.date) : ""].filter(Boolean).map(esc).join(" · "));
+      if (!r.cur.length && !r.bonds.length) h += `<li class="hint">Nothing matches “${esc(q)}”.</li>`;
+    }
+    list.innerHTML = h; list.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
+  };
+  inp.value = labelOf(sel[k]);
+  const open = () => { inp.placeholder = labelOf(sel[k]) || PH; inp.value = ""; render(); }; // a fresh search; the current line shows as the placeholder
+  inp.onfocus = open;
+  inp.onclick = () => { if (list.hidden) open(); };
+  inp.oninput = render;
+  inp.onblur = () => setTimeout(() => { if (document.activeElement !== inp) { inp.value = labelOf(sel[k]); close(); } }, 150);
+  inp.onkeydown = (e) => {
+    if (list.hidden && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) open();
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (list.hidden) open(); mark(act + (e.key === "ArrowDown" ? 1 : -1)); }
+    else if (e.key === "Enter") { e.preventDefault(); if (opts.length) choose(opts[act >= 0 ? act : 0]); }
+    else if (e.key === "Escape") { inp.value = labelOf(sel[k]); close(); }
+  };
+  list.onmousedown = (e) => e.preventDefault(); // keep focus in the box while choosing
+  list.onclick = (e) => { const li = e.target.closest("li[role=option]"); if (li) choose(opts[+li.dataset.i]); };
+  $("button", box).onclick = () => choose(null);
 }
 function histInit() {
   buildSeries();
-  const groups = [...new Set(SERIES.map((s) => s.grp))];
-  const opts = (sel) => `<option value="">None</option>` + groups.map((g) => `<optgroup label="${esc(g)}">${SERIES.filter((s) => s.grp === g).map((s) => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.label)}</option>`).join("")}</optgroup>`).join("");
-  const def = { A: "cgb:10", B: "cdb:10", C: "cgb:30", D: "sp:cdb:cgb:10" };
-  for (const k of "ABCD") { const s = $("#h" + k); s.innerHTML = opts(def[k]); s.onchange = histDraw; }
+  for (const k of "ABCD") pickInit(k);
   histN = rangeBar($("#r-hist"), "1Y", (n) => { histN = n; histDraw(); });
   histDraw();
 }

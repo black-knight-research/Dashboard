@@ -144,6 +144,34 @@ export function category(name) {
 const CURVE_FOR = { CGB: "cgb", CDB: "cdb", ADBC: "adbc", EXIM: "exim", NCD: "ncd", Financial: "bank", "SOE & corporate": "mtn", "Local gov": "cgb", Panda: "cgb" };
 const term = (s) => { const m = /([\d.]+)\s*([YD])/i.exec(s || ""); if (!m) return null; return m[2].toUpperCase() === "Y" ? +m[1] : +m[1] / 365; };
 
+// ---------------------------------------------------------------- per-bond yield history (Tenor history lines)
+// Each bond's latest CFETS traded yield, one point per trade date, in 64 shard files (bh-NN.json) so the page
+// loads only the shard of the bond it plots. Days count from 2020-01-01; yields are stored x 1e4.
+const BH_N = 64;
+export const bhShard = (code) => { let h = 5381; for (const ch of String(code)) h = (Math.imul(h, 33) ^ ch.charCodeAt(0)) >>> 0; return String(h % BH_N).padStart(2, "0"); };
+const DAY0 = Date.UTC(2020, 0, 1);
+const dnum = (s) => Math.round((Date.parse(s + "T00:00:00Z") - DAY0) / 864e5);
+const bhPut = (a, dn, iv) => { let i = a.length - 1; while (i >= 0 && a[i][0] > dn) i--; if (i >= 0 && a[i][0] === dn) a[i][1] = iv; else a.splice(i + 1, 0, [dn, iv]); };
+function history(reg) {
+  const sh = {};
+  for (let i = 0; i < BH_N; i++) { const k = String(i).padStart(2, "0"); sh[k] = load(`bh-${k}.json`, { h: {} }).h || {}; }
+  for (const b of Object.values(reg)) {
+    const a = (sh[bhShard(b.code)][b.code] ||= []);
+    if (b.prevDate && b.prevY != null) bhPut(a, dnum(b.prevDate), Math.round(b.prevY * 1e4));
+    if (b.date && b.y != null) bhPut(a, dnum(b.date), Math.round(b.y * 1e4));
+  }
+  let n = 0, pts = 0;
+  for (const [k, h] of Object.entries(sh)) {
+    for (const code of Object.keys(h)) {
+      if (!reg[code] || !h[code].length) { delete h[code]; continue; }
+      if (h[code].length > 800) h[code] = h[code].slice(-800);
+      n++; pts += h[code].length;
+    }
+    save(`bh-${k}.json`, { day0: "2020-01-01", scale: 1e4, h });
+  }
+  log(`history: ${n} bonds, ${pts} daily points`);
+}
+
 // ---------------------------------------------------------------- panda bonds (CFETS bond information)
 // CFETS lists three panda types on their own: international development institutions, foreign sovereigns and
 // foreign sub-sovereigns. Foreign banks' pandas are booked as ordinary financial or tier-2 bonds but carry CCDC's
@@ -271,6 +299,7 @@ async function bonds(cv) {
   const out = { updated: new Date().toISOString(), asOf: showDate, stamp: j?.data?.showDateEN || null, source: "CFETS cash bond trading (现券市场成交行情), ChinaBond curves for rich/cheap",
     traded: recs.length, reg, issues: Object.fromEntries(iss.map((x) => [x.code, x])), pandas: pandaList };
   save("bonds.json", out);
+  try { history(reg); } catch (e) { log("history:", e.message); }
   summary(`### CFETS bonds ${showDate}: ${recs.length} traded, registry ${Object.keys(reg).length}, issues ${iss.length}, pandas ${pandaList.length} (${Object.values(reg).filter((b) => b.cat === "Panda").length} in the registry)`);
 }
 
