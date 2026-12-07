@@ -1,0 +1,61 @@
+name: Taiwan live rates and news (intraday)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/taiwan-live.yml", "taiwan/scripts/live.py"]
+  schedule:
+    # Weekdays: hourly backup starts; a run loops every 15 minutes from 06:00 to 24:00 SGT, then hands over.
+    # Overnight (00:00-06:00 SGT) the hourly start does a single refresh.
+    - cron: "23 * * * 1-5"
+    - cron: "23 22,23 * * 0"
+    # Weekends: news only, every 3 hours
+    - cron: "23 1-22/3 * * 6,0"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: taiwan-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: TAIFEX same-day IRS curves, USD/TWD and news every 15 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          in_window() {  # Mon-Fri, 06:00-23:59 Singapore time
+            d=$(TZ=Asia/Singapore date +%u); h=$(TZ=Asia/Singapore date +%H)
+            [ "$d" -le 5 ] && [ "$h" -ge 6 ]
+          }
+          start=$(date +%s)
+          while true; do
+            git pull -q --rebase -X theirs origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
+            python taiwan/scripts/live.py || echo "live refresh failed, will retry"
+            for f in taiwan/data/live.json taiwan/data/news.json; do [ -f "$f" ] && git add "$f"; done
+            if git diff --cached --quiet; then
+              echo "$(date -u +%H:%M) no change"
+            else
+              git commit -q -m "Taiwan: live rates and news"
+              for i in 1 2 3; do { git pull -q --rebase -X theirs origin main || { git rebase --abort 2>/dev/null; false; }; } && git push -q && break; sleep 5; done
+              gh workflow run deploy.yml --ref main || true
+              echo "$(date -u +%H:%M) updated and redeployed"
+            fi
+            in_window || break
+            [ $(( $(date +%s) - start )) -gt 20400 ] && break   # hand over to the next run before the 355-min limit
+            sleep 900
+          done

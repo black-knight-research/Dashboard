@@ -281,6 +281,19 @@ table.fq-t td small.neg{color:var(--red)}table.fq-t td small.pos{color:var(--pos
 .kc-read{font-size:14px;color:var(--mute);margin-top:8px}.kc-read b{color:var(--ink)}
 table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hover td{background:var(--paper,rgba(0,0,0,.03))}
 @media(max-width:900px){.ch-main{height:320px}.ch-sub{height:110px}}
+
+/* live rates panel and tags */
+.st{font-style:normal;font-weight:600;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;margin-right:5px;white-space:nowrap}
+.st.live{color:light-dark(#2f855a,#68d391)}.st.del{color:light-dark(#b7791f,#f6c453)}.st.last{color:var(--mute)}
+.st.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:1px;animation:stp 2s ease-in-out infinite}
+@keyframes stp{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.st.live::before{animation:none}}
+.fq h3 small.st{font-size:11.5px;font-weight:600;letter-spacing:.05em}.fq h3 small.st.live{color:light-dark(#2f855a,#68d391)}.fq h3 small.st.del{color:light-dark(#b7791f,#f6c453)}
+.tw-news h3{display:flex;justify-content:space-between;align-items:baseline}.tw-news h3 small.st{font-size:11.5px;margin:0}
+.tw-news li.tick a{font-variant-numeric:tabular-nums}
+#tw-live table.fq-t{width:100%;table-layout:fixed}#tw-live table.fq-t th:nth-child(2),#tw-live table.fq-t td:nth-child(2){width:31%}#tw-live table.fq-t th:nth-child(3),#tw-live table.fq-t td:nth-child(3){width:22%;white-space:nowrap}#tw-live table.fq-t td small{white-space:normal}
+#t-irs th small{display:block;font-size:11.5px;font-weight:400;color:var(--mute);white-space:nowrap}
+#t-irs th.lv,#t-irs td.lv{background:color-mix(in srgb,var(--red) 4%,transparent)}
 </style>
 <style>
 /* Taiwan tab */
@@ -325,7 +338,16 @@ td.b,.b{font-weight:600}
   <div>
     <h1 style="font-size:clamp(30px,3.6vw,42px)">Taiwan</h1>
     <p class="when" id="asof">Loading…</p>
-    <div class="tw-news" id="news" hidden><h3>Taiwan FX and rates news</h3><ol id="news-list"></ol><p class="tw-news-f" id="news-f"></p></div>
+    <div class="fq" id="tw-live">
+      <h3>Live rates <small id="lv-mode" class="st">…</small></h3>
+      <p class="fq-when" id="lv-when">Loading…</p>
+      <table class="fq-t">
+        <thead><tr><th scope="col">Rate</th><th scope="col" class="r">Level</th><th scope="col" class="r">Chg</th></tr></thead>
+        <tbody id="lv-body"></tbody>
+      </table>
+      <p class="fq-note" id="lv-note"></p>
+    </div>
+    <div class="tw-news" id="news" hidden><h3>Taiwan rates and FX news <small class="st live">Live</small></h3><ol id="news-list"></ol><p class="tw-news-f" id="news-f"></p></div>
   </div>
   <div>
     <div class="figs4" id="figs"></div>
@@ -334,14 +356,14 @@ td.b,.b{font-weight:600}
 </div></section>
 
 <section class="band paper" id="irs"><div class="wrap">
-  <div class="head"><h2>TWD IRS term structure</h2><p>From the fixing end (1W–3M, anchored on 3M TAIBOR) to 15 years, from TAIFEX's end-of-day evaluation curve for centrally cleared TWD swaps.</p></div>
+  <div class="head"><h2>TWD IRS term structure</h2><p>From the fixing end (1W–3M, anchored on 3M TAIBOR) to 15 years, from TAIFEX's end-of-day evaluation curve for centrally cleared TWD swaps, with today's intraday curve beside it once TAIFEX publishes it.</p></div>
   <div class="grid3">
     <figure class="plate"><figcaption><span><b>The curve</b>: latest against an earlier date</span><span>fixed vs 3M TAIBOR, %</span></figcaption><div class="cv-pickw"><span class="seg" id="cv-pick" role="group" aria-label="Compare latest with"></span></div><div class="cv cv-top"><canvas id="c-curve" role="img" aria-label="TWD IRS curve now and in the past"></canvas></div><div class="cv-chg-h" id="cv-chg-h"></div><div class="cv cv-chg"><canvas id="c-curve-chg" role="img" aria-label="Change in each tenor since the comparison date, bp"></canvas></div></figure>
     <figure class="plate"><figcaption><span><b>Curve spreads</b></span><span class="seg" id="r-sp" role="group" aria-label="Chart range"></span></figcaption><div class="sp-pick" id="sp-pick"></div><div class="cv"><canvas id="c-sp" role="img" aria-label="TWD IRS curve spreads over time"></canvas></div></figure>
   </div>
   <div class="sprd" id="spreads"></div>
   <div class="scroll"><table id="t-irs"><thead></thead><tbody></tbody></table></div>
-  <p class="tbl-cap" id="irs-cap"></p><p class="tbl-cap" id="pca"></p>
+  <p class="tbl-cap" id="irs-live"></p><p class="tbl-cap" id="irs-cap"></p><p class="tbl-cap" id="pca"></p>
 </div></section>
 
 <section class="band" id="tenor"><div class="wrap">
@@ -425,13 +447,13 @@ td.b,.b{font-weight:600}
 <section class="band paper" id="method"><div class="wrap two">
   <div><h2>Sources and method</h2></div>
   <div class="wt">
-    <div><b>TWD IRS</b><em></em><span>TAIFEX OTC clearing, Evaluation Yield Curve (TWD IRS): end-of-day, pre-open and intraday curves, 1W to 15Y. Candle open = pre-open curve, close = end of day, high/low across the day's snapshots.</span></div>
+    <div><b>TWD IRS</b><em></em><span>TAIFEX OTC clearing, Evaluation Yield Curve (TWD IRS): end-of-day, pre-open and intraday curves, 1W to 15Y. Candle open = pre-open curve, close = end of day, high/low across the day's snapshots. Today's curves are picked up within 15 minutes of TAIFEX publishing them and shown with that time. No free real-time TWD swap feed exists, so intraday levels are delayed.</span></div>
     <div><b>Fixing</b><em></em><span>The curve's 3M point, which sits on 3M TAIBOR (the swap's floating leg).</span></div>
     <div><b>USDTWD</b><em></em><span>TAIFEX USD/NTD reference rate (spot for implied yields); Yahoo Finance daily OHLC for the candles. NDF forwards from TAIFEX's TWD NDF evaluation curve. US yields from FRED.</span></div>
     <div><b>Foreign flows</b><em></em><span>TWSE trading value by type of investor (foreign investors incl. mainland area investors, ex foreign dealers), daily, NT$.</span></div>
     <div><b>Flow regime</b><em></em><span>Built from the same TWSE flows, TAIFEX foreign TAIEX-futures positioning, TAIEX and USDTWD series; recalculated with every refresh.</span></div>
     <div><b>2330</b><em></em><span>TAIFEX open API daily futures report (CDF, QFF); TWSE daily close; Yahoo Finance dividend history.</span></div>
-    <div><b>Refresh</b><em></em><span>Every weekday after the Taipei close, 18:17 SGT.</span></div>
+    <div><b>Refresh</b><em></em><span>Curves, flows, models and 2330 futures: 18:47 SGT Mon–Fri, and 07:13 SGT Tue–Sat for the futures night session and US yields. Live rates, TAIFEX same-day curves and news: every 15 minutes 06:00–24:00 SGT on weekdays, hourly overnight, news every 3 hours at weekends. USD/TWD streams in the browser.</span></div>
   </div>
 </div></section>
 
@@ -442,7 +464,7 @@ td.b,.b{font-weight:600}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-zoom/2.0.1/chartjs-plugin-zoom.min.js"></script>
 <script src="ta.js?v=1"></script>
-<script src="taiwan.js?v=4"></script>
+<script src="taiwan.js?v=5"></script>
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>

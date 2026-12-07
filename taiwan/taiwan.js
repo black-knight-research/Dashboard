@@ -37,14 +37,101 @@ function rangeBar(el, def, cb) {
 }
 let IRS, FX, FL, TS, SM;
 
-// ---------------------------------------------------------------- top-5 Taiwan FX and rates headlines (left column)
+// ---------------------------------------------------------------- live rates and news (left column)
+// live.json and news.json are rewritten every 15 minutes by taiwan/scripts/live.py; the page re-reads them every
+// 2 minutes and polls CNBC's real-time USD/TWD quote straight from the browser every 15 seconds.
+const sgt = (t, o) => new Date(t).toLocaleString("en-GB", { timeZone: "Asia/Singapore", ...o });
+const hm = (t) => sgt(t, { hour: "2-digit", minute: "2-digit" });
+const dhm = (t) => (Date.now() - Date.parse(t) > 18 * 36e5 ? sgt(t, { weekday: "short", day: "numeric", month: "short" }) + " " : "") + hm(t);
+const agoS = (t) => { const m = (Date.now() - Date.parse(t)) / 6e4; return m < 1 ? "just now" : m < 60 ? Math.round(m) + " min ago" : m < 1440 ? Math.round(m / 60) + "h ago" : Math.round(m / 1440) + "d ago"; };
+let LV = null, NW = null;
+const TWQ = { px: null, t: null, prev: null, src: null, live: false, at: 0 };
 function newsBox(N) {
-  if (!N || !N.items || !N.items.length) return;
-  const ago = (t) => { const h = (Date.now() - Date.parse(t)) / 36e5; return h < 1 ? "just now" : h < 24 ? Math.round(h) + "h ago" : Math.round(h / 24) + "d ago"; };
+  if (N) NW = N;
+  N = NW; if (!N || !N.items || !N.items.length) return;
   const safe = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
-  $("#news-list").innerHTML = N.items.slice(0, 5).map((r) => `<li><a href="${esc(safe(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><small>${esc(r.source)} · ${ago(r.at)}</small></li>`).join("");
-  $("#news-f").textContent = `Latest 5 headlines from the past week (Google News; Chinese-language outlets fill in when English coverage is thin), refreshed with the data runs.`;
+  $("#news-list").innerHTML = N.items.slice(0, 8).map((r) => `<li${r.tick ? ' class="tick"' : ""}><a href="${esc(safe(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><small>${esc(r.source)} · <time datetime="${esc(r.at)}">${dhm(r.at)} SGT</time> · ${agoS(r.at)}</small></li>`).join("");
+  const ck = N.checked || N.asof;
+  $("#news-f").innerHTML = `Newest first: Taiwan FX and rates headlines in English and Chinese from Google News, with times as published. <b>Checked ${ck ? dhm(ck) + " SGT" : "–"}</b>; refreshed every 15 minutes 06:00–24:00 SGT on weekdays, hourly overnight and every 3 hours at weekends.`;
   $("#news").hidden = false;
+}
+// latest TAIFEX curve published today, if it is newer than the end-of-day history in irs.json
+function liveCurve() {
+  const S = LV?.irs?.snaps || []; if (!S.length || !IRS) return null;
+  const s = S[S.length - 1], base = IRS.d.reduce((k, d, i) => (d < LV.irs.date ? i : k), -1);
+  if (base < 0) return null;
+  const at = (t) => { const i = s.tenors.indexOf(t); return i < 0 ? null : s.v[i]; };
+  return { s, at, base, baseDate: IRS.d[base], chg: (t) => (at(t) == null || IRS.eod[t]?.[base] == null ? null : Math.round((at(t) - IRS.eod[t][base]) * 1e4) / 100) };
+}
+function snapWhen(s) {
+  if (s.type === "B") return "pre-open curve (the last close carried over)";
+  return `${s.label.toLowerCase()} curve, ${s.exact ? "published " : "out by "}${hm(s.seen)} SGT`;
+}
+function liveBox() {
+  const now = Date.now(), rows = [], c = liveCurve();
+  // USD/TWD: live from the browser, else the 15-minute snapshot
+  const fx = TWQ.px != null ? TWQ : LV?.fx ? { ...LV.fx, t: LV.fx.time ? Date.parse(LV.fx.time) : null, live: false } : null;
+  if (fx) {
+    const age = fx.t ? (now - fx.t) / 6e4 : 1e9, closed = age > 20;
+    const tag = closed ? ["last", "Last"] : fx.live ? ["live", "Live"] : ["del", "Delayed"];
+    const d = fx.prev ? fx.px - fx.prev : null;
+    rows.push(`<tr><td>USD/TWD<small><i class="st ${tag[0]}">${tag[1]}</i>${fx.t ? dhm(fx.t) + " SGT" : ""} · ${esc(fx.src || "")}</small></td><td class="r"><b>${f(fx.px, 3)}</b></td><td class="r ${d > 0 ? "neg" : d < 0 ? "pos" : ""}">${d == null ? "–" : sg(d, 3)}</td></tr>`);
+  }
+  if (c && !(IRS.asof >= LV.irs.date)) {
+    const tag = c.s.type === "B" ? ["last", "Pre-open"] : c.s.type === "E" ? ["last", "Close"] : ["del", "Delayed"];
+    for (const t of ["1Y", "2Y", "5Y", "10Y"]) {
+      const v = c.at(t), ch = c.chg(t);
+      rows.push(`<tr><td>${t} TWD IRS<small><i class="st ${tag[0]}">${tag[1]}</i>${c.s.type === "B" ? "TAIFEX pre-open" : `TAIFEX ${c.s.label.toLowerCase()} ${hm(c.s.seen)} SGT`}</small></td><td class="r"><b>${f(v, 3)}%</b></td><td class="r ${ycls(ch)}">${ch == null ? "–" : sg(ch, 1) + "bp"}</td></tr>`);
+    }
+  } else if (IRS) {   // nothing published yet today: the last close
+    const T = Object.fromEntries(IRS.table.map((r) => [r.t, r]));
+    for (const t of ["1Y", "2Y", "5Y", "10Y"]) rows.push(`<tr><td>${t} TWD IRS<small><i class="st last">Close</i>TAIFEX ${fmtD(IRS.asof)}</small></td><td class="r"><b>${f(T[t]?.y, 3)}%</b></td><td class="r ${ycls(T[t]?.d1)}">${T[t]?.d1 == null ? "–" : sg(T[t].d1, 1) + "bp"}</td></tr>`);
+  }
+  $("#lv-body").innerHTML = rows.join("") || `<tr><td colspan="3">Live levels not available yet.</td></tr>`;
+  const m = $("#lv-mode"); if (m) { const on = TWQ.live && TWQ.t && now - TWQ.t < 20 * 6e4; m.className = "st " + (on ? "live" : "del"); m.textContent = on ? "Live" : "Delayed"; }
+  const pub = (LV?.published?.I || []).map((x) => x.at).sort(), mid = pub.length ? pub[Math.floor(pub.length / 2)] : null;
+  $("#lv-when").innerHTML = `<b>USD/TWD ${TWQ.live ? "streaming" : "snapshot"} · ${TWQ.at ? sgt(TWQ.at, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : LV?.updated ? hm(LV.updated) : "–"} SGT</b>`;
+  $("#lv-note").innerHTML = `USD/TWD: CNBC's real-time quote, checked by this page every 15 seconds; change against the prior close. TWD IRS: there is no free real-time swap feed, so these are TAIFEX's evaluation curves for cleared swaps as TAIFEX publishes them: pre-open (the last close carried over), intraday${mid ? ` (usually out around ${mid} SGT)` : ""} and end of day, each with the time this site first saw it (checked every 15 minutes); change in bp against the last close${c ? ` (${fmtD(c.baseDate)})` : ""}.`;
+  // the dated line at the top of the page
+  const a = $("#asof-live"); if (a && c && c.s.type !== "B") a.innerHTML = ` · today's ${c.s.label.toLowerCase()} IRS curve <b>${hm(c.s.seen)} SGT</b>`;
+}
+async function pollTWD() {
+  try {
+    const r = await fetch("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1&symbols=TWD%3D", { cache: "no-store" });
+    if (!r.ok) return false;
+    const q = (await r.json())?.FormattedQuoteResult?.FormattedQuote?.[0], px = parseFloat(String(q?.last ?? "").replace(/[^0-9.\-]/g, ""));
+    if (!isFinite(px)) return false;
+    const t = Date.parse(String(q.last_time || "").replace(/([+-]\d{2})(\d{2})$/, "$1:$2")), prev = parseFloat(String(q.previous_day_closing ?? "").replace(/[^0-9.\-]/g, ""));
+    Object.assign(TWQ, { px, t: isFinite(t) ? t : null, prev: isFinite(prev) ? prev : null, src: "CNBC", live: true, at: Date.now() });
+    return true;
+  } catch (e) { return false; }
+}
+function liveInit() {
+  let fails = 0, n = 0;
+  const tick = async () => { if (document.hidden) return; n++; if (fails >= 4 && n % 4) return; fails = (await pollTWD()) ? 0 : fails + 1; try { liveBox(); } catch (e) { console.error(e); } };
+  tick(); setInterval(tick, 15e3);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+  const reread = () => Promise.all(["live.json", "news.json"].map((x) => fetch("data/" + x + "?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+    .then(([l, nw]) => { if (l) LV = l; if (nw) newsBox(nw); try { liveBox(); irsLive(); } catch (e) { console.error(e); } });
+  setInterval(() => { if (!document.hidden) reread(); }, 120e3);
+}
+// today's TAIFEX curve beside the end-of-day table
+function irsLive() {
+  const c = liveCurve(), head = $("#t-irs thead tr"); if (!head) return;
+  const on = c && c.s.type !== "B" && c.baseDate === IRS.asof;
+  head.querySelectorAll(".lv").forEach((e) => e.remove()); $("#t-irs tbody").querySelectorAll(".lv").forEach((e) => e.remove());
+  if (on) {
+    head.children[1].insertAdjacentHTML("afterend", `<th class="r lv">Today<small>${esc(c.s.label)} ${hm(c.s.seen)}</small></th><th class="r lv">vs close</th>`);
+    $("#t-irs tbody").querySelectorAll("tr").forEach((tr, i) => { const t = IRS.table[i].t, v = c.at(t), ch = c.chg(t);
+      tr.children[1].insertAdjacentHTML("afterend", `<td class="r num lv"><b>${f(v, 3)}</b></td><td class="r num lv ${ycls(ch)}">${ch == null ? "–" : sg(ch)}</td>`); });
+  }
+  const usual = (k) => { const a = (LV?.published?.[k] || []).map((x) => x.at).sort(); return a.length ? a[Math.floor(a.length / 2)] : null; };
+  const e = (LV?.irs?.snaps || []).find((x) => x.type === "E");
+  $("#irs-live").innerHTML = !c ? "" : IRS.asof >= LV.irs.date
+    ? `<b>Today:</b> the table holds today's TAIFEX close${e ? `, ${e.exact ? "published" : "out by"} ${hm(e.seen)} SGT` : ""}.`
+    : on
+    ? `<b>Today:</b> TAIFEX ${snapWhen(c.s)}, a delayed snapshot of where cleared TWD swaps are marked. Change against the ${fmtD(c.baseDate)} close. The curves below stay on end-of-day data until tonight's update.`
+    : `<b>Today:</b> only the ${snapWhen(c.s)} so far${usual("I") ? `; the intraday curve usually appears around ${usual("I")} SGT${usual("E") ? ` and the close around ${usual("E")} SGT` : ""}` : ""}. Times are when this site first saw each curve (checked every 15 minutes).`;
 }
 
 // ---------------------------------------------------------------- view (top of page)
@@ -57,7 +144,7 @@ function view() {
     [f(fx.spot, 3), `USDTWD (${esc(fx.spot_src)}, ${fmtD(fx.asof)}); 1Y forward ${sg(fx.term.find((r) => r.t === "1Y")?.pips, 0)} pips`],
     [`NT$${sg(fl.fl5, 0)}bn`, `Foreign net buying of Taiwan stocks, last 5 sessions (20 sessions: NT$${sg(fl.fl20, 0)}bn)`],
   ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
-  $("#asof").innerHTML = `IRS and NDF curves <b>${fmtD(IRS.asof)}</b> (TAIFEX end of day) · flows <b>${fmtD(fl.asof)}</b> (TWSE) · 2330 futures <b>${fmtD(TS?.asof)}</b>`;
+  $("#asof").innerHTML = `IRS and NDF curves <b>${fmtD(IRS.asof)}</b> (TAIFEX end of day)<span id="asof-live"></span> · flows <b>${fmtD(fl.asof)}</b> (TWSE) · 2330 futures <b>${fmtD(TS?.asof)}</b>`;
   // the desk view, written from the numbers
   const fix = t["3M"], one = t["1Y"], five = t["5Y"], imp3 = fx.term.find((r) => r.t === "3M"), wf = fl.results[0], ff = fl.results[1], lng = fl.results[2];
   const pos = fl.pos, pk = fl.pick, sigName = { flow1: "1-day foreign flow", flow3: "3-day foreign flow", flow5: "5-day foreign flow", flow10: "10-day foreign flow", flow20: "20-day foreign flow", eqmom5: "5-day TAIEX momentum", eqmom20: "20-day TAIEX momentum", fxmom5: "5-day USDTWD momentum", fxmom20: "20-day USDTWD momentum", carry: "USD–TWD carry", futpos5: "foreign TAIEX-futures positioning" };
@@ -345,17 +432,19 @@ function tsmc() {
 
 // ---------------------------------------------------------------- boot
 async function boot() {
-  get("news.json").then(newsBox);
-  [IRS, FX, FL, TS, SM] = await Promise.all(["irs.json", "fx.json", "flows.json", "tsmc.json", "summary.json"].map(get));
+  const fresh = (x) => fetch("data/" + x + "?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  fresh("news.json").then(newsBox);
+  [IRS, FX, FL, TS, SM, LV] = await Promise.all([...["irs.json", "fx.json", "flows.json", "tsmc.json", "summary.json"].map(get), fresh("live.json")]);
   palette();
   if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
   const run = (fn) => { try { fn(); } catch (e) { console.error(fn.name, e); } };
   if (IRS && FX && FL) run(view);
-  if (IRS) { run(irsCurve); run(tenorInit); }
+  if (IRS) { run(irsCurve); run(irsLive); run(tenorInit); }
+  run(liveBox); run(liveInit);
   if (FX) run(fxInit);
   if (FL) { run(flows); run(regime); }
   run(tsmc);
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { palette(); if (IRS) { irsCurve(); tenorDraw && tenorDraw(); } if (FX) fxInit(); if (FL) { flows(); regime(); } tsmc(); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { palette(); if (IRS) { irsCurve(); irsLive(); tenorDraw && tenorDraw(); } if (FX) fxInit(); if (FL) { flows(); regime(); } tsmc(); });
 }
 document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
 })();
