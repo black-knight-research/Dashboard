@@ -33,61 +33,46 @@ console.log("status", cond.status, cond.error || "", "data keys:", Object.keys(c
 for (const [k, v] of Object.entries(cond.json?.data || {})) console.log(` ${k}:`, show(v, 4000));
 
 
-H("CFETS bond detail fields for pandas (by bondDefinedCode)");
-const det = async (dc, label) => {
-  const d = await call("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondDetailInfo", { form: { bondDefinedCode: dc } });
-  console.log(`\n-- ${label} ${dc}: status ${d.status} keys`, Object.keys(d.json?.data || {}));
-  console.log("   bondBaseInfo:", show(d.json?.data?.bondBaseInfo, 6000));
-  for (const [k, v] of Object.entries(d.json?.data || {})) if (k !== "bondBaseInfo") console.log(`   ${k}:`, show(v, 1500));
-  await sleep(400);
-};
-await det("ceehbkf65w", "24新开发银行债02BC (IDB)");
-await det("beaad80040", "26印度尼西亚债02C (sovereign)");
-for (const nm of ["大众汽车", "奔驰财务", "大华银行", "北控水务", "宝马", "德意志银行", "华润置地"]) {
-  const { meta, rows } = await list2({ bondName: nm }, 1);
-  console.log(`\n-- name search ${nm}: total ${meta?.total}`);
-  for (const x of rows.slice(0, 6)) console.log("  ", [x.bondCode, x.bondName, x.bondType, x.entyFullName, x.entyDefinedCode, x.bondDefinedCode, x.inptTp].join(" | "));
-  if (rows[0]) await det(rows[0].bondDefinedCode, rows[0].bondName);
-}
-H("CFETS bondCode search check");
-for (const f of [{ bondCode: "292480010" }, { bondName: "292480010" }]) { const { meta, rows } = await list2(f, 1); console.log(JSON.stringify(f), meta?.total, rows[0]?.bondName); }
 
-H("CFETS page discovery: bond detail page scripts and their API paths");
-for (const page of ["https://www.chinamoney.com.cn/chinese/zqjc/", "https://www.chinamoney.com.cn/chinese/zqjc/?bondDefinedCode=ceehbkf65w", "https://www.chinamoney.com.cn/english/bdInfo/"]) {
-  const r = await fetch(page, { headers: { "User-Agent": UA } }).then((x) => x.text()).catch((e) => "ERR " + e.message);
-  const srcs = [...r.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => new URL(m[1], page).href);
-  console.log(`\n-- ${page}: ${r.length} chars, scripts:`, srcs.join(" "));
-  for (const u of srcs.filter((u) => /chinamoney/.test(u) && !/jquery|bootstrap|echarts|lib\//i.test(u)).slice(0, 12)) {
-    const js = await fetch(u, { headers: { "User-Agent": UA, Referer: page } }).then((x) => x.text()).catch(() => "");
-    const apis = [...new Set([...js.matchAll(/ags\/ms\/[A-Za-z0-9_\-\/]+/g)].map((m) => m[0]))];
-    const hits = [...new Set([...js.matchAll(/.{0,60}(熊猫|注册地|境外|Panda|regist|domicile|country).{0,60}/gi)].map((m) => m[0]))].slice(0, 12);
-    console.log(`   ${u} (${js.length}): apis ${apis.join(" ")}`); if (hits.length) console.log("     hits:", show(hits, 1500));
-  }
+H("CFETS EN list fields for pandas");
+for (const t of ["100008", "100061"]) {
+  const r = await call("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondMarketInfoListEN", { form: { pageNo: 1, pageSize: 15, bondType: t } });
+  const l = r.json?.data?.resultList || []; console.log(t, "status", r.status, "total", r.json?.data?.total, "keys", l[0] && Object.keys(l[0]).join(","));
+  for (const x of l.slice(0, 5)) console.log("  ", show(x, 600));
 }
-// ---------------- CCDC
-H("CCDC queryAllIndices");
-let all = await call("https://yield.chinabond.com.cn/cbweb-mn/indices/queryAllIndices?locale=zh_CN", { hdr: CB });
-if (!all.json) all = await call("https://yield.chinabond.com.cn/cbweb-mn/indices/queryAllIndices?locale=zh_CN", { method: "GET", hdr: CB });
-console.log("status", all.status, all.error || "", "type", Array.isArray(all.json) ? "array " + all.json.length : typeof all.json, show(all.text || "", 200));
-const items = Array.isArray(all.json) ? all.json : Object.entries(all.json || {}).map(([id, name]) => ({ id, name }));
-const pandas = items.filter((x) => /熊猫/.test(JSON.stringify(x)));
-console.log("sample item:", show(items[0], 300));
-console.log("panda indices:", show(pandas, 3000));
-const idOf = (x) => x.id ?? x.indexid ?? x.indexId ?? x.zsid ?? Object.values(x).find((v) => typeof v === "string" && /^[0-9a-f]{32}$/i.test(v));
-for (const p of pandas.slice(0, 4)) {
-  const id = idOf(p);
-  for (const z of ["PJSZFDQSYL", "CFZS", "PJSZFJQ", "PJDCQ", "ZSZSZ"]) {
-    const u = `https://yield.chinabond.com.cn/cbweb-mn/indices/singleIndexQuery?indexid=${id}&&qxlxt=00&&ltcslx=&&zslxt=${z}&&zslxt1=${z}&&lx=1&&locale=zh_CN`;
-    const r = await call(u, { hdr: CB });
-    const s = r.json?.[`${z}_00`]; const ks = s && typeof s === "object" ? Object.keys(s) : [];
-    console.log(`  ${id} ${z}: status ${r.status} keys ${show(Object.keys(r.json || {}), 200)} points ${ks.length}`, ks.length ? `first ${new Date(+ks[0]).toISOString().slice(0, 10)} last ${new Date(+ks.at(-1)).toISOString().slice(0, 10)} = ${s[ks.at(-1)]}` : show(r.text || r.error || "", 200));
-    await sleep(300);
+H("CFETS foreign-bank pandas: 29-prefixed codes inside 普通金融债 / 二级资本工具");
+for (const t of ["100007", "100054"]) {
+  let n = 0, hits = [];
+  for (let p = 1; p <= 60; p++) {
+    const r = await call(LIST2, { form: { pageNo: p, pageSize: 15, ...blank, bondType: t } });
+    const l = r.json?.data?.resultList || []; if (!l.length) break; n += l.length;
+    hits.push(...l.filter((x) => /^29\d{7}$/.test(x.bondCode)));
+    if (p === 1) console.log(t, "total", r.json?.data?.total, "pages", r.json?.data?.pageTotal);
+    if ((l.at(-1).issueStartDate || "") < "2023-01-01") break; await sleep(200);
   }
-  for (const q of ["01", "02", "03", "06"]) {
-    const u = `https://yield.chinabond.com.cn/cbweb-mn/indices/singleIndexQuery?indexid=${id}&&qxlxt=${q}&&ltcslx=&&zslxt=PJSZFDQSYL&&zslxt1=PJSZFDQSYL&&lx=1&&locale=zh_CN`;
-    const r = await call(u, { hdr: CB }); const s = r.json?.[`PJSZFDQSYL_${q}`]; const ks = s && typeof s === "object" ? Object.keys(s) : [];
-    console.log(`  ${id} YTM bucket ${q}: points ${ks.length}`, ks.length ? `last ${new Date(+ks.at(-1)).toISOString().slice(0, 10)} = ${s[ks.at(-1)]}` : "");
-    await sleep(300);
+  console.log(`${t}: scanned ${n}, 29-codes ${hits.length}`);
+  for (const x of hits) console.log("  ", [x.bondCode, x.bondName, x.entyFullName, x.issueStartDate, x.bondDefinedCode].join(" | "));
+  if (hits[0]) { const d = await call("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondDetailInfo", { form: { bondDefinedCode: hits[0].bondDefinedCode } }); const b = d.json?.data?.bondBaseInfo || {}; console.log("   detail:", b.bondFullName, "|", b.bondType, "|", b.mrtyDate, "|", b.parCouponRate, "|", b.issueAmnt, "|", b.isinCode, "|", JSON.stringify(b.creditRateEntyList)); }
+}
+H("CFETS CbtPri record fields");
+{ const r = await call("https://www.chinamoney.com.cn/ags/ms/cm-u-md-bond/CbtPri?flag=1&lang=cn&bondName=", { hdr: { Referer: "https://www.chinamoney.com.cn/", "X-Requested-With": "XMLHttpRequest" } });
+  const recs = r.json?.records || []; console.log("records", recs.length, "keys", recs[0] && Object.keys(recs[0]).join(","));
+  for (const x of recs.filter((x) => /^29\d{7}$/.test(x.bondcode)).slice(0, 4)) console.log("  ", show(x, 900)); }
+H("CCDC index page discovery");
+for (const page of ["https://yield.chinabond.com.cn/cbweb-mn/indices/single_index_query?locale=zh_CN", "https://yield.chinabond.com.cn/cbweb-mn/indices/index_main?locale=zh_CN"]) {
+  const html = await fetch(page, { headers: { "User-Agent": UA, Referer: "https://yield.chinabond.com.cn/" } }).then(async (x) => `HTTP ${x.status} ` + await x.text()).catch((e) => "ERR " + e.message);
+  console.log(`-- ${page}: ${html.slice(0, 12)} len ${html.length}`);
+  const paths = [...new Set([...html.matchAll(/(?:indices|cbweb-mn)\/[A-Za-z0-9_\/]+/g)].map((m) => m[0]))]; console.log("   paths:", paths.join(" "));
+  const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => new URL(m[1], page).href).filter((u) => !/jquery|echarts|highcharts|bootstrap/i.test(u));
+  for (const u of srcs.slice(0, 10)) { const js = await fetch(u, { headers: { "User-Agent": UA, Referer: page } }).then((x) => x.text()).catch(() => ""); const p2 = [...new Set([...js.matchAll(/indices\/[A-Za-z0-9_]+/g)].map((m) => m[0]))]; if (p2.length) console.log("   ", u, p2.join(" ")); }
+}
+for (const ep of ["indices/queryTree", "indices/queryIndexTree", "indices/queryAllIndices", "indices/getIndexTree", "indices/queryZsTree"]) {
+  for (const method of ["POST", "GET"]) {
+    const r = await call(`https://yield.chinabond.com.cn/cbweb-mn/${ep}?locale=zh_CN`, { method, hdr: CB });
+    const txt = r.json ? JSON.stringify(r.json) : (r.text || r.error || "");
+    const m = [...txt.matchAll(/.{0,120}熊猫.{0,120}/g)].map((x) => x[0]).slice(0, 6);
+    console.log(`${ep} ${method}: status ${r.status} len ${txt.length}`, m.length ? "PANDA: " + show(m, 1500) : show(txt.slice(0, 160), 200));
+    if (r.json) break;
   }
 }
 console.log("\nprobe done");
