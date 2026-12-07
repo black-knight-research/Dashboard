@@ -110,14 +110,16 @@ EN_Q = ['"Taiwan dollar"', '"NT dollar" OR "New Taiwan dollar"', 'Taiwan central
 ZH_Q = ['國內匯市 新台幣', '新台幣 開盤 OR 收盤', '新台幣 匯率', '台灣利率市場', '利率交換 IRS 台幣', '公債 殖利率 台灣', '央行 升息 OR 降息 台灣',
         '壽險 避險 新台幣', '外匯存底 央行', '台幣 換匯 OR 外資 匯出', '拆款利率 OR 短票利率']
 ZH = re.compile(r"新台幣|台幣|匯率|匯市|央行|利率|殖利率|公債|升息|降息|外匯|換匯|避險|通膨|貨幣政策|IRS|拆款|短票")
-ZH_TW = re.compile(r"新台幣|台幣|國內匯市|央行|公債|IRS|利率交換|拆款|短票|壽險|外匯存底|台灣|臺灣")   # a Taiwan anchor, so US-only rates stories stay out
+ZH_TW = re.compile(r"新台幣|台幣|國內匯市|國內金融|央行|公債|IRS|利率交換|拆款|短票|壽險|外匯存底|台灣|臺灣")   # a Taiwan anchor, so US-only rates stories stay out
+ZH_FOREIGN = re.compile(r"日央行|日銀|日本央行|聯準會|美聯儲|Fed|歐洲央行|歐央行|英國央行|英央行|澳洲央行|澳洲聯準會|紐西蘭央行|韓國央行|韓央行|人行|人民銀行|美債|日債")
+ZH_HOME = re.compile(r"新台幣|台幣|台灣|臺灣|國內|楊金龍|台股")
 FXW = re.compile(r"\b(dollar|currency|currencies|forex|fx|exchange rate|rate|rates|yield|yields|bond|bonds|swap|swaps|central bank|cbc|interest|inflation|hedg\w*|appreciat\w*|depreciat\w*|intervention|monetary)\b", re.I)
 TW = re.compile(r"taiwan|nt dollar|\bntd\b|\btwd\b|\bnt\$", re.I)
 JUNK_EN = re.compile(r"revenue|earnings|sales|profit|tariff deal|chip|semiconductor|stocks? (close|end|open)|\bconvert\b|converter|price (chart|prediction)|"
                      r"\bchart\b|\bfund\b|\(0P0|exchange rate today|\bto (usd|twd)\b|calculator|forecast \d{4}|quote|"
-                     r"(million|billion) (new )?taiwan dollar|\bnt\$\s?\d|\bstake\b|acquir\w*|merger|subsidiar\w*|\bipo\b|\bshares?\b|dividend", re.I)
+                     r"(million|billion) (new )?taiwan dollar|\bnt\$\s?\d|\bstake\b|acquir\w*|merger|subsidiar\w*|\bipo\b|\bshares?\b|dividend|gold price|\bprice in\b|\blive\b.*\bprice", re.I)
 JUNK_ZH = re.compile(r"營收|獲利|EPS|股價|目標價|基金|換算|走勢圖|即時匯率|牌告|公告|面額|ADR|每股|折合|ETF|配息|除息|零股|\d{4,5}[A-Z]?B\b|房貸|信用卡|旅遊|機票")
-BADSRC = re.compile(r"bybit|binance|coinbase|okx|kucoin|yahoo finance|xe\.com|wise|exchange-rates|exchangerates|currency converter|morningstar|investing\.com|tradingview|fx-rate|tipranks", re.I)
+BADSRC = re.compile(r"bybit|binance|coinbase|okx|kucoin|yahoo finance|xe\.com|wise|exchange-rates|exchangerates|currency converter|morningstar|investing\.com|tradingview|fx-rate|tipranks|goldbroker|bullionvault", re.I)
 TICK = re.compile(r"國內匯市[》：:]\s*(新台幣)?\s*(\d{1,2}:\d{2}|開盤|午盤|收盤)")      # Fubon's quarter-hourly onshore TWD prints
 
 def news(prev_news):
@@ -135,7 +137,7 @@ def news(prev_news):
             except Exception: continue
             if when < cut or when > NOW + dt.timedelta(minutes=10) or BADSRC.search(src): continue
             if lang == "en" and (not TW.search(title) or not FXW.search(title) or JUNK_EN.search(title)): continue
-            if lang == "zh" and (not ZH.search(title) or not ZH_TW.search(title) or JUNK_ZH.search(title)): continue
+            if lang == "zh" and (not ZH.search(title) or not ZH_TW.search(title) or JUNK_ZH.search(title) or (ZH_FOREIGN.search(title) and not ZH_HOME.search(title))): continue
             k = re.sub(r"[^0-9a-z一-鿿]", "", title.lower())[:40]
             if k in seen: continue
             seen.add(k)
