@@ -1,7 +1,7 @@
 // China tab data build. Runs in GitHub Actions (ChinaBond, CFETS, Sina and Eastmoney
 // are not reachable from everywhere). Every section is independent: if a source fails,
 // its previous file is kept and the rest still updates.
-// Writes china/data/{curves,bonds,futures,fxswap,rotation}.json, and futlive.json when ONLY=contracts
+// Writes china/data/{curves,pandas,bonds,futures,fxswap,rotation}.json, and futlive.json when ONLY=contracts
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync } from "node:fs";
 import { execSync } from "node:child_process";
 
@@ -141,8 +141,71 @@ export function category(name) {
   if (new RegExp(`^\\d{2}(${PROV})(债|专项|再融资|政府)?\\d*[A-Za-z]?\\d*$`).test(name) || new RegExp(`^\\d{2}(${PROV})债`).test(name)) return "Local gov";
   return "SOE & corporate";
 }
-const CURVE_FOR = { CGB: "cgb", CDB: "cdb", ADBC: "adbc", EXIM: "exim", NCD: "ncd", Financial: "bank", "SOE & corporate": "mtn", "Local gov": "cgb" };
+const CURVE_FOR = { CGB: "cgb", CDB: "cdb", ADBC: "adbc", EXIM: "exim", NCD: "ncd", Financial: "bank", "SOE & corporate": "mtn", "Local gov": "cgb", Panda: "cgb" };
 const term = (s) => { const m = /([\d.]+)\s*([YD])/i.exec(s || ""); if (!m) return null; return m[2].toUpperCase() === "Y" ? +m[1] : +m[1] / 365; };
+
+// ---------------------------------------------------------------- panda bonds (CFETS bond information)
+// CFETS lists three panda types on their own: international development institutions, foreign sovereigns and
+// foreign sub-sovereigns. Foreign banks' pandas are booked as ordinary financial or tier-2 bonds but carry CCDC's
+// international-bond codes (29xxxxxxx), so they are picked out by code. Corporate pandas (MTN, CP, PPN of foreign
+// companies) sit at Shanghai Clearing House as ordinary debt instruments and are not flagged by CFETS or CCDC.
+const PANDA_TYPES = { "100008": "Development bank", "100061": "Sovereign", "100062": "Sub-sovereign" };
+const BANK_TYPES = ["100007", "100054"]; // 普通金融债, 二级资本工具
+const INTL = /^29\d{7}$/;
+const SOV_EN = { "印度尼西亚共和国": "Republic of Indonesia", "匈牙利": "Hungary", "哈萨克斯坦共和国": "Republic of Kazakhstan", "斯洛文尼亚共和国": "Republic of Slovenia",
+  "波兰共和国国库(由财政部长代表)": "Republic of Poland", "葡萄牙共和国": "Portuguese Republic", "菲律宾共和国": "Republic of the Philippines", "大韩民国": "Republic of Korea",
+  "沙迦酋长国政府(由沙迦财政部代表)": "Government of Sharjah", "萨穆鲁克—卡泽纳主权财富基金股份公司": "Samruk-Kazyna (Kazakhstan sovereign wealth fund)", "加拿大不列颠哥伦比亚省": "Province of British Columbia" };
+async function pandas() {
+  const prev = load("pandas.json", { b: {}, gone: [] });
+  const b = prev.b || {}, gone = new Set(prev.gone || []), today = iso(sgtNow());
+  const listEN = async (type, stop) => { // newest issues first, 15 a page
+    const out = [];
+    for (let p = 1; p <= 200; p++) {
+      const k = await req("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondMarketInfoListEN", { form: { pageNo: p, pageSize: 15, bondType: type }, hdr: CM, timeout: 15000, tries: 2 });
+      const l = k?.data?.resultList || []; out.push(...l);
+      if (!l.length || (stop && (l.at(-1).issueStartDate || "9") < stop)) break;
+      await sleep(250);
+    }
+    return out;
+  };
+  const seen = {};
+  for (const [t, kind] of Object.entries(PANDA_TYPES)) for (const x of await listEN(t)) seen[x.bondCode] = { x, kind, type: t };
+  // foreign banks: first pass back to the start of the 29 codes (2023), then only recent issues
+  let full = true;
+  for (const t of BANK_TYPES) {
+    try { for (const x of await listEN(t, prev.full ? addDays(today, -90) : "2023-01-01")) if (INTL.test(x.bondCode || "")) seen[x.bondCode] ||= { x, kind: "Foreign bank", type: t }; }
+    catch (e) { full = false; log("panda bank scan", t, e.message); }
+  }
+  const v = (s) => (s != null && s !== "---" && s !== "" ? s : null);
+  for (const [code, { x, kind, type }] of Object.entries(seen)) {
+    if (gone.has(code)) continue;
+    const o = (b[code] ||= { code });
+    Object.assign(o, { dc: x.bondDefinedCode, kind, type, issue: v(x.issueStartDate) || o.issue || null, isin: v(x.isin) || o.isin || null, issuerEn: v(x.entyFullName) || o.issuerEn || null });
+  }
+  // static terms from the bond detail page, once per bond
+  const t0 = Date.now(); let nd = 0;
+  for (const o of Object.values(b)) {
+    if (o.mat || !o.dc || Date.now() - t0 > 150e3) continue;
+    try {
+      const d = (await req("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondDetailInfo", { form: { bondDefinedCode: o.dc }, hdr: { ...CM, Referer: "https://www.chinamoney.com.cn/chinese/zqjc/" }, timeout: 15000, tries: 2 }))?.data?.bondBaseInfo;
+      if (!d) continue;
+      const r = d.creditRateEntyList?.[0] || {};
+      Object.assign(o, { name: v(d.bondName), full: v(d.bondFullName), issuer: v(d.entyFullName), mat: v(d.mrtyDate), tenor: v(d.bondPeriod),
+        cpn: parseFloat(d.parCouponRate) || null, amt: parseFloat(d.issueAmnt) || null, rating: /[A-Z]/.test(r.creditSubjectRating || "") ? r.creditSubjectRating : null, agency: v(r.entyFullName) });
+      if (!o.issuerEn && SOV_EN[o.issuer]) o.issuerEn = SOV_EN[o.issuer];
+      nd++;
+    } catch (e) { log("panda detail", o.code, e.message); }
+    await sleep(250);
+  }
+  for (const [k, o] of Object.entries(b)) if (o.mat && o.mat < today) { gone.add(k); delete b[k]; }
+  const out = Object.values(b), by = {};
+  for (const o of out) by[o.kind] = (by[o.kind] || 0) + 1;
+  save("pandas.json", { updated: new Date().toISOString(), full: prev.full || full,
+    source: "CFETS bond information: international development institution, foreign sovereign and sub-sovereign RMB bonds by type; foreign banks' bonds by CCDC international code (29xxxxxxx)",
+    b, gone: [...gone].sort() });
+  log(`pandas: ${out.length} outstanding (${Object.entries(by).map(([k, n]) => `${k} ${n}`).join(", ")}), ${nd} new details, ${gone.size} matured`);
+  summary(`### Panda bonds: ${out.length} outstanding · ` + Object.entries(by).map(([k, n]) => `${k} ${n}`).join(", "));
+}
 
 async function bonds(cv) {
   const prev = load("bonds.json", { reg: {} });
@@ -183,6 +246,18 @@ async function bonds(cv) {
     if (b.ttm != null) b.mat = iso(new Date(Date.parse(b.date) + b.ttm * 365.25 * 864e5));
     if (b.mat && Date.parse(b.mat) < asOfMs) delete reg[b.code];
   }
+  // panda bonds: CFETS panda types and CCDC international codes; priced against the CGB curve
+  const PD = load("pandas.json", { b: {} }).b || {};
+  for (const b of Object.values(reg)) {
+    const p = PD[b.code];
+    if (!p && !INTL.test(b.code)) continue;
+    Object.assign(b, { cat: "Panda", pk: p?.kind || "Foreign issuer", issuer: p ? p.issuerEn || p.issuer || null : null, cpn: p?.cpn ?? null });
+    if (p?.mat) b.mat = p.mat;
+    if (!b.isin && p?.isin) b.isin = p.isin;
+  }
+  const pandaList = Object.values(PD).filter((p) => !p.mat || p.mat >= showDate)
+    .map((p) => ({ code: p.code, isin: p.isin, name: p.name, issuer: p.issuerEn || p.issuer, kind: p.kind, issue: p.issue, mat: p.mat, cpn: p.cpn, amt: p.amt, rating: p.rating }));
+  for (const p of pandaList) if (p.issue && p.issue >= addDays(showDate, -365)) issues[p.code] = { code: p.code, isin: p.isin, issuer: p.issuer, type: `Panda · ${p.kind}`, issue: p.issue };
   // rich / cheap against the matching CCDC curve at the bond's remaining maturity (on its own trade date)
   for (const b of Object.values(reg)) {
     const c = cv?.curves?.[CURVE_FOR[b.cat]], days = b.ttm != null && b.date ? (Date.parse(showDate) - Date.parse(b.date)) / 864e5 : 0;
@@ -194,9 +269,9 @@ async function bonds(cv) {
   }
   const iss = Object.values(issues).sort((a, b) => (b.issue || "").localeCompare(a.issue || "")).slice(0, 400);
   const out = { updated: new Date().toISOString(), asOf: showDate, stamp: j?.data?.showDateEN || null, source: "CFETS cash bond trading (现券市场成交行情), ChinaBond curves for rich/cheap",
-    traded: recs.length, reg, issues: Object.fromEntries(iss.map((x) => [x.code, x])) };
+    traded: recs.length, reg, issues: Object.fromEntries(iss.map((x) => [x.code, x])), pandas: pandaList };
   save("bonds.json", out);
-  summary(`### CFETS bonds ${showDate}: ${recs.length} traded, registry ${Object.keys(reg).length}, issues ${iss.length}`);
+  summary(`### CFETS bonds ${showDate}: ${recs.length} traded, registry ${Object.keys(reg).length}, issues ${iss.length}, pandas ${pandaList.length} (${Object.values(reg).filter((b) => b.cat === "Panda").length} in the registry)`);
 }
 
 // ---------------------------------------------------------------- CGB futures (CFFEX via Sina)
@@ -386,7 +461,7 @@ async function rotation() {
 
 // ---------------------------------------------------------------- run
 const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
-const CAP = { curves: 8, bonds: 6, futures: 3, contracts: 3, fxswap: 3, rotation: 4 }; // minutes per section
+const CAP = { curves: 8, pandas: 4, bonds: 6, futures: 3, contracts: 3, fxswap: 3, rotation: 4 }; // minutes per section
 const run = async (name, fn, ...a) => {
   if (only && !only.includes(name)) return;
   const t0 = Date.now(); log(`▶ ${name}`);
@@ -398,6 +473,7 @@ const run = async (name, fn, ...a) => {
   } catch (e) { log(`⚠️ ${name} failed: ${e.message}`); summary(`### ⚠️ ${name} failed: ${e.message} (kept previous data)`); }
 };
 const cv = (await run("curves", curves)) || load("curves.json", null);
+await run("pandas", pandas);
 await run("bonds", bonds, cv);
 await run("futures", futures);
 if (only) await run("contracts", contracts); // contracts run only in the intraday futures job

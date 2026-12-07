@@ -7,10 +7,29 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node probe/panda.mjs
+      - name: Pandas and bonds sections only
+        env:
+          ONLY: pandas,bonds
+        run: node china/scripts/fetch-china.mjs china/data
+      - name: Check the output
+        run: |
+          node -e '
+          const p=require("./china/data/pandas.json"), b=require("./china/data/bonds.json");
+          const ps=Object.values(p.b); console.log("pandas.json", ps.length, "full", p.full, "gone", p.gone.length);
+          for (const o of ps.slice(0,6)) console.log(JSON.stringify(o));
+          const r=Object.values(b.reg).filter(x=>x.cat==="Panda"); console.log("registry pandas", r.length, "list", b.pandas.length, "asOf", b.asOf);
+          for (const o of r.slice(0,8)) console.log(o.code,o.name,o.pk,o.issuer,o.y,o.vs,o.mat,o.date);
+          console.log("issues with Panda:", Object.values(b.issues).filter(x=>/Panda/.test(x.type)).length);'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: china-data
+          path: |
+            china/data/pandas.json
+            china/data/bonds.json
+          retention-days: 1
