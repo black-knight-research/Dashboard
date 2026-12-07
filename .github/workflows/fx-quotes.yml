@@ -1,0 +1,65 @@
+name: FX live quote snapshot (intraday)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/fx-quotes.yml"]
+  schedule:
+    # Hourly backup starts; one run loops for up to ~5h40m, refreshing every 15 minutes.
+    # Window: Mon 05:00 SGT (Sun 21:00 UTC) to Sat 06:00 SGT (Fri 22:00 UTC), i.e. the global FX week.
+    - cron: "10 * * * 1-5"
+    - cron: "10 21,22,23 * * 0"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fx-quotes
+  cancel-in-progress: false
+
+jobs:
+  quotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Snapshot real-time FX quotes every 15 minutes while FX trades
+        env:
+          ONLY: quotes
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          open_now() {  # Sun 21:00 UTC through Fri 22:00 UTC
+            dow=$(date -u +%u); h=$(date -u +%H)
+            case $dow in
+              7) [ "$h" -ge 21 ] ;;
+              5) [ "$h" -lt 22 ] ;;
+              6) false ;;
+              *) true ;;
+            esac
+          }
+          start=$(date +%s)
+          while true; do
+            git pull -q --rebase -X theirs origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
+            node fx/scripts/fetch-fx.mjs fx/data || echo "fetch failed, will retry"
+            [ -f fx/data/quotes.json ] && git add fx/data/quotes.json
+            if git diff --cached --quiet; then
+              echo "$(date -u +%H:%M) no change"
+            else
+              git commit -q -m "FX: refresh live quote snapshot"
+              for i in 1 2 3; do { git pull -q --rebase -X theirs origin main || { git rebase --abort 2>/dev/null; false; }; } && git push -q && break; sleep 5; done
+              gh workflow run deploy.yml --ref main || true
+              echo "$(date -u +%H:%M) updated and redeployed"
+            fi
+            open_now || break
+            [ $(( $(date +%s) - start )) -gt 20400 ] && break   # hand over to the next run before the 355-min limit
+            sleep 900
+          done

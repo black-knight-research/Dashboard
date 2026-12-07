@@ -19,7 +19,13 @@ const GROUPS = [["idx", "Dollar index"], ["g10", "G10 dollar pairs"], ["asia", "
 const at = (h, d) => { let i = h.d.length - 1; while (i >= 0 && h.d[i] > d) i--; return i >= 0 ? h.c[i] : null; };
 const back = (h, n) => h.c[Math.max(0, h.c.length - 1 - n)];
 const pct = (a, b) => (a == null || b == null ? null : (a / b - 1) * 100);
-const dpOf = (x) => (x.k === "dxy" ? 3 : x.quote === "JPY" ? 3 : x.quote === "KRW" ? 2 : 4);
+// decimals by quote currency: full precision for prices, and a coarser one for trade levels and strikes
+const DPQ = { JPY: 3, KRW: 2, IDR: 0, INR: 3, TWD: 3, THB: 3 };
+const dpOf = (x) => (x.k === "dxy" ? 3 : DPQ[x.quote] ?? 4);
+const dpLo = (x) => (x.quote === "JPY" ? 2 : dpOf(x));
+// one pip (forward point) in price units
+const PIP = { JPY: 0.01, KRW: 0.01, IDR: 1, INR: 0.01, TWD: 0.001, THB: 0.01 };
+const pipOf = (x) => PIP[x.quote] ?? 1e-4;
 
 // ---------------------------------------------------------------- maths
 const Ncdf = (x) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
@@ -103,7 +109,7 @@ function board() {
     }
   }
   $("#t-board tbody").innerHTML = html;
-  $("#board-cap").textContent = "Positive carry (blue) means holding the base currency against the quote currency earns the yield gap. Forwards use the same 2-year yields, so they are a proxy for dealer forward points. Click a row to chart it.";
+  $("#board-cap").textContent = "Positive carry (blue) means holding the base currency against the quote currency earns the yield gap. Forwards use the same yields, so they are a proxy for dealer forward points. For CNY, KRW, TWD, INR, IDR and MYR, offshore NDF-implied yields can sit well away from onshore government yields, so their carry and forwards are indicative. Click a row to chart it.";
   $("#t-board tbody").onclick = (e) => { const t = e.target.closest("tr[data-k]"); if (t) { pick(t.dataset.k); $("#chart").scrollIntoView(); } };
 }
 const CROSSES = [["AUD/NZD", "AUD", "NZD", ["audusd", 1], ["nzdusd", -1]], ["AUD/CAD", "AUD", "CAD", ["audusd", 1], ["usdcad", 1]], ["EUR/SGD", "EUR", "SGD", ["eurusd", 1], ["usdsgd", 1]],
@@ -122,7 +128,7 @@ function crossSeries([name, b, q, ...legs]) {
 function rv() {
   $("#t-rv thead").innerHTML = `<tr><th>Cross</th><th class="r">Last</th><th class="r">1M</th><th class="r">z (1Y)</th><th class="r">z (3M)</th><th class="r">Vol 3M</th><th class="r">Carry, long</th><th class="r">Carry / vol</th><th class="r">RSI</th><th>Setup</th></tr>`;
   $("#t-rv tbody").innerHTML = CROSSES.map((cx) => {
-    const x = crossSeries(cx), c = x.hist.c, n = c.length - 1, dp = x.quote === "JPY" ? 2 : 4;
+    const x = crossSeries(cx), c = x.hist.c, n = c.length - 1, dp = dpLo(x);
     const z = (k) => { const y = c.slice(-k), m = y.reduce((a, b) => a + b, 0) / y.length, s = Math.sqrt(y.reduce((a, b) => a + (b - m) ** 2, 0) / (y.length - 1)); return (c[n] - m) / s; };
     const z1 = z(252), z3 = z(63), vol = rvol(x.hist, 63), cy = (yld(x.base) ?? NaN) - (yld(x.quote) ?? NaN), r = TA.rsi(c)[n];
     let setup = "";
@@ -146,7 +152,7 @@ function pick(k) { cur = k; const sel = $("#ch-sel"); if ([...sel.options].some(
 async function draw() {
   try { LW = await ensureLW(); } catch (e) { $("#ch-main").textContent = "Chart library could not load."; return; }
   charts.forEach((c) => c.remove()); charts = [];
-  const x = series(cur), h = x.hist, n = h.d.length, dp = x.quote === "JPY" ? 3 : x.k === "dxy" ? 3 : x.quote === "KRW" ? 2 : 4;
+  const x = series(cur), h = x.hist, n = h.d.length, dp = dpOf(x);
   $("#chart-h").textContent = x.name;
   const B = base();
   const main = LW.createChart($("#ch-main"), { ...B, timeScale: { ...B.timeScale, visible: false }, autoSize: true, localization: { priceFormatter: (p) => p.toFixed(dp) } });
@@ -186,7 +192,7 @@ async function draw() {
   main.subscribeCrosshairMove((pm) => { const i = pm?.time != null ? idx.get(pm.time) : null; leg(i ?? n - 1); });
 }
 function techRead() {
-  const x = series(cur), r = TA.read(x), dp = x.quote === "JPY" || x.k === "dxy" ? 3 : 4, lv = (v) => f(v, dp), dist = (a) => sgn((r.last / a - 1) * 100, 2) + "%";
+  const x = series(cur), r = TA.read(x), dp = dpOf(x), lv = (v) => f(v, dp), dist = (a) => sgn((r.last / a - 1) * 100, 2) + "%";
   const trend = r.sma200 == null ? "" : r.last > r.sma50 && r.last > r.sma200 ? "above both its 50 and 200-day averages, an uptrend" : r.last < r.sma50 && r.last < r.sma200 ? "below both its 50 and 200-day averages, a downtrend" : "between its 50 and 200-day averages, a trend in transition";
   const histTrend = r.hist > r.histPrev ? "rising" : "falling";
   const rsiTxt = r.rsi >= 70 ? "overbought" : r.rsi <= 30 ? "oversold" : r.rsi > 50 ? "on the buyers' side of 50" : "on the sellers' side of 50";
@@ -237,14 +243,14 @@ function ideas() {
   $("#i-spot").innerHTML = (CM?.ideas?.spot || []).map((x) => {
     const s = x.k && (x.k.startsWith("x:") ? crossSeries(CROSSES.find((c) => c[0] === x.k.slice(2))) : IT[x.k]);
     const last = s ? s.hist.c.at(-1) : null, cy = s && s.base && s.quote ? (yld(s.base) ?? NaN) - (yld(s.quote) ?? NaN) : null, sign = x.side === "short" ? -1 : 1;
-    const dp = s && (s.quote === "JPY" ? 2 : 4);
+    const dp = s && dpLo(s);
     return `<li><div><b>${esc(x.title)}</b><span class="k">${esc(x.kind)}${last != null ? ` · now ${f(last, dp)}` : ""}${cy != null && isFinite(cy) ? ` · carry ${sgn(sign * cy, 2)}% a year` : ""}</span><span class="k">${esc(x.levels || "")}</span></div><p>${x.why}</p></li>`;
   }).join("");
   const O = CM?.ideas?.options || [];
   $("#t-opt thead").innerHTML = `<tr><th>Structure</th><th>Pair</th><th class="r">Strike / barrier</th><th>Expiry</th><th class="r">Spot</th><th class="r">Forward</th><th class="r">Vol used</th><th class="r">Price</th><th class="r">Payout ratio</th><th>Why</th></tr>`;
   $("#t-opt tbody").innerHTML = O.map((o) => {
     const x = IT[o.k]; if (!x) return "";
-    const inp = optInputs(x, o.expiry), g = gk({ ...inp, K: o.K, K2: o.K2, H: o.H, type: o.type }), dp = x.quote === "JPY" ? 2 : 4;
+    const inp = optInputs(x, o.expiry), g = gk({ ...inp, K: o.K, K2: o.K2, H: o.H, type: o.type }), dp = dpLo(x);
     const price = g.digital ? `${f(g.px * 100, 1)}%` : `${f(g.px / inp.S * 100, 2)}% of notional`;
     const ratio = g.digital ? `${f(1 / g.px, 1)}x` : g.max ? `${f(g.max / g.px, 1)}x` : "–";
     const strike = o.type === "cs" || o.type === "ps" ? `${f(o.K, dp)} / ${f(o.K2, dp)}` : f(o.K ?? o.H, dp);
@@ -263,20 +269,20 @@ function pricer() {
     const x = IT[$("#p-k").value], inp = optInputs(x, $("#p-e").value || addDays(91));
     $("#p-v").value = inp.volPct.toFixed(1); $("#p-rd").value = (inp.rd * 100).toFixed(2); $("#p-rf").value = (inp.rf * 100).toFixed(2);
     const s = x.hist.c.at(-1), t = $("#p-t").value, dn = t === "put" || t === "dput" || t === "ps" ? -1 : 1;
-    $("#p-K").value = (s * (1 + dn * 0.03)).toFixed(x.quote === "JPY" ? 2 : 4); $("#p-K2").value = (s * (1 + dn * 0.06)).toFixed(x.quote === "JPY" ? 2 : 4);
+    $("#p-K").value = (s * (1 + dn * 0.03)).toFixed(dpLo(x)); $("#p-K2").value = (s * (1 + dn * 0.06)).toFixed(dpLo(x));
     calc();
   };
   const addDays = (n) => new Date(Date.parse(IT.dxy.hist.d.at(-1)) + n * 864e5).toISOString().slice(0, 10);
   $("#p-e").value = addDays(91);
   const calc = () => {
-    const x = IT[$("#p-k").value], t = $("#p-t").value, K = +$("#p-K").value, K2 = +$("#p-K2").value, S = x.hist.c.at(-1), dp = x.quote === "JPY" ? 2 : 4;
+    const x = IT[$("#p-k").value], t = $("#p-t").value, K = +$("#p-K").value, K2 = +$("#p-K2").value, S = x.hist.c.at(-1), dp = dpLo(x);
     const T = Math.max(1, (Date.parse($("#p-e").value) - Date.parse(x.hist.d.at(-1))) / 864e5) / 365, N = +$("#p-n").value || 0;
     const g = gk({ S, K, K2, H: K, T, rd: +$("#p-rd").value / 100, rf: +$("#p-rf").value / 100, v: +$("#p-v").value / 100, type: t });
     const cost = g.digital ? g.px * N : g.px * N; // quote currency
     const out = [
       ["Price", g.digital ? f(g.px * 100, 2) + "%" : f(g.px, dp + 1) + " " + x.quote, g.digital ? "cost per 100 of payout" : `${f(g.px / S * 100, 3)}% of base notional`],
       ["Premium", f(cost, 0) + " " + x.quote, g.digital ? `for a payout of ${f(N, 0)} ${x.quote}` : `on ${f(N, 0)} ${x.base}`],
-      ["Forward", f(g.F, dp), `spot ${f(S, dp)}; ${sgn((g.F - S) * (x.quote === "JPY" ? 100 : 1e4), 1)} pips`],
+      ["Forward", f(g.F, dp), `spot ${f(S, dp)}; ${sgn((g.F - S) / pipOf(x), 1)} pips`],
       [g.prob != null ? "Probability" : g.digital ? "Risk-neutral prob." : g.max ? "Max payout ÷ cost" : "Breakeven", g.prob != null ? f(g.prob * 100, 1) + "%" : g.digital ? f(g.px / Math.exp(-(+$("#p-rd").value / 100) * T) * 100, 1) + "%" : g.max ? f(g.max / g.px, 2) + "x" : f(t === "call" ? K + g.px : K - g.px, dp), g.prob != null ? (t === "ot" ? "of touching before expiry" : "of never touching") : g.digital ? "of finishing in the money" : g.max ? "if spot finishes beyond the second strike" : "at expiry"],
     ];
     $("#pr-out").innerHTML = out.map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join("");
@@ -289,29 +295,123 @@ function pricer() {
 }
 
 // ---------------------------------------------------------------- live quotes
+// The panel opens on the server snapshot (data/quotes.json, refreshed every 15 minutes), then polls the same
+// real-time feeds straight from the browser: CNBC every 15 seconds, TradingView for any pair CNBC lacks or has
+// not updated. Each row is tagged Live (traded in the last 20 minutes), Delayed (the browser cannot reach the
+// feeds, so the price is the snapshot) or Last (no trade for 20 minutes or more: the market is shut).
+const LIVE_MIN = 20, POLL_MS = 15e3;
+const CNBC_Q = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1&symbols=";
+const TV_SCAN = "https://scanner.tradingview.com/global/scan";
+const LV = { q: {}, snapAt: null, liveAt: 0, tvAt: 0, fails: 0, n: 0 };
+const numS = (x) => { const v = parseFloat(String(x ?? "").replace(/[^0-9.\-]/g, "")); return isFinite(v) ? v : null; };
+// CNBC stamps end in -0500; add the colon so Safari parses them too
+const tParse = (s) => { if (!s) return null; const t = Date.parse(String(s).replace(/([+-]\d{2})(\d{2})$/, "$1:$2")); return isFinite(t) ? t : null; };
+// TradingView re-stamps some onshore pairs over the weekend without a trade; such a stamp is not a trade time
+const wkStamp = (t) => { const d = new Date(t), wd = d.getUTCDay(); return wd === 6 || (wd === 0 && d.getUTCHours() < 20); };
+const sgt = (t, o) => new Date(t).toLocaleString("en-GB", { timeZone: "Asia/Singapore", ...o });
+function takeQuote(k, px, t, src, live) {
+  const x = LV.q[k]; if (!x || px == null) return;
+  // a newer trade wins; a quote with no trade time only fills a gap
+  if (x.px == null || (t && (!x.t || t >= x.t))) Object.assign(x, { px, t: t || x.t, src, live });
+  else if (live && t && x.t - t < 2 * 6e4) x.live = true;   // the feed confirms the price we hold (CNBC stamps whole minutes)
+}
+function snapshot(S) {
+  // quotes.json if present; otherwise the quotes stored with the two-hourly build in fx.json
+  for (const x of D.items) LV.q[x.k] = LV.q[x.k] || { k: x.k, name: x.name, grp: x.grp, base: x.base, quote: x.quote, cn: x.cn, tv: x.tv, px: null, t: null };
+  if (S?.q) for (const [k, s] of Object.entries(S.q)) {
+    if (!LV.q[k]) LV.q[k] = { k, name: s.name, grp: s.grp, base: s.base, quote: s.quote, px: null, t: null, prev: s.prev };
+    LV.q[k].cn = LV.q[k].cn || s.cn; LV.q[k].tv = LV.q[k].tv || s.tv;
+    takeQuote(k, s.px, s.time ? Date.parse(s.time) : null, s.src, false);
+  }
+  for (const x of D.items) if (x.live?.px != null) takeQuote(x.k, x.live.px, x.live.time && !(x.live.src === "TradingView" && wkStamp(Date.parse(x.live.time))) ? Date.parse(x.live.time) : null, x.live.src, false);
+  const su = S?.updated || D.updated; if (su && (!LV.snapAt || Date.parse(su) > LV.snapAt)) LV.snapAt = Date.parse(su);
+}
+async function poll() {
+  const xs = Object.values(LV.q); let ok = false;
+  const cn = xs.filter((x) => x.cn).map((x) => x.cn);
+  try {
+    const r = await fetch(CNBC_Q + encodeURIComponent(cn.join("|")), { cache: "no-store" });
+    if (r.ok) {
+      const j = await r.json(), by = {};
+      for (const q of j?.FormattedQuoteResult?.FormattedQuote || []) by[q.symbol] = q;
+      for (const x of xs) { const q = by[x.cn]; if (q && numS(q.last) != null) { takeQuote(x.k, numS(q.last), tParse(q.last_time), "CNBC", true); ok = true; } }
+    }
+  } catch (e) { /* blocked or offline: keep the snapshot */ }
+  // TradingView, at most once a minute, for pairs that CNBC did not update in the last 20 minutes
+  const now = Date.now(), need = xs.filter((x) => x.tv && (!x.live || !x.t || now - x.t > LIVE_MIN * 6e4));
+  if (need.length && now - LV.tvAt > 60e3) {
+    LV.tvAt = now;
+    try {
+      const r = await fetch(TV_SCAN, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ symbols: { tickers: need.map((x) => x.tv) }, columns: ["close", "update_time"] }) });
+      if (r.ok) {
+        const j = await r.json(), by = Object.fromEntries((j.data || []).map((d) => [d.s, d.d]));
+        for (const x of need) { const d = by[x.tv]; if (d?.[0] != null) { const t = d[1] ? d[1] * 1000 : null; takeQuote(x.k, d[0], t && !wkStamp(t) ? t : null, "TradingView", true); ok = true; } }
+      }
+    } catch (e) { /* ignore */ }
+  }
+  if (ok) { LV.liveAt = Date.now(); LV.fails = 0; } else LV.fails++;
+}
+// the global FX week runs from Sunday 21:00 to Friday 22:00 UTC (Wellington open to the New York close)
+const fxWeekend = (t) => { const d = new Date(t), wd = d.getUTCDay(), h = d.getUTCHours(); return wd === 6 || (wd === 5 && h >= 22) || (wd === 0 && h < 21); };
+function status(x, now, streaming) {
+  if (!x.t || fxWeekend(now)) return ["last", "Last"];
+  const age = Math.max(0, (now - x.t) / 6e4);   // a device clock running slow must not give negative ages
+  if (streaming && x.live) return age <= LIVE_MIN ? ["live", "Live"] : ["last", "Last"];
+  // snapshot: a price that was trading when the snapshot was taken is delayed; one that was not is the last trade
+  if (LV.snapAt && (LV.snapAt - x.t) / 6e4 > LIVE_MIN) return ["last", "Last"];
+  return ["del", "Delayed", age < 60 ? Math.round(age) + " min" : Math.floor(age / 60) + " h " + Math.round(age % 60) + " min"];
+}
+function prevClose(x) {
+  // previous New York close from the daily history, dated before the quote's New York trading day
+  const h = IT[x.k]?.hist; if (!h || !x.t) return x.prev ?? null;
+  const day = new Date(x.t).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  let i = h.d.length - 1; while (i >= 0 && h.d[i] >= day) i--;
+  return i >= 0 ? h.c[i] : null;
+}
 function liveQuotes() {
+  const now = Date.now(), streaming = LV.liveAt && now - LV.liveAt < 90e3, tags = [];
   const rows = GROUPS.map(([g, gn]) => {
-    const xs = D.items.filter((x) => x.grp === g && x.live?.px != null); if (!xs.length) return "";
+    const xs = Object.values(LV.q).filter((x) => x.grp === g && x.px != null); if (!xs.length) return "";
     return `<tr class="g"><th colspan="3">${esc(gn)}</th></tr>` + xs.map((x) => {
-      const dp = dpOf(x), h = x.hist, day = x.live.time ? new Date(x.live.time).toLocaleDateString("en-CA", { timeZone: "America/New_York" }) : null;
-      let i = h.d.length - 1; if (day) while (i >= 0 && h.d[i] >= day) i--;
-      const pc = i >= 0 ? h.c[i] : null, d = pc ? (x.live.px / pc - 1) * 100 : null;
-      const t = x.live.time ? new Date(x.live.time).toLocaleString("en-GB", { timeZone: "Asia/Singapore", hour: "2-digit", minute: "2-digit" }) : "";
-      return `<tr data-k="${x.k}"><td>${esc(x.name)}${t ? `<small>${t} SGT</small>` : ""}</td><td class="r">${f(x.live.px, dp)}</td><td class="r ${d > 0 ? "pos" : d < 0 ? "neg" : ""}">${d == null ? "–" : sgn(d, 2) + "%"}</td></tr>`;
+      const dp = dpOf(x), pc = prevClose(x), d = pc ? (x.px / pc - 1) * 100 : null, [cls, lab, ago] = status(x, now, streaming);
+      tags.push(cls);
+      const t = x.t ? (now - x.t > 12 * 36e5 ? sgt(x.t, { weekday: "short", day: "numeric", month: "short" }) + " " : "") + sgt(x.t, { hour: "2-digit", minute: "2-digit" }) : "";
+      return `<tr data-k="${x.k}"><td>${esc(x.name)}<small><i class="st ${cls}">${lab}</i>${ago ? ago + " · " : ""}${t ? `${t} SGT` : ""}</small></td><td class="r">${f(x.px, dp)}</td><td class="r ${d > 0 ? "pos" : d < 0 ? "neg" : ""}">${d == null ? "–" : sgn(d, 2) + "%"}</td></tr>`;
     }).join("");
   }).join("");
   $("#lq-body").innerHTML = rows || `<tr><td colspan="3">Quotes not available yet.</td></tr>`;
-  $("#lq-when").innerHTML = `<b>Refreshed ${new Date(D.updated).toLocaleString("en-GB", { timeZone: "Asia/Singapore", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} SGT</b>`;
-  $("#lq-body").onclick = (e) => { const r = e.target.closest("tr[data-k]"); if (!r) return; pick(r.dataset.k); $("#chart").scrollIntoView({ behavior: "smooth" }); };
+  const mode = tags.includes("live") && streaming ? "live" : tags.includes("del") || tags.includes("live") ? "del" : "last";
+  const m = $("#lq-mode"); if (m) { m.className = "st " + mode; m.textContent = { live: "Live", del: "Delayed", last: "Closed" }[mode]; }
+  const nLive = tags.filter((c) => c === "live").length;
+  $("#lq-when").innerHTML = fxWeekend(now)
+    ? `<b>Weekend: FX is shut</b> · last trades shown, checked ${sgt(now, { hour: "2-digit", minute: "2-digit" })} SGT`
+    : streaming
+    ? `<b>Streaming · ${sgt(LV.liveAt, { hour: "2-digit", minute: "2-digit", second: "2-digit" })} SGT</b> · ${nLive} of ${tags.length} trading now`
+    : `<b>Snapshot ${LV.snapAt ? sgt(LV.snapAt, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "–"} SGT</b> · ${LV.n ? "live feed unreachable from this browser" : "connecting to the live feed…"}`;
+}
+function startLive() {
+  const tick = async () => {
+    if (document.hidden) return;
+    LV.n++;
+    // back off to once a minute after repeated failures (blocked by a network or an extension)
+    if (LV.fails >= 4 && LV.n % 4) { liveQuotes(); return; }
+    await poll(); liveQuotes();
+  };
+  tick(); setInterval(tick, POLL_MS);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+  // refresh the snapshot too, in case the browser cannot reach the feeds
+  setInterval(() => { if (document.hidden) return; fetch("data/quotes.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((S) => { if (S) { snapshot(S); liveQuotes(); } }).catch(() => {}); }, 5 * 6e4);
+  $("#lq-body").onclick = (e) => { const r = e.target.closest("tr[data-k]"); if (!r || !IT[r.dataset.k]) return; pick(r.dataset.k); $("#chart").scrollIntoView({ behavior: "smooth" }); };
 }
 
 function palette() { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#b7791f", green: "#2f855a", violet: "#7b4fa8" }; }
-Promise.all([get("data/fx.json"), get("data/commentary.json"), get("../us-rates/data/sofr.json"), get("../payrolls/data/backtest.json"), get("../payrolls/data/meta.json")]).then(([d, c, s, b, m]) => {
+const getQ = () => fetch("data/quotes.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+Promise.all([get("data/fx.json"), get("data/commentary.json"), get("../us-rates/data/sofr.json"), get("../payrolls/data/backtest.json"), get("../payrolls/data/meta.json"), getQ()]).then(([d, c, s, b, m, q]) => {
   if (!d) { $("#recap-when").textContent = "Data not available yet."; return; }
   D = d; CM = c; IT = Object.fromEntries(d.items.map((x) => [x.k, x])); YL = Object.fromEntries((d.yields || []).map((y) => [y.ccy, y]));
   palette();
   const run = (fn, ...a) => { try { return fn(...a); } catch (e) { console.error(e); } };
-  run(recap); run(top); run(board); run(rv); run(liveQuotes); run(nfpTable, b, m); run(ideas); run(pricer);
+  run(recap); run(top); run(board); run(rv); run(snapshot, q); run(liveQuotes); run(startLive); run(nfpTable, b, m); run(ideas); run(pricer);
   $("#ch-sel").innerHTML = GROUPS.map(([g, gn]) => `<optgroup label="${gn}">${d.items.filter((x) => x.grp === g).map((x) => `<option value="${x.k}">${esc(x.name)}</option>`).join("")}</optgroup>`).join("") +
     `<optgroup label="Synthetic crosses">${CROSSES.filter((cx) => cx.length > 4).map((cx) => `<option value="x:${cx[0]}">${esc(cx[0])}</option>`).join("")}</optgroup>`;
   $("#ch-sel").onchange = (e) => pick(e.target.value);

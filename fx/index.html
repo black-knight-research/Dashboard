@@ -336,6 +336,15 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
 .pout b{display:block;font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}.pout span{font-size:13.5px;color:var(--mute)}
 #recap-body h4{font-size:18px;margin:22px 0 8px;padding-top:10px;border-top:1px solid var(--rule)}
 @media(max-width:900px){.score,.ideas li{grid-template-columns:minmax(0,1fr)}.scen{grid-template-columns:minmax(0,1fr)}.pricer{grid-template-columns:repeat(2,minmax(0,1fr))}.pout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* live / delayed / last tags on the live-prices panel */
+.st{font-style:normal;font-weight:600;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;margin-right:5px;white-space:nowrap}
+.st.live{color:light-dark(#2f855a,#68d391)}.st.del{color:light-dark(#b7791f,#f6c453)}.st.last{color:var(--mute)}
+.st.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:1px;animation:stp 2s ease-in-out infinite}
+@keyframes stp{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.st.live::before{animation:none}}
+.fq h3 small.st{font-size:11.5px;font-weight:600;letter-spacing:.05em}
+.fq h3 small.st.live{color:light-dark(#2f855a,#68d391)}.fq h3 small.st.del{color:light-dark(#b7791f,#f6c453)}
+.fq-note b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -365,16 +374,16 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
   <div>
     <h2>FX: the dollar and its pairs</h2>
     <p class="when" id="recap-when">Loading…</p>
-    <p class="when">The dollar index and the main dollar pairs read through Fed pricing in SOFR futures, payrolls, rate differentials and carry, written as an FX strategist. Prices refresh every two hours on weekdays.</p>
+    <p class="when">The dollar index and the main dollar pairs, G10 and Asia, read through Fed pricing in SOFR futures, payrolls, rate differentials and carry, written as an FX strategist. Quotes stream live while this page is open; candles, yields and carry refresh every two hours on weekdays.</p>
     <p class="when" id="data-when"></p>
     <div class="fq" id="lq">
-      <h3>Live prices <small>DELAYED</small></h3>
+      <h3>Live prices <small id="lq-mode" class="st">…</small></h3>
       <p class="fq-when" id="lq-when">Loading…</p>
       <table class="fq-t">
         <thead><tr><th scope="col">Pair</th><th scope="col" class="r">Last</th><th scope="col" class="r">DoD</th></tr></thead>
         <tbody id="lq-body"></tbody>
       </table>
-      <p class="fq-note">Change is against the previous New York close. Tap a row to chart it.</p>
+      <p class="fq-note"><b>Live</b>: traded in the last 20 minutes on a real-time feed (CNBC, with TradingView as backup), checked by this page every 15 seconds. <b>Delayed</b>: this browser cannot reach the feeds, so the price is the server snapshot, refreshed every 15 minutes. <b>Last</b>: no trade for 20 minutes or more, usually because that market is shut (weekends, and outside onshore hours for CNY, KRW, TWD, INR, IDR and MYR). Change is against the previous New York close. Tap a row to chart it.</p>
     </div>
   </div>
   <div>
@@ -435,7 +444,7 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
 <section class="band" id="board"><div class="wrap">
   <div class="head">
     <h2>Pairs, carry and trend</h2>
-    <p>Carry is the annual yield pick-up from holding the base currency against the quote currency, using 2-year government yields as a proxy for deposit rates; the 3-month forward follows from the same rates. Carry-to-volatility divides carry by 3-month realised volatility: above 0.5 the carry pays well for the risk. Signals read the daily trend for the pair as quoted.</p>
+    <p>Carry is the annual yield pick-up from holding the base currency against the quote currency, using 2-year government yields as a proxy for deposit rates (the average of the 1 and 3-year yields for IDR, MYR and MXN, which have no quoted 2-year); the 3-month forward follows from the same rates. Carry-to-volatility divides carry by 3-month realised volatility: above 0.5 the carry pays well for the risk. Signals read the daily trend for the pair as quoted.</p>
   </div>
   <div class="scroll"><table id="t-board"><thead></thead><tbody></tbody></table></div>
   <p class="tbl-cap" id="board-cap"></p>
@@ -468,11 +477,11 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
 <section class="band" id="method"><div class="wrap two">
   <div>
     <h2>Method and sources</h2>
-    <p style="margin-top:22px">Prices: CNBC's chart and quote services (daily open, high, low and close; delayed quotes), with TradingView as a fallback. Fed pricing: the SOFR futures bootstrap on the US Rates tab. Payrolls: the nowcast on the main page. Commentary is written after the New York close with every number checked against this page's data.</p>
+    <p style="margin-top:22px">Prices: CNBC's chart service for daily open, high, low and close (New York days, with each Sunday-evening session folded into Monday); live quotes from CNBC's and TradingView's real-time feeds, polled by this page and snapshotted every 15 minutes. Onshore pairs (CNY, KRW, TWD, INR, IDR, MYR) trade mainly in local hours. Yields: CNBC and TradingView government benchmarks. Fed pricing: the SOFR futures bootstrap on the US Rates tab. Payrolls: the nowcast on the main page. Commentary is written after the New York close with every number checked against this page's data.</p>
   </div>
   <div class="wt">
     <div><b>Indicators</b><em>1</em><span>Simple moving averages 20/50/200; MACD 12/26/9; Wilder RSI 14; Parabolic SAR with step 0.02 and maximum 0.2; ATR 14.</span></div>
-    <div><b>Carry</b><em>2</em><span>2-year government yield of the base currency minus the quote currency. Forward = spot × e<sup>(r quote − r base) × T</sup>. Realised volatility: annualised standard deviation of daily log changes.</span></div>
+    <div><b>Carry</b><em>2</em><span>2-year government yield of the base currency minus the quote currency (IDR, MYR and MXN: average of 1 and 3-year). Forward = spot × e<sup>(r quote − r base) × T</sup>. Realised volatility: annualised standard deviation of daily log changes.</span></div>
     <div><b>Top score</b><em>3</em><span>Five components scored 0–100 and weighted: momentum stretch 25%, price action at the high 20%, rates driver 25%, payroll reaction 10%, policy and event risk 20%.</span></div>
     <div><b>Options</b><em>4</em><span>Garman–Kohlhagen. Digitals pay one unit of the quote currency. Touch probabilities use the reflection formula with the risk-neutral drift. Indicative only.</span></div>
   </div>
@@ -480,14 +489,14 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
 
 <section class="band disc" id="disclosure"><div class="wrap">
   <h2>For research and education only</h2>
-  <div><p>Nothing here is investment advice or a recommendation to trade. Data are delayed and may contain errors. Option prices are model estimates, not quotes.</p></div>
+  <div><p>Nothing here is investment advice or a recommendation to trade. Data may be delayed and may contain errors. Option prices are model estimates, not quotes.</p></div>
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Markets Research Dashboard · FX</span><span>Research and education only</span></div></footer>
 
 <script src="../macro/ta.js?v=1"></script>
 <script src="../us-rates/model.js?v=1"></script>
-<script src="fx.js?v=1"></script>
+<script src="fx.js?v=2"></script>
 
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
