@@ -171,7 +171,7 @@ function histInit() {
 
 // ---------------------------------------------------------------- bonds by code / ISIN
 const SECT = { all: [0, 99], "<2Y": [0, 2], "2–5Y": [2, 5], "5–10Y": [5, 10], "10–20Y": [10, 20], "20–30Y": [20, 30], "30–50Y": [30, 51] };
-const CATS = ["All", "CGB", "CDB", "ADBC", "EXIM", "NCD", "Local gov", "Financial", "SOE & corporate"];
+const CATS = ["All", "CGB", "CDB", "ADBC", "EXIM", "NCD", "Local gov", "Financial", "SOE & corporate", "Panda"];
 let bCat = "All", bSort = { k: "amt", dir: -1 }, bRows = [], bLim = 150;
 function bondsInit() {
   if (!BD) { $("#bonds-note").textContent = "Bond list not available yet."; return; }
@@ -183,7 +183,7 @@ function bondsInit() {
   $("#b-more").onclick = () => { bLim += 300; bondsDraw(); };
   document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.onclick = () => { const k = b.dataset.k; bSort = { k, dir: bSort.k === k ? -bSort.dir : ["name", "code", "isin", "cat"].includes(k) ? 1 : -1 }; bondsDraw(); }));
   $("#b-csv").onclick = () => {
-    const H = ["code", "name", "isin", "cat", "mat", "ttm", "y", "w", "chg", "vs", "amt", "date"];
+    const H = ["code", "name", "isin", "cat", "pk", "issuer", "cpn", "mat", "ttm", "y", "w", "chg", "vs", "amt", "date"];
     const csv = [H.join(",")].concat(bRows.map((r) => H.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })); a.download = `china-bonds-${BD.asOf}.csv`; a.click();
   };
@@ -194,15 +194,31 @@ function bondsInit() {
 function bondsDraw() {
   const [lo, hi] = SECT[$("#b-sect").value || "all"], q = $("#b-q").value.trim().toLowerCase(), today = $("#b-today").checked;
   const now = Date.parse(BD.asOf);
-  bRows = Object.values(BD.reg).map((b) => ({ ...b, rt: b.mat ? (Date.parse(b.mat) - now) / 864e5 / 365.25 : b.ttm }))
+  const base = Object.values(BD.reg);
+  if (bCat === "Panda" && BD.pandas) { // outstanding pandas that have not traded yet, from CFETS bond information
+    const have = new Set(base.map((b) => b.code));
+    for (const p of BD.pandas) if (!have.has(p.code)) base.push({ code: p.code, name: p.name || p.code, isin: p.isin, cat: "Panda", pk: p.kind, issuer: p.issuer, cpn: p.cpn, mat: p.mat, date: null });
+  }
+  bRows = base.map((b) => ({ ...b, rt: b.mat ? (Date.parse(b.mat) - now) / 864e5 / 365.25 : b.ttm }))
     .filter((b) => (bCat === "All" || b.cat === bCat) && (b.rt == null || (b.rt >= lo && b.rt < hi)) && (!today || b.date === BD.asOf)
-      && (!q || [b.code, b.name, b.isin].some((s) => String(s || "").toLowerCase().includes(q))));
+      && (!q || [b.code, b.name, b.isin, b.issuer].some((s) => String(s || "").toLowerCase().includes(q))));
   const k = bSort.k, dir = bSort.dir;
   bRows.sort((a, b) => { const x = k === "rt" ? a.rt : a[k], y = k === "rt" ? b.rt : b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
   document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.dataset.k === k ? b.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending") : b.removeAttribute("aria-sort")));
   const show = bRows.slice(0, bLim);
-  $("#t-bonds tbody").innerHTML = show.map((b) => `<tr><td>${esc(b.code)}</td><td class="nm">${esc(b.name)}</td><td>${esc(b.isin && b.isin !== "---" ? b.isin : "–")}</td><td>${esc(b.cat)}</td><td>${b.mat ? fmtD(b.mat) : "–"}</td><td class="r">${f2(b.rt, 2)}</td><td class="r">${f2(b.y, 4)}</td><td class="r">${f2(b.w, 4)}</td><td class="r ${cls(b.chg)}">${sgn(b.chg)}</td><td class="r ${b.vs > 0 ? "pos" : b.vs < 0 ? "neg" : ""}">${sgn(b.vs)}</td><td class="r">${b.amt != null ? f2(b.amt, 1) : "–"}</td><td>${b.date === BD.asOf ? "Today" : fmtD(b.date)}</td></tr>`).join("");
-  $("#bonds-note").textContent = `${bRows.length.toLocaleString()} bonds match${bRows.length > show.length ? `; showing ${show.length}. Filter, show more, or download the CSV for all.` : "."}`;
+  const pinfo = (b) => (b.cat === "Panda" ? `<small class="pi">${[b.issuer ? esc(b.issuer) : "", b.cpn != null ? `<span style="white-space:nowrap">${f2(b.cpn, 2)}% coupon</span>` : ""].filter(Boolean).join(" · ")}</small>` : "");
+  $("#t-bonds tbody").innerHTML = show.map((b) => `<tr><td>${esc(b.code)}</td><td class="nm">${esc(b.name)}${pinfo(b)}</td><td>${esc(b.isin && b.isin !== "---" ? b.isin : "–")}</td><td>${esc(b.cat === "Panda" ? `Panda · ${b.pk || "foreign issuer"}` : b.cat)}</td><td>${b.mat ? fmtD(b.mat) : "–"}</td><td class="r">${f2(b.rt, 2)}</td><td class="r">${f2(b.y, 4)}</td><td class="r">${f2(b.w, 4)}</td><td class="r ${cls(b.chg)}">${sgn(b.chg)}</td><td class="r ${b.vs > 0 ? "pos" : b.vs < 0 ? "neg" : ""}">${sgn(b.vs)}</td><td class="r">${b.amt != null ? f2(b.amt, 1) : "–"}</td><td>${b.date === BD.asOf ? "Today" : fmtD(b.date)}</td></tr>`).join("");
+  let pn = "";
+  if (bCat === "Panda") { // count by kind, with the median spread over CGB of those that traded on the latest day
+    const by = {};
+    for (const b of bRows) (by[b.pk || "Foreign issuer"] ||= []).push(b);
+    const med = (a) => { const s = a.filter((x) => x != null).sort((x, y) => x - y); return s.length ? (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 : null; };
+    pn = " " + Object.entries(by).sort((a, b) => b[1].length - a[1].length).map(([k, a]) => {
+      const m = med(a.filter((b) => b.date === BD.asOf).map((b) => b.vs));
+      return `${k}: ${a.length}${m != null ? `, median ${sgn(m, 0)}bp over CGB` : ""}`;
+    }).join(" · ") + ` · ${bRows.filter((b) => b.date === BD.asOf).length} traded on ${fmtD(BD.asOf)}.`;
+  }
+  $("#bonds-note").textContent = `${bRows.length.toLocaleString()} bonds match${bRows.length > show.length ? `; showing ${show.length}. Filter, show more, or download the CSV for all.` : "."}${pn}`;
   $("#b-more").hidden = bRows.length <= show.length;
 }
 

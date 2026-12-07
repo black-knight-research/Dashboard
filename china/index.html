@@ -153,6 +153,7 @@ select,input[type=search]{font:inherit;font-size:14.5px;min-height:38px;padding:
 .filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
 .filters label{font-size:14.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
 #t-bonds td{padding:8px 10px;font-size:14.5px}#t-bonds td.nm{font-weight:500}
+#t-bonds td.nm small.pi{display:block;font-size:12.5px;font-weight:400;color:var(--mute);white-space:normal;min-width:16ch;line-height:1.35}
 .tbl-cap{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .tile{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);padding:14px 16px;display:grid;gap:2px;background:var(--bg)}
@@ -402,7 +403,8 @@ table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hov
   <p class="tbl-cap" id="bonds-note"></p>
   <p><button type="button" class="btn" id="b-more" hidden>Show 300 more</button></p>
   <p class="tbl-cap">Source: CFETS cash bond trading (latest and volume-weighted yields). The list keeps every bond seen trading and drops it at maturity, so untraded bonds show their last traded day. <b>vs CCDC</b> is the bond's yield minus the matching CCDC curve at its remaining maturity (CGB, CDB, ADBC, EXIM, NCD AAA, bank AAA for financials, MTN AAA for SOE and corporate, CGB for local government): positive is cheap to the curve, negative is rich. Chg is against the bond's previous traded yield.</p>
-  <h3 class="sub">Newly issued CGB and policy bank bonds</h3>
+  <p class="tbl-cap"><b>Panda</b> bonds are RMB bonds issued here by foreign borrowers. CFETS lists development-bank, foreign-government and foreign-province bonds as their own types; foreign banks' bonds are picked out by their CCDC international code (29…). The Panda filter also shows outstanding pandas that have not traded yet, with issuer and coupon from CFETS bond information, and their vs CCDC is the spread over the CGB curve. Pandas from foreign companies (MTNs and commercial paper of carmakers, multinationals and Hong Kong red chips) are not flagged by CFETS or CCDC, so they stay under SOE &amp; corporate.</p>
+  <h3 class="sub">Newly issued CGB, policy bank and panda bonds</h3>
   <div class="scroll"><table id="t-issues" class="mini"><thead><tr><th>Code</th><th>ISIN</th><th>Issuer</th><th>Type</th><th>Issue date</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
@@ -500,7 +502,7 @@ table.fq-t tbody tr[data-code]{cursor:pointer}table.fq-t tbody tr[data-code]:hov
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="ta.js?v=1"></script>
-<script src="china.js?v=2"></script>
+<script src="china.js?v=3"></script>
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>
