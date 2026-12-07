@@ -163,6 +163,19 @@ function view() {
   $("#view-body").innerHTML = P.join("");
 }
 
+// ---------------------------------------------------------------- daily recap (recap.json, written after the 18:00 SGT update)
+let RC = null;
+function recap() {
+  const box = $("#tw-recap"); if (!box || !RC || !RC.headline) return;
+  $("#recap-when").innerHTML = `<b>Daily recap · ${esc(RC.updatedLabel || RC.updated)}</b>`;
+  $("#recap-head").textContent = RC.headline;
+  $("#recap-body").innerHTML = (RC.paras || []).map((p) => `<p>${p}</p>`).join("") +
+    (RC.buckets?.length ? `<h3 class="sub">Curve buckets: rich or cheap</h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b> <span class="tag ${b.view === "Rich" ? "neg" : b.view === "Cheap" ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p></div>`).join("")}</div>` : "") +
+    (RC.data?.length ? `<h3 class="sub">Data releases and policy</h3><div class="scroll"><table class="mini"><thead><tr><th>Date</th><th>Release</th><th>Actual</th><th>Prior / consensus</th><th>Read-across for rates and TWD</th></tr></thead><tbody>${RC.data.map((r) => `<tr><td>${esc(r.date)}</td><td class="w">${esc(r.name)}</td><td class="w2">${esc(r.actual)}</td><td class="w2">${esc(r.prior)}</td><td class="n">${esc(r.impact)}</td></tr>`).join("")}</tbody></table></div>` : "") +
+    (RC.trades?.length ? `<h3 class="sub">Trade ideas</h3><ul class="trades">${RC.trades.map((t) => `<li><b>${esc(t.name)}</b> ${t.text} <span class="mute">Entry ${esc(t.entry)} · target ${esc(t.target)} · stop ${esc(t.stop)}</span></li>`).join("")}</ul>` : "");
+  box.hidden = false;
+}
+
 // ---------------------------------------------------------------- IRS: curve and table
 function irsCurve() {
   const T = IRS.tenors, lab = { now: "Latest", w1: "1 week ago", m1: "1 month ago", m3: "3 months ago", y1: "1 year ago" }, colr = { now: C.red, w1: C.ink, m1: C.blue, m3: C.gold, y1: C.mute };
@@ -434,11 +447,12 @@ function tsmc() {
 async function boot() {
   const fresh = (x) => fetch("data/" + x + "?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   fresh("news.json").then(newsBox);
-  [IRS, FX, FL, TS, SM, LV] = await Promise.all([...["irs.json", "fx.json", "flows.json", "tsmc.json", "summary.json"].map(get), fresh("live.json")]);
+  [IRS, FX, FL, TS, SM, LV, RC] = await Promise.all([...["irs.json", "fx.json", "flows.json", "tsmc.json", "summary.json"].map(get), fresh("live.json"), fresh("recap.json")]);
   palette();
   if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
   const run = (fn) => { try { fn(); } catch (e) { console.error(fn.name, e); } };
   if (IRS && FX && FL) run(view);
+  run(recap);
   if (IRS) { run(irsCurve); run(irsLive); run(tenorInit); }
   run(liveBox); run(liveInit);
   if (FX) run(fxInit);
