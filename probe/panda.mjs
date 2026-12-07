@@ -3,7 +3,7 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const CM = { Referer: "https://www.chinamoney.com.cn/chinese/zqjc/", Origin: "https://www.chinamoney.com.cn", "X-Requested-With": "XMLHttpRequest" };
 const CB = { Referer: "https://yield.chinabond.com.cn/cbweb-mn/indices/single_index_query?locale=zh_CN" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const show = (o, n = 1500) => { const s = typeof o === "string" ? o : JSON.stringify(o); return s.length > n ? s.slice(0, n) + ` …(+${s.length - n})` : s; };
+const show = (o, n = 1500) => { const s = typeof o === "string" ? o : (JSON.stringify(o) ?? String(o)); return s.length > n ? s.slice(0, n) + ` …(+${s.length - n})` : s; };
 async function call(url, { form, method = "POST", hdr = CM } = {}) {
   try {
     const r = await fetch(url, { method, headers: { "User-Agent": UA, Accept: "application/json, text/javascript, */*; q=0.01", ...(method === "POST" ? { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" } : {}), ...hdr },
@@ -32,38 +32,38 @@ const cond = await call("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondB
 console.log("status", cond.status, cond.error || "", "data keys:", Object.keys(cond.json?.data || {}));
 for (const [k, v] of Object.entries(cond.json?.data || {})) console.log(` ${k}:`, show(v, 4000));
 
-H("CFETS bond types that look foreign / panda");
-const flat = Object.values(cond.json?.data || {}).flat().filter((x) => x && typeof x === "object");
-const cands = flat.filter((x) => /国际|外国|境外|熊猫|panda|international|foreign/i.test(JSON.stringify(x)));
-console.log(show(cands, 3000));
-for (const c of cands) {
-  const code = c.code ?? c.value ?? c.bondTypeCode ?? c.id ?? Object.values(c)[0];
-  for (const field of ["bondType", "bondSpclPrjctVrty"]) {
-    const { meta, rows } = await list2({ [field]: code }, 3);
-    console.log(`\n-- ${field}=${code} (${show(c, 200)}):`, show(meta, 400));
-    if (rows[0]) console.log("   first row keys:", Object.keys(rows[0]).join(","));
-    for (const x of rows.slice(0, 45)) console.log("  ", [x.bondCode, x.bondName, x.isin, x.entyFullName, x.bondType, x.issueStartDate, x.bondDefinedCode].join(" | "));
+
+H("CFETS bond detail fields for pandas (by bondDefinedCode)");
+const det = async (dc, label) => {
+  const d = await call("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondDetailInfo", { form: { bondDefinedCode: dc } });
+  console.log(`\n-- ${label} ${dc}: status ${d.status} keys`, Object.keys(d.json?.data || {}));
+  console.log("   bondBaseInfo:", show(d.json?.data?.bondBaseInfo, 6000));
+  for (const [k, v] of Object.entries(d.json?.data || {})) if (k !== "bondBaseInfo") console.log(`   ${k}:`, show(v, 1500));
+  await sleep(400);
+};
+await det("ceehbkf65w", "24新开发银行债02BC (IDB)");
+await det("beaad80040", "26印度尼西亚债02C (sovereign)");
+for (const nm of ["大众汽车", "奔驰财务", "大华银行", "北控水务", "宝马", "德意志银行", "华润置地"]) {
+  const { meta, rows } = await list2({ bondName: nm }, 1);
+  console.log(`\n-- name search ${nm}: total ${meta?.total}`);
+  for (const x of rows.slice(0, 6)) console.log("  ", [x.bondCode, x.bondName, x.bondType, x.entyFullName, x.entyDefinedCode, x.bondDefinedCode, x.inptTp].join(" | "));
+  if (rows[0]) await det(rows[0].bondDefinedCode, rows[0].bondName);
+}
+H("CFETS bondCode search check");
+for (const f of [{ bondCode: "292480010" }, { bondName: "292480010" }]) { const { meta, rows } = await list2(f, 1); console.log(JSON.stringify(f), meta?.total, rows[0]?.bondName); }
+
+H("CFETS page discovery: bond detail page scripts and their API paths");
+for (const page of ["https://www.chinamoney.com.cn/chinese/zqjc/", "https://www.chinamoney.com.cn/chinese/zqjc/?bondDefinedCode=ceehbkf65w", "https://www.chinamoney.com.cn/english/bdInfo/"]) {
+  const r = await fetch(page, { headers: { "User-Agent": UA } }).then((x) => x.text()).catch((e) => "ERR " + e.message);
+  const srcs = [...r.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => new URL(m[1], page).href);
+  console.log(`\n-- ${page}: ${r.length} chars, scripts:`, srcs.join(" "));
+  for (const u of srcs.filter((u) => /chinamoney/.test(u) && !/jquery|bootstrap|echarts|lib\//i.test(u)).slice(0, 12)) {
+    const js = await fetch(u, { headers: { "User-Agent": UA, Referer: page } }).then((x) => x.text()).catch(() => "");
+    const apis = [...new Set([...js.matchAll(/ags\/ms\/[A-Za-z0-9_\-\/]+/g)].map((m) => m[0]))];
+    const hits = [...new Set([...js.matchAll(/.{0,60}(熊猫|注册地|境外|Panda|regist|domicile|country).{0,60}/gi)].map((m) => m[0]))].slice(0, 12);
+    console.log(`   ${u} (${js.length}): apis ${apis.join(" ")}`); if (hits.length) console.log("     hits:", show(hits, 1500));
   }
 }
-
-H("CFETS name search 熊猫");
-{ const { meta, rows } = await list2({ bondName: "熊猫" }, 2); console.log(show(meta, 300)); for (const x of rows.slice(0, 20)) console.log("  ", x.bondCode, x.bondName, x.entyFullName); }
-
-H("CFETS known pandas: list row + BondDetailInfo");
-for (const code of ["292480010", "102484068", "102000226", "2422033"]) {
-  const { rows } = await list2({ bondCode: code });
-  const x = rows[0]; console.log(`\n-- ${code}:`, show(x, 1200));
-  if (!x?.bondDefinedCode) continue;
-  const d = await call("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/BondDetailInfo", { form: { bondDefinedCode: x.bondDefinedCode } });
-  console.log("   detail keys:", Object.keys(d.json?.data || {}));
-  console.log("   bondBaseInfo:", show(d.json?.data?.bondBaseInfo, 5000));
-  for (const [k, v] of Object.entries(d.json?.data || {})) if (k !== "bondBaseInfo") console.log(`   ${k}:`, show(v, 800));
-  await sleep(400);
-}
-
-H("CFETS issuer search condition (sample)");
-{ const r = await call("https://www.chinamoney.com.cn/ags/ms/cm-u-bond-md/EntyFullNameSearchCondition"); console.log(r.status, show(Object.keys(r.json?.data || {}), 200)); }
-
 // ---------------- CCDC
 H("CCDC queryAllIndices");
 let all = await call("https://yield.chinabond.com.cn/cbweb-mn/indices/queryAllIndices?locale=zh_CN", { hdr: CB });
