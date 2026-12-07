@@ -285,6 +285,8 @@ table.fq-t{font-size:13.5px;font-variant-numeric:tabular-nums}
 table.fq-t thead th{padding:5px 4px;font-size:12px;border-top:0;text-align:left}table.fq-t thead th.r{text-align:right}
 table.fq-t td{padding:4px 4px;vertical-align:top}
 table.fq-t td:first-child{padding-left:0}table.fq-t td:last-child,table.fq-t th:last-child{padding-right:0}
+table.fq-t tr.g th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink);padding:9px 0 3px;border-bottom:1px solid var(--ink)}
+table.fq-t tbody tr.g:hover{background:none}
 table.fq-t td small{display:block;font-size:11.5px;color:var(--mute);line-height:1.25}
 table.fq-t tr.act td{font-weight:600}table.fq-t tr.act td small{font-weight:400}
 table.fq-t tr.act td:first-child{box-shadow:inset 3px 0 0 var(--red);padding-left:7px}
@@ -467,7 +469,7 @@ table.fq-t tbody tr[data-s]{cursor:pointer}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="model.js?v=1"></script>
-<script src="rates.js?v=1"></script>
+<script src="rates.js?v=2"></script>
 
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>

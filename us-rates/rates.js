@@ -88,28 +88,43 @@ function recap() {
 
 // ---------------------------------------------------------------- front SOFR futures quotes (recap side column)
 let fqSet = "SR3";
+const FQ_YEAR = 2028; // after the front six, list every remaining contract of this year
+const cy = (c) => c.y ?? 2000 + +c.s.slice(-2);
 function fq() {
   const now = new Date().toISOString().slice(0, 10);
-  const cs = D.contracts.filter((c) => c.type === fqSet && c.end > now && (c.live?.px != null || H(c.s)?.d?.length)).slice(0, 6);
+  const all = D.contracts.filter((c) => c.type === fqSet && c.end > now && (c.live?.px != null || H(c.s)?.d?.length));
+  const cs = all.filter((c, i) => i < 6 || cy(c) === FQ_YEAR), extra = cs.length > Math.min(6, all.length);
   const t = cs.map((c) => c.live?.time).filter(Boolean).sort().at(-1);
   const tm = t ? new Date(t) : null, fresh = tm && Date.now() - tm < 2.5 * 3600e3;
   const sgt = tm ? tm.toLocaleString("en-GB", { timeZone: "Asia/Singapore", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : null;
   const ct = tm ? tm.toLocaleTimeString("en-GB", { timeZone: "America/Chicago", hour: "2-digit", minute: "2-digit" }) : null;
   $("#fq-when").innerHTML = tm ? `<b>${fresh ? "Delayed" : "Last"} · ${esc(sgt)} SGT</b> (${esc(ct)} Chicago)${fresh ? "" : ` · ${fmtD(AS)} session`}` : `<b>Last · ${fmtD(AS)} session</b>`;
   const vmax = Math.max(...cs.map((c) => c.live?.vol ?? 0));
+  let yr = null;
   $("#fq-body").innerHTML = cs.map((c) => {
     const p = c.live?.px ?? px(c.s, AS), d = chg(c.s, "1D"), w = chg(c.s, "WTD");
     const prev = p != null && d.dp != null ? p - d.dp : null, vol = c.live?.vol;
     const ref = c.type === "SR3" ? `${fmtD(c.start, false)} → ${fmtD(c.end, false)}` : new Date(c.start + "T00:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
     const tip = `High ${c.live?.hi ?? "–"} · Low ${c.live?.lo ?? "–"} · Volume ${vol?.toLocaleString("en-US") ?? "–"} · WTD ${sgn(w.bp, 1)}bp · ${c.live?.src || "close"} · click for its history`;
-    return `<tr data-s="${c.s}" tabindex="0" class="${vol && vol === vmax ? "act" : ""}" title="${esc(tip)}"><td>${code(c)}<small>${esc(ref)}${vol ? " · vol " + (vol >= 1000 ? Math.round(vol / 1000) + "k" : vol) : ""}</small></td>` +
+    const g = cy(c) !== yr ? `<tr class="g"><th colspan="4" scope="rowgroup">${(yr = cy(c))}</th></tr>` : "";
+    return g + `<tr data-s="${c.s}" tabindex="0" class="${vol && vol === vmax ? "act" : ""}" title="${esc(tip)}"><td>${code(c)}<small>${esc(ref)}${vol ? " · vol " + (vol >= 1000 ? Math.round(vol / 1000) + "k" : vol) : ""}</small></td>` +
       `<td class="r">${f(p, 4).replace(/0$/, "")}<small>prev ${prev != null ? f(prev, 4).replace(/0$/, "") : "–"}</small></td>` +
       `<td class="r ${pc(d.dp)}">${d.dp == null ? "–" : sgn(d.dp, 4).replace(/0$/, "")}</td>` +
       `<td class="r">${p != null ? f(100 - p, 3) + "%" : "–"}<small class="${yc(d.bp)}">${d.bp == null ? "" : sgn(d.bp, 1) + "bp"}</small></td></tr>`;
   }).join("") || `<tr><td colspan="4">No quotes.</td></tr>`;
-  $("#fq-note").textContent = `First six listed ${fqSet === "SR3" ? "3-month" : "1-month"} SOFR contracts. Bold = most traded today. Delayed CME quotes via TradingView (about 10 minutes), refreshed hourly while Globex is open; after the close they show the last trade. Change is against the previous settlement; yield is 100 − price, with the day's move in bp (red = yields higher). Tap a contract for its history.`;
+  const nm = fqSet === "SR3" ? "3-month" : "1-month";
+  const lead = extra ? `First six listed ${nm} SOFR contracts plus the rest of ${FQ_YEAR}, grouped by contract year.`
+    : `First six listed ${nm} SOFR contracts.${fqSet === "SR1" && !all.some((c) => cy(c) >= FQ_YEAR) ? ` 1-month contracts list only 13 months ahead, so ${FQ_YEAR} months start trading in January.` : ""}`;
+  $("#fq-note").textContent = `${lead} Bold = most traded today. Delayed CME quotes via TradingView (about 10 minutes), refreshed hourly while Globex is open; after the close they show the last trade. Change is against the previous settlement; yield is 100 − price, with the day's move in bp (red = yields higher). Tap a contract for its history.`;
   const go = (e) => { const r = e.target.closest("tr[data-s]"); if (!r || (e.type === "keydown" && e.key !== "Enter")) return; $("#hist-a").value = r.dataset.s; hist(); $("#history").scrollIntoView({ behavior: "smooth", block: "start" }); };
   $("#fq-body").onclick = go; $("#fq-body").onkeydown = go;
+}
+// the side column sticks under the masthead; when the quotes make it taller than the window, stick it by its foot instead so the last rows stay in view
+function sideFit() {
+  const el = $("#recap .wrap > :first-child"); if (!el) return;
+  const fit = () => { el.style.top = Math.min(64, innerHeight - el.offsetHeight - 12) + "px"; };
+  fit(); addEventListener("resize", fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
 }
 
 // ---------------------------------------------------------------- strip sheet
@@ -415,7 +430,7 @@ Promise.all([get("sofr.json"), get("views.json"), get("commentary.json")]).then(
   seg($("#path-cmp"), Object.keys(CMP), pathCmp, (k) => { pathCmp = k; path(); });
   seg($("#drift-range"), Object.keys(DR), dRange, (k) => { dRange = k; drift(); });
   seg($("#fq-set"), ["SR3", "SR1"], fqSet, (k) => { fqSet = k; fq(); }, { SR3: "3M SOFR", SR1: "1M SOFR" });
-  recap(); strip(); curve(); path(); drift(); labInit(); spreads(); histInit(); fq();
+  recap(); strip(); curve(); path(); drift(); labInit(); spreads(); histInit(); fq(); sideFit();
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", renderAll);
 });
 })();
