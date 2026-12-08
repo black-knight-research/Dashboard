@@ -189,7 +189,30 @@ async function draw() {
   };
   leg(n - 1);
   const idx = new Map(h.d.map((d, i) => [d, i]));
-  main.subscribeCrosshairMove((pm) => { const i = pm?.time != null ? idx.get(pm.time) : null; leg(i ?? n - 1); });
+  // Hover: link the crosshair across price, MACD and RSI panes; update the legend and a floating date/level label.
+  const host = $("#ch-main"); if (getComputedStyle(host).position === "static") host.style.position = "relative";
+  const tip = document.createElement("div");
+  tip.style.cssText = "position:absolute;z-index:5;pointer-events:none;display:none;background:var(--bg,#fff);border:1px solid " + C.rule + ";border-radius:4px;padding:5px 8px;font-size:12.5px;line-height:1.4;color:" + C.ink + ";box-shadow:0 2px 6px rgba(0,0,0,.08);white-space:nowrap";
+  host.appendChild(tip);
+  const panes = [[main, ps, (i) => h.c[i]], [mc, ml, (i) => m.macd[i]], [rc, rl, (i) => r[i]]];
+  const keyOf = (t) => (t == null ? null : typeof t === "object" ? `${t.year}-${String(t.month).padStart(2, "0")}-${String(t.day).padStart(2, "0")}` : t);
+  let syncing = false;
+  panes.forEach(([c], k) => c.subscribeCrosshairMove((pm) => {
+    if (syncing) return;
+    let i = pm?.time != null ? idx.get(keyOf(pm.time)) : null;
+    if (i == null && pm?.logical != null && pm.point && pm.logical >= 0 && pm.logical < n) i = Math.round(pm.logical);
+    syncing = true;
+    panes.forEach(([o, s, val], j) => { if (j === k) return; if (i == null || val(i) == null) o.clearCrosshairPosition(); else o.setCrosshairPosition(val(i), h.d[i], s); });
+    syncing = false;
+    leg(i ?? n - 1);
+    if (i == null || !pm.point) { tip.style.display = "none"; return; }
+    const prev = i > 0 ? h.c[i - 1] : null, chg = prev == null ? null : h.c[i] - prev, pct = prev ? (chg / prev) * 100 : null;
+    tip.innerHTML = `<b>${fmtD(h.d[i])}</b><br>Close <b>${ok(h.c[i])}</b>${chg == null ? "" : ` <span style="color:${chg >= 0 ? C.blue : C.red}">${chg >= 0 ? "+" : ""}${chg.toFixed(dp)} (${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%)</span>`}${x.line ? "" : `<br><span style="color:${C.mute}">O ${ok(h.o[i])} H ${ok(h.h[i])} L ${ok(h.l[i])}</span>`}`;
+    tip.style.display = "block";
+    const W = host.clientWidth, tw = tip.offsetWidth, px = k === 0 ? pm.point.x : main.timeScale().logicalToCoordinate(i) ?? pm.point.x;
+    tip.style.left = Math.max(4, px + 14 + tw > W - 80 ? px - tw - 14 : px + 14) + "px";
+    tip.style.top = "8px";
+  }));
 }
 function techRead() {
   const x = series(cur), r = TA.read(x), dp = dpOf(x), lv = (v) => f(v, dp), dist = (a) => sgn((r.last / a - 1) * 100, 2) + "%";
