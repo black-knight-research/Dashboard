@@ -1,6 +1,6 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-08T10:59:19.490354+08:00",
+  "last_updated_sgt": "2026-12-08T12:03:20.047156+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
@@ -127,6 +127,11 @@
       "bot": "teaser",
       "messages": [
         {
+          "time_sgt": "2026-12-08T11:57:18+08:00",
+          "time_label": "Tue 8 Dec 2026, ~11:57 SGT (approx.)",
+          "markdown": "Official Nasdaq overnight last trades around 11:56am SGT Tue 8 Dec, versus Monday's close. This is still a thin overnight session.\n\n- Micron $690.50, +1.92%, up from $684.63 (+1.05%) around 10:03am\n- Arm $157.38, +2.31%, up from $155.36 (+1.00%)\n- SpaceX (SPCX) $129.84, +1.28%, up from $129.06 (+0.67%)\n- Tesla $368.79, +0.19%, up from $367.72 (−0.10%)\n\nKorea is still open until 2:30pm SGT. Around 11:36am SGT, Samsung was at 184,900 (−0.32%), SK hynix at 1,237,000 (+0.24%), and the KOSPI at 5,261.92 (+0.73%), versus Monday's close. That's a recovery from around 9:43am, when Samsung was −1.46% and SK hynix −1.30%. These aren't official closes."
+        },
+        {
           "time_sgt": "2026-12-08T10:08:22+08:00",
           "time_label": "Tue 8 Dec 2026, ~10:08 SGT (approx.)",
           "markdown": "On Micron, the Bernstein downgrade was already in yesterday's noon brief. [CNBC](https://www.cnbc.com/2026/12/07/micron-downgraded-by-bernstein-on-expected-dram-chip-pricing-peak-.html) reports that Bernstein also cut its 12-month target to $760 from $1,300. Bernstein SocGen is the same firm, not a separate SocGen downgrade.\n\nNo new Hinojosa data-centre statement in this check. I'll look again around noon."
@@ -145,11 +150,6 @@
           "time_sgt": "2026-12-08T10:08:16+08:00",
           "time_label": "Tue 8 Dec 2026, ~10:08 SGT (approx.)",
           "markdown": "X discussion surged in the 8–10pm SGT Mon 7 Dec window, right after the filings. Original posts and replies, excluding reposts: Tesla 9,388, about 3.7× the same two-hour window on the prior six days; SpaceX 6,558, about 3.1×. The next two hours stayed elevated, and by this morning the counts had come down, though they were still above a typical morning."
-        },
-        {
-          "time_sgt": "2026-12-08T10:08:15+08:00",
-          "time_label": "Tue 8 Dec 2026, ~10:08 SGT (approx.)",
-          "markdown": "Tesla and SpaceX ended merger talks on Monday. Both [Tesla's 8-K](https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm) and [SpaceX's 8-K](https://www.sec.gov/Archives/edgar/data/1181412/000162828026077534/spcx-20261207.htm) say the special committees could not agree on terms, including valuation, and both committees were dissolved. SpaceX says it will keep focusing on its stand-alone strategy. [CNBC](https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html) reported, citing sources, that the talks included a possible 10–30% premium on Tesla stock, but the sides could not agree within that range. That premium is not in the filings.\n\nBaird downgraded Tesla to Neutral and cut its target to $375 from $475; JPMorgan cut its target to $380 from $430 and kept Neutral, according to [this analyst roundup](https://eletric-vehicles.com/tesla/tesla-gets-baird-downgrade-jpmorgan-target-cut-after-spacex-talks-end/). Yorkville Ives called the end of talks a shocker and said a deal could still happen at some point. That's an analyst view, not a company statement."
         }
       ]
     },
