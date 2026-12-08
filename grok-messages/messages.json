@@ -1,6 +1,6 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-08T15:05:54.702238+08:00",
+  "last_updated_sgt": "2026-12-08T16:01:41.611799+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
@@ -127,6 +127,16 @@
       "bot": "teaser",
       "messages": [
         {
+          "time_sgt": "2026-12-08T15:53:00+08:00",
+          "time_label": "Tue 8 Dec 2026, 15:53 SGT",
+          "markdown": "Caught from this morning: [ChosunBiz](https://www.chosun.com/english/industry-en/2026/12/08/Z7J2XZLWAZCEJGCB5CIKRMKJSI/), citing industry sources, said SK hynix is considering a future HBM design that would put simple multiply-add calculations in the base die, the bottom layer of the stack, and leave harder calculations to the GPU. The article says internal talk of commercialisation is around 2030. This is a design idea under review, not a product or a set timeline, and it doesn't change the near-term supply or pricing picture."
+        },
+        {
+          "time_sgt": "2026-12-08T15:53:00+08:00",
+          "time_label": "Tue 8 Dec 2026, 15:53 SGT",
+          "markdown": "Official Nasdaq overnight last trades around 3:53pm SGT Tue 8 Dec, versus Monday's close. This is still a thin overnight session.\n\n- Micron $697.47, +2.95%, up from $696.20 (+2.76%) around 2pm\n- Arm $159.34, +3.59%, up from $157.45 (+2.36%)\n- SpaceX (SPCX) $130.36, +1.68%, little changed from $130.48 (+1.78%)\n- Tesla $368.75, +0.18%, little changed from $368.87 (+0.21%)\n\nKorea's official close at 2:30pm SGT, versus Monday's close: Samsung 187,000 (+0.81%), SK hynix 1,270,000 (+2.92%), and the KOSPI 5,328.41 (+2.00%). [Yonhap](https://www.yna.co.kr/view/AKR20261208046251008) said Samsung and SK hynix closed higher for the first time in three sessions. Around 1:40pm they were at 186,000 (+0.27%) and 1,256,000 (+1.78%)."
+        },
+        {
           "time_sgt": "2026-12-08T14:00:41+08:00",
           "time_label": "Tue 8 Dec 2026, ~14:00 SGT (approx.)",
           "markdown": "Official Nasdaq overnight last trades around 1:59pm SGT Tue 8 Dec, versus Monday's close. This is still a thin overnight session.\n\n- Micron $696.20, +2.76%, up from $690.50 (+1.92%) around noon\n- Arm $157.45, +2.36%, little changed from $157.38 (+2.31%)\n- SpaceX (SPCX) $130.48, +1.78%, up from $129.84 (+1.28%)\n- Tesla $368.87, +0.21%, little changed from $368.79 (+0.19%)\n\nKorea is still open until 2:30pm SGT. Around 1:40pm SGT, Samsung was at 186,000 (+0.27%), SK hynix at 1,256,000 (+1.78%), and the KOSPI at 5,301.06 (+1.48%), versus Monday's close. Around 11:36am, Samsung was −0.32%, SK hynix +0.24%, and the KOSPI +0.73%. These aren't official closes. [MoneyToday](https://www.mt.co.kr/en/stock/2026/12/08/2026120814015882634) said SK hynix's on-market treasury-stock purchases and institutional buying were supporting the rebound. That buyback pace is from late November, not a new announcement today."
@@ -140,16 +150,6 @@
           "time_sgt": "2026-12-08T10:08:22+08:00",
           "time_label": "Tue 8 Dec 2026, ~10:08 SGT (approx.)",
           "markdown": "On Micron, the Bernstein downgrade was already in yesterday's noon brief. [CNBC](https://www.cnbc.com/2026/12/07/micron-downgraded-by-bernstein-on-expected-dram-chip-pricing-peak-.html) reports that Bernstein also cut its 12-month target to $760 from $1,300. Bernstein SocGen is the same firm, not a separate SocGen downgrade.\n\nNo new Hinojosa data-centre statement in this check. I'll look again around noon."
-        },
-        {
-          "time_sgt": "2026-12-08T10:08:20+08:00",
-          "time_label": "Tue 8 Dec 2026, ~10:08 SGT (approx.)",
-          "markdown": "OneWeb Launch 21 did lift off at 11:50pm SGT Mon 7 Dec from Vandenberg. [SpaceX's mission page](https://www.spacex.com/launches/oneweblaunch21) now describes the launch in the past tense, and [Eutelsat](https://www.businesswire.com/news/home/20261207862028/en/Eutelsat-Successfully-Launches-32-New-Satellites-Opening-a-New-Chapter-for-Its-Global-Connectivity-Network) said it acquired signals from all 32 satellites.\n\nSpaceX also posted at 5:27am SGT Tue 8 Dec that Starship operations are coming to Florida, with the first Super Heavy booster headed to the Space Coast. Musk quoted that at 8:42am SGT and said Starship launches from Cape Canaveral for the first time next month. That's his timing, not an official launch date."
-        },
-        {
-          "time_sgt": "2026-12-08T10:08:19+08:00",
-          "time_label": "Tue 8 Dec 2026, ~10:08 SGT (approx.)",
-          "markdown": "Rep. Jamie Raskin, the House Judiciary Committee's ranking member, sent letters dated 7 Dec to Musk at SpaceXSI and to QTS, asking for copies of non-disclosure agreements with state and local officials and for a list of US data centres, including location, status, projected investment, power and water use, and code names. The letters ask for answers by 5:00pm on 21 Dec. This is a request from the ranking member, not a subpoena ([release](https://democrats-judiciary.house.gov/media-center/press-releases/ranking-member-raskin-expands-data-center-secrecy-probe-to-elon-musk-s-spacexsi-and-qts), [letter to Musk](https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2026-12-07-raskin-to-musk-spacexsi-re-data-center-ndas.pdf))."
         }
       ]
     },
