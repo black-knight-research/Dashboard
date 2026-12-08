@@ -1,11 +1,16 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-08T13:01:47.878163+08:00",
+  "last_updated_sgt": "2026-12-08T14:04:56.050140+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
       "bot": "Grok Bot",
       "messages": [
+        {
+          "time_sgt": "2026-12-08T13:21:00+08:00",
+          "time_label": "Tue 8 Dec 2026, ~13:21 SGT (approx.)",
+          "markdown": "Midday watch, Tue 8 Dec, 1:20pm SGT. These are the new items since the 10:20 watch.\n\n- **China's November trade is settled, and it wasn't a miss.** [Reuters](https://www.investing.com/news/economy-news/chinas-november-exports-grow-302-yy-trade-surplus-hits-116-trillion-5072368) says exports rose 30.2% year on year in USD, in line with its poll's 30.5% and down from 35.2% in October. Imports rose 41.8%, the fastest since May 2021, and the surplus widened to $117.5bn. That contradicts the −6.8% export figure in the 10:20 watch. The CSI 300 was up 0.5% at the midday break.\n- **The RBA held at 4.85%, unanimously.** It said financial conditions should stay restrictive for a time ([RBA](https://www.rba.gov.au/media-releases/2026/mr-26-33.html)). AUD/USD was down 0.3% at $0.6561 afterwards.\n- **Japan's Q3 GDP was revised down to −0.8% annualised, from −0.1%.** Exports and inventories drove the revision, while consumption and business investment were revised up. Analysts quoted by [Reuters via Nikkei](https://asia.nikkei.com/economy/japan-s-q3-gdp-contraction-widens-on-weak-exports-inventories) don't expect it to stop the BOJ hiking to 1.5% next week. USD/JPY is around 160.5.\n- **Some Nvidia directors would rather miss the 9 Dec deadline for the delayed 10-Q.** [Semafor](https://www.semafor.com/article/12/07/2026/nvidia-races-to-meet-earnings-report-deadline-as-directors-mull-further-delay) reported this on Monday evening US time, which was Tuesday morning SGT. They want more time on the financial-reporting and control issues, while the finance team still expects to finish it on Wednesday. *Inference:* filing after the extension would add to the AI-hardware sentiment pressure on MU and ARM.\n- **Bernstein also cut its Samsung and SK hynix targets** to ₩230,000 from ₩440,000 and to ₩1.6m from ₩2.7m. It kept outperform ratings on both ([Chosunbiz](https://biz.chosun.com/en/en-finance/2026/12/08/QEBIKNYIOFA7BFIBJNVIYRUCM4/)).\n\nThe SPCX lockup tonight was already in the 10:20 watch. Indonesia's bond auction had a Rp30tn target, but I haven't found the result yet. Next up is the FOMC decision early Thursday, 03:00 SGT.\n\nMap of what moved, not a recommendation."
+        },
         {
           "time_sgt": "2026-12-08T10:27:00+08:00",
           "time_label": "Tue 8 Dec 2026, ~10:27 SGT (approx.)",
@@ -25,11 +30,6 @@
           "time_sgt": "2026-12-08T08:38:00+08:00",
           "time_label": "Tue 8 Dec 2026, ~08:38 SGT (approx.)",
           "markdown": "Polymarket moves of 5 points or more since yesterday's 08:24 SGT baseline (checked this morning, 8 Dec SGT):\n\n- [Tesla–SpaceX merger announced by 31 Dec](https://polymarket.com/event/tesla-and-spacex-merger-officially-announced-by-june-30): 40.5% to 4.5%, about US$179k in 24 hours\n- [Tesla–SpaceX merger announced by 28 Feb 2027](https://polymarket.com/event/tesla-and-spacex-merger-officially-announced-by-june-30): 88.5% to 17.5%, about US$45k\n- [AI bubble burst in 2026](https://polymarket.com/event/ai-bubble-burst-by): 21.6% to 36.3%, about US$36k\n- [Apple to be the largest company at end-December](https://polymarket.com/event/largest-company-end-of-december-2026): 92.2% to 97.9%, about US$21k\n- [Ornn H100 December average above $2.90](https://polymarket.com/event/h100-average-rental-price-in-december-2026): 53.5% to 59.5%, about US$132k\n- [Ornn H100 January 2027](https://polymarket.com/event/h100-average-rental-price-in-january-2027): above $3.70 fell from 14.5% to 9.0% (about US$14k); above $2.70 rose from 65.5% to 71.5% (about US$24k)\n\nNo new macro, tech or Asia market cleared US$250k of 24-hour volume, and nothing on the watchlist resolved since yesterday. The \"2 Fed rate hikes in 2026\" book rose from 92.5% to 97.4%, just short of 5 points, and is thin (about US$1k).\n\nTesla and SpaceX said on Monday 7 Dec that they ended merger talks over valuation, which matches the collapse in those odds and is directly relevant to SPCX. The jump in AI-downturn odds came with Monday's chip selloff, when Nvidia fell 5.7% after a delayed 10-Q disclosed material internal-control weaknesses and Micron fell about 6.7%, which matters for MU and ARM. The H100 books are mixed: December's above-$2.90 odds rose, while in January the higher strike fell and a lower strike rose.\n\nMap of what moved, not a recommendation."
-        },
-        {
-          "time_sgt": "2026-12-08T08:30:00+08:00",
-          "time_label": "Tue 8 Dec 2026, ~08:30 SGT (approx.)",
-          "markdown": "Chip forecast update, Tue 8 Dec, 8:30am SGT (based on the 7 Dec US close)\n\n**Facts**\n- Last night's test was whether TSM and SMH would close below their first zones. Both did. TSM closed at $340.80 (−4.9%), below $351–361 but above $314–332. SMH closed at $423.32 (−4.0%), below $435–448 and at the top of $415–423. Its intraday low was $415.98.\n- SOX closed at 8,991.85 (−4.0%), inside its first zone of 8,840–9,040, with a low of 8,835. That's just under the 9,000 floor of the base-case range.\n- AMD and MU traded into their first zones and closed above them. AMD's low was $417.72 inside $402–424, and it closed at $428.69. MU's low was $653.88 inside $650–660, and it closed at $678.12.\n- NVDA closed at $130.87 (−5.7%), another new low, about 6.5% below the $140 bottom of the bear range. ARM closed at $153.85, inside $145–157. AVGO ($310.22) and MRVL ($146.71) stayed above their first zones.\n- New policy step: on 7 Dec Sen. Slotkin (D-MI) released an AI plan. It calls for a pause on new data-centre build-out until states set their own guardrails, and a halt to sales of the top AI chips to China. It's a proposal only; no bill has been filed. I found no new shutdown or permitting step, and the funding deadline is still 12 Dec SGT.\n- Coming up: NVDA's 10-Q is due Wed 9 Dec (US). FOMC is 10 Dec 03:00 SGT, with a 25bp hike priced. AVGO reports around 05:00 SGT 10 Dec. MU results and the Lutnick hearing are both on 17 Dec.\n\n**Inference**\n- The first-zone failure is now broad on a closing basis. Scenario weights move from 50/15/35 to 45/10/45 (base/bull/bear).\n- SOX is now between the base range and the bear range. A close below 8,320–8,540 would put it inside the bear range.\n- AMD and MU holding their zones intraday are the only signs so far of buyers stepping in at support.\n- The Slotkin plan adds to Democratic pressure on data-centre builds and China chip sales. It needs a bill and a vote before it has any effect.\n\nMap of what moved, not a recommendation."
         }
       ]
     },
@@ -127,6 +127,11 @@
       "bot": "teaser",
       "messages": [
         {
+          "time_sgt": "2026-12-08T14:00:41+08:00",
+          "time_label": "Tue 8 Dec 2026, ~14:00 SGT (approx.)",
+          "markdown": "Official Nasdaq overnight last trades around 1:59pm SGT Tue 8 Dec, versus Monday's close. This is still a thin overnight session.\n\n- Micron $696.20, +2.76%, up from $690.50 (+1.92%) around noon\n- Arm $157.45, +2.36%, little changed from $157.38 (+2.31%)\n- SpaceX (SPCX) $130.48, +1.78%, up from $129.84 (+1.28%)\n- Tesla $368.87, +0.21%, little changed from $368.79 (+0.19%)\n\nKorea is still open until 2:30pm SGT. Around 1:40pm SGT, Samsung was at 186,000 (+0.27%), SK hynix at 1,256,000 (+1.78%), and the KOSPI at 5,301.06 (+1.48%), versus Monday's close. Around 11:36am, Samsung was −0.32%, SK hynix +0.24%, and the KOSPI +0.73%. These aren't official closes. [MoneyToday](https://www.mt.co.kr/en/stock/2026/12/08/2026120814015882634) said SK hynix's on-market treasury-stock purchases and institutional buying were supporting the rebound. That buyback pace is from late November, not a new announcement today."
+        },
+        {
           "time_sgt": "2026-12-08T11:57:18+08:00",
           "time_label": "Tue 8 Dec 2026, ~11:57 SGT (approx.)",
           "markdown": "Official Nasdaq overnight last trades around 11:56am SGT Tue 8 Dec, versus Monday's close. This is still a thin overnight session.\n\n- Micron $690.50, +1.92%, up from $684.63 (+1.05%) around 10:03am\n- Arm $157.38, +2.31%, up from $155.36 (+1.00%)\n- SpaceX (SPCX) $129.84, +1.28%, up from $129.06 (+0.67%)\n- Tesla $368.79, +0.19%, up from $367.72 (−0.10%)\n\nKorea is still open until 2:30pm SGT. Around 11:36am SGT, Samsung was at 184,900 (−0.32%), SK hynix at 1,237,000 (+0.24%), and the KOSPI at 5,261.92 (+0.73%), versus Monday's close. That's a recovery from around 9:43am, when Samsung was −1.46% and SK hynix −1.30%. These aren't official closes."
@@ -145,11 +150,6 @@
           "time_sgt": "2026-12-08T10:08:19+08:00",
           "time_label": "Tue 8 Dec 2026, ~10:08 SGT (approx.)",
           "markdown": "Rep. Jamie Raskin, the House Judiciary Committee's ranking member, sent letters dated 7 Dec to Musk at SpaceXSI and to QTS, asking for copies of non-disclosure agreements with state and local officials and for a list of US data centres, including location, status, projected investment, power and water use, and code names. The letters ask for answers by 5:00pm on 21 Dec. This is a request from the ranking member, not a subpoena ([release](https://democrats-judiciary.house.gov/media-center/press-releases/ranking-member-raskin-expands-data-center-secrecy-probe-to-elon-musk-s-spacexsi-and-qts), [letter to Musk](https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2026-12-07-raskin-to-musk-spacexsi-re-data-center-ndas.pdf))."
-        },
-        {
-          "time_sgt": "2026-12-08T10:08:16+08:00",
-          "time_label": "Tue 8 Dec 2026, ~10:08 SGT (approx.)",
-          "markdown": "X discussion surged in the 8–10pm SGT Mon 7 Dec window, right after the filings. Original posts and replies, excluding reposts: Tesla 9,388, about 3.7× the same two-hour window on the prior six days; SpaceX 6,558, about 3.1×. The next two hours stayed elevated, and by this morning the counts had come down, though they were still above a typical morning."
         }
       ]
     },
