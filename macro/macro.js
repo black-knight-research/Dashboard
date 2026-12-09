@@ -29,7 +29,7 @@ function changes(x) {
   return { d1: chg(x, h.c.at(-2)), wtd: chg(x, at(h, lastFri(d))), mtd: chg(x, at(h, prevMonthEnd(d))), ytd: chg(x, at(h, (+d.slice(0, 4) - 1) + "-12-31")) };
 }
 const unitTxt = (x) => (isY(x) ? "bp" : "%");
-const cls = (x, v) => (v == null || Math.abs(v) < 1e-9 ? "" : isY(x) ? (v > 0 ? "neg" : "pos") : v > 0 ? "pos" : "neg");
+const cls = (x, v) => (v == null || Math.abs(v) < 1e-9 ? "" : v > 0 ? "pos" : "neg");
 
 // spreads and ratios built from closes
 const SPREADS = [
