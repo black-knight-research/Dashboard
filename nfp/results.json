@@ -567,6 +567,6 @@
  },
  "ic_ref_known": false,
  "adp_source": "vint_adpmnusnersa.csv",
- "cutoff": "2026-12-05",
+ "cutoff": "2026-12-09",
  "revision_mae": 62.2
 }
