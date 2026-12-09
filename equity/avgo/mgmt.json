@@ -1,31 +1,20 @@
 {
  "ticker": "AVGO",
- "asof": "2026-10-11",
+ "asof": "2026-12-09",
  "quarter": {
-  "en": "Q3 FY2026 (July quarter)",
-  "zh": "2026 财年第三季（7 月季度）"
+  "en": "Q4 FY2026 (October quarter)",
+  "zh": "2026 财年第四季（10 月季度）"
  },
- "reported": "2026-09-02",
+ "reported": "2026-12-09",
  "timing": "amc",
- "pre_close": 367.24,
- "react": {
-  "date": "2026-09-03",
-  "close": 357.16,
-  "pct": -2.7
- },
- "since": {
-  "date": "2026-10-09",
-  "close": 361.54,
-  "pct": -1.6
- },
  "review": {
   "en": [
-   "Revenue rose 86% to $29.6B and adjusted EPS of $3.32 beat $3.22; free cash flow was $13.7B. AI chip revenue more than tripled, and the Q4 guide of $34.8B includes $21.7B of AI revenue (+236%). CEO Hock Tan raised the fiscal 2027 AI revenue target to $115B from over $100B and set $230B for 2028, saying supply is secured for both. The catch is margin: Q4 gross margin is guided to about 73%, down five points, because custom XPUs carry costly memory. Amie Thuener is the new CFO.",
-   "Shares slipped 3% after hours and closed 2.7% lower the next day: the Q4 revenue guide landed between analysts' estimates rather than above them, and lower margins left the debate on custom-chip profitability open. The mid-September AI-slowdown scare pushed the stock to $339 on Sep 15, 8% below the pre-report close. It recovered to about $376 in early October and now sits just below its pre-report price."
+   "Revenue rose 97% to a record $35.4B, ahead of the $34.8B guide and about $34.9B expected, and adjusted EPS of $3.91 beat estimates of $3.81–3.83; GAAP EPS was $3.22. AI chip revenue rose 245% to $22.3B and software 28% to $8.9B. Q1 is guided to $38.7B, above estimates of roughly $37–37.6B, with $26.0B from AI. CEO Hock Tan raised the fiscal 2027 AI revenue target to $125B from $115B on the call and expects four XPUs in volume production for four AI model customers. Non-GAAP gross margin fell to 72.6% from 75.0% in Q3, while CFO Amie Thuener expects to hold operating margin at 66%. The board raised the dividend 11% to $0.72 and approved a buyback of up to $20B.",
+   "The stock closed at $316.37 before the release, up 1.4% on the day, and rose about 3% after hours to around $326. The first regular session after the report is Dec 10. It had fallen 14% since the September report: first to $291.53 on Nov 5 in the post-election AI selloff, then 12% on Nov 20 and 8% on Dec 4, the latter after a report that OpenAI's revenue had stalled. A higher 2027 target answers the demand question better than the customer-financing one."
   ],
   "zh": [
-   "营收增长 86% 至 296 亿美元，经调整每股收益 3.32 美元高于 3.22 美元，自由现金流 137 亿美元。AI 芯片营收增长逾两倍，第四季营收指引 348 亿美元，其中 AI 营收 217 亿美元（+236%）。CEO 陈福阳将 2027 财年 AI 营收目标由超过 1,000 亿美元上调至 1,150 亿美元，并首次给出 2028 财年 2,300 亿美元目标，称两年的供应均已锁定。隐忧是毛利率：第四季毛利率指引约 73%，下降五个百分点，因定制 XPU 含有昂贵的内存。Amie Thuener 为新任 CFO。",
-   "盘后下跌 3%，次日收跌 2.7%：第四季营收指引落在分析师预期区间内而非明显高于预期，毛利率下滑令定制芯片盈利能力之争悬而未决。9 月中旬 AI 放缓担忧令股价在 9 月 15 日跌至 339 美元，较财报前收盘低 8%。10 月初回升至约 376 美元，目前略低于财报前价位。"
+   "营收增长 97% 至创纪录的 354 亿美元，高于 348 亿的指引及约 349 亿的预期；经调整每股收益 $3.91，高于 $3.81–3.83 的预期，GAAP 每股收益 $3.22。AI 芯片营收增长 245% 至 223 亿，软件增长 28% 至 89 亿。第一季营收指引 387 亿，高于约 370–376 亿的预期，其中 AI 260 亿。CEO 陈福阳在电话会上将 2027 财年 AI 营收目标由 1,150 亿美元上调至 1,250 亿，并预计为四家 AI 模型客户量产四款 XPU。非GAAP毛利率由 Q3 的 75.0% 降至 72.6%，CFO Amie Thuener 预计营业利润率维持在 66%。董事会将股息上调 11% 至 $0.72，并批准至多 200 亿美元回购。",
+   "公布前收盘价 $316.37，当日上涨 1.4%，盘后再涨约 3% 至 $326 附近。财报后首个常规交易日为 12 月 10 日。自 9 月财报以来股价已累计下跌 14%：先是 11 月 5 日选举后 AI 抛售中跌至 $291.53，随后 11 月 20 日跌 12%，12 月 4 日在 OpenAI 营收停滞的报道后跌 8%。上调 2027 年目标回应了需求疑虑，但客户融资问题仍未解决。"
   ]
  },
  "ceo": {
@@ -52,12 +41,24 @@
  },
  "sources": [
   {
-   "t": "Q3 FY26 analysis (INDmoney)",
-   "u": "https://www.indmoney.com/blog/us-stocks/broadcom-q3-earnings-analysis-avgo-stock"
+   "t": "Q4 FY26 results (Broadcom 8-K)",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm"
   },
   {
-   "t": "Q3 FY26 call transcript",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-q3-2026-earnings-212843048.html"
+   "t": "Q4 FY26 results and call (CNBC)",
+   "u": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
+  },
+  {
+   "t": "Q4 FY26 call comments (The Fly)",
+   "u": "https://www.tipranks.com/news/the-fly/broadcom-sees-q1-ai-revenue-26b-up-209-thefly-news"
+  },
+  {
+   "t": "After-hours price (Stock Analysis)",
+   "u": "https://stockanalysis.com/stocks/avgo/transcripts/"
+  },
+  {
+   "t": "Dec 4 drop (TheStreet)",
+   "u": "https://finance.yahoo.com/technology/ai/articles/broadcoms-115b-ai-promise-faces-213300203.html"
   },
   {
    "t": "CFO transition",

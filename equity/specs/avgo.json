@@ -4,12 +4,12 @@
  "exchange": "NASDAQ",
  "name": "Broadcom",
  "shares": 4773600000.0,
- "beta": "1.48",
+ "beta": "1.50",
  "snapshot": {
-  "price": "$361.54",
-  "date": "Oct 9, 2026",
-  "mcap": "$1.73T",
-  "range": "$290–495"
+  "price": "$316.37",
+  "date": "Dec 9, 2026",
+  "mcap": "$1.51T",
+  "range": "$278–495"
  },
  "eyebrow": {
   "en": "Broadcom Inc. · Common stock · Palo Alto, California",
@@ -20,56 +20,56 @@
   "zh": "为谷歌、Meta、OpenAI 打造定制 AI 芯片，<em>外加软件印钞机</em>。"
  },
  "lede": {
-  "en": "Broadcom designs custom AI accelerators (XPUs) and the networking chips that connect them, and owns VMware. AI semiconductor revenue tripled to $16.7B last quarter and is guided to $21.7B next, with management talking about roughly $115B of AI revenue in fiscal 2027. Two guides in a row landed just below what the market hoped, and AI mix is pulling gross margin down.",
-  "zh": "博通设计定制 AI 加速器（XPU）及连接它们的网络芯片，并拥有 VMware。上季 AI 半导体营收增至三倍达 167 亿美元，下季指引 217 亿，管理层提及 2027 财年 AI 营收约 1,150 亿美元。但连续两次指引略低于市场期望，且 AI 占比上升正在拉低毛利率。"
+  "en": "Broadcom designs custom AI accelerators (XPUs) and the networking chips that connect them, and owns VMware. Q4 FY26 revenue rose 97% to $35.4B, with AI chip sales up 245% to $22.3B. It guided Q1 to $38.7B, including $26.0B from AI, and raised its fiscal 2027 AI target to $125B from $115B. The stock rose about 3% after hours on Dec 9, though AI mix keeps pulling gross margin down.",
+  "zh": "博通设计定制 AI 加速器（XPU）及连接它们的网络芯片，并拥有 VMware。FY26 第四季营收增长 97% 至 354 亿美元，AI 芯片销售增长 245% 至 223 亿美元。第一季营收指引 387 亿美元，其中 AI 260 亿；2027 财年 AI 营收目标由 1,150 亿美元上调至 1,250 亿。12 月 9 日盘后股价上涨约 3%，但 AI 占比上升仍在拉低毛利率。"
  },
  "valuation": {
   "k": {
    "en": "P/E (forward)",
    "zh": "市盈率（预期）"
   },
-  "v": "~19×",
+  "v": "~16×",
   "s": {
-   "en": "consensus next-year EPS · trailing GAAP ~46×",
-   "zh": "一致预期下年每股收益 · GAAP 历史约 46 倍"
+   "en": "FY27 consensus EPS from before the report · trailing GAAP ~34×",
+   "zh": "财报前 FY27 一致预期每股收益 · GAAP 历史约 34 倍"
   }
  },
  "analysts": {
   "k": {
-   "en": "Q4 FY26 guide",
-   "zh": "FY26 Q4 指引"
+   "en": "Q1 FY27 guide",
+   "zh": "FY27 Q1 指引"
   },
-  "v": "$34.8B",
+  "v": "$38.7B",
   "s": {
-   "en": "AI $21.7B · op. margin ~66% · GM ~73%",
-   "zh": "AI 217 亿 · 营业利润率约 66% · 毛利率约 73%"
+   "en": "AI $26.0B · op. margin ~66% · 47 analysts, mean target $517",
+   "zh": "AI 260 亿 · 营业利润率约 66% · 47 位分析师，平均目标价 $517"
   }
  },
  "earnings": {
-  "v": "Dec 9",
+  "v": "Early Mar",
   "s": {
-   "en": "Q4 FY26 · after the close · call 5pm ET",
-   "zh": "FY26 第四季 · 盘后 · 美东下午5点电话会"
+   "en": "Q1 FY27 · date not yet confirmed",
+   "zh": "FY27 第一季 · 日期待确认"
   }
  },
  "sub_price": {
-  "en": "Daily closes with the 50-day average. The stock fell after both the June and September reports despite record AI sales, and is 27% below its June high.",
-  "zh": "每日收盘价与50日均线。尽管 AI 营收创新高，6月与9月两次财报后股价均下跌，目前较6月高点低 27%。"
+  "en": "Daily closes with the 50-day average. The stock fell after both the June and September reports, rose about 3% after hours on the December one, and closed on Dec 9 36% below its June high.",
+  "zh": "每日收盘价与50日均线。6月与9月两次财报后股价均下跌，12月财报后盘后上涨约 3%；12月9日收盘价较6月高点低 36%。"
  },
  "sub_rev": {
-  "en": "Revenue in US$ millions, with GAAP gross margin on the right axis. Broadcom's fiscal year ends around November 1; VMware is included from Q1 FY24. The last bar is company guidance.",
-  "zh": "营收单位为百万美元，右轴为 GAAP 毛利率。博通财年约在11月1日结束；FY24 第一季起计入 VMware。最后一根柱为公司指引。"
+  "en": "Revenue in US$ millions, with gross margin on the right axis. Both margins leave out restructuring charges, and gross margin also leaves out amortization of acquired intangibles; with those costs, Q4 FY26 GAAP margins were 67.7% gross and 54.8% operating. Broadcom's fiscal year ends around November 1; VMware is included from Q1 FY24. The last bar is company guidance.",
+  "zh": "营收单位为百万美元，右轴为毛利率。两项利润率均不含重组费用，毛利率另不含收购无形资产摊销；计入后，FY26 第四季 GAAP 毛利率为 67.7%、营业利润率为 54.8%。博通财年约在11月1日结束；FY24 第一季起计入 VMware。最后一根柱为公司指引。"
  },
  "rev_cells": [
   {
    "k": {
-    "en": "Q3 FY26",
-    "zh": "FY26 Q3"
+    "en": "Q4 FY26",
+    "zh": "FY26 Q4"
    },
-   "v": "$29.6B",
+   "v": "$35.4B",
    "s": {
-    "en": "+86% YoY · record",
-    "zh": "同比 +86% · 创纪录"
+    "en": "+97% YoY · record",
+    "zh": "同比 +97% · 创纪录"
    }
   },
   {
@@ -77,10 +77,10 @@
     "en": "AI semiconductors",
     "zh": "AI 半导体"
    },
-   "v": "$16.7B",
+   "v": "$22.3B",
    "s": {
-    "en": "+221% YoY · 56% of sales",
-    "zh": "同比 +221% · 占营收 56%"
+    "en": "+245% YoY · 63% of sales",
+    "zh": "同比 +245% · 占营收 63%"
    }
   },
   {
@@ -88,10 +88,10 @@
     "en": "Semiconductors",
     "zh": "半导体"
    },
-   "v": "$20.8B",
+   "v": "$26.5B",
    "s": {
-    "en": "+127% YoY",
-    "zh": "同比 +127%"
+    "en": "+140% YoY",
+    "zh": "同比 +140%"
    }
   },
   {
@@ -99,10 +99,10 @@
     "en": "Infrastructure software",
     "zh": "基础设施软件"
    },
-   "v": "$8.75B",
+   "v": "$8.91B",
    "s": {
-    "en": "+29% YoY · ~84% op. margin",
-    "zh": "同比 +29% · 营业利润率约 84%"
+    "en": "+28% YoY · 25% of sales",
+    "zh": "同比 +28% · 占营收 25%"
    }
   },
   {
@@ -110,21 +110,21 @@
     "en": "Free cash flow",
     "zh": "自由现金流"
    },
-   "v": "$13.7B",
+   "v": "$13.3B",
    "s": {
-    "en": "46% of revenue",
-    "zh": "占营收 46%"
+    "en": "38% of revenue · 46% in Q3",
+    "zh": "占营收 38% · Q3 为 46%"
    }
   },
   {
    "k": {
-    "en": "FY26 AI revenue",
-    "zh": "FY26 AI 营收"
+    "en": "FY27 AI target",
+    "zh": "FY27 AI 目标"
    },
-   "v": "~$58B",
+   "v": "$125B",
    "s": {
-    "en": "raised from $56B · FY27 ~$115B",
-    "zh": "由 560 亿上调 · FY27 约 1,150 亿"
+    "en": "raised from $115B · FY26 ~$58B",
+    "zh": "由 1,150 亿上调 · FY26 约 580 亿"
    }
   }
  ],
@@ -136,8 +136,8 @@
     "zh": "AI 营收增速"
    },
    "p": {
-    "en": "AI revenue goes from $8.4B in Q1 to a guided $21.7B in Q4 FY26. Management laid out about $115B for FY27 and about $230B for FY28, and says supply is secured for FY27.",
-    "zh": "AI 营收由 FY26 Q1 的 84 亿美元增至 Q4 指引的 217 亿。管理层给出 FY27 约 1,150 亿、FY28 约 2,300 亿的展望，并表示 FY27 供应已锁定。"
+    "en": "AI revenue went from $8.4B in Q1 to $22.3B in Q4 FY26 and is guided to $26.0B in Q1 FY27. Management raised the FY27 target to $125B from $115B; after Q1 that needs about $33B a quarter. In September it outlined about $230B for FY28.",
+    "zh": "AI 营收由 FY26 Q1 的 84 亿美元增至 Q4 的 223 亿，FY27 Q1 指引 260 亿。管理层将 FY27 目标由 1,150 亿上调至 1,250 亿，意味着 Q1 之后每季需约 330 亿。9 月曾给出 FY28 约 2,300 亿的展望。"
    }
   },
   {
@@ -147,8 +147,8 @@
     "zh": "客户阵容"
    },
    "p": {
-    "en": "Shipping TPUs for Google and Anthropic, OpenAI's first custom accelerator, and Meta's MTIA from Q4. XPU shipments rose more than 3.5 times in a year.",
-    "zh": "为谷歌和 Anthropic 出货 TPU，交付 OpenAI 首款定制加速器，Q4 起出货 Meta 的 MTIA。XPU 出货量一年增长逾 3.5 倍。"
+    "en": "XPU revenue grew 270% in Q4 and was about 75% of AI revenue. Broadcom expects to ship four different XPUs in high volume to four frontier AI model customers in FY27, and at least four next-generation XPUs in FY28.",
+    "zh": "Q4 XPU 营收增长 270%，约占 AI 营收 75%。博通预计 FY27 向四家前沿 AI 模型客户大批量出货四款 XPU，FY28 至少出货四款新一代 XPU。"
    }
   },
   {
@@ -158,30 +158,30 @@
     "zh": "毛利结构"
    },
    "p": {
-    "en": "XPUs carry more memory content and lower margins than software. Gross margin fell 210 basis points to 75% in Q3 and is guided to about 73% in Q4.",
-    "zh": "XPU 内存含量较高，毛利率低于软件。Q3 毛利率下降 210 个基点至 75%，Q4 指引约 73%。"
+    "en": "XPUs carry more memory content and lower margins than software. Non-GAAP gross margin fell to 72.6% in Q4 from 75.0% in Q3 and 77.9% a year earlier. Operating leverage offset it: non-GAAP operating margin was 66.5%, with about 66% guided for Q1.",
+    "zh": "XPU 内存含量较高，毛利率低于软件。Q4 非GAAP毛利率降至 72.6%，Q3 为 75.0%，上年同期为 77.9%。经营杠杆抵消了影响：非GAAP营业利润率 66.5%，Q1 指引约 66%。"
    }
   },
   {
    "kind": "watch",
    "h": {
-    "en": "High expectations",
-    "zh": "预期过高"
+    "en": "Cash conversion",
+    "zh": "现金转化"
    },
    "p": {
-    "en": "The Q4 revenue guide of $34.8B came in just under the $35.0B consensus, and the stock fell about 5% after hours, as it did in June.",
-    "zh": "Q4 营收指引 348 亿美元，略低于 350 亿一致预期，盘后股价跌约 5%，与6月如出一辙。"
+    "en": "Receivables rose by $6.2B in the quarter to $19.9B, nearly three times a year ago, and inventory more than doubled over the year to $5.7B. Free cash flow of $13.3B was slightly below Q3 despite $5.9B more revenue.",
+    "zh": "应收账款单季增加 62 亿至 199 亿美元，接近上年同期的三倍；库存一年内增加逾一倍至 57 亿。营收较 Q3 多 59 亿，自由现金流 133 亿却略低于 Q3。"
    }
   },
   {
    "kind": "risk",
    "h": {
-    "en": "Customer concentration",
-    "zh": "客户集中"
+    "en": "Customer concentration and financing",
+    "zh": "客户集中与融资"
    },
    "p": {
-    "en": "A handful of hyperscalers and AI labs buy most of the AI output. A delay in one program or a shift to in-house design would show up quickly.",
-    "zh": "少数超大规模云厂商与 AI 实验室买走大部分 AI 产品。任何一个项目延迟或客户转向自研都会迅速反映在业绩上。"
+    "en": "The top five end customers made up about 55% of Q3 revenue. Broadcom also backs some customers' AI rack leases, with a maximum undiscounted liability of about $29B disclosed in its August-quarter filing, so a funding gap at an AI lab would hit both orders and guarantees.",
+    "zh": "前五大终端客户约占 Q3 营收 55%。博通还为部分客户的 AI 机架租赁提供担保，8 月季度报告披露最高未折现负债约 290 亿美元。若 AI 实验室资金出现缺口，订单与担保将同时受影响。"
    }
   },
   {
@@ -191,32 +191,21 @@
     "zh": "债务"
    },
    "p": {
-    "en": "Broadcom carries about $59B of debt against $24B of cash, mostly from the VMware deal, though free cash flow covers it comfortably.",
-    "zh": "博通债务约 590 亿美元、现金 240 亿，主要来自 VMware 收购，但自由现金流足以覆盖。"
+    "en": "Broadcom carries $57.2B of debt, mostly from the VMware deal, against $28.6B of cash. It repaid $2.3B in Q4, has no short-term debt, and one year of free cash flow would cover most of what is left.",
+    "zh": "博通债务 572 亿美元，主要来自 VMware 收购；现金 286 亿。Q4 偿还 23 亿，无短期债务，一年自由现金流即可覆盖大部分余额。"
    }
   }
  ],
  "calendar": [
   {
-   "date": "Dec 9, 2026",
+   "date": "Dec 31, 2026",
    "h": {
-    "en": "Q4 FY26 earnings",
-    "zh": "FY26 第四季财报"
+    "en": "Higher dividend paid",
+    "zh": "上调后的股息派发"
    },
    "p": {
-    "en": "Guide: about $34.8B revenue, including $21.7B of AI semiconductors and $8.7B of software.",
-    "zh": "指引：营收约 348 亿美元，其中 AI 半导体 217 亿、软件 87 亿。"
-   }
-  },
-  {
-   "date": "Q4 FY26",
-   "h": {
-    "en": "Meta MTIA shipments",
-    "zh": "Meta MTIA 出货"
-   },
-   "p": {
-    "en": "Broadcom expects production shipments of Meta's custom accelerator to begin this quarter.",
-    "zh": "博通预计本季开始量产出货 Meta 的定制加速器。"
+    "en": "$0.72 a share, up 11% from $0.65, for holders of record on Dec 21.",
+    "zh": "每股 $0.72，较 $0.65 上调 11%，股权登记日为12月21日。"
    }
   },
   {
@@ -226,27 +215,42 @@
     "zh": "FY27 第一季财报"
    },
    "p": {
-    "en": "First quarter against the ~$115B FY27 AI outlook.",
-    "zh": "对照 FY27 约 1,150 亿 AI 展望的首个季度。"
+    "en": "Guide: about $38.7B revenue, including $30.1B of semiconductors with $26.0B from AI. Date not yet confirmed; early March fits past years.",
+    "zh": "指引：营收约 387 亿美元，其中半导体 301 亿，含 AI 260 亿。日期待确认，按往年惯例为3月初。"
+   }
+  },
+  {
+   "date": "Dec 31, 2027",
+   "h": {
+    "en": "Buyback authorization ends",
+    "zh": "回购授权到期"
+   },
+   "p": {
+    "en": "The board approved up to $20B of repurchases through this date. Broadcom bought back no stock under its program in Q3 or Q4.",
+    "zh": "董事会批准在此日期前回购至多 200 亿美元。博通在 Q3 与 Q4 均未按计划回购。"
    }
   }
  ],
  "sources": [
   [
-   "Q3 FY26 results and Q4 guidance (Jain)",
-   "https://jain.com/broadcom-q3-fy2026-ai-chip-revenue-custom-accelerators"
+   "Q4 FY26 results and Q1 guidance (Broadcom 8-K)",
+   "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm"
   ],
   [
-   "Q3 FY26 earnings call highlights",
-   "https://defenseworld.net/2026/09/04/broadcom-q3-earnings-call-highlights.html"
+   "FY27 AI target raised to $125B on the call (CNBC)",
+   "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
   ],
   [
-   "FY26 AI outlook raised to $58B (AlphaPilot)",
-   "https://alphapilot.tech/discover/broadcom-lifts-fy26-ai-revenue-to-58b-decoding-the-xpu-line-of-sight"
+   "Q4 FY26 call: XPU and segment guidance (The Fly)",
+   "https://www.tipranks.com/news/the-fly/broadcom-sees-q1-ai-revenue-26b-up-209-thefly-news"
   ],
   [
-   "Market reaction to the Q4 guide (Depthgrid)",
-   "https://depthgrid.in/2026/09/broadcom-ai-chip-earnings-q3-2026.html"
+   "Q3 FY26 Form 10-Q: lease backstop, customer concentration",
+   "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000080/avgo-20260802.htm"
+  ],
+  [
+   "Q3 FY26 call transcript: FY28 AI outlook",
+   "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-q3-2026-earnings-212843048.html"
   ],
   [
    "Quarterly income statement (Stock Analysis)",
@@ -257,23 +261,15 @@
    "https://investors.broadcom.com/"
   ],
   [
-   "Price, market cap, beta and analyst targets: Yahoo Finance and Stocklake, as of Oct 9, 2026",
+   "Price, market cap, beta and analyst targets: Yahoo Finance and Stocklake, as of Dec 9, 2026",
    "https://finance.yahoo.com/quote/AVGO"
   ]
  ],
  "foot": {
-  "en": "Fundamentals as of Oct 9, 2026. For information only, not investment advice. Not affiliated with Broadcom Inc.",
-  "zh": "基本面数据截至 2026年10月9日。仅供参考，不构成投资建议。与 Broadcom Inc. 无关联。"
+  "en": "Fundamentals as of Dec 9, 2026. For information only, not investment advice. Not affiliated with Broadcom Inc.",
+  "zh": "基本面数据截至 2026年12月9日。仅供参考，不构成投资建议。与 Broadcom Inc. 无关联。"
  },
  "quarters": [
-  [
-   "Q4 FY21",
-   "Oct 2021",
-   7407,
-   74.08,
-   35.2,
-   0.44
-  ],
   [
    "Q1 FY22",
    "Jan 2022",
@@ -425,27 +421,28 @@
    74.23,
    54.31,
    2.68
+  ],
+  [
+   "Q4 FY26",
+   "Nov 2026",
+   35442,
+   71.96,
+   55.03,
+   3.22
   ]
  ],
  "guide": [
-  "Q4 FY26e",
-  34800,
-  "Nov 2026 · company guidance",
-  "2026年11月 · 公司指引"
+  "Q1 FY27e",
+  38700,
+  "Jan 2027 · company guidance",
+  "2027年1月 · 公司指引"
  ],
  "fcf": {
   "sub": {
-   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q4 FY21 to Q3 FY26. Broadcom's fiscal year ends around November 1. Shaded bars and italic rows are estimates.",
-   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY21 第四季至 FY26 第三季共 20 个季度。博通财年约在11月1日结束。浅色柱与斜体行为估算。"
+   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q1 FY22 to Q4 FY26. Broadcom's fiscal year ends around November 1. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第一季至 FY26 第四季共 20 个季度。博通财年约在11月1日结束。浅色柱与斜体行为估算。"
   },
   "hist": [
-   [
-    "Q4 FY21",
-    "Oct 2021",
-    3541,
-    88,
-    3453
-   ],
    [
     "Q1 FY22",
     "Jan 2022",
@@ -578,36 +575,43 @@
     14197,
     532,
     13665
+   ],
+   [
+    "Q4 FY26",
+    "Nov 2026",
+    14289,
+    945,
+    13344
    ]
   ],
   "est": [
    [
-    "Q4 FY26",
-    "Nov 2026",
-    16300,
-    600,
-    15700
-   ],
-   [
     "Q1 FY27",
-    "Feb 2027",
-    17200,
-    600,
-    16600
+    "Jan 2027",
+    17150,
+    900,
+    16250
    ],
    [
     "Q2 FY27",
     "May 2027",
-    19000,
-    650,
-    18350
+    18900,
+    950,
+    17950
    ],
    [
     "Q3 FY27",
     "Aug 2027",
-    20800,
-    700,
-    20100
+    20300,
+    1000,
+    19300
+   ],
+   [
+    "Q4 FY27",
+    "Oct 2027",
+    21550,
+    1000,
+    20550
    ]
   ],
   "cash": {
@@ -615,20 +619,20 @@
     "en": "Cash",
     "zh": "现金"
    },
-   "v": "$24.0B",
+   "v": "$28.6B",
    "s": {
-    "en": "Aug 2, 2026 · debt $59.4B",
-    "zh": "2026年8月2日 · 债务 594 亿"
+    "en": "Nov 1, 2026 · debt $57.2B",
+    "zh": "2026年11月1日 · 债务 572 亿"
    }
   },
   "read": [
    {
-    "en": "Broadcom is one of the most cash-efficient large companies in the market: capex is tiny, so almost all operating cash becomes free cash flow. Quarterly free cash flow roughly tripled in two years, from $4.4B in Q2 FY24 to a record $13.7B in Q3 FY26, as AI revenue scaled on top of VMware.",
-    "zh": "博通是市场上现金效率最高的大型公司之一：资本开支极少，几乎全部经营现金流都转为自由现金流。随着 AI 营收在 VMware 基础上扩张，季度自由现金流两年内约增至三倍，由 FY24 Q2 的 44 亿美元增至 FY26 Q3 创纪录的 137 亿。"
+    "en": "Broadcom is one of the most cash-efficient large companies in the market: capex is tiny, so almost all operating cash becomes free cash flow. It generated $45.3B in fiscal 2026, up 68%. Q4 was $13.3B, or 38% of revenue, down from 46% in Q3, because receivables grew by $6.2B and inventory by $1.2B as AI shipments jumped.",
+    "zh": "博通是市场上现金效率最高的大型公司之一：资本开支极少，几乎全部经营现金流都转为自由现金流。2026 财年自由现金流 453 亿美元，增长 68%。Q4 为 133 亿，占营收 38%，低于 Q3 的 46%，因 AI 出货大增令应收账款增加 62 亿、库存增加 12 亿。"
    },
    {
-    "en": "My base case assumes free cash flow near 45% of revenue, with revenue of $34.8B in Q4 (guided) rising to about $45B by Q3 FY27 on the AI outlook. That gives about $71B over four quarters. The main risk is timing: XPU programs are lumpy, and management has said deployment speed at customer data centers, not demand, sets the pace.",
-    "zh": "我的基准情景假设自由现金流约为营收的 45%，营收由 Q4 指引的 348 亿美元，按 AI 展望增至 FY27 Q3 约 450 亿，四季合计约 710 亿。主要风险是时点：XPU 项目起伏较大，管理层表示节奏取决于客户数据中心的部署速度，而非需求。"
+    "en": "My base case assumes free cash flow near 42% of revenue, between the last two quarters, with revenue rising from the guided $38.7B in Q1 to about $49B by Q4 FY27 on the $125B AI target. That gives about $74B over four quarters. The main risk is timing: XPU programs are lumpy, large customers are taking longer to turn into cash, and data center deployment sets the pace.",
+    "zh": "我的基准情景假设自由现金流约为营收的 42%，介于最近两季之间；营收由 Q1 指引的 387 亿美元，按 1,250 亿 AI 目标增至 FY27 Q4 约 490 亿，四季合计约 740 亿。主要风险是时点：XPU 项目起伏较大，大客户回款变慢，而数据中心部署进度决定节奏。"
    }
   ],
   "out": [
@@ -638,8 +642,8 @@
      "zh": "股息"
     },
     "p": {
-     "en": "The $0.65 quarterly dividend costs about $3.1B a quarter; Broadcom usually raises it each December.",
-     "zh": "每季 $0.65 股息约 31 亿美元；博通通常在每年12月上调。"
+     "en": "The quarterly dividend rises 11% to $0.72, costing about $3.4B a quarter.",
+     "zh": "季度股息上调 11% 至 $0.72，每季约 34 亿美元。"
     }
    },
    {
@@ -648,8 +652,8 @@
      "zh": "回购"
     },
     "p": {
-     "en": "Repurchases are opportunistic: $7.85B in Q1 FY26, then $0.6B in Q2 and none in Q3.",
-     "zh": "回购视时机而定：FY26 Q1 回购 78.5 亿美元，Q2 6 亿，Q3 为零。"
+     "en": "The board authorized up to $20B through December 2027. Repurchases are opportunistic: $7.85B in Q1 FY26, $0.6B in Q2 and none since, though $1.8B went on share tax withholding in Q4.",
+     "zh": "董事会授权至 2027 年 12 月回购至多 200 亿美元。回购视时机而定：FY26 Q1 回购 78.5 亿，Q2 6 亿，此后为零；Q4 另有 18 亿用于股权激励代扣税。"
     }
    },
    {
@@ -658,8 +662,8 @@
      "zh": "债务"
     },
     "p": {
-     "en": "About $59B of debt, largely from the VMware purchase, which Broadcom has been refinancing and paying down.",
-     "zh": "约 590 亿美元债务，主要来自 VMware 收购，博通持续再融资与偿还。"
+     "en": "$57.2B of debt, largely from the VMware purchase. Broadcom repaid $12.8B in fiscal 2026 and borrowed $4.5B.",
+     "zh": "债务 572 亿美元，主要来自 VMware 收购。2026 财年偿还 128 亿，新增借款 45 亿。"
     }
    }
   ],
@@ -670,8 +674,8 @@
      "zh": "AI 半导体"
     },
     "p": {
-     "en": "AI revenue is guided to $21.7B in Q4, up 236% year over year.",
-     "zh": "Q4 AI 营收指引 217 亿美元，同比增长 236%。"
+     "en": "AI revenue is guided to $26.0B in Q1 FY27, up 209% year over year.",
+     "zh": "FY27 Q1 AI 营收指引 260 亿美元，同比增长 209%。"
     }
    },
    {
@@ -680,8 +684,8 @@
      "zh": "VMware 软件"
     },
     "p": {
-     "en": "Infrastructure software brings in about $8.7B a quarter at roughly 84% operating margin.",
-     "zh": "基础设施软件每季约 87 亿美元营收，营业利润率约 84%。"
+     "en": "Infrastructure software brought in $8.9B in Q4, up 28%, and $31.6B for the year.",
+     "zh": "基础设施软件 Q4 营收 89 亿美元，增长 28%，全年 316 亿。"
     }
    },
    {
@@ -690,43 +694,47 @@
      "zh": "低资本开支"
     },
     "p": {
-     "en": "Capex was $532M in Q3, under 2% of revenue.",
-     "zh": "Q3 资本开支 5.32 亿美元，不足营收 2%。"
+     "en": "Capex was $945M in Q4, under 3% of revenue, up from $532M in Q3.",
+     "zh": "Q4 资本开支 9.45 亿美元，不足营收 3%，Q3 为 5.32 亿。"
     }
    }
   ],
   "bridge": [
    [
     {
-     "en": "Cash, Aug 2026",
-     "zh": "2026年8月现金"
+     "en": "Cash, Nov 2026",
+     "zh": "2026年11月现金"
     },
-    23975
+    28624
    ],
    [
     {
      "en": "Free cash flow, 4 quarters (est.)",
      "zh": "4季自由现金流（估）"
     },
-    70750
+    74050
    ],
    [
     {
      "en": "Dividends (est.)",
      "zh": "股息（估）"
     },
-    -13000
+    -13800
    ]
   ],
   "bridgeEnd": {
-   "en": "Cash before buybacks and debt paydown, Aug 2027 (est.)",
-   "zh": "2027年8月现金，未计回购与偿债（估）"
+   "en": "Cash before buybacks and debt paydown, Oct 2027 (est.)",
+   "zh": "2027年10月现金，未计回购与偿债（估）"
   },
   "bridgeNote": {
-   "en": "In practice much of this would go to buybacks and debt reduction, as it has in past years.",
-   "zh": "实际上，与往年一样，其中大部分将用于回购和降低债务。"
+   "en": "In practice much of this would go to debt reduction and the new $20B buyback authorization.",
+   "zh": "实际上，其中大部分将用于降低债务和新的 200 亿美元回购授权。"
   },
   "src": [
+   [
+    "Q4 FY26 cash flow statement and balance sheet (Broadcom 8-K)",
+    "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm"
+   ],
    [
     "Quarterly cash flow statement (Stock Analysis)",
     "https://stockanalysis.com/stocks/avgo/financials/cash-flow-statement/?p=quarterly"
@@ -734,10 +742,6 @@
    [
     "Balance sheet (Stock Analysis)",
     "https://stockanalysis.com/stocks/avgo/financials/balance-sheet/?p=quarterly"
-   ],
-   [
-    "Q3 FY26 results (Jain)",
-    "https://jain.com/broadcom-q3-fy2026-ai-chip-revenue-custom-accelerators"
    ]
   ]
  }
