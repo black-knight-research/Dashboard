@@ -439,7 +439,7 @@
   ]
  },
  "analysis": {
-  "written": "03:30 SGT, 10 Dec; market figures 03:05–03:18 SGT, before Chair Warsh's press conference",
+  "written": "03:55 SGT, 10 Dec; forward view (3–12 months) on the December dots. Market levels as of 03:05–03:18 SGT",
   "headline": "Two more hikes pencilled in for 2027, and a higher neutral rate. The median end-2027 dot rose 50bp to 4.625%, eight officials see 4.875%, and the longer-run dot rose to 3.4%. SOFR futures added 8bp to end-2027 within 20 minutes: the market takes the Fed's hikes, but not its cuts.",
   "sections": [
    {
@@ -453,29 +453,31 @@
     ]
    },
    {
-    "h": "Rates: the market takes the hikes, not the cuts",
+    "h": "Rates: fade the peak in the front end, the curve steepens from spring",
     "p": [
-     "At 03:18 SGT SOFR futures priced the target midpoint at 4.72% at end-2027, 4.38% at end-2028 and 4.32% at end-2029. That is 9bp above the median dot in 2027, 26bp above in 2028 and 69bp above in 2029. The priced peak is 4.76% after September 2027, about two and a half hikes from here, and January is 74% priced (18.5bp).",
-     "Before the meeting the 2027 gap was much wider: futures priced two hikes next year and September's dots none. The median has now caught up with the market, and the eight officials at 4.875% give the market a reason to keep its small premium.",
-     "The reaction was a bear flattening: the 2-year rose 4.4bp to 4.85%, the 5-year 3.6bp and the 10-year 2.5bp to 5.00%, so 2s10s flattened 1.9bp to 14.7bp. Mid-2027 SOFR contracts (M27, U27) rose 6.5bp in rate, Z28 only 2.5bp.",
-     "The value is in the 2028–29 gap. The dots imply Z27/Z28 near −50bp against −27.5bp priced. If the Fed's reaction function holds, with hikes as insurance and cuts as core PCE falls to 2.3% in 2028, the inversion has room to deepen. Our Z27/Z28 trade gained 3bp today to about +6.5bp and we keep it; the G27 short is 1.5bp better on the day. The risk is 2027 core inflation staying near 3%, which would push the cuts out and make the market's flatter 2028 right.",
-     "In the long end, a 3.4% longer-run rate is still 160bp below a 5.00% 10-year. The higher neutral explains only part of that gap; the rest is the higher path over the next three years and term premium. We expect 2s10s to stay flat while the Fed is hiking."
+     "<b>Our view: the hiking cycle ends in March 2027 at 4.50–4.75%, and the next big move in the front end is lower yields, not higher.</b> The dots now match our base case (50%): hikes in January and March, a hold, then cuts from mid-2028. The market already prices a peak of 4.73–4.76%, slightly above the median dot, so most of the hawkish news is in the price. We give the three-hike tail 25%, not more, because the Fed is hiking into 2.9% growth with unemployment already drifting up to 4.2%.",
+     "<b>2-year: range 4.70–4.95% into March, then 4.40–4.50% by end-2027.</b> At 4.85% the 2-year already sits above our weighted path. We would buy it on any CPI-driven spike above 4.95%, and expect the rally to start once the Fed signals March is the last move. A core PCE path near 2.7% in 2027, as the Fed projects, is enough for that; we do not need a recession.",
+     "<b>10-year: 4.80–5.20% range, ending 2027 near 4.75%.</b> A 3.4% neutral rate explains some of the rise, but 5.00% leaves about 160bp of path and term premium above it. Term premium stays high while deficits and coupon supply stay heavy, so we expect the long end to fall less than the front.",
+     "<b>Curve: flat now, steeper from spring.</b> We expect 2s10s to hold 5–20bp while the Fed is hiking, then steepen to 35–45bp by end-2027 as the market prices the 2028 cuts. In SOFR futures we stay in Z27/Z28 for the same reason: the dots imply about −50bp against −29.5bp priced.",
+     "<b>What changes the view:</b> core CPI at 0.3% m/m or more for two straight months, or the dots drifting up again in March, would move us to the hawkish case (peak 4.875%+, 2-year toward 5.10%). Payrolls below 50k for two months would bring the dovish case and cuts in 2027."
     ]
    },
    {
-    "h": "Dollar: firmer against the euro, capped against the yen",
+    "h": "Dollar: one more leg up, then a peak by the second quarter",
     "p": [
-     "By 03:18 SGT the dollar index was 0.41% higher at 105.19. AUD/USD fell 0.68% to 0.6551 and EUR/USD 0.46% to 1.0819, while USD/JPY rose only 0.21% to 161.63. The US–German 2-year spread is about 181bp (4.85% against 3.04%).",
-     "Two more Fed hikes keep the rate gap widening into 2027 against central banks that are not hiking, which supports the dollar. Our FX desk's top call needed a close below 104.76; the dots moved the index well away from that trigger, so the top stays unconfirmed.",
-     "Against the yen the upside is limited: USD/JPY above 161 is where Japan intervened in July 2024. We would express dollar strength against the euro and the Australian dollar rather than the yen. The main risk is tonight's CPI: a soft core print would pull 2027 pricing back toward the median dot."
+     "<b>Our view: the dollar stays firm through the January and March hikes, then tops out once the Fed is done.</b> The US–German 2-year gap is about 180bp and widens while the Fed hikes and the ECB holds. That carry backs the dollar for the next three months. When the market turns to the 2028 cuts, the rate-gap support fades and we expect the dollar to give back ground in the second half of 2027.",
+     "<b>Levels over 3 months:</b> DXY 105–106.5; EUR/USD 1.06–1.07, with 1.10 by end-2027 as the peak passes; AUD/USD down to 0.645, the weakest of the majors on carry and on China; GBP/USD 1.28–1.30.",
+     "<b>USD/JPY: capped, not a buy.</b> At 160–162 the pair is in Japan's intervention zone (July 2024 was near 161), so the upside is small and the downside sharp. The carry still pays (carry/vol about 0.5), but we would rather sell rallies above 162 than buy dips. Our range is 155–162.",
+     "<b>How we would trade it:</b> short EUR/USD and AUD/USD into March, with a review at the March FOMC; take profit if DXY clears 106.5. <b>Risk:</b> a soft run of CPI prints that pulls the January hike out of the price would bring forward the dollar top, and the FX desk's top signal (a close below 104.76) would confirm it."
     ]
    },
    {
-    "h": "Equities: valuation pressure against better growth",
+    "h": "Equities: choppy until the Fed's peak is clear, then a better second half",
     "p": [
-     "The S&P 500 fell 0.49% to 7,208 and the Nasdaq Composite 0.50% in the first five minutes, and the VIX rose 0.66 to 22.1.",
-     "Two forces pull against each other. Higher-for-longer with the 10-year at 5% compresses valuations, hardest for long-duration growth, unprofitable tech, small caps, REITs and homebuilders. The upgraded growth outlook (2.9% this year, 2.5% next) supports earnings. With little valuation cushion against a 5% 10-year, further rate upside would hit multiples before earnings can respond.",
-     "Banks gain from a higher front end, but a flatter curve limits the margin benefit. Energy and cash-rich large caps are better placed. Equities need a softer CPI or a dovish press conference to reverse today's move."
+     "<b>Our view: neutral, with a downside bias into March, and more constructive from the second quarter.</b> Two hikes with the 10-year at 5% leave little room for multiples to expand. Earnings are the support: the Fed raised 2026 growth to 2.9% and sees 2.5% next year. That mix argues for a range, not a bear market.",
+     "<b>S&P 500: 6,800–7,400 into March</b> (7,208 after the dots). The key trigger is the 10-year: above 5.25% we would expect an 8–10% drawdown led by long-duration names; back below 4.80% opens a run at new highs. The VIX near 22 is already above its calm range, so hedges are not cheap.",
+     "<b>Positioning:</b> overweight quality large caps with strong cash flow, energy (WTI above $80, low valuations) and banks on the higher front end, though the flat curve caps the margin gain. Underweight small caps, REITs, homebuilders and unprofitable tech, which have the most floating-rate debt and the longest duration. AI leaders sit in between: earnings support them, but they are the most rate-sensitive part of the index.",
+     "<b>When to turn more bullish:</b> once the Fed signals March is the last hike and 2-year yields start falling. History favours equities in the months after a final hike when growth is still positive, so the second half of 2027 is our window for adding risk, rotating towards small caps and rate-sensitive sectors."
     ]
    }
   ],
@@ -485,6 +487,6 @@
    "27 January: next decision, with 18.5bp (74%) of a hike priced.",
    "The 2028–29 gap: whether the market starts to price the Fed's cuts, or the dots drift up toward the market."
   ],
-  "bottom": "The Fed has validated the market's 2027 hikes and raised its neutral rate. We stay positioned for the hump to deepen (Z27/Z28) and for a firmer dollar against the euro and the Australian dollar, with tonight's CPI the main risk."
+  "bottom": "Forward view: the Fed tops out at 4.50–4.75% in March. We expect a firm dollar and choppy equities until then, then lower front-end yields, a steeper curve, a softer dollar and better equities in the second half of 2027. Buy 2-year dips above 4.95%, stay short EUR/USD and AUD/USD into March, and keep equities in quality, energy and banks until the peak is clear."
  }
 }
