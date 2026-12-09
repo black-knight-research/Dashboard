@@ -1,20 +1,20 @@
-irs E: 761 days 2023-11-01..2026-12-08 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
-irs B: 761 days 2023-11-01..2026-12-08 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
-irs I: 761 days 2023-11-01..2026-12-08 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
-ndf E: 761 days 2023-11-01..2026-12-08 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
+irs E: 762 days 2023-11-01..2026-12-09 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+irs B: 762 days 2023-11-01..2026-12-09 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+irs I: 762 days 2023-11-01..2026-12-09 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+ndf E: 762 days 2023-11-01..2026-12-09 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
   [curves took 10s]
-Yahoo TWD=X: 1300 days to 2026-12-09, last 32.960, dividends 0
-Yahoo ^TWII: 1211 days to 2026-12-07, last 38886.281, dividends 0
-Yahoo 2330.TW: 1212 days to 2026-12-08, last 2130.000, dividends 20
+Yahoo TWD=X: 1300 days to 2026-12-09, last 33.018, dividends 0
+Yahoo ^TWII: 1212 days to 2026-12-09, last 38633.289, dividends 0
+Yahoo 2330.TW: 1212 days to 2026-12-09, last 2120.000, dividends 20
   [<lambda> took 1s]
-TAIFEX futures report failed: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
-  [tsmc_futures took 1s]
+TAIFEX 2330 futures: 38 rows for 20261208
+  [tsmc_futures took 4s]
 FRED DGS1MO failed: The read operation timed out
 US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-08
   [fred took 29s]
-USD/NTD reference: 761 days to 2026-12-08
+USD/NTD reference: 762 days to 2026-12-09
   [fxref took 2s]
-TWSE FINI: 753 days to 2026-12-08 (units: NT$100m)
+TWSE FINI: 754 days to 2026-12-09 (units: NT$100m)
   [fini took 4s]
-TAIFEX inst raw: (2133, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
-  [fut_inst took 4s]
+TAIFEX inst raw: (2136, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
+  [fut_inst took 2s]
