@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-09",
  "note": "House scenarios: target-midpoint moves in bp at each FOMC decision (labels match model.js). Far quarterly nodes drift to tail (%).",
  "scenarios": [
   {
    "id": "base",
    "name": "House base",
    "prob": 0.5,
-   "story": "Front-loaded tightening: 25bp in December, January and March takes the range to 4.50–4.75%, then a long hold. Cuts start mid-2028 as oil base effects and slower hiring pull core PCE toward 2.5%. Kept at 50% after November's payrolls: unemployment fell to 4.0% and one survey miss sits inside the payroll survey's ±136k noise band, but January is now a closer call.",
+   "story": "Front-loaded tightening: 25bp in December (delivered, to 4.00–4.25%), January and March takes the range to 4.50–4.75%, then a long hold. Cuts start mid-2028 as oil base effects and slower hiring pull core PCE toward 2.5%. Confirmed by the December dots: the median end-2027 dot is 4.625%, exactly this peak, with 50bp of cuts in 2028. Kept at 50%.",
    "moves": {
     "Dec 26": 25,
     "Jan 27": 25,
@@ -20,8 +20,8 @@
   {
    "id": "hawk",
    "name": "Hawkish",
-   "prob": 0.15,
-   "story": "Inflation re-accelerates (wages +0.4% m/m, sticky services) and November's payrolls miss proves to be noise. The Fed hikes at every SEP meeting into September 2027, reaching 4.75–5.00%+, and holds through 2028. Cut to 15% from 25% after the −6k November print and 0.2% earnings.",
+   "prob": 0.25,
+   "story": "Inflation re-accelerates (wages +0.4% m/m, sticky services; the Fed now sees 2027 core PCE at 2.7%) and the Fed hikes at every SEP meeting into September 2027, reaching 4.75–5.00%+, and holds through 2028. Raised to 25% from 15% after the December dots: eight of 18 officials see 4.875% at end-2027, three more hikes.",
    "moves": {
     "Dec 26": 25,
     "Jan 27": 25,
@@ -34,8 +34,8 @@
   {
    "id": "dove",
    "name": "Dovish",
-   "prob": 0.35,
-   "story": "December is the last hike. The AI capex de-rating and a soft labour market turn the Fed: cuts in June and September 2027, then January and June 2028. Its trigger, payrolls below 50k, was met in November (−6k, with 78k of downward revisions), so raised to 35% from 25%.",
+   "prob": 0.25,
+   "story": "December is the last hike. The AI capex de-rating and a soft labour market turn the Fed: cuts in June and September 2027, then January and June 2028. Cut to 25% from 35% after the December dots: only one of 18 officials projects cuts in 2027, so this now needs a clear break in the labour market, not one weak payroll print.",
    "moves": {
     "Dec 26": 25,
     "Jun 27": -25,
