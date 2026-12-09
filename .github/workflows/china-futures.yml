@@ -3,8 +3,10 @@ name: China CGB futures (intraday)
 on:
   workflow_dispatch:
   schedule:
-    # every 15 minutes through the CFFEX session (09:30–11:30, 13:00–15:15 Beijing / Singapore time), Mon–Fri
-    - cron: "*/15 1-7 * * 1-5"
+    # Start early (08:07 Beijing/SGT) and wait for the open: GitHub has been starting the first
+    # in-session run about an hour late (~10:17), leaving the morning on the prior close.
+    # Off-peak minutes; extra runs queue behind the long-running one.
+    - cron: "7,22,37,52 0-7 * * 1-5"
     # after the close, to pick up final prices
     - cron: "35 7 * * 1-5"
 
@@ -30,7 +32,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: Fetch delayed quotes through the session, every 10 minutes
+      - name: Fetch delayed quotes through the session, every 5 minutes
         env:
           ONLY: contracts
           GH_TOKEN: ${{ github.token }}
@@ -42,6 +44,8 @@ jobs:
             dow=$(TZ=Asia/Shanghai date +%u); hm=$(TZ=Asia/Shanghai date +%H%M)
             [ "$dow" -le 5 ] && [ "$hm" -ge 0925 ] && [ "$hm" -le 1525 ]
           }
+          # If started before the open on a weekday, wait for it rather than exiting.
+          while [ "$(TZ=Asia/Shanghai date +%u)" -le 5 ] && [ "$(TZ=Asia/Shanghai date +%H%M)" -lt 0925 ]; do sleep 60; done
           while true; do
             git pull -q --rebase origin main || true
             node china/scripts/fetch-china.mjs china/data || echo "fetch failed, will retry"
@@ -55,5 +59,5 @@ jobs:
               echo "$(date -u +%H:%M) updated and redeployed"
             fi
             in_session || break
-            sleep 600
+            sleep 300
           done
