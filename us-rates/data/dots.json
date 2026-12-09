@@ -1,0 +1,490 @@
+{
+ "updated": "2026-12-09T19:30Z",
+ "release": {
+  "label": "9 December 2026",
+  "time": "2:00pm ET (03:00 SGT, 10 Dec)",
+  "prev_label": "16 September 2026",
+  "decision": "Raised the target range 25bp to 4.00–4.25%, 12–0",
+  "participants": "18 participants submitted projections in both rounds; one did not submit 2028 and 2029.",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+  "prev_source": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
+  "statement": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+ },
+ "cols": [
+  "2026",
+  "2027",
+  "2028",
+  "2029",
+  "LR"
+ ],
+ "labels": [
+  "2026",
+  "2027",
+  "2028",
+  "2029",
+  "Longer run"
+ ],
+ "sep": {
+  "dots": {
+   "2026": {
+    "4.375": 4,
+    "4.125": 12,
+    "3.875": 2
+   },
+   "2027": {
+    "4.375": 8,
+    "4.125": 6,
+    "3.625": 3,
+    "3.125": 1
+   },
+   "2028": {
+    "4.125": 4,
+    "3.875": 5,
+    "3.625": 3,
+    "3.375": 1,
+    "3.125": 4
+   },
+   "2029": {
+    "3.875": 3,
+    "3.625": 7,
+    "3.375": 2,
+    "3.125": 4,
+    "2.875": 1
+   },
+   "LR": {
+    "3.875": 2,
+    "3.75": 1,
+    "3.625": 2,
+    "3.5": 2,
+    "3.375": 1,
+    "3.25": 2,
+    "3.125": 1,
+    "3.0": 6,
+    "2.875": 1
+   }
+  },
+  "stats": {
+   "2026": {
+    "n": 18,
+    "median": 4.125,
+    "mean": 4.1528,
+    "lo": 3.875,
+    "hi": 4.375,
+    "ct": [
+     4.125,
+     4.375
+    ]
+   },
+   "2027": {
+    "n": 18,
+    "median": 4.125,
+    "mean": 4.0972,
+    "lo": 3.125,
+    "hi": 4.375,
+    "ct": [
+     3.625,
+     4.375
+    ]
+   },
+   "2028": {
+    "n": 17,
+    "median": 3.875,
+    "mean": 3.6838,
+    "lo": 3.125,
+    "hi": 4.125,
+    "ct": [
+     3.125,
+     4.125
+    ]
+   },
+   "2029": {
+    "n": 17,
+    "median": 3.625,
+    "mean": 3.4779,
+    "lo": 2.875,
+    "hi": 3.875,
+    "ct": [
+     3.125,
+     3.625
+    ]
+   },
+   "LR": {
+    "n": 18,
+    "median": 3.25,
+    "mean": 3.3125,
+    "lo": 2.875,
+    "hi": 3.875,
+    "ct": [
+     3.0,
+     3.625
+    ]
+   }
+  },
+  "pub_median": [
+   4.1,
+   4.1,
+   3.9,
+   3.6,
+   3.2
+  ]
+ },
+ "dec": {
+  "dots": {
+   "2026": {
+    "4.125": 18
+   },
+   "2027": {
+    "4.875": 8,
+    "4.625": 9,
+    "3.625": 1
+   },
+   "2028": {
+    "4.875": 1,
+    "4.625": 3,
+    "4.375": 2,
+    "4.125": 5,
+    "3.875": 5,
+    "3.625": 1
+   },
+   "2029": {
+    "4.125": 2,
+    "3.875": 6,
+    "3.625": 4,
+    "3.375": 3,
+    "3.125": 2
+   },
+   "LR": {
+    "4.0": 1,
+    "3.875": 2,
+    "3.625": 3,
+    "3.5": 3,
+    "3.375": 3,
+    "3.25": 2,
+    "3.125": 1,
+    "3.0": 3
+   }
+  },
+  "stats": {
+   "2026": {
+    "n": 18,
+    "median": 4.125,
+    "mean": 4.125,
+    "lo": 4.125,
+    "hi": 4.125,
+    "ct": [
+     4.125,
+     4.125
+    ]
+   },
+   "2027": {
+    "n": 18,
+    "median": 4.625,
+    "mean": 4.6806,
+    "lo": 3.625,
+    "hi": 4.875,
+    "ct": [
+     4.625,
+     4.875
+    ]
+   },
+   "2028": {
+    "n": 17,
+    "median": 4.125,
+    "mean": 4.1838,
+    "lo": 3.625,
+    "hi": 4.875,
+    "ct": [
+     3.875,
+     4.625
+    ]
+   },
+   "2029": {
+    "n": 17,
+    "median": 3.625,
+    "mean": 3.6691,
+    "lo": 3.125,
+    "hi": 4.125,
+    "ct": [
+     3.375,
+     3.875
+    ]
+   },
+   "LR": {
+    "n": 18,
+    "median": 3.4375,
+    "mean": 3.4375,
+    "lo": 3.0,
+    "hi": 4.0,
+    "ct": [
+     3.125,
+     3.625
+    ]
+   }
+  },
+  "pub_median": [
+   4.1,
+   4.6,
+   4.1,
+   3.6,
+   3.4
+  ]
+ },
+ "econ": {
+  "cols": [
+   "2026",
+   "2027",
+   "2028",
+   "2029",
+   "Longer run"
+  ],
+  "rows": [
+   {
+    "k": "Real GDP growth",
+    "sep": [
+     2.3,
+     2.4,
+     2.2,
+     2.1,
+     2.0
+    ],
+    "dec": [
+     2.9,
+     2.5,
+     2.2,
+     2.3,
+     2.2
+    ]
+   },
+   {
+    "k": "Unemployment rate",
+    "sep": [
+     4.1,
+     4.1,
+     4.1,
+     4.1,
+     4.2
+    ],
+    "dec": [
+     4.1,
+     4.2,
+     4.2,
+     4.2,
+     4.2
+    ]
+   },
+   {
+    "k": "PCE inflation",
+    "sep": [
+     3.7,
+     2.3,
+     2.1,
+     2.0,
+     2.0
+    ],
+    "dec": [
+     3.7,
+     2.4,
+     2.2,
+     2.0,
+     2.0
+    ]
+   },
+   {
+    "k": "Core PCE inflation",
+    "sep": [
+     3.4,
+     2.5,
+     2.2,
+     2.0,
+     null
+    ],
+    "dec": [
+     3.3,
+     2.7,
+     2.3,
+     2.0,
+     null
+    ]
+   }
+  ]
+ },
+ "market": {
+  "asOf": "03:18 SGT",
+  "pre_asOf": "02:39 SGT",
+  "end": {
+   "2026": 4.1249,
+   "2027": 4.7176,
+   "2028": 4.3839,
+   "2029": 4.3178
+  },
+  "pre_end": {
+   "2026": 4.1274,
+   "2027": 4.6349,
+   "2028": 4.3591,
+   "2029": 4.2981
+  },
+  "jan_bp": 18.5,
+  "peak": 4.7583,
+  "note": "Fed funds target midpoint implied by SOFR futures (our fitted path, SOFR–target spread 5.7bp), at the last decision of each year."
+ },
+ "reaction": {
+  "pre": "02:48–02:50 SGT",
+  "post": "03:05 SGT (yields, equities), 03:18 SGT (FX, SOFR)",
+  "rows": [
+   {
+    "k": "UST 2-year",
+    "u": "%",
+    "pre": 4.809,
+    "post": 4.853,
+    "chg": "+4.4bp"
+   },
+   {
+    "k": "UST 5-year",
+    "u": "%",
+    "pre": 4.823,
+    "post": 4.859,
+    "chg": "+3.6bp"
+   },
+   {
+    "k": "UST 10-year",
+    "u": "%",
+    "pre": 4.975,
+    "post": 5.0,
+    "chg": "+2.5bp"
+   },
+   {
+    "k": "2s10s",
+    "u": "bp",
+    "pre": 16.6,
+    "post": 14.7,
+    "chg": "−1.9bp"
+   },
+   {
+    "k": "SOFR-implied target, end-2027",
+    "u": "%",
+    "pre": 4.635,
+    "post": 4.718,
+    "chg": "+8.3bp"
+   },
+   {
+    "k": "SOFR-implied target, end-2028",
+    "u": "%",
+    "pre": 4.359,
+    "post": 4.384,
+    "chg": "+2.5bp"
+   },
+   {
+    "k": "SR3 Z27/Z28",
+    "u": "bp",
+    "pre": -25.0,
+    "post": -27.5,
+    "chg": "−2.5bp"
+   },
+   {
+    "k": "Dollar index (DXY)",
+    "u": "",
+    "pre": 104.762,
+    "post": 105.193,
+    "chg": "+0.41%"
+   },
+   {
+    "k": "EUR/USD",
+    "u": "",
+    "pre": 1.0869,
+    "post": 1.0819,
+    "chg": "−0.46%"
+   },
+   {
+    "k": "USD/JPY",
+    "u": "",
+    "pre": 161.29,
+    "post": 161.63,
+    "chg": "+0.21%"
+   },
+   {
+    "k": "AUD/USD",
+    "u": "",
+    "pre": 0.6596,
+    "post": 0.65513,
+    "chg": "−0.68%"
+   },
+   {
+    "k": "S&P 500",
+    "u": "",
+    "pre": 7243.74,
+    "post": 7207.91,
+    "chg": "−0.49%"
+   },
+   {
+    "k": "Nasdaq Composite",
+    "u": "",
+    "pre": 23997.57,
+    "post": 23877.73,
+    "chg": "−0.50%"
+   },
+   {
+    "k": "VIX",
+    "u": "",
+    "pre": 21.4,
+    "post": 22.06,
+    "chg": "+0.66"
+   },
+   {
+    "k": "Gold",
+    "u": "$/oz",
+    "pre": 3800.7,
+    "post": 3806.9,
+    "chg": "+0.16%"
+   }
+  ]
+ },
+ "analysis": {
+  "written": "03:30 SGT, 10 Dec; market figures 03:05–03:18 SGT, before Chair Warsh's press conference",
+  "headline": "Two more hikes pencilled in for 2027, and a higher neutral rate. The median end-2027 dot rose 50bp to 4.625%, eight officials see 4.875%, and the longer-run dot rose to 3.4%. SOFR futures added 8bp to end-2027 within 20 minutes: the market takes the Fed's hikes, but not its cuts.",
+  "sections": [
+   {
+    "h": "What changed against September",
+    "p": [
+     "The Fed raised the target range 25bp to 4.00–4.25% on a 12–0 vote. All 18 end-2026 dots now sit at 4.125%, so the information is in 2027 and beyond.",
+     "2027 moved most. In September the median was 4.125%, no move next year, and no official was above 4.375%. Now 17 of 18 are at 4.625% or higher: nine at 4.625% (two hikes) and eight at 4.875% (three). One official is at 3.625%, two cuts. The average 2027 dot is 4.68%, 58bp above September's.",
+     "The path is now a hump: up to 4.625% at end-2027, then 50bp of cuts to 4.125% in 2028 and another 50bp to 3.625% in 2029. September's path was flat through 2027 and then eased gently.",
+     "The longer-run median rose to 3.4% from 3.2% (3.44% from 3.25% before rounding). Officials at 3.0% or below fell from seven to three, and the top longer-run dot is now 4.0%.",
+     "The economics behind it: 2026 growth revised to 2.9% from 2.3%, 2027 core PCE to 2.7% from 2.5% and longer-run growth to 2.2% from 2.0%, with unemployment a tenth higher at 4.2% from 2027. The Committee is hiking into strength, not weakness. Faster growth and stickier core inflation justify more tightening, and faster trend growth (longer-run GDP 2.2%, from 2.0%) justifies a higher neutral rate."
+    ]
+   },
+   {
+    "h": "Rates: the market takes the hikes, not the cuts",
+    "p": [
+     "At 03:18 SGT SOFR futures priced the target midpoint at 4.72% at end-2027, 4.38% at end-2028 and 4.32% at end-2029. That is 9bp above the median dot in 2027, 26bp above in 2028 and 69bp above in 2029. The priced peak is 4.76% after September 2027, about two and a half hikes from here, and January is 74% priced (18.5bp).",
+     "Before the meeting the 2027 gap was much wider: futures priced two hikes next year and September's dots none. The median has now caught up with the market, and the eight officials at 4.875% give the market a reason to keep its small premium.",
+     "The reaction was a bear flattening: the 2-year rose 4.4bp to 4.85%, the 5-year 3.6bp and the 10-year 2.5bp to 5.00%, so 2s10s flattened 1.9bp to 14.7bp. Mid-2027 SOFR contracts (M27, U27) rose 6.5bp in rate, Z28 only 2.5bp.",
+     "The value is in the 2028–29 gap. The dots imply Z27/Z28 near −50bp against −27.5bp priced. If the Fed's reaction function holds, with hikes as insurance and cuts as core PCE falls to 2.3% in 2028, the inversion has room to deepen. Our Z27/Z28 trade gained 3bp today to about +6.5bp and we keep it; the G27 short is 1.5bp better on the day. The risk is 2027 core inflation staying near 3%, which would push the cuts out and make the market's flatter 2028 right.",
+     "In the long end, a 3.4% longer-run rate is still 160bp below a 5.00% 10-year. The higher neutral explains only part of that gap; the rest is the higher path over the next three years and term premium. We expect 2s10s to stay flat while the Fed is hiking."
+    ]
+   },
+   {
+    "h": "Dollar: firmer against the euro, capped against the yen",
+    "p": [
+     "By 03:18 SGT the dollar index was 0.41% higher at 105.19. AUD/USD fell 0.68% to 0.6551 and EUR/USD 0.46% to 1.0819, while USD/JPY rose only 0.21% to 161.63. The US–German 2-year spread is about 181bp (4.85% against 3.04%).",
+     "Two more Fed hikes keep the rate gap widening into 2027 against central banks that are not hiking, which supports the dollar. Our FX desk's top call needed a close below 104.76; the dots moved the index well away from that trigger, so the top stays unconfirmed.",
+     "Against the yen the upside is limited: USD/JPY above 161 is where Japan intervened in July 2024. We would express dollar strength against the euro and the Australian dollar rather than the yen. The main risk is tonight's CPI: a soft core print would pull 2027 pricing back toward the median dot."
+    ]
+   },
+   {
+    "h": "Equities: valuation pressure against better growth",
+    "p": [
+     "The S&P 500 fell 0.49% to 7,208 and the Nasdaq Composite 0.50% in the first five minutes, and the VIX rose 0.66 to 22.1.",
+     "Two forces pull against each other. Higher-for-longer with the 10-year at 5% compresses valuations, hardest for long-duration growth, unprofitable tech, small caps, REITs and homebuilders. The upgraded growth outlook (2.9% this year, 2.5% next) supports earnings. With little valuation cushion against a 5% 10-year, further rate upside would hit multiples before earnings can respond.",
+     "Banks gain from a higher front end, but a flatter curve limits the margin benefit. Energy and cash-rich large caps are better placed. Equities need a softer CPI or a dovish press conference to reverse today's move."
+    ]
+   }
+  ],
+  "watch": [
+   "Chair Warsh's press conference, from 03:30 SGT: does he lean into the three-hike tail or stress optionality? Watch for anything on the future of the dot plot after reports that projection markers were removed from the Fed's 2027 calendar.",
+   "21:30 SGT tonight: November CPI. Consensus is −0.1% m/m headline and +0.2% core; our inflation model has −0.14% and +0.23%. A 0.3% core print would validate the hawkish dots.",
+   "27 January: next decision, with 18.5bp (74%) of a hike priced.",
+   "The 2028–29 gap: whether the market starts to price the Fed's cuts, or the dots drift up toward the market."
+  ],
+  "bottom": "The Fed has validated the market's 2027 hikes and raised its neutral rate. We stay positioned for the hump to deepen (Z27/Z28) and for a firmer dollar against the euro and the Australian dollar, with tonight's CPI the main risk."
+ }
+}
