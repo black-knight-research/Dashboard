@@ -6,9 +6,9 @@
  "shares": 4773600000.0,
  "beta": "1.50",
  "snapshot": {
-  "price": "$316.37",
-  "date": "Dec 9, 2026",
-  "mcap": "$1.51T",
+  "price": "$322.66",
+  "date": "Dec 10, 2026",
+  "mcap": "$1.54T",
   "range": "$278–495"
  },
  "eyebrow": {
@@ -20,15 +20,15 @@
   "zh": "为谷歌、Meta、OpenAI 打造定制 AI 芯片，<em>外加软件印钞机</em>。"
  },
  "lede": {
-  "en": "Broadcom designs custom AI accelerators (XPUs) and the networking chips that connect them, and owns VMware. Q4 FY26 revenue rose 97% to $35.4B, with AI chip sales up 245% to $22.3B. It guided Q1 to $38.7B, including $26.0B from AI, and raised its fiscal 2027 AI target to $125B from $115B. The stock rose about 3% after hours on Dec 9, though AI mix keeps pulling gross margin down.",
-  "zh": "博通设计定制 AI 加速器（XPU）及连接它们的网络芯片，并拥有 VMware。FY26 第四季营收增长 97% 至 354 亿美元，AI 芯片销售增长 245% 至 223 亿美元。第一季营收指引 387 亿美元，其中 AI 260 亿；2027 财年 AI 营收目标由 1,150 亿美元上调至 1,250 亿。12 月 9 日盘后股价上涨约 3%，但 AI 占比上升仍在拉低毛利率。"
+  "en": "Broadcom designs custom AI accelerators (XPUs) and the networking chips that connect them, and owns VMware. Q4 FY26 revenue rose 97% to $35.4B, with AI chip sales up 245% to $22.3B. It guided Q1 to $38.7B, including $26.0B from AI, and raised its fiscal 2027 AI target to $125B from $115B. The stock rose 2.0% to $322.66 on Dec 10, the first session after the report, while chip stocks fell about 5%, though AI mix keeps pulling gross margin down.",
+  "zh": "博通设计定制 AI 加速器（XPU）及连接它们的网络芯片，并拥有 VMware。FY26 第四季营收增长 97% 至 354 亿美元，AI 芯片销售增长 245% 至 223 亿美元。第一季营收指引 387 亿美元，其中 AI 260 亿；2027 财年 AI 营收目标由 1,150 亿美元上调至 1,250 亿。财报后首个交易日（12 月 10 日）股价上涨 2.0% 至 $322.66，而芯片股普遍下跌约 5%；但 AI 占比上升仍在拉低毛利率。"
  },
  "valuation": {
   "k": {
    "en": "P/E (forward)",
    "zh": "市盈率（预期）"
   },
-  "v": "~16×",
+  "v": "~17×",
   "s": {
    "en": "FY27 consensus EPS from before the report · trailing GAAP ~34×",
    "zh": "财报前 FY27 一致预期每股收益 · GAAP 历史约 34 倍"
@@ -41,8 +41,8 @@
   },
   "v": "$38.7B",
   "s": {
-   "en": "AI $26.0B · op. margin ~66% · 47 analysts, mean target $517",
-   "zh": "AI 260 亿 · 营业利润率约 66% · 47 位分析师，平均目标价 $517"
+   "en": "AI $26.0B · op. margin ~66% · 47 analysts, mean target $507",
+   "zh": "AI 260 亿 · 营业利润率约 66% · 47 位分析师，平均目标价 $507"
   }
  },
  "earnings": {
@@ -53,8 +53,8 @@
   }
  },
  "sub_price": {
-  "en": "Daily closes with the 50-day average. The stock fell after both the June and September reports, rose about 3% after hours on the December one, and closed on Dec 9 36% below its June high.",
-  "zh": "每日收盘价与50日均线。6月与9月两次财报后股价均下跌，12月财报后盘后上涨约 3%；12月9日收盘价较6月高点低 36%。"
+  "en": "Daily closes with the 50-day average. The stock fell after both the June and September reports, rose 2.0% in the first session after the December one, and closed on Dec 10 35% below its June high.",
+  "zh": "每日收盘价与50日均线。6月与9月两次财报后股价均下跌，12月财报后首个交易日上涨 2.0%；12月10日收盘价较6月高点低 35%。"
  },
  "sub_rev": {
   "en": "Revenue in US$ millions, with gross margin on the right axis. Both margins leave out restructuring charges, and gross margin also leaves out amortization of acquired intangibles; with those costs, Q4 FY26 GAAP margins were 67.7% gross and 54.8% operating. Broadcom's fiscal year ends around November 1; VMware is included from Q1 FY24. The last bar is company guidance.",
@@ -261,13 +261,13 @@
    "https://investors.broadcom.com/"
   ],
   [
-   "Price, market cap, beta and analyst targets: Yahoo Finance and Stocklake, as of Dec 9, 2026",
+   "Price, market cap, beta and analyst targets: Yahoo Finance and Stocklake, as of Dec 10, 2026",
    "https://finance.yahoo.com/quote/AVGO"
   ]
  ],
  "foot": {
-  "en": "Fundamentals as of Dec 9, 2026. For information only, not investment advice. Not affiliated with Broadcom Inc.",
-  "zh": "基本面数据截至 2026年12月9日。仅供参考，不构成投资建议。与 Broadcom Inc. 无关联。"
+  "en": "Fundamentals as of Dec 10, 2026. For information only, not investment advice. Not affiliated with Broadcom Inc.",
+  "zh": "基本面数据截至 2026年12月10日。仅供参考，不构成投资建议。与 Broadcom Inc. 无关联。"
  },
  "quarters": [
   [

@@ -1,20 +1,31 @@
 {
  "ticker": "AVGO",
- "asof": "2026-12-09",
+ "asof": "2026-12-10",
  "quarter": {
   "en": "Q4 FY2026 (October quarter)",
   "zh": "2026 财年第四季（10 月季度）"
  },
  "reported": "2026-12-09",
  "timing": "amc",
+ "pre_close": 316.37,
+ "react": {
+  "date": "2026-12-10",
+  "close": 322.66,
+  "pct": 2.0
+ },
+ "since": {
+  "date": "2026-12-10",
+  "close": 322.66,
+  "pct": 2.0
+ },
  "review": {
   "en": [
    "Revenue rose 97% to a record $35.4B, ahead of the $34.8B guide and about $34.9B expected, and adjusted EPS of $3.91 beat estimates of $3.81–3.83; GAAP EPS was $3.22. AI chip revenue rose 245% to $22.3B and software 28% to $8.9B. Q1 is guided to $38.7B, above estimates of roughly $37–37.6B, with $26.0B from AI. CEO Hock Tan raised the fiscal 2027 AI revenue target to $125B from $115B on the call and expects four XPUs in volume production for four AI model customers. Non-GAAP gross margin fell to 72.6% from 75.0% in Q3, while CFO Amie Thuener expects to hold operating margin at 66%. The board raised the dividend 11% to $0.72 and approved a buyback of up to $20B.",
-   "The stock closed at $316.37 before the release, up 1.4% on the day, and rose about 3% after hours to around $326. The first regular session after the report is Dec 10. It had fallen 14% since the September report: first to $291.53 on Nov 5 in the post-election AI selloff, then 12% on Nov 20 and 8% on Dec 4, the latter after a report that OpenAI's revenue had stalled. A higher 2027 target answers the demand question better than the customer-financing one."
+   "The stock closed at $316.37 before the release and rose 2.0% to $322.66 on Dec 10, the first session after the report, one of the few gains on a day when the S&P 500 fell 2.9%, the chip ETF SMH 5.1% and Nvidia 5.5% after Nscale paused a data centre for lack of financing. It had fallen 14% between the September and December reports: first to $291.53 on Nov 5 in the post-election AI selloff, then 12% on Nov 20 and 8% on Dec 4, the latter after a report that OpenAI's revenue had stalled. Holding up in that tape suggests the higher 2027 target eased the demand question; the customer-financing one is still open."
   ],
   "zh": [
    "营收增长 97% 至创纪录的 354 亿美元，高于 348 亿的指引及约 349 亿的预期；经调整每股收益 $3.91，高于 $3.81–3.83 的预期，GAAP 每股收益 $3.22。AI 芯片营收增长 245% 至 223 亿，软件增长 28% 至 89 亿。第一季营收指引 387 亿，高于约 370–376 亿的预期，其中 AI 260 亿。CEO 陈福阳在电话会上将 2027 财年 AI 营收目标由 1,150 亿美元上调至 1,250 亿，并预计为四家 AI 模型客户量产四款 XPU。非GAAP毛利率由 Q3 的 75.0% 降至 72.6%，CFO Amie Thuener 预计营业利润率维持在 66%。董事会将股息上调 11% 至 $0.72，并批准至多 200 亿美元回购。",
-   "公布前收盘价 $316.37，当日上涨 1.4%，盘后再涨约 3% 至 $326 附近。财报后首个常规交易日为 12 月 10 日。自 9 月财报以来股价已累计下跌 14%：先是 11 月 5 日选举后 AI 抛售中跌至 $291.53，随后 11 月 20 日跌 12%，12 月 4 日在 OpenAI 营收停滞的报道后跌 8%。上调 2027 年目标回应了需求疑虑，但客户融资问题仍未解决。"
+   "公布前收盘价 $316.37，财报后首个交易日（12 月 10 日）上涨 2.0% 至 $322.66。当天标普 500 指数下跌 2.9%，芯片 ETF SMH 下跌 5.1%，英伟达因 Nscale 因融资不足暂停数据中心建设而下跌 5.5%，博通是少数上涨的股票之一。9 月至 12 月两次财报之间股价已累计下跌 14%：先是 11 月 5 日选举后 AI 抛售中跌至 $291.53，随后 11 月 20 日跌 12%，12 月 4 日在 OpenAI 营收停滞的报道后跌 8%。在这种行情中逆势上涨，说明上调 2027 年目标缓解了需求疑虑，但客户融资问题仍未解决。"
   ]
  },
  "ceo": {
@@ -53,16 +64,20 @@
    "u": "https://www.tipranks.com/news/the-fly/broadcom-sees-q1-ai-revenue-26b-up-209-thefly-news"
   },
   {
-   "t": "After-hours price (Stock Analysis)",
-   "u": "https://stockanalysis.com/stocks/avgo/transcripts/"
-  },
-  {
    "t": "Dec 4 drop (TheStreet)",
    "u": "https://finance.yahoo.com/technology/ai/articles/broadcoms-115b-ai-promise-faces-213300203.html"
   },
   {
    "t": "CFO transition",
    "u": "https://news.broadcom.com/company/news/financial-releases/64156"
+  },
+  {
+   "t": "Dec 10 close and market moves (AP)",
+   "u": "https://post-gazette.com/business/personal-finance/stock-market-today-december-10-2026-XGO4D5DCWLKS473K4BN6PA7RZA"
+  },
+  {
+   "t": "Dec 10 closing prices (CEO Economy)",
+   "u": "https://ceoeconomy.com/article/nyse-market-close-2026-12-10"
   }
  ]
 }
