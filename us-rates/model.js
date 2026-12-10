@@ -14,12 +14,14 @@
   // FOMC decision days. 2027 is the Fed's revised calendar of 12 Nov 2026 (no decision at the
   // 26-27 Oct strategy meeting; final 2027 decision brought forward to 17 Nov). 2028 after
   // January is not published yet: dates marked est are the usual pattern.
+  // Optional 5th item = the target range decided. The NY Fed publishes the new range one business day
+  // after it takes effect, so this fills the gap; without it the meeting stays on the path until then.
   const FOMC = [
-    ["2026-12-09", "Dec 26", 1], ["2027-01-27", "Jan 27"], ["2027-03-17", "Mar 27", 1], ["2027-04-28", "Apr 27"],
+    ["2026-12-09", "Dec 26", 1, null, [4, 4.25]], ["2027-01-27", "Jan 27"], ["2027-03-17", "Mar 27", 1], ["2027-04-28", "Apr 27"],
     ["2027-06-09", "Jun 27", 1], ["2027-07-28", "Jul 27"], ["2027-09-15", "Sep 27", 1], ["2027-11-17", "Nov 27", 1],
     ["2028-01-26", "Jan 28"], ["2028-03-15", "Mar 28", 1, "est"], ["2028-05-03", "May 28", 0, "est"], ["2028-06-14", "Jun 28", 1, "est"],
     ["2028-07-26", "Jul 28", 0, "est"], ["2028-09-20", "Sep 28", 1, "est"], ["2028-11-01", "Nov 28", 0, "est"], ["2028-12-13", "Dec 28", 1, "est"],
-  ].map(([d, label, sep, est]) => ({ d, label, sep: !!sep, est: !!est }));
+  ].map(([d, label, sep, est, out]) => ({ d, label, sep: !!sep, est: !!est, out: out || null }));
 
   const imp = (p) => 100 - p; // futures price -> implied rate %
   // SR3 settles on daily-compounded SOFR; compounded minus simple average ~ r^2 * days / 720 (r in decimal)
@@ -32,9 +34,9 @@
     return 0.5 * vol * vol * t1 * t2 * 100;
   };
 
-  // Path nodes: every FOMC decision after asOf, then quarterly nodes on SR3 start dates.
-  function nodes(asOf, contracts) {
-    const out = FOMC.filter((m) => m.d >= asOf).map((m) => ({ ...m, eff: addD(m.d, 1), kind: "fomc" }));
+  // Path nodes: every FOMC decision after asOf (or past, if its outcome is not known yet: pending), then quarterly nodes on SR3 start dates.
+  function nodes(asOf, contracts, pending = () => false) {
+    const out = FOMC.filter((m) => m.d >= asOf || pending(m)).map((m) => ({ ...m, eff: addD(m.d, 1), kind: "fomc" }));
     const lastM = out.length ? out.at(-1).eff : asOf;
     const far = contracts.filter((c) => c.type === "SR3" && c.start > addD(lastM, 60)).map((c) => c.start);
     for (const d of far) out.push({ d, eff: d, label: d.slice(0, 7), kind: "fwd" });
@@ -102,21 +104,33 @@
   // overnight fixes map and spreads to the target midpoint
   function fixMaps(D, asOf) {
     const sofr = new Map(), effr = new Map();
-    let band = null;
-    for (const r of D.fix?.effr || []) if (r[0] <= asOf) { effr.set(r[0], r[1]); if (r[2] != null) band = [r[2], r[3]]; }
+    const bands = []; // [date, range in force]
+    for (const r of D.fix?.effr || []) if (r[0] <= asOf) { effr.set(r[0], r[1]); if (r[2] != null) bands.push([r[0], [r[2], r[3]]]); }
+    const pubTo = bands.at(-1)?.[0] || "";
+    const dec = FOMC.filter((m) => m.d < asOf && addD(m.d, 1) > pubTo); // decided, but the new range is not in the fixings yet
+    for (const m of dec) if (m.out) bands.push([addD(m.d, 1), m.out]);
+    const pending = (m) => bands.length > 0 && !m.out && dec.includes(m);
+    const midOn = (d) => { const b = bands.filter((x) => x[0] <= d).at(-1) || bands[0]; return b ? (b[1][0] + b[1][1]) / 2 : null; };
+    const band = bands.at(-1)?.[1] || null;
     for (const r of D.fix?.sofr || []) if (r[0] <= asOf) sofr.set(r[0], r[1]);
     const mid = band ? (band[0] + band[1]) / 2 : null;
     const lastN = (m, n) => [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-n).map((x) => x[1]);
     const avg = (a) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
-    const sofrSpot = avg(lastN(sofr, 5)), effrSpot = avg(lastN(effr, 5));
-    return { sofr, effr, band, mid, sofrSpot, effrSpot, sofrSpread: mid == null ? 0.07 : avg(lastN(sofr, 20)) - mid, effrSpread: mid == null ? 0.005 : avg(lastN(effr, 20)) - mid };
+    // spreads use the midpoint in force on each fixing's own date, so a move in the range does not leak into them
+    const over = (m, n) => avg([...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-n).map(([d, v]) => v - midOn(d)));
+    const spotOf = (m) => (mid == null ? avg(lastN(m, 5)) : mid + over(m, 5));
+    const sofrSpot = spotOf(sofr), effrSpot = spotOf(effr);
+    const res = { sofr, effr, band, mid, pending, sofrSpot, effrSpot, sofrSpread: mid == null ? 0.07 : over(sofr, 20), effrSpread: mid == null ? 0.005 : over(effr, 20) };
+    // elapsed days under the new range that have no fixing yet accrue at the new level, not the last old fixing
+    for (const m of dec) if (m.out) { const e = addD(m.d, 1); if (e <= asOf) for (const [mp, s] of [[sofr, sofrSpot], [effr, effrSpot]]) if (![...mp.keys()].some((k) => k >= e)) mp.set(e, s); }
+    return res;
   }
 
   // Market-implied path at date asOf. src: "SOFR" (SR1 + SR3) or "FF" (ZQ).
   function marketPath(D, asOf, { src = "SOFR", vol = 0.009 } = {}) {
     const F = fixMaps(D, asOf);
     const cs = D.contracts.filter((c) => (src === "FF" ? c.type === "ZQ" : c.type !== "ZQ") && c.end > asOf);
-    const nd = nodes(asOf, cs).filter((n) => src !== "FF" || n.d < "2027-11-01");
+    const nd = nodes(asOf, cs, F.pending).filter((n) => src !== "FF" || n.d < "2027-11-01");
     const obs = [];
     for (const c of cs) {
       const p = pxOn(D.hist[c.s], asOf); if (p == null) continue;

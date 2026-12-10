@@ -193,14 +193,14 @@ function path() {
     { label: `${CMP[pathCmp]} ago`, data: fomc.map((n) => cAt(n)?.step ?? null), backgroundColor: alpha(C.mute, 0.45) },
   ] }, options: { scales: { y: { ticks: { callback: (v) => v + "bp" } } } } });
   const w = mkt("WTD"), mo = mkt("1M");
-  $("#t-path thead").innerHTML = `<tr><th>Meeting</th><th>Decision</th><th class="r">Implied midpoint</th><th class="r">At meeting, bp</th><th>Reads as</th><th class="r">Cumulative, bp</th><th class="r">Δ cum WTD</th><th class="r">Δ cum 1M</th><th class="r">ZQ cum, bp</th><th class="r">ZQ − SOFR, bp</th></tr>`;
+  $("#t-path thead").innerHTML = `<tr><th>Meeting</th><th>Decision</th><th class="r">Implied midpoint</th><th class="r">At meeting, bp</th><th>Reads as</th><th class="r">Cumulative, bp</th><th class="r">Δ midpoint WTD, bp</th><th class="r">Δ midpoint 1M, bp</th><th class="r">ZQ cum, bp</th><th class="r">ZQ − SOFR, bp</th></tr>`;
   $("#t-path tbody").innerHTML = fomc.map((n) => {
     const a = w.path.find((x) => x.d === n.d), b = mo.path.find((x) => x.d === n.d), z = fAt(n);
     const pr = Math.min(100, Math.abs(n.step) / 25 * 100);
     return `<tr><td class="c"><b>${n.label}</b>${n.sep ? '<span class="pill">SEP</span>' : ""}${n.est ? '<span class="pill est">est. date</span>' : ""}</td><td class="mut">${fmtD(n.d)}</td>
       <td class="r num">${f(n.mid, 3)}%</td><td class="r num ${yc(n.step)}">${sgn(n.step, 1)}</td>
       <td><span class="prob" style="justify-content:flex-start"><i class="${n.step < 0 ? "c" : ""}" style="width:${Math.round(pr * 0.6)}px"></i>${probTxt(n.step)}</span></td>
-      <td class="r num">${sgn(n.cum, 1)}</td><td class="r num ${yc(a ? n.cum - a.cum : null)}">${a ? sgn(n.cum - a.cum, 1) : "–"}</td><td class="r num ${yc(b ? n.cum - b.cum : null)}">${b ? sgn(n.cum - b.cum, 1) : "–"}</td>
+      <td class="r num">${sgn(n.cum, 1)}</td><td class="r num ${yc(a ? n.mid - a.mid : null)}">${a ? sgn((n.mid - a.mid) * 100, 1) : "–"}</td><td class="r num ${yc(b ? n.mid - b.mid : null)}">${b ? sgn((n.mid - b.mid) * 100, 1) : "–"}</td>
       <td class="r num">${z ? sgn(z.cum, 1) : "–"}</td><td class="r num">${z ? sgn(z.cum - n.cum, 1) : "–"}</td></tr>`;
   }).join("");
   const rmax = Math.max(...m.resid.map((r) => Math.abs(r.bp)));
