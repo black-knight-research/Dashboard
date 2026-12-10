@@ -1,193 +1,211 @@
 {
- "session": "Wed 09 Dec 2026 session",
- "written": "Thu 10 Dec 2026, 06:08 SGT",
+ "session": "Thu 10 Dec 2026 session",
+ "written": "Fri 11 Dec 2026, 06:04 SGT",
  "focus": "dxy",
- "headline": "The Fed hiked 12–0 and its dots added two more 2027 hikes, yet the dollar index failed at 105.25 and closed at 104.57, down 0.17%, its second bearish outside day in four sessions. MACD has crossed below its signal and the 104.56 stop broke intraday; one close below 104.55 confirms the top, and US CPI at 21:30 SGT is the test.",
+ "headline": "I am withdrawing the dollar-top call: the index broke 105.31 and closed at 105.68, up 0.98%, its biggest gain since July 2025. Stocks fell 2.9% but the US 2-year yield slipped only 2bp, so the dollar had haven demand and yield support together; buy dips to 105.0–105.3 rather than chase.",
  "sections": [
   {
-   "h": "Hawkish dots could not lift the dollar: a second bearish outside day in four sessions",
+   "h": "The index broke its 105.31 high, so the top call is withdrawn",
    "p": [
-    "The dollar index closed at <b>104.57</b> (17:00 New York, 06:00 SGT), down <b>0.17%</b> from Tuesday's 104.74. It jumped from 104.73 to <b>105.25</b> in the 20 minutes after the Fed decision, stopped short of the 105.31 high of 4 December, and gave it all back while Chair Warsh spoke. The day's range of 104.55–105.25, 1.25 average true ranges, covered Tuesday's on both sides and the index finished near its low: a bearish outside day, like 4 December's.",
-    "Two sell signals have printed and the third missed by a hundredth of a point. MACD crossed below its signal for the first time since it turned up on 11 November (any close under <b>104.75</b> in CNBC's bar confirms it). The day's 104.55 low broke the Parabolic SAR stop at <b>104.56</b>, which flips SAR down with its stop at 105.31. What is missing is the close: 104.57 is just above the old stop, so a daily close below 104.55, Wednesday's low, is what would confirm the top. Going the other way, a Thursday close above about 105.14 would undo the MACD cross. RSI is 63, from 67 on Tuesday and 73 last Thursday. The index is still 4.0% and 7.3 average true ranges above its 200-day average (100.51) and is down 0.31% this week after six straight weekly gains.",
-    "A confirmed signal is useful, not decisive. Over the past two years the index was lower a month later after nine of the 13 days when SAR and MACD first both pointed down with MACD still above zero, but the average move was nil because the latest two, in October and early November, failed (the index then rose 1.7% and 2.9%). The better evidence is the price action: the dollar got the dots its bulls wanted and could not make a new high."
+    "The dollar index closed at <b>105.68</b> (17:00 New York, 06:00 SGT), up <b>0.98%</b> from Wednesday's official 104.65 (I quoted 104.57 at 17:00 New York), its biggest one-day gain since 28 July 2025 and its highest close since early March 2025. It rose in three steps: to 104.85 before the US data, as the franc fell after the Swiss National Bank held at 0%; to about 105.1 in the hour after an in-line US CPI; and then another 0.6 points after the US stock market opened, as the S&P 500 slid. It closed near the day's high of about 105.74, after a move of 1.8 average true ranges. Both conditions I set for killing the call were met: a close above 105.31, and the dollar rising with the VIX, which jumped to 26.2 from 20.7.",
+    "The sell signals reversed in one session. MACD is back above its signal (any close above <b>105.10</b> in CNBC's bar confirms it), and the Parabolic SAR has flipped up again with its stop at <b>104.55</b>, Wednesday's low. RSI is 74, the highest since 5 October. The index is 5.1% above its 200-day average (100.54), the widest gap in our data, and 8.6 average true ranges. It is up 0.7% this week; if that holds today, it will be a seventh straight weekly gain, worth 3.8% in all and the longest run in two years.",
+    "Failed sell signals have lately been good buy signals. Wednesday's, when SAR and MACD both turned down, was the third in a row to fail. Twenty-one sessions after the two before it, on 16 October and 2 November, the index was 1.7% and 2.9% higher. The same again from Wednesday's close gives <b>106.4–107.7</b> by the second week of January, and the chart agrees: the next closes above are 106.75 (3 March 2025) and 107.61 (28 February 2025). Support is 105.31, then the 105.0 area where it traded after CPI, then 104.55."
    ]
   },
   {
-   "h": "The dots rose to meet futures, which leaves futures nothing to chase",
+   "h": "Rates did not push the dollar up; this time they did not hold it back",
    "p": [
-    "I expected the dots to undercut futures, and that was wrong. The median end-2027 dot rose 50bp to <b>4.625%</b>, two more hikes: nine officials are there, eight see three hikes and one sees cuts. The Fed also raised its 2026 growth estimate to 2.9% from 2.3%, its 2027 core PCE estimate to 2.7% from 2.5% and its longer-run rate to 3.4% from 3.2%. ING wrote on Wednesday morning that a two-hike median would be a clear positive for the dollar; the lift lasted 20 minutes. Warsh gave no hint on January, said he does not believe the inflation situation is deteriorating, and noted that the dollar's rise since September has pushed inflation down, so a stronger dollar now does some of the Fed's work.",
-    "Futures settled pricing slightly less, not more. The highest rate priced at any meeting fell 1.4bp to <b>4.697%</b> (September 2027), from 4.743% a week ago; it was 4.417% on 9 November, before the October CPI report, and its high was 5.064% on 28 September. The rate priced after the November 2027 meeting is 4.647%, 2bp above the median dot, so the hawkish catch-up that drove the dollar through November is complete. January is priced at +18.4bp, about 74% of a hike (CME FedWatch showed 77% after the press conference), and easing from the peak to the end of 2028 rose to <b>37.8bp</b> from 33.2bp on Tuesday and 20.5bp a month ago. The dollar index's 60-day correlation with the priced peak is −0.33. The next Fed decision is on 27 January, so until then the dollar needs the data to surprise.",
-    "Rate gaps slipped from their highs. The US 2-year yield touched 4.86% on the decision and ended near 4.80%, 3bp lower on the day, and the 10-year fell to 4.96%, leaving the 2s10s curve its flattest in two years. US minus German 2-year is <b>176bp</b>, below Tuesday's one-year high of 179bp (low 110bp in April); US minus Japanese 2-year is 297bp (high 301.5bp on 1 December, low 212bp in February); US minus UK 2-year is −5bp (range −69bp to +3bp). Over 60 days USD/JPY has tracked its gap with a daily correlation of 0.59 and EUR/USD its own at −0.34."
+    "Futures priced slightly less Fed tightening, not more. The highest rate priced at any meeting slipped 0.6bp to <b>4.684%</b> (September 2027), from 4.752% a week ago and 4.613% a month ago. January is priced at +17.5bp, 70% of a hike (CME FedWatch showed 78%, from 74% on Wednesday), and easing from the peak to the end of 2028 is <b>40.0bp</b>, against 25.1bp a week ago. The 2-year yield ended at 4.76%, 2bp lower, and the 10-year at 4.91%; the gap between them, 15bp, is close to its narrowest in two years. November CPI gave neither side a win: −0.1% on the month and 3.7% on the year, with core at 0.2% (0.245% unrounded) and 2.9%, all as forecast, though services excluding housing rose 0.44%.",
+    "That is what changed. The S&P 500 fell 1.5% or more on five days between 30 October and 20 November. Each time US 2-year yields fell by about 6bp against Germany's, and the dollar index went nowhere (−0.15% to +0.13%). On Thursday the S&P 500 fell 2.9%, the US 2-year slipped only 2bp, the gap over Germany did not move, and the index rose 1.0%. Wednesday's dots, with two more hikes in 2027, now hold up the front end, so haven buying is no longer cancelled by a shrinking rate gap. Watch <b>4.61%</b>, the 2-year's close on 20 November: if stocks drag it back there, the dollar loses that support.",
+    "The yield gaps say the same. US minus German 2-year is <b>173bp</b>, unchanged on the day (high 179bp on Tuesday, low 110bp in April); US minus Japanese is 293bp (high 301.5bp on 1 December, low 212bp in February); US minus UK is −9bp (range −69bp to +3bp). On 60-day betas those moves explain none of EUR/USD's 1.15% fall or of USD/JPY's rise (daily correlations with the gaps −0.31 and 0.57). There is also room to buy more: speculators' net dollar longs were $28.2bn on 1 December, against peaks of $50.2bn in July and $44.8bn in October (Saxo, from CFTC data)."
    ]
   },
   {
-   "h": "The euro, sterling, franc and kiwi rose; the yen and the Canadian dollar did not",
+   "h": "The Aussie, the kiwi and the franc fell most; the yen fell least",
    "p": [
-    "EUR/USD rose <b>0.24%</b> to 1.0889, its highest closing level since 27 November, after a dip to 1.0815 on the decision. All 73 economists in a Reuters poll expect the ECB to raise its deposit rate to 2.75% on 17 December, and 38 of them now see 3.00% next quarter. The euro rose despite weak German data (October exports −2.1% against +0.3% expected) and ahead of Friday's no-confidence votes on Prime Minister Lecornu's budget. GBP/USD gained <b>0.29%</b> to 1.3051, its fourth straight rise, with LSEG showing 87% odds of a Bank of England hike on 17 December and October GDP due on Friday. USD/CHF touched 0.8592, its highest since April 2025, then fell to 0.8531 (<b>−0.32%</b>) before today's Swiss National Bank decision at 16:30 SGT. Most economists expect a hold at 0%, but a UBS–CFA survey puts the chance of a hike at 33%.",
-    "USD/JPY rose <b>0.16%</b> to 161.01 after touching 161.69, the highest since the joint Japan–US intervention of 30–31 July. Markets trimmed the odds of a BoJ hike on 18 December to 86% (Barchart), and before the Fed a Japanese official told Reuters that conditions did not yet require immediate action, because this slide is slower than July's and driven by US rates. USD/CAD rose <b>0.31%</b> to 1.4292: the Bank of Canada hiked to 2.75% but dropped its line about further increases, and Canada's 2-year yield fell 10bp to 3.24%. NZD/USD led the majors, up <b>0.39%</b> to 0.5434, after the RBNZ hiked to 3.0% and lifted its projected peak to 3.50%; AUD/USD rose 0.36% to 0.6602.",
-    "The dollar moved with 2-year yields, not with stocks: the S&P 500 was down 1.1% with half an hour to go and closed flat (+0.01%, preliminary). After the bell Broadcom beat forecasts and guided first-quarter AI revenue to $26.0bn, and Nvidia filed its delayed 10-Q without a restatement. US existing home sales fell 6.2% to a 3.49m rate, below forecasts. Brent fell 1.2% to $89.70, its lowest close in more than two weeks, as US crude stocks rose, and WTI slipped 0.3% to $82.01. USD/MXN fell <b>0.50%</b> to 19.755 from Tuesday's one-year high after Mexican inflation came in at 3.88% (3.92% expected) with core down to 3.65%; Banxico is expected to hold at 6.25% on 17 December."
+    "Stocks set the tone. The S&P 500 fell <b>2.9%</b> to 7,048 and the Nasdaq 3.0% after Nscale, an Nvidia-backed data-centre builder, paused the West Virginia campus it is building for Anthropic under a $45bn contract, because it has not raised the money. Gold fell 2.6% and bitcoin about 5% as well: investors wanted dollars, not havens in general. Brent settled 0.5% higher at $90.18. AUD/USD fell <b>1.53%</b> to 0.6501, its lowest since November 2025, and NZD/USD 1.48% to 0.5354, its lowest since 2009, a day after the RBNZ hiked. USD/CAD rose 0.72% to 1.4395, its highest close since mid-March 2025, and here rates do agree: the US–Canada 2-year gap has widened 17bp in a week to 156bp, helped by the Bank of Canada signalling a pause on Wednesday.",
+    "EUR/USD fell <b>1.15%</b> to 1.0763, its lowest since late March 2025. It is already below the 1.08 that Morgan Stanley and Commerzbank forecast for the end of 2027 and near Barclays' 1.07; J.P. Morgan is at 1.05. This was a dollar move, because the euro's own news was good: Marine Le Pen's party said it will not back today's no-confidence motions. GBP/USD fell 1.11% to 1.2906, its lowest since April 2025. Markets price a near 90% chance of a Bank of England hike on 17 December, but 30 of 56 economists polled by Reuters expect a hold, so sterling has more to lose than to gain. USD/CHF rose <b>1.38%</b> to 0.8648, its highest since early April 2025. The SNB sounded more watchful on inflation but held at 0% and left its currency line unchanged. The franc also lost 0.2% against the euro on a day stocks slumped, so it is trading as a funding currency, not a haven.",
+    "USD/JPY rose only <b>0.36%</b> to 161.59, though it touched 161.75, the highest since the July intervention. Officials told Reuters this week that conditions do not yet require action, and SMBC Nikko sees the risk rising above 162.5; in late July Tokyo and Washington stepped in from above 163. All 70 economists polled by Reuters expect the Bank of Japan to hike to 1.5% on 18 December. USD/MXN rose 1.3% to 20.01, above 20 for the first time since April 2025, as the Fed's hike cut Banxico's rate advantage to 200bp; Banxico is expected to hold at 6.25% on 17 December."
    ]
   },
   {
-   "h": "Asia closed before the Fed: the ringgit led, the Taiwan dollar broke 33, Beijing kept braking the yuan",
+   "h": "Asia closed before the fall, so the won and the Taiwan dollar are exposed today",
    "p": [
-    "Onshore markets in Asia shut before the decision, so local closes miss it. The won held: USD/KRW closed at 1,319.9 in Seoul (−0.3 won) after touching 1,325.8, and was 1,318.1 in New York (<b>−0.02%</b>), although foreigners sold a net 923bn won of KOSPI shares, a fourth day and about 3.5 trillion won in all. Exporters' dollars are absorbing that outflow: November exports doubled from a year earlier to a record $121.6bn. The Taiwan dollar had less of a cushion. It closed at <b>33.016</b>, 3.7 cents weaker and its first close beyond 33 since 25 November, as foreigners sold NT$35.7bn of stocks and the central bank stood back before the Fed; November's trade surplus was $15.9bn against the $27.7bn expected. USD/TWD was 32.999 in New York (+0.12%). Taiwan's central bank meets on 17 December, with local banks split on a 12.5bp hike.",
-    "The ringgit led again: USD/MYR fell <b>0.24%</b> to 4.130, a third straight gain for the ringgit. The rupee ended flat at 92.53 onshore (92.54 in New York) after trading as strong as 92.28; Tuesday's ₹102bn foreign equity outflow was mostly one block sale, and foreigners were net buyers again on Wednesday. The rupiah closed 0.03% firmer at 18,396 with Bank Indonesia intervening in spot and forwards, but the strain shows elsewhere: the 10-year yield rose to 7.98%, a one-year high, Jakarta stocks hit a six-year low on fears of an MSCI downgrade, and Barclays sees a risk of an off-cycle hike before BI meets on 16 December. USD/SGD fell 0.15% to 1.2913, USD/THB was 33.83 (+0.04%) before the Bank of Thailand on 23 December, and USD/HKD was 7.8282, with one-month HIBOR near 3.6% and the HKMA base rate due to follow the Fed to 4.50%.",
-    "The PBOC fixed USD/CNY at <b>6.7081</b>, its weakest since 26 November and 383 pips weaker than the Reuters estimate, and USD/CNH ended a Fed day unchanged at 6.6734. November CPI slowed to 0.6% and fell 0.2% on the month, and PPI eased to 5.3% from 5.7%: no reason for Beijing to let the yuan rise faster before the Central Economic Work Conference later this month."
+    "Onshore markets shut before Wall Street fell, so local closes miss it. USD/KRW closed at 1,321.2 in Seoul (+1.3 won) and rose to <b>1,328.8</b> in New York (<b>+0.81%</b>), the biggest move in Asia. The KOSPI had gained 1.7%, helped by SK hynix buying back 894bn won of its own shares, but foreigners sold a net 457bn won, a fifth day. The won is the Asian currency most tied to US stocks (60-day correlation of USD/KRW with the S&P 500 is −0.47), so today's KOSPI matters more to it than the dollar index does. The Taiwan dollar closed at 33.008, a touch firmer as exporters sold dollars, and was 33.04 in New York. Foreigners sold NT$8.3bn of stocks, NT$121bn over five days, although TSMC's November sales rose 63.5%. Taiwan's central bank meets on 17 December.",
+    "The PBOC fixed USD/CNY at <b>6.7053</b>, 388 pips weaker than the Reuters estimate, and USD/CNH rose 0.13% to 6.6821, its highest close since 19 November. The Central Economic Work Conference ended with a promise of cuts in interest rates and reserve requirements in 2027 and a broadly stable yuan: Beijing is easing while the Fed hikes, and it still leans against a stronger yuan every morning. USD/SGD rose 0.44% to <b>1.2973</b>, its highest since November 2025; MAS does not decide again until late January. USD/THB rose 0.65% to 34.06, the highest since April 2025, with Bangkok shut for a holiday. The HKMA raised its base rate to 4.50%, and its chief said a wider rate gap could push the Hong Kong dollar (7.8336) toward the weak side of its band.",
+    "The rupee closed at 92.77, down 0.25%, after a state-run bank bought dollars heavily, which traders took as the RBI absorbing inflows; it was 92.66 in New York. The rupiah closed 0.04% firmer at 18,389, Jakarta stocks ended a six-day fall with a 0.95% gain and the 10-year yield was 7.99%; Indonesia's assembly elects a new vice-president today and Bank Indonesia decides on 16 December. The ringgit lost 0.3% to 4.144 after three days of gains."
    ]
   },
   {
-   "h": "US CPI at 21:30 SGT is the next test; the dollar has already fallen more than payrolls explain",
+   "h": "The dollar has wiped out its payroll loss, and next week is the first real test",
    "p": [
-    "November payrolls fell 6k against this dashboard's nowcast of +80.9k, an 87k miss. Over the past 24 reports the dollar index has moved <b>+0.28%</b> per 100k of surprise (correlation 0.60), so the miss implied −0.25%. The index is now down <b>0.45%</b> from the 105.04 close before the report: the fall has gone beyond what the data explain, which is what a turn looks like in its first week. The December report on 8 January has a nowcast of <b>+64k</b> (80% range −60k to +165k), with about −14k of revisions expected to October and November.",
-    "November CPI is due today at 21:30 SGT. The consensus is −0.1% on the month and 3.7% on the year for the headline, and +0.2% and 2.9% for core; the Cleveland Fed nowcast is 3.73% and 2.87%. The risk is in the second decimal: JPMorgan and BofA expect 0.26% on core, which BofA says would strengthen the case for back-to-back hikes, while Morgan Stanley sees 0.20%, consistent with a January hold. It matters for the top. October's core of 0.3%, against 0.2% expected, lifted the priced Fed peak 20bp and the dollar index <b>0.6%</b> in a day and 1.2% in two; the same again would take the index through 105.31. A reading of 0.2% or less removes the dollar's last support this week. A funding lapse after Friday looks less likely: the House passed a stopgap to 19 March by 344–74, though the Senate is still working on a larger package."
+    "The index is now <b>0.61%</b> above its 105.04 close before the November jobs report. The 87k miss against this dashboard's nowcast implied a fall of 0.25%: over the past 24 reports the index has moved <b>+0.28%</b> per 100k of surprise (correlation 0.60). A currency that shrugs off bad data within four sessions is not topping. The December report on 8 January has a nowcast of <b>+61k</b> (80% range −63k to +163k), with about −14k of revisions expected to October and November. Jobless claims were 193k.",
+    "Today brings UK October GDP at 15:00 SGT (+0.1% expected) and the first Fed speakers since the hike: Goolsbee and Barkin at 22:40 SGT, then Waller at 03:00 SGT on Saturday, who matters most because in November he wanted a signal on January. US funding lapses at 13:00 SGT on Saturday unless the Senate passes the House bill, which its leader expects. Next week has Japan's Tankan on Monday, US PPI on Tuesday, US retail sales on Wednesday, the Bank of England and the ECB on Thursday and the Bank of Japan on Friday. Saxo had the ECB hike 96% priced and the BoJ's 88% on Monday, so it will take hawkish guidance, not the hikes themselves, to lift the euro or the yen."
    ]
   },
   {
-   "h": "Tuesday's ideas: euro, sterling and won trades are ahead, the yen is not",
+   "h": "Review: two stops hit and two trades closed, because four of the six were one bet",
    "p": [
-    "No stop or target was hit. Long GBP/USD (filled in the 1.2970–1.3000 zone) is at 1.3051, <b>0.51%</b> in profit from the zone's middle. Long EUR/SGD is 0.29% in profit (1.4021 to 1.4061). Short USD/INR filled at Wednesday's 92.72 open, inside the 92.55–92.80 zone, came within five paise of its 92.23 target (low 92.28) and ended at 92.54, about 0.2% ahead. Short USD/KRW filled in the 1,318–1,325 zone and is 0.3% ahead at 1,318. Short CHF/JPY is the one behind: it bounced 0.48% to 188.75, 0.13% above the 188.50 entry, as the franc recovered and the yen did not. Staying out of spot USD/JPY shorts was right again (+0.16%).",
-    "Re-priced on the page's model, euro and franc structures gained and yen structures lost. The EUR/USD 1.10 digital call rose from 39.5% to <b>42.3%</b> of payout (36.7% when first listed on 4 December), the EUR/USD 1.09/1.12 call spread from 0.96% to 1.03% of notional (0.90%) and the USD/CHF 0.83 digital put from 32.8% to 35.6%. The USD/JPY 155 digital put fell from 21.3% to <b>19.2%</b> (22.5%), the 155 one-touch from 21.9% to 18.4% (24.8%) and the 164 no-touch from 74.2% to 72.2% (71.7%). Two changes. I swap the USD/JPY 164 no-touch for a EUR/USD 1.0750 no-touch: the same 'no new dollar high' view with a better payout (1.8x against 1.4x) and no reliance on the yen. And I reopen long AUD/CAD, which I closed on Monday because the policy gap was about to move the wrong way; the Bank of Canada has removed that objection."
+    "The call cost money. Long GBP/USD was stopped (a close below 1.2960) at 1.2906, <b>−0.6%</b> from 1.2985, and long EUR/SGD was stopped (below 1.3990) at 1.3963, <b>−0.4%</b>. I am closing two more before their stops: short USD/KRW at 1,329 (−0.6%) and long AUD/CAD at 0.9358 (−0.6%). Both follow US stocks (60-day correlations with the S&P 500 of −0.47 for USD/KRW and 0.61 for AUD/CAD), so together with the two dollar shorts they were one bet against what happened. The two trades with their own drivers held up: short CHF/JPY is <b>+0.9%</b> at 186.86, its lowest close since October 2025, and short USD/INR is +0.1% at 92.66, plus carry. Equally weighted, the six average −0.2%.",
+    "Re-priced on the page's model, the dollar-top options lost 17–29% of their value in a day. The EUR/USD 1.10 digital call fell from 42.3% to <b>30.2%</b> of payout (36.7% when listed on 4 December), the EUR/USD 1.09/1.12 call spread from 1.03% to 0.74% of notional, the USD/CHF 0.83 digital put from 35.6% to 25.7% and the USD/JPY 155 digital put from 19.2% to 16.0%. I close all four. The EUR/USD 1.0750 no-touch has survived by 5 pips but is worth only 6% of payout, against the 56% I priced it at on Wednesday: count it as lost. The USD/JPY 155 one-touch fell from 18.4% to 13.6% and stays, now as a hedge for dollar longs."
    ]
   },
   {
-   "h": "Verdict: 76/100, the top is forming and needs one soft close",
+   "h": "Verdict: 49/100, not a top; buy dips, with the stop at 104.55",
    "p": [
-    "Score <b>76/100</b> (from 70): top forming, not confirmed. Price action did most of the work: the dots matched the most hawkish bank forecasts and the vote was unanimous, yet the index failed under its high and finished near its low. MACD has crossed below its signal and the 104.56 stop broke during the day, but the close held a hundredth above it. My base case (61%) is that the high is in at 105.31. Futures have nothing left to chase, and next week the ECB, BoE and BoJ are all expected to hike while the Fed waits until 27 January. I look for the 20-day average (104.13) by year-end and the 50-day (102.87) by the end of the first quarter. Sell rallies into 104.9–105.2 and add on a daily close below 104.55. Three things would make me wrong: core CPI at 0.3% or more that takes the US 2-year yield above Wednesday's 4.86% peak, a daily close above 105.31, or a cautious BoJ that sends USD/JPY through 163 without a response from Tokyo."
+    "Score <b>49/100</b> (from 76). The ingredients of a top are still here: the index is stretched, its rise has outrun Fed pricing, and three central banks are expected to hike next week while the Fed waits until 27 January. But the trigger failed, and price outranks ingredients. My base case (52%) is another leg to 106.4–107.7, with the top forming in January around payrolls (8 January), CPI (13 January) or the Fed. Buy the index at 105.0–105.3, at half the usual size until next week's central banks are past, do not chase it with RSI at 74, and keep the stop at a close below 104.55. Three things would change my mind: a close back under 105.31, which would make this a false break; a close below 104.55, which would put the top call back on; or the 2-year yield at 4.61% with stocks still falling, because the haven bid did nothing for the dollar in November without yields behind it."
    ]
   },
   {
-   "h": "Carry: sterling, the rupee and three crosses pay you to wait",
+   "h": "Carry: the new view is paid to wait",
    "p": [
-    "Being short the dollar in spot still costs money on most pairs: holding JPY against USD gives up about <b>2.97%</b> a year, CHF 4.47%, CNH 3.63%, THB 3.60%, TWD 3.36%, SGD 2.76%, EUR 1.76%, MYR 1.59% and KRW 1.09%. GBP is flat (+0.05%) and AUD nearly so (−0.14%). Three dollar shorts pay, INR (+2.08%), IDR (+2.81%) and MXN (+2.14%), and only the rupee has its trend behind it. Two of those figures need care: the rupiah's is inflated by one odd 3-year yield print, and Indonesia's own PHEI curve puts it nearer +2.5%; the rupee's is too low for anyone using onshore forwards, whose 1-year premium is 4.59% (Reuters).",
-    "So the book uses spot where carry is neutral or positive (GBP/USD, USD/INR), crosses where it runs our way (short CHF/JPY +1.50%, long AUD/CAD +1.42%, long EUR/SGD +1.01%), one flow trade where the cost is small against volatility (short USD/KRW, −1.09% a year against 9.2% volatility), and options for the yen, euro and franc, whose forwards already price the carry: USD/JPY's 3-month forward is 159.82, 1.2 yen below spot, and USD/CHF's is 0.8436, 1.1% below."
+    "Wednesday's view cost money to hold and today's earns it. Long the dollar pays about <b>4.49%</b> a year against the franc, 3.57% against CNH (3.0% on China's onshore swap curve), 3.56% against THB, 3.30% TWD, 2.93% JPY, 2.71% SGD, 1.73% EUR, 1.56% CAD, 1.54% MYR and 1.04% KRW. Against AUD (+0.10%) and GBP (−0.09%) it is flat. Only the rupee, the peso and the rupiah still pay you to be short the dollar (2.08%, 2.40% and 2.84%, the last overstated by an odd 3-year yield print). Per unit of volatility the best dollar longs are against managed currencies, CNH (2.0) and HKD (1.8), then SGD (1.0), ahead of the franc (0.66) and the yen (0.54), where intervention risk comes on top.",
+    "So the book now holds long USD/CAD, where carry and the rate gap agree; long USD/SGD, the calm dollar long; short AUD/USD, which costs nothing and pays if stocks keep falling; two franc-funded crosses, long EUR/CHF (+2.76%) and short CHF/JPY (+1.56%); and the rupee. USD/CHF pays the most, but with RSI at 75 after a 1.4% day I own it through a call spread: its 3-month forward is 0.8551, 1.1% below spot, which makes calls cheap. Options also do the jobs spot cannot: the yen, whose 3-month forward (160.41) is 1.2 yen below spot, and the yuan, where a no-touch leans on Beijing's fixing."
    ]
   }
  ],
  "top": {
-  "score": 76,
-  "zone": "Top forming",
-  "asof": "9 Dec 2026 close",
-  "verdict": "The Fed gave dollar bulls what they wanted and the index still could not make a new high: a failed rally to 105.25, a bearish outside day, a MACD cross and an intraday break of the 104.56 stop. One daily close below 104.55 confirms the top. Sell rallies into 104.9–105.2; today's US CPI is the main risk.",
+  "score": 49,
+  "zone": "Early signs of a top",
+  "asof": "10 Dec 2026 close",
+  "verdict": "The top call is withdrawn. The index closed above 105.31 and rose with the VIX, the two conditions I set for killing it. It is stretched (RSI 74, 8.6 ATRs above the 200-day), so buy dips to 105.0–105.3 rather than chase. A close below 104.55 would put the top back on the table.",
   "components": [
    {
     "name": "Momentum stretch",
     "weight": 25,
-    "score": 75,
-    "read": "RSI 63.1, from 66.5 on Tuesday and 73.4 last Thursday. 4.0% and 7.3 ATRs above the 200-day (100.51). Down 0.31% this week, which would end a six-week run of gains, the longest in two years."
+    "score": 80,
+    "read": "RSI 73.6, the highest since 5 October, from 64.7 on Wednesday. 5.1% above the 200-day (100.54), the widest gap in our data, and 8.6 ATRs. Up 0.7% this week, on course for a seventh straight weekly gain."
    },
    {
     "name": "Price action at the high",
     "weight": 20,
-    "score": 90,
-    "read": "Jumped to 105.25 on the Fed, failed under the 105.31 high and finished at 104.57: a bearish outside day (104.55–105.25), the second in four sessions. MACD crossed below its signal (any close under 104.75 does it). The low broke the 104.56 SAR stop, but the close held just above it."
+    "score": 8,
+    "read": "Closed at 105.68, above the 105.31 high and close to the day's own high, which cancels two bearish outside days. MACD is back above its signal and SAR has flipped up (stop 104.55). It is the third sell signal in a row to fail."
    },
    {
     "name": "Rates driver (SOFR and 2-year spreads)",
     "weight": 25,
-    "score": 71,
-    "read": "Priced Fed peak 4.697% (Sep 2027), down 1.4bp on the day the median 2027 dot rose to 4.625%; futures now sit 2bp above the dot, with 37.8bp of easing priced after the peak. US–Bund 2-year 176bp, off Tuesday's one-year high of 179bp; US–JGB 297bp. Against the call: eight of 18 officials see three 2027 hikes, and the gaps still favour the dollar."
+    "score": 65,
+    "read": "Priced Fed peak 4.684% (Sep 2027), down 0.6bp on the day and 38bp below its 28 September high, while the index has risen 4.4% since then: the rally has outrun rates. 40bp of easing is priced after the peak. US–Bund 2-year 173bp, off Tuesday's 179bp high. Against a top: the 2-year slipped only 2bp as stocks fell 2.9%."
    },
    {
     "name": "Reaction to payrolls",
     "weight": 10,
-    "score": 62,
-    "read": "The 87k miss implied −0.25% on the past 24 reports; the index is −0.45% from the 105.04 close before the report, so the fall now exceeds what the data explain."
+    "score": 10,
+    "read": "The 87k miss implied −0.25% on the past 24 reports; the index is now +0.61% from its 105.04 close before the report. Bad data did not hold the dollar down."
    },
    {
     "name": "Policy and event risk",
     "weight": 20,
-    "score": 77,
-    "read": "The Fed's hawkish tail has passed, 12–0 and without a new high. US CPI and the SNB are today; the ECB and BoE (17 Dec) and the BoJ (18 Dec) are expected to hike, and the Fed is out until 27 Jan. USD/JPY traded 161.69, 1% below where Japan and the US intervened in July. Funding-lapse risk is lower after the House vote."
+    "score": 50,
+    "read": "The ECB and BoE (17 Dec) and the BoJ (18 Dec) are priced to hike while the Fed waits until 27 Jan, and USD/JPY at 161.59 is about 1% below the level that brought in Tokyo and Washington in July. But an AI sell-off now lifts the dollar, and Waller (03:00 SGT Saturday) could signal a January hike."
    }
   ],
   "triggers": [
-   "<b>Confirms the top:</b> a daily close below <b>104.55</b>, Wednesday's low and just under the 104.56 stop it pierced, with MACD still below its signal (any CNBC close for 9 December under <b>104.75</b> confirms the cross). Next levels: 104.13 (20-day), then 102.87 (50-day).",
-   "<b>Confirms the top:</b> core CPI at 0.2% or less today, with the priced Fed peak falling below 4.60% and the US 2-year yield below 4.77%, Wednesday's low.",
-   "<b>Confirms the top:</b> USD/CHF below 0.8431 (its 20-day) after today's SNB decision, or USD/JPY below 158.8 (its 50-day) after the BoJ on 18 December or on intervention.",
-   "<b>Kills the call:</b> a daily close above <b>105.31</b>, most likely on core CPI at 0.3% or more. A Thursday close above 105.14 would already undo the MACD cross. Above 105.31, the early-March 2025 closes at 105.74 and 106.75 come into play.",
-   "<b>Kills the call:</b> the dollar rising with the VIX in a deeper AI or credit sell-off. On Wednesday it did not: the index fell from its high while the S&P 500 was still down 1%."
+   "<b>Confirms the top:</b> a close back below <b>105.31</b> would mark Thursday as a false break. A close below <b>104.55</b>, Wednesday's low and the new SAR stop, with MACD back under its signal (a close below about 104.80 today does that), would confirm it. Next levels: 104.25 (20-day), then 102.94 (50-day).",
+   "<b>Confirms the top:</b> the US 2-year yield at 4.61% or lower while stocks fall. In the five sell-offs between 30 October and 20 November, falling yields cancelled the haven bid.",
+   "<b>Confirms the top:</b> a hawkish ECB (17 December) or Bank of Japan (18 December), or intervention: EUR/USD back above 1.0895, Wednesday's high, or USD/JPY below 158.8, its 50-day average.",
+   "<b>Kills the call:</b> done. The index closed above <b>105.31</b> on a day the VIX rose to 26.2; both were on this list. A close above <b>106.75</b> (3 March 2025) would open 107.61 (28 February 2025).",
+   "<b>Kills the call:</b> Fed speakers today backing a January hike. Futures price +17.5bp; a move to 25bp with the 2-year above Wednesday's 4.86% peak would add rates to the haven bid."
   ]
  },
  "scenarios": [
   {
-   "name": "Top in, grind lower",
-   "prob": 61,
-   "range": "104.1 by end-Dec; 102.9 by end-Q1 2027",
-   "story": "The dots have met futures, so there is nothing left to chase. CPI cools as gasoline falls, the ECB, BoE and BoJ hike next week while the Fed waits until 27 January, and the index gives back the November leg to its 20-day and then its 50-day average."
+   "name": "New leg, top in January",
+   "prob": 52,
+   "range": "106.4–107.7 by mid-January",
+   "story": "The dots hold up the 2-year yield and weak stocks add haven buying, so the index repeats the 1.7–2.9% gains that followed the last two failed sell signals. Speculators hold little more than half of July's longs. The top forms around payrolls (8 January), CPI (13 January) or the Fed (27 January)."
   },
   {
-   "name": "One more leg up",
-   "prob": 19,
-   "range": "105.3–106.7, then reverse",
-   "story": "Core CPI at 0.3% or more prices January fully and lifts the US 2-year yield above 4.86%, or a cautious BoJ sends USD/JPY toward 163. The index clears 105.31 toward the March 2025 levels, and the top comes around January payrolls (8 January) or the 27 January Fed."
+   "name": "False break",
+   "prob": 28,
+   "range": "104.0–105.0 by end-December",
+   "story": "Stocks steady and the ECB, BoE and BoJ hike with hawkish guidance next week. The index closes back under 105.31, then under 104.55, and finds its 20-day average (104.25). ING notes that December is usually a weak month for the dollar."
   },
   {
    "name": "Sharp reversal",
    "prob": 20,
-   "range": "100.5–101.5 by end-Q1",
-   "story": "CPI undershoots and futures take out the second 2027 hike, Japan and the US step in again for the yen, or an AI sell-off hits the inflows behind the dollar. Net long dollar positions, $28.2bn on 1 December (Saxo, CFTC data), unwind toward the 200-day average (100.51)."
+   "range": "101–103 by end-Q1 2027",
+   "story": "The AI sell-off deepens until futures take out the 2027 hikes and the 2-year breaks 4.61%, or Tokyo and Washington step in again for the yen. Foreign buying of US stocks, more than $1 trillion a year (Deutsche Bank), turns from support into supply."
   }
  ],
  "ideas": {
   "spot": [
    {
-    "k": "gbpusd",
+    "k": "usdcad",
     "side": "long",
-    "title": "Long GBP/USD",
-    "kind": "Outright, dollar-top expression with neutral carry",
-    "levels": "Filled in the 1.2970–1.3000 zone on 7 Dec, now 1.3051; stop raised to a close below 1.2960; targets 1.3225 (50-day) then 1.3369 (200-day)",
-    "why": "The one major where a dollar short costs nothing (UK 2-year 4.85% vs US 4.80%, carry +0.05% a year), and now the best-behaved: four straight gains, MACD turning up and its highest closing level since 27 November. It still sits at the 4th percentile of its one-year range with RSI 41, and its three-month correlation with the dollar index is −0.90. A BoE hike on 17 Dec is 87% priced; October GDP is due Friday. The new stop sits just under the 1.2968 closing low of 3 December, because a fresh low would mean the dollar top is wrong. Add the second half on a dollar-index close below 104.55."
+    "title": "New: long USD/CAD",
+    "kind": "Outright, dollar long with rates behind it, positive carry",
+    "levels": "Buy 1.4330–1.4385 (now 1.4395); stop on a close below 1.4240; targets 1.4540 (4 Mar 2025 high) then 1.4790 (Feb 2025 high)",
+    "why": "The G10 dollar long that rates confirm best: the US–Canada 2-year gap has widened 17bp in a week to <b>156bp</b>, 4bp from its one-year high, after the Bank of Canada hiked to 2.75% and signalled a pause. It pays +1.56% a year, all five signals are bullish, and it has little link to US stocks (60-day correlation −0.07). With RSI at 68, buy the pullback to the broken highs at 1.4355–1.4385 rather than the breakout. Risks: Canadian CPI on Monday, an oil spike from the Gulf, and speculators who are already short 65,000 Canadian dollar contracts."
    },
    {
-    "k": "usdinr",
+    "k": "usdsgd",
+    "side": "long",
+    "title": "New: long USD/SGD",
+    "kind": "Outright, low-volatility dollar long, positive carry",
+    "levels": "Buy 1.2940–1.2970 (now 1.2973); stop on a close below 1.2890; targets 1.3030 then 1.3095 (Oct and Nov 2025 highs)",
+    "why": "The calmest way to own the dollar: it pays <b>+2.71%</b> a year against 2.7% volatility, the best ratio on the board after the managed yuan and Hong Kong dollar, and moves about 0.44% for each 1% in the dollar index. All five signals are bullish. The Singapore dollar has little room to outrun its basket: in late November UOB put the S$NEER 1.6% above its midpoint, near the strong side of the band, and with core inflation at 1.5% economists expect MAS to stand pat in January. The stop is just below the 1 December low (1.2892). Risk: a hawkish ECB or BoJ next week, which would pull the pair down with the dollar index."
+   },
+   {
+    "k": "audusd",
     "side": "short",
-    "title": "Short USD/INR (long rupee)",
-    "kind": "Outright, positive carry with the trend",
-    "levels": "Filled at 92.72 on 9 Dec (zone 92.55–92.80), now 92.54; stop lowered to a close above 93.20; targets 92.23 (25 Nov close) then 91.55 (1 Dec low)",
-    "why": "The only dollar short that earns carry with the trend behind it: +2.08% a year on 2-year yields (India 6.87% vs US 4.80%), and more through onshore forwards, whose 1-year premium is 4.59%. USD/INR is below its 20-day (93.00), 50-day (94.31) and 200-day (94.70) averages, and Brent at $89.70, a two-week low, helps India's import bill. The new stop sits above this month's 93.19 high. Risks: the RBI is shrinking its short-dollar book and may buy dollars if the rupee passes 92, which would cap the gain. Correlation with the dollar index is only 0.10, so this is carry first and a dollar-top trade second."
+    "title": "New: short AUD/USD",
+    "kind": "Outright, carry-neutral hedge against more AI selling",
+    "levels": "Sell 0.6560–0.6600 (now 0.6501); stop on a close above 0.6670 (Parabolic SAR 0.6666); targets 0.6420 (Nov 2025 low) then 0.6300",
+    "why": "The major most tied to US stocks (60-day correlation <b>0.56</b>), so it pays if the AI sell-off goes on, and it costs nothing to hold (+0.10% a year). Home news points the same way: unemployment is 4.9%, house prices fell 1.7% in November, the most in at least 40 years, and Standard Chartered thinks the RBA's next move is a cut. ING warns that an inverting US curve (2s10s is 15bp) hurts the Aussie in particular. But RSI is 24, so sell a bounce, not the low. Risks: November jobs on 17 December, where Westpac expects a 35,000 rebound, and China's promise of rate cuts."
+   },
+   {
+    "k": "eurchf",
+    "side": "long",
+    "title": "New: long EUR/CHF",
+    "kind": "Pair trade, positive carry, independent of the dollar and of stocks",
+    "levels": "Buy 0.9270–0.9300 (now 0.9308); stop on a close below 0.9210 (20-day 0.9216); targets 0.9400 then 0.9465 (one-year closing high)",
+    "why": "The diversifier this book lacked: over the past 60 days it has had almost no correlation with the dollar index (−0.08) or the S&P 500 (+0.04), and it pays <b>+2.76%</b> a year. The policy gap is about to widen, with the ECB expected to hike to 2.75% on 17 December and the SNB at 0% until at least 18 March. The new fact is that the franc lost ground to the euro on a day the S&P 500 fell 2.9%. Risks: the SNB could sell reserves to support the franc, and J. Safra Sarasin expects it to hike in March and June; Lecornu's next budget votes; and crowding, since short-franc futures are the most stretched position in the CFTC data (FXStreet)."
    },
    {
     "k": "x:CHF/JPY",
     "side": "short",
     "title": "Short CHF/JPY (long yen against franc)",
-    "kind": "Pair trade, positive carry, haven-neutral",
-    "levels": "Now 188.75 (entry 188.50); stop on a close above 190.6 (50-day); target 184",
-    "why": "Slightly under water after Wednesday's 0.48% bounce, and today's SNB decision (16:30 SGT) is the test. The consensus is a hold at 0%, with core inflation at 0.6%; if the SNB hikes or says it will sell foreign currency, close the trade rather than wait for the stop. Otherwise the case stands: it earns +1.50% a year, a BoJ hike on 18 December is 86% priced, and Japan and the US bought yen together in July. Both currencies are havens, so an AI sell-off does not hurt it the way it hurts AUD/JPY."
+    "kind": "Pair trade, positive carry, in profit",
+    "levels": "Now 186.86 (entry 188.50); stop lowered to a close above 188.75; target 184",
+    "why": "The best trade in the book, <b>0.9%</b> ahead at its lowest close since October 2025. The SNB was the risk, and it passed with the franc lower. Next comes the Bank of Japan on 18 December, where a hike to 1.5% is unanimous among economists, and then intervention, which TD Securities says has usually followed BoJ meetings rather than come before them. It pays +1.56% a year. The new stop is Wednesday's close, 0.1% above the entry. The cross is 2.5 standard deviations below its 3-month average with RSI at 33: take profit at 184 and do not add here. Risk: speculators are net long 90,600 yen contracts, so a cautious BoJ could squeeze them."
    },
    {
-    "k": "x:EUR/SGD",
-    "side": "long",
-    "title": "Long EUR/SGD",
-    "kind": "Pair trade, mean reversion with positive carry",
-    "levels": "Now 1.4061 (entry 1.4021); stop raised to a close below 1.3990; target 1.4239 (50-day)",
-    "why": "Working, and still the most stretched cross on the board (one-year z −2.4, RSI 37). It pays +1.01% a year (German 2-year 3.04% vs Singapore 2.03%). Economists polled by Reuters are unanimous on an ECB hike on 17 December, while Singapore's core inflation slowed to 1.5% in October, which gives MAS no reason to tighten in January. The Singapore dollar, managed against a basket, moves far less than the euro when the US dollar turns (three-month volatility 2.7% for USD/SGD against 5.2% for EUR/USD). The new stop sits under the one-year closing low (1.4004). Risk: Friday's no-confidence votes in Paris."
-   },
-   {
-    "k": "usdkrw",
+    "k": "usdinr",
     "side": "short",
-    "title": "Short USD/KRW (long won)",
-    "kind": "Outright, trend and flows; carry cost small against volatility",
-    "levels": "Filled in the 1,318–1,325 zone on 9 Dec, now 1,318; stop lowered to a close above 1,338 (Parabolic SAR 1,337.5); targets 1,300 then 1,280",
-    "why": "The won held on a day that should have hurt it: foreigners sold 923 billion won of KOSPI shares and the Fed turned more hawkish, yet USD/KRW ended flat. Exporters are the reason: November exports doubled to a record $121.6bn, $63.0bn of it chips, and the October current-account surplus was $50.4bn. None of the five signals is bullish for the pair, and Barclays sees 1,230 by the end of 2027. Broadcom's beat and Nvidia's delayed 10-Q, filed without a restatement, should ease the pressure on Korean chip shares. Carry costs 1.09% a year against 9.2% volatility. Risk: another leg of AI selling."
-   },
-   {
-    "k": "x:AUD/CAD",
-    "side": "long",
-    "title": "New: long AUD/CAD",
-    "kind": "Pair trade, mean reversion with positive carry, dollar-neutral",
-    "levels": "Buy 0.9395–0.9440 (New York close 0.9435); stop on a close below 0.9320; targets 0.9497 (20-day) then 0.9650",
-    "why": "I closed this on Monday because an RBA hold and a Bank of Canada hike were about to move the policy gap the wrong way. The hike came, but the Bank dropped its line about further increases and Canada's 2-year yield fell 10bp, so the gap moved our way: Australia's 4.66% against Canada's 3.24% pays +1.42% a year. The cross is oversold (RSI 36, three-month z −1.6), bounced 0.67% off its low near 0.9370, and MACD is turning up. Its correlation with the dollar index is about zero, so it diversifies a book that is otherwise one bet. Risks: Australian unemployment at 4.9%, and the Aussie's exposure to AI and China. Keep it small."
+    "title": "Short USD/INR (long rupee)",
+    "kind": "Outright, positive carry, low link to the dollar index",
+    "levels": "Now 92.66 (entry 92.72); stop on a close above 93.20; targets 92.23 (25 Nov close) then 91.55 (1 Dec low)",
+    "why": "Kept although it is short the dollar, because it moves on its own: its three-month correlation with the dollar index is 0.14, and it rose only 0.24% on a day the index gained 1.0%. It pays +2.08% a year on 2-year yields (India 6.84% against 4.76%), and more through onshore forwards. But the RBI may be capping the gain: a state-run bank bought dollars heavily on Thursday, so treat this as carry and take the first target. Risks: Brent back above $90 and foreign selling of Indian stocks."
    }
   ],
   "options": [
    {
-    "k": "usdjpy",
-    "type": "dput",
-    "K": 155,
+    "k": "eurusd",
+    "type": "ps",
+    "K": 1.07,
+    "K2": 1.05,
+    "expiry": "2027-01-29",
+    "side": "buy",
+    "why": "New. The vanilla trade for the base case: the index at 106.4–107.7 is EUR/USD at about 1.055–1.069 on the three-month beta. Costs about 0.46% of notional for a 4.0x maximum payout and expires two days after the January Fed."
+   },
+   {
+    "k": "eurusd",
+    "type": "nt",
+    "H": 1.1,
+    "expiry": "2027-01-29",
+    "side": "buy",
+    "why": "New, and the mirror image of the 1.0750 no-touch that failed: pays if EUR/USD never trades 1.10 before 29 January. It would take a 2.2% rally, to just under the 50-day average (1.1079), to lose. I put the odds of no touch near 80%, against 59% in its price (about 59% of the payout, 1.7x)."
+   },
+   {
+    "k": "usdchf",
+    "type": "cs",
+    "K": 0.87,
+    "K2": 0.9,
     "expiry": "2027-03-19",
     "side": "buy",
-    "why": "Digital at the top: pays in full if USD/JPY is below 155 on 19 Mar, after the BoJ and the January and March Fed meetings. Down to about 19% of the payout (5.2x) because the yen has not joined the dollar's turn. Hold, but add only if the BoJ hikes on 18 Dec."
+    "why": "New. Owns the highest-carry dollar pair in G10 without chasing it: the March forward is 1.2% below spot, so the spread costs only about 0.71% of notional for a 4.9x maximum payout. The loss is limited, which suits a crowded trade with RSI at 75. Expires the day after the SNB's March meeting."
    },
    {
     "k": "usdjpy",
@@ -195,42 +213,26 @@
     "H": 155,
     "expiry": "2027-02-05",
     "side": "buy",
-    "why": "Intervention trade: pays if USD/JPY trades 155 at any time before 5 Feb, for about 18% of the payout (5.4x). In July, joint Japan–US intervention took the pair from 163.38 to a 155.21 low in three sessions; the same 5% fall from here reaches 153. Wednesday's 161.69 high brings Tokyo closer, not further away."
+    "why": "Kept, now as the hedge for the dollar longs. Pays if USD/JPY trades 155 at any time before 5 February, for about 14% of the payout (7.4x), from 18% on Wednesday. In July intervention took the pair from 163.38 to a 155.21 low in three sessions, and each step toward 162.5 brings Tokyo closer."
    },
    {
-    "k": "eurusd",
+    "k": "audjpy",
+    "type": "ps",
+    "K": 104,
+    "K2": 100,
+    "expiry": "2027-01-29",
+    "side": "buy",
+    "why": "New. The hedge for a deeper AI sell-off: AUD/JPY has the highest correlation with the S&P 500 on the board (0.67 over 60 days) and would also fall on a hawkish BoJ or yen intervention. Costs about 0.99% of notional for 3.8x; a spot short would cost 2.83% a year in carry."
+   },
+   {
+    "k": "usdcnh",
     "type": "nt",
-    "H": 1.075,
-    "expiry": "2027-01-07",
+    "H": 6.62,
+    "expiry": "2027-01-29",
     "side": "buy",
-    "why": "New, replacing the USD/JPY 164 no-touch. A bet that the dollar index makes no meaningful new high this year: pays if EUR/USD never trades 1.0750 before 7 Jan, the day before payrolls. On the three-month beta 1.0750 is the index near 105.7. Costs about 56% of the payout (1.8x); the low on Fed day was 1.0815."
-   },
-   {
-    "k": "eurusd",
-    "type": "dcall",
-    "K": 1.1,
-    "expiry": "2027-03-19",
-    "side": "buy",
-    "why": "Digital at the top via the euro (−0.94 correlation to the dollar index over three months). Pays if EUR/USD is above 1.10 on 19 Mar, roughly the index at 103.7 on the three-month beta. The best performer in the book: about 42% of the payout (2.4x), from 36.7% at entry."
-   },
-   {
-    "k": "eurusd",
-    "type": "cs",
-    "K": 1.09,
-    "K2": 1.12,
-    "expiry": "2027-03-19",
-    "side": "buy",
-    "why": "Vanilla version of the euro view: 1.09/1.12 call spread, about 1.03% of notional for a 2.6x maximum payout. Spot is at the lower strike, and the upper one sits between the 50-day (1.1088) and 200-day (1.1443) averages."
-   },
-   {
-    "k": "usdchf",
-    "type": "dput",
-    "K": 0.83,
-    "expiry": "2027-03-19",
-    "side": "buy",
-    "why": "The franc is the most stretched dollar long in G10 (USD/CHF RSI 67, +3.4% in a month), it failed at 0.8592 on Wednesday, and spot shorts cost 4.47% a year. Pays if USD/CHF is below 0.83, just under its 50-day (0.8331), on 19 Mar; costs about 36% of the payout (2.8x). A surprise SNB hike today would help it, which hedges the short CHF/JPY."
+    "why": "New. A bet that Beijing keeps its floor: pays if USD/CNH never trades 6.62 before 29 January. The one-year low is 6.6416, the PBOC is fixing almost 400 pips weaker than the market expects, and the year's top economic meeting promised rate cuts. Costs about 43% of the payout (2.3x). Risk: exporters selling dollars before Lunar New Year (6 February)."
    }
   ],
-  "optNote": "Volatility used is the larger of 1-month and 3-month realised plus one point (6.5% for USD/JPY, 6.2% for EUR/USD, 7.5% for USD/CHF). Prices in the text use Wednesday's New York closing levels; until CNBC's 9 Dec bar loads, the table prices off Tuesday's close and shows the yen structures dearer and the euro and franc structures cheaper. Implied volatility around central-bank meetings, and for USD/JPY near intervention levels, typically trades above realised, which makes out-of-the-money digitals and touches dearer than shown; get dealer quotes before trading. US CPI and the SNB (10 Dec), the ECB (17 Dec) and the BoJ (18 Dec) fall inside every expiry."
+  "optNote": "Volatility used is the larger of 1-month and 3-month realised plus one point (6.7% for EUR/USD, 6.4% for USD/JPY, 8.2% for USD/CHF, 10.2% for AUD/JPY and 3.1% for USD/CNH). Prices in the text use Thursday's New York closing levels. Until CNBC's 10 Dec bar loads (usually by about 09:30 SGT), the table prices off Wednesday's close and shows every new structure too cheap: the EUR/USD put spread at about 0.20% instead of 0.46%, and the 1.10 no-touch at about 31% instead of 59%. Implied volatility around central-bank meetings, and for USD/JPY near intervention levels, typically trades above realised, which makes out-of-the-money digitals and touches dearer than shown; get dealer quotes before trading. The ECB (17 Dec), the BoJ (18 Dec), payrolls (8 Jan), US CPI (13 Jan) and the Fed (27 Jan) fall inside every expiry."
  }
 }
