@@ -100,16 +100,25 @@
   }
 
   // overnight fixes map and spreads to the target midpoint
+  // Announced target ranges: [effective date, lower, upper]. Add each new decision here.
+  const RANGES = [["2026-12-11", 4.0, 4.25]];
   function fixMaps(D, asOf) {
     const sofr = new Map(), effr = new Map();
     let band = null;
     for (const r of D.fix?.effr || []) if (r[0] <= asOf) { effr.set(r[0], r[1]); if (r[2] != null) band = [r[2], r[3]]; }
     for (const r of D.fix?.sofr || []) if (r[0] <= asOf) sofr.set(r[0], r[1]);
+    // A decision takes effect the day after the FOMC, but the NY Fed only publishes the new
+    // range with the next EFFR fixing. Until it does, use the announced range and lift spot.
+    let oldMid = band ? (band[0] + band[1]) / 2 : null, lift = 0;
+    for (const [eff, lo, hi] of RANGES) if (eff <= asOf && band && lo !== band[0]) {
+      const lastFix = [...effr.keys()].sort().at(-1);
+      if (!lastFix || lastFix < eff) { lift = (lo + hi) / 2 - oldMid; band = [lo, hi]; }
+    }
     const mid = band ? (band[0] + band[1]) / 2 : null;
     const lastN = (m, n) => [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-n).map((x) => x[1]);
     const avg = (a) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
-    const sofrSpot = avg(lastN(sofr, 5)), effrSpot = avg(lastN(effr, 5));
-    return { sofr, effr, band, mid, sofrSpot, effrSpot, sofrSpread: mid == null ? 0.07 : avg(lastN(sofr, 20)) - mid, effrSpread: mid == null ? 0.005 : avg(lastN(effr, 20)) - mid };
+    const sofrSpot = avg(lastN(sofr, 5)) + lift, effrSpot = avg(lastN(effr, 5)) + lift;
+    return { sofr, effr, band, mid, sofrSpot, effrSpot, sofrSpread: mid == null ? 0.07 : avg(lastN(sofr, 20)) - oldMid, effrSpread: mid == null ? 0.005 : avg(lastN(effr, 20)) - oldMid };
   }
 
   // Market-implied path at date asOf. src: "SOFR" (SR1 + SR3) or "FF" (ZQ).
