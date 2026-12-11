@@ -1,36 +1,36 @@
 {
- "updated": "2026-12-09T09:10Z",
- "now_month": "2026-11-01",
- "next_month": "2026-12-01",
- "last_cpi": "2026-10-01",
+ "updated": "2026-12-11T23:15Z",
+ "now_month": "2026-12-01",
+ "next_month": "2027-01-01",
+ "last_cpi": "2026-11-01",
  "gas_last": "2026-12-07",
- "brent_last": "2026-12-01",
- "hh_last": "2026-12-01",
+ "brent_last": "2026-12-08",
+ "hh_last": "2026-12-08",
  "zori_last": "2026-10-01",
- "pump_avg": 3.82,
- "pump_weeks": 5,
+ "pump_avg": 3.464,
+ "pump_weeks": 1,
  "latest_gas": {
   "week": "2026-12-07",
   "price": 3.464
  },
  "next_drivers_mtd": {
   "diesel": {
-   "chg_pct": -11.07,
-   "obs": 1
+   "chg_pct": 0.0,
+   "obs": 0
   },
   "brent": {
-   "chg_pct": 2.7,
-   "obs": 1
+   "chg_pct": 0.0,
+   "obs": 0
   },
   "hh": {
-   "chg_pct": 3.63,
-   "obs": 1
+   "chg_pct": 0.0,
+   "obs": 0
   },
   "wti": {
-   "chg_pct": -3.02,
-   "obs": 1
+   "chg_pct": 0.0,
+   "obs": 0
   }
  },
- "prev_pump": 4.309,
- "accuracy_months": 24
+ "prev_pump": 3.82,
+ "accuracy_months": 25
 }

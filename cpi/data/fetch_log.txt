@@ -1,6 +1,6 @@
 BLS chunk ok: []
 BLS chunk ok: []
-BLS series: 26 all_sa:117, core_sa:117, food_sa:117, foodhome_sa:117, foodaway_sa:117, energy_sa:117, gas_sa:118, elec_sa:117, ugas_sa:117, shelter_sa:117, rent_sa:117, oer_sa:117, ecomm_sa:117, all_nsa:117, core_nsa:117, food_nsa:117, energy_nsa:117, gas_nsa:118, elec_nsa:117, ugas_nsa:117, shelter_nsa:117, ecomm_nsa:117, ppi_consumer_food:118, ppi_processed_food:118, avgprice_elec_kwh:117, avgprice_gas_gal:118
+BLS series: 26 all_sa:118, core_sa:118, food_sa:118, foodhome_sa:118, foodaway_sa:118, energy_sa:118, gas_sa:119, elec_sa:118, ugas_sa:118, shelter_sa:118, rent_sa:118, oer_sa:118, ecomm_sa:118, all_nsa:118, core_nsa:118, food_nsa:118, energy_nsa:118, gas_nsa:119, elec_nsa:118, ugas_nsa:118, shelter_nsa:118, ecomm_nsa:118, ppi_consumer_food:118, ppi_processed_food:118, avgprice_elec_kwh:118, avgprice_gas_gal:119
 RI 2016 failed: HTTP Error 404: Not Found
 RI 2017 failed: HTTP Error 404: Not Found
 RI 2018 failed: HTTP Error 404: Not Found
@@ -8,8 +8,8 @@ RI 2019 failed: HTTP Error 404: Not Found
 RI: {"2020": {"core": 79.726, "food": 14.119, "energy": 6.155, "gas": 2.811, "elec": 2.425, "ugas": 0.71, "shelter": 33.316, "ecomm": 3.02}, "2021": {"core": 79.282, "food": 13.37, "energy": 7.348, "gas": 3.748, "elec": 2.454, "ugas": 0.879, "shelter": 32.946, "ecomm": 4.014}, "2022": {"core": 79.548, "food": 13.531, "energy": 6.921, "gas": 3.172, "elec": 2.541, "ugas": 0.89, "shelter": 34.413, "ecomm": 3.49}, "2023": {"core": 79.79, "food": 13.555, "energy": 6.655, "gas": 3.261, "elec": 2.428, "ugas": 0.688, "shelter": 36.191, "ecomm": 3.539}, "2024": {"core": 80.094, "food": 13.691, "energy": 6.216, "gas": 2.902, "elec": 2.343, "ugas": 0.75, "shelter": 35.483, "ecomm": 3.122}, "2025": {"core": 79.919, "food": 13.698, "energy": 6.383, "gas": 2.895, "elec": 2.489, "ugas": 0.773, "shelter": 35.625, "ecomm": 3.12}}
 EIA gas_regular_w: 1889 rows, last 2026-12-07 = 3.464
 EIA diesel_w: 1708 rows, last 2026-12-07 = 5.286
-EIA wti_d: 9556 rows, last 2026-12-01 = 86.72
-EIA brent_d: 9142 rows, last 2026-12-01 = 98.28
-EIA henryhub_d: 5741 rows, last 2026-12-01 = 3.14
+EIA wti_d: 9561 rows, last 2026-12-08 = 84.21
+EIA brent_d: 9147 rows, last 2026-12-08 = 101.36
+EIA henryhub_d: 5746 rows, last 2026-12-08 = 3.09
 Zillow zori ok, last 2026-10-31
 Zillow zori_sa ok, last 2026-10-31

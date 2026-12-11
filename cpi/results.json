@@ -1,145 +1,145 @@
 {
  "summary": {
   "v1": {
-   "mae_all": 0.129,
-   "rmse_all": 0.154,
-   "bias_all": -0.024,
-   "mae_core": 0.097,
-   "exact_0.1": "6/24",
-   "n": 24
+   "mae_all": 0.128,
+   "rmse_all": 0.152,
+   "bias_all": -0.027,
+   "mae_core": 0.095,
+   "exact_0.1": "6/25",
+   "n": 25
   },
   "v2": {
    "mae_all": 0.065,
-   "rmse_all": 0.09,
-   "bias_all": 0.002,
-   "mae_core": 0.078,
-   "exact_0.1": "10/24",
-   "n": 24
+   "rmse_all": 0.089,
+   "bias_all": -0.001,
+   "mae_core": 0.076,
+   "exact_0.1": "11/25",
+   "n": 25
   },
   "v3": {
    "mae_all": 0.064,
-   "rmse_all": 0.087,
-   "bias_all": 0.006,
-   "mae_core": 0.078,
-   "exact_0.1": "11/24",
-   "n": 24
+   "rmse_all": 0.086,
+   "bias_all": 0.003,
+   "mae_core": 0.076,
+   "exact_0.1": "12/25",
+   "n": 25
   }
  },
  "component_mae": {
   "gas": {
-   "v1": 2.21,
-   "v2": 0.489,
-   "v3": 0.495
+   "v1": 2.257,
+   "v2": 0.478,
+   "v3": 0.486
   },
   "food": {
-   "v1": 0.149,
-   "v2": 0.159,
-   "v3": 0.154
+   "v1": 0.155,
+   "v2": 0.162,
+   "v3": 0.158
   },
   "elec": {
-   "v1": 0.66,
-   "v2": 0.53,
-   "v3": 0.524
+   "v1": 0.65,
+   "v2": 0.531,
+   "v3": 0.522
   },
   "ugas": {
-   "v1": 1.281,
-   "v2": 1.217,
-   "v3": 1.004
+   "v1": 1.267,
+   "v2": 1.257,
+   "v3": 1.044
   },
   "shelter": {
-   "v1": 0.097,
+   "v1": 0.096,
    "v2": 0.088,
    "v3": 0.091
   },
   "cxs": {
-   "v1": 0.135,
-   "v2": 0.122,
-   "v3": 0.116
+   "v1": 0.137,
+   "v2": 0.118,
+   "v3": 0.113
   },
   "oec": {
-   "v1": 5.811,
-   "v2": 2.0,
-   "v3": 2.188
+   "v1": 5.909,
+   "v2": 2.003,
+   "v3": 2.17
   }
  },
- "aggregation_error_mae": 0.006,
+ "aggregation_error_mae": 0.005,
  "nov2026": {
-  "v1_all": -0.193,
-  "v1_core": 0.307,
-  "v1_gas": -12.057,
-  "v1_oec": 6.378,
-  "v1_elec": 0.326,
-  "v1_ugas": -0.741,
-  "v1_food": 0.214,
-  "v1_shelter": 0.32,
-  "v1_cxs": 0.297,
-  "v2_all": -0.148,
-  "v2_core": 0.218,
-  "v2_gas": -8.781,
-  "v2_oec": -3.96,
-  "v2_elec": 0.173,
-  "v2_ugas": 0.546,
-  "v2_food": 0.3,
-  "v2_shelter": 0.311,
-  "v2_cxs": 0.143,
-  "v3_all": -0.144,
-  "v3_core": 0.227,
-  "v3_gas": -8.849,
-  "v3_oec": -3.604,
-  "v3_elec": 0.254,
-  "v3_ugas": 0.353,
-  "v3_food": 0.278,
-  "v3_shelter": 0.317,
-  "v3_cxs": 0.154
+  "v1_all": -0.056,
+  "v1_core": 0.292,
+  "v1_gas": -9.783,
+  "v1_oec": 2.766,
+  "v1_elec": 0.638,
+  "v1_ugas": -0.916,
+  "v1_food": 0.348,
+  "v1_shelter": 0.368,
+  "v1_cxs": 0.231,
+  "v2_all": null,
+  "v2_core": null,
+  "v2_gas": -4.692,
+  "v2_oec": -8.092,
+  "v2_elec": 0.474,
+  "v2_ugas": 0.416,
+  "v2_food": null,
+  "v2_shelter": null,
+  "v2_cxs": 0.164,
+  "v3_all": 0.072,
+  "v3_core": 0.26,
+  "v3_gas": -4.739,
+  "v3_oec": -7.518,
+  "v3_elec": 0.487,
+  "v3_ugas": 0.161,
+  "v3_food": 0.348,
+  "v3_shelter": 0.368,
+  "v3_cxs": 0.172
  },
  "dec2026_scenarios": {
   "3.3": {
-   "all": -0.034,
-   "core": 0.254,
-   "gas": -9.74
+   "all": 0.154,
+   "core": 0.283,
+   "gas": -5.07
   },
   "3.45": {
-   "all": 0.098,
-   "core": 0.254,
-   "gas": -5.18
+   "all": 0.278,
+   "core": 0.283,
+   "gas": -0.76
   },
   "3.6": {
-   "all": 0.224,
-   "core": 0.254,
-   "gas": -0.81
+   "all": 0.398,
+   "core": 0.283,
+   "gas": 3.37
   }
  },
  "nov2026_final_week": {
-  "all": -0.144,
-  "core": 0.227,
-  "gas": -8.85,
-  "pump_avg": 3.82,
-  "pump_weeks": 5,
+  "all": 0.072,
+  "core": 0.26,
+  "gas": -4.74,
+  "pump_avg": 3.464,
+  "pump_weeks": 1,
   "components": {
-   "gas": -8.849,
-   "oec": -3.604,
-   "elec": 0.254,
-   "ugas": 0.353,
-   "food": 0.278,
-   "shelter": 0.317,
-   "cxs": 0.154
+   "gas": -4.739,
+   "oec": -7.518,
+   "elec": 0.487,
+   "ugas": 0.161,
+   "food": 0.348,
+   "shelter": 0.368,
+   "cxs": 0.172
   },
   "weights": {
-   "food": 13.479,
-   "gas": 4.045,
-   "elec": 2.491,
-   "ugas": 0.73,
-   "shelter": 35.231,
-   "core": 78.918,
-   "ecomm": 4.38,
-   "oec": 0.335,
-   "cxs": 43.687
+   "food": 13.574,
+   "gas": 3.604,
+   "elec": 2.488,
+   "ugas": 0.741,
+   "shelter": 35.485,
+   "core": 79.275,
+   "ecomm": 3.922,
+   "oec": 0.318,
+   "cxs": 43.79
   }
  },
- "pump_nov": 3.82,
- "pump_oct": 4.309,
- "gas_season_nov": 1.0312,
- "gas_season_dec": 1.0509,
+ "pump_nov": 3.464,
+ "pump_oct": 3.82,
+ "gas_season_nov": 1.0509,
+ "gas_season_dec": 0.9945,
  "combo_weights_nov": {
   "gas": {
    "passthrough": 0.429,
@@ -147,70 +147,62 @@
   },
   "oec": {
    "persist": 0.013,
-   "ridge": 0.364,
-   "ridge_recent": 0.265,
-   "ridge_recent_seas": 0.265,
-   "ridge_strong": 0.093
+   "ridge": 0.356,
+   "ridge_recent": 0.266,
+   "ridge_recent_seas": 0.266,
+   "ridge_strong": 0.099
   },
   "elec": {
-   "persist": 0.14,
-   "ridge": 0.186,
+   "persist": 0.142,
+   "ridge": 0.185,
    "ridge_recent": 0.213,
-   "ridge_recent_seas": 0.217,
+   "ridge_recent_seas": 0.216,
    "ridge_strong": 0.244
   },
   "ugas": {
-   "persist": 0.103,
-   "ridge": 0.18,
-   "ridge_recent": 0.2,
-   "ridge_recent_seas": 0.2,
-   "ridge_strong": 0.318
+   "persist": 0.124,
+   "ridge": 0.182,
+   "ridge_recent": 0.201,
+   "ridge_recent_seas": 0.201,
+   "ridge_strong": 0.292
   },
   "food": {
-   "persist": 0.191,
-   "ridge": 0.195,
-   "ridge_recent": 0.203,
-   "ridge_recent_seas": 0.185,
-   "ridge_strong": 0.227
+   "persist": 1.0
   },
   "shelter": {
-   "persist": 0.172,
-   "ridge": 0.199,
-   "ridge_recent": 0.205,
-   "ridge_recent_seas": 0.189,
-   "ridge_strong": 0.235
+   "persist": 1.0
   },
   "cxs": {
-   "persist": 0.169,
-   "ridge": 0.214,
-   "ridge_recent": 0.21,
-   "ridge_recent_seas": 0.172,
-   "ridge_strong": 0.235
+   "persist": 0.154,
+   "ridge": 0.218,
+   "ridge_recent": 0.215,
+   "ridge_recent_seas": 0.175,
+   "ridge_strong": 0.239
   }
  },
- "now_month": "2026-11",
- "next_month": "2026-12",
- "last_actual": "2026-10",
+ "now_month": "2026-12",
+ "next_month": "2027-01",
+ "last_actual": "2026-11",
  "latest_gas": {
   "week": "2026-12-07",
   "price": 3.464
  },
  "dec_drivers_mtd": {
   "diesel": {
-   "chg_pct": -11.07,
-   "obs": 1
+   "chg_pct": 0.0,
+   "obs": 0
   },
   "brent": {
-   "chg_pct": 2.7,
-   "obs": 1
+   "chg_pct": 0.0,
+   "obs": 0
   },
   "hh": {
-   "chg_pct": 3.63,
-   "obs": 1
+   "chg_pct": 0.0,
+   "obs": 0
   },
   "wti": {
-   "chg_pct": -3.02,
-   "obs": 1
+   "chg_pct": 0.0,
+   "obs": 0
   }
  }
 }
