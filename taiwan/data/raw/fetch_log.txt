@@ -1,20 +1,20 @@
-irs E: 763 days 2023-11-01..2026-12-10 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+irs E: 764 days 2023-11-01..2026-12-11 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
 irs B: 764 days 2023-11-01..2026-12-11 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
-irs I: 763 days 2023-11-01..2026-12-10 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
-ndf E: 763 days 2023-11-01..2026-12-10 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
-  [curves took 7s]
-Yahoo TWD=X: 1300 days to 2026-12-11, last 33.035, dividends 0
-Yahoo ^TWII: 1211 days to 2026-12-09, last 38633.289, dividends 0
-Yahoo 2330.TW: 1212 days to 2026-12-10, last 2110.000, dividends 21
+irs I: 764 days 2023-11-01..2026-12-11 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+ndf E: 764 days 2023-11-01..2026-12-11 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
+  [curves took 15s]
+Yahoo TWD=X: 1300 days to 2026-12-11, last 33.053, dividends 0
+Yahoo ^TWII: 1212 days to 2026-12-11, last 36814.391, dividends 0
+Yahoo 2330.TW: 1212 days to 2026-12-11, last 2010.000, dividends 21
   [<lambda> took 0s]
 TAIFEX futures report failed: Expecting value: line 1 column 1 (char 0)
-  [tsmc_futures took 3s]
+  [tsmc_futures took 4s]
 FRED DGS1MO failed: The read operation timed out
 US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-10
   [fred took 29s]
-USD/NTD reference: 763 days to 2026-12-10
+USD/NTD reference: 764 days to 2026-12-11
   [fxref took 2s]
-TWSE FINI: 755 days to 2026-12-10 (units: NT$100m)
-  [fini took 4s]
-TAIFEX inst raw: (2139, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
-  [fut_inst took 4s]
+TWSE FINI: 756 days to 2026-12-11 (units: NT$100m)
+  [fini took 3s]
+TAIFEX inst raw: (2142, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
+  [fut_inst took 2s]
