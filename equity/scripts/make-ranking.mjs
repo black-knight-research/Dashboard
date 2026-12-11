@@ -58,14 +58,17 @@ const base = read("data/rank-base.json");
 if (!base?.stocks?.length) { console.log("no rank-base.json"); process.exit(0); }
 
 let asof = null, live = 0;
+// k = trading days back: 0 = latest quote, 1 = previous close, 5 = a week ago (fundamentals held, price-based factors recomputed)
+function build(k) {
 const rows = base.stocks.map((b) => {
-  const h = read(`${b.dir}/data/history.json`), q = read(`${b.dir}/data/quote.json`), an = read(`${b.dir}/analysts.json`);
+  const h = read(`${b.dir}/data/history.json`), q = k ? null : read(`${b.dir}/data/quote.json`), an = read(`${b.dir}/analysts.json`);
   const r = { sym: b.sym, name: b.name, dir: b.dir, revg: b.revg, om: b.om, earn: b.earn, note: b.note, quality: b.quality, growth: b.growth,
     price: b.px0, chg: b.chg0 ?? null, dd: b.dd0 ?? null, vs50: null, vs200: null, rsi: b.rsi0 ?? null, _trend0: b.trend0, s50: null, s200: null, macd: null, stale: true };
-  const c = Array.isArray(h?.c) ? h.c.filter(ok) : [];
+  const n = Array.isArray(h?.c) ? h.c.length - k : 0;
+  const c = n > 0 ? h.c.slice(0, n).filter(ok) : [];
   if (c.length >= 2) {
-    live++; r.stale = false;
-    const hi = Array.isArray(h.h) && h.h.length === h.c.length ? h.h : h.c;
+    if (!k) live++; r.stale = false;
+    const hi = (Array.isArray(h.h) && h.h.length === h.c.length ? h.h : h.c).slice(0, n);
     r.price = ok(q?.price) ? q.price : c.at(-1);
     const prev = ok(q?.prevClose) ? q.prevClose : c.at(-2);
     r.chg = prev ? (r.price / prev - 1) * 100 : null;
@@ -76,8 +79,8 @@ const rows = base.stocks.map((b) => {
     r.vs200 = r.s200 ? r.price / r.s200 - 1 : null;
     r.rsi = c.length > 30 ? rsi(c) : null;
     const mh = macdHist(c); r.macd = ok(mh) ? mh / r.price : null;
-    const d = q?.date || h.d?.at(-1); if (d && (!asof || d > asof)) asof = d;
-  }
+    const d = q?.date || h.d?.[n - 1]; r._date = d; if (!k && d && (!asof || d > asof)) asof = d;
+  } else if (k) r.stale = true;
   r.fpe = ok(b.fpe0) && ok(b.px0) && b.px0 ? b.fpe0 * r.price / b.px0 : b.fpe0;
   r.mcap = ok(b.mcap0) && b.px0 ? b.mcap0 * r.price / b.px0 : b.mcap0;
   const tgt = an?.consensus?.mean;
@@ -104,6 +107,19 @@ rows.forEach((r) => {
 });
 rows.sort((a, b) => b.score - a.score || b.fund - a.fund);
 rows.forEach((r, i) => { r.rank = i + 1; delete r.quality; delete r.growth; delete r._value0; delete r._trend0; delete r.rating; delete r.macd; });
+return rows;
+}
+const rows = build(0);
+// earlier positions for the scatter's hover and animation
+const back = { d1: build(1), w1: build(5) };
+rows.forEach((r) => {
+  r.prev = {};
+  for (const [key, rs] of Object.entries(back)) {
+    const p = rs.find((x) => x.sym === r.sym);
+    if (p && !p.stale && p._date) r.prev[key] = { date: p._date, rank: p.rank, score: p.score, fund: p.fund, trend: p.f.trend };
+  }
+});
+rows.forEach((r) => delete r._date);
 
 const vix = read("data/vix/quote.json");
 const r4 = (x) => (ok(x) ? Math.round(x * 1e4) / 1e4 : x);

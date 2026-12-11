@@ -57,6 +57,11 @@ header.mast nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--red)}
 .plate figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:10px}
 .fig{position:relative;min-height:470px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sc-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:13px;color:var(--mute)}
+.sc-ctl button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px}
+.sc-ctl button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.sc-tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--ink);padding:8px 10px;font-size:13px;line-height:1.45;min-width:190px;max-width:260px;opacity:0;transition:opacity .12s;z-index:3}
+.sc-tip b{font-weight:600}.sc-tip .up{color:var(--blue)}.sc-tip .dn{color:var(--red)}
 .plate .foot{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
 /* table */
 .head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,5vw,72px);margin-bottom:clamp(22px,3vw,40px);align-items:end}
@@ -315,8 +320,9 @@ footer .wrap{padding-top:10px}
   </div>
   <figure class="plate">
     <figcaption><span>Fundamentals vs trend, 20 stocks</span><span>Scores 0–100, ranked within this group</span></figcaption>
-    <div class="fig"><svg id="sc" role="img" aria-label="Scatter of each stock's fundamentals score against its trend score"></svg></div>
-    <p class="foot">Fundamentals is the average of quality, value and growth scores. Top right is where fundamentals and price trend agree. Bottom right is cheap and profitable but still falling.</p>
+    <div class="sc-ctl">Move from: <button type="button" data-p="d1" aria-pressed="true">Previous close</button><button type="button" data-p="w1" aria-pressed="false">1 week ago</button><button type="button" id="scPlay">↻ Replay</button><span id="scWhen"></span></div>
+    <div class="fig"><svg id="sc" role="img" aria-label="Scatter of each stock's fundamentals score against its trend score"></svg><div class="sc-tip" id="scTip"></div></div>
+    <p class="foot">Hover near a stock to see where it was and how its rank changed; dots glide from their earlier position on load. Fundamentals is the average of quality, value and growth scores. Top right is where fundamentals and price trend agree. Bottom right is cheap and profitable but still falling.</p>
   </figure>
 </div></section>
 
@@ -445,13 +451,57 @@ const drawS=()=>{
   let dots='',labs='';
   pts.sort((a,b)=>a.r.rank-b.r.rank).forEach(p=>{
     const top=p.r.rank<=5;
-    dots+=`<circle cx="${p.x}" cy="${p.y}" r="${top?5.5:4}" fill="${top?'var(--red)':'var(--bg)'}" stroke="${top?'var(--red)':'var(--ink)'}" stroke-width="1.4"><title>${esc(p.r.sym)}: fundamentals ${p.r.fund}, trend ${p.r.f.trend}</title></circle>`;
+    dots+=`<circle class="dot" data-s="${esc(p.r.sym)}" cx="${p.x}" cy="${p.y}" r="${top?5.5:4}" fill="${top?'var(--red)':'var(--bg)'}" stroke="${top?'var(--red)':'var(--ink)'}" stroke-width="1.4"/>`;
     const w=p.r.sym.length*cw+2,h=fs;
     const opts=[[8,4],[-8-w,4],[-w/2,-9],[-w/2,h+7],[8,-8],[-8-w,-8],[8,h+2],[-8-w,h+2]];
     for(const [dx,dy] of opts){const b={x0:p.x+dx,x1:p.x+dx+w,y0:p.y+dy-h,y1:p.y+dy+2};if(!hit(b)){placed.push(b);labs+=`<text x="${b.x0}" y="${p.y+dy}" font-size="${fs}" font-weight="${top?600:400}" fill="${top?'var(--red)':'var(--ink)'}">${esc(p.r.sym)}</text>`;break}}
   });
-  s.innerHTML=o+dots+labs;
+  s.innerHTML=o+'<g id="scTrail"></g><g id="scGhost"></g>'+dots+'<g id="scLabs">'+labs+'</g>';
+  SC={X,Y,pts,W,H};
 };
+/* earlier position, hover and animation */
+let SC=null,PK='d1',anim=0;
+const tip=document.getElementById('scTip');
+const pv=r=>r.prev&&r.prev[PK];
+function animate(){
+  if(!SC)return;cancelAnimationFrame(anim);
+  const {X,Y,pts}=SC,labs=s.querySelector('#scLabs'),trail=s.querySelector('#scTrail');
+  const go=pts.map(p=>{const q=pv(p.r);return{el:s.querySelector(`circle.dot[data-s="${CSS.escape(p.r.sym)}"]`),x0:q?X(q.fund):p.x,y0:q?Y(q.trend):p.y,x1:p.x,y1:p.y}});
+  if(!go.some(g=>g.x0!==g.x1||g.y0!==g.y1))return;
+  labs.style.transition='none';labs.style.opacity=0;
+  trail.innerHTML=go.filter(g=>g.x0!==g.x1||g.y0!==g.y1).map(g=>`<line x1="${g.x0}" y1="${g.y0}" x2="${g.x0}" y2="${g.y0}" stroke="var(--mute)" stroke-width="1" opacity=".45" stroke-dasharray="2 3"/>`).join('');
+  const lines=[...trail.children],moving=go.filter(g=>g.x0!==g.x1||g.y0!==g.y1);
+  const t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:1400,ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const step=now=>{const t=Math.min(1,(now-t0)/dur),e=ez(t);
+    go.forEach(g=>{if(!g.el)return;g.el.setAttribute('cx',g.x0+(g.x1-g.x0)*e);g.el.setAttribute('cy',g.y0+(g.y1-g.y0)*e)});
+    moving.forEach((g,i)=>{lines[i].setAttribute('x2',g.x0+(g.x1-g.x0)*e);lines[i].setAttribute('y2',g.y0+(g.y1-g.y0)*e)});
+    if(t<1)anim=requestAnimationFrame(step);else{labs.style.transition='opacity .4s';labs.style.opacity=1;setTimeout(()=>{trail.style.transition='opacity 1.2s';trail.style.opacity=0;setTimeout(()=>{trail.innerHTML='';trail.style.transition='';trail.style.opacity=1},1300)},1500)}};
+  anim=requestAnimationFrame(step);
+}
+const fdS=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+function setWhen(){const r=D.find(x=>pv(x));document.getElementById('scWhen').textContent=r?`(${fdS(pv(r).date)} → now)`:''}
+function hover(e){
+  if(!SC)return;const b=s.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;
+  let best=null,bd=28*28;SC.pts.forEach(p=>{const d=(p.x-mx)**2+(p.y-my)**2;if(d<bd){bd=d;best=p}});
+  const g=s.querySelector('#scGhost');
+  if(!best){tip.style.opacity=0;g.innerHTML='';return}
+  const r=best.r,q=pv(r),lab=PK==='d1'?'previous close':'a week ago';
+  let h=`<b>${esc(r.sym)}</b> · rank <b>${r.rank}</b> of ${D.length}, score ${r.score}<br>Fundamentals ${r.fund} · trend ${r.f.trend}`;
+  if(q){const dr=q.rank-r.rank,df=r.fund-q.fund,dt=r.f.trend-q.trend,sg=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v);
+    h+=`<br><span style="color:var(--mute)">At the ${lab} (${fdS(q.date)}):</span><br>rank ${q.rank}, fundamentals ${q.fund}, trend ${q.trend}<br>`+
+      (dr?`<b class="${dr>0?'up':'dn'}">${dr>0?'▲ Up':'▼ Down'} ${Math.abs(dr)} place${Math.abs(dr)>1?'s':''}</b>`:'<b>Rank unchanged</b>')+
+      ` · fund ${sg(df)}, trend ${sg(dt)}, score ${sg(r.score-q.score)}`;
+    const gx=SC.X(q.fund),gy=SC.Y(q.trend);
+    g.innerHTML=(gx!==best.x||gy!==best.y)?`<defs><marker id="scAr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs><circle cx="${gx}" cy="${gy}" r="4.5" fill="none" stroke="var(--mute)" stroke-dasharray="2 2" stroke-width="1.3"/><line x1="${gx}" y1="${gy}" x2="${best.x}" y2="${best.y}" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#scAr)" opacity=".8"/>`:'';
+  }else{h+='<br><span style="color:var(--mute)">No earlier price history</span>';g.innerHTML=''}
+  tip.innerHTML=h;tip.style.opacity=1;
+  const tw=tip.offsetWidth,th=tip.offsetHeight;
+  tip.style.left=Math.max(4,Math.min(best.x+14,SC.W-tw-4))+'px';tip.style.top=Math.max(4,best.y-th-12<4?best.y+14:best.y-th-12)+'px';
+}
+s.addEventListener('mousemove',hover);s.addEventListener('mouseleave',()=>{tip.style.opacity=0;const g=s.querySelector('#scGhost');if(g)g.innerHTML=''});
+s.addEventListener('touchstart',e=>hover(e.touches[0]),{passive:true});
+document.querySelectorAll('.sc-ctl [data-p]').forEach(b=>b.addEventListener('click',()=>{PK=b.dataset.p;document.querySelectorAll('.sc-ctl [data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));setWhen();animate()}));
+document.getElementById('scPlay').addEventListener('click',animate);
 const ro=new ResizeObserver(drawS);ro.observe(s);
 /* live ranking (data/ranking.json, rebuilt by scripts/make-ranking.mjs on every deploy) and daily commentary (data/brief.json) */
 const fdl=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -464,7 +514,8 @@ fetch('data/ranking.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then
   document.getElementById('pxnote').textContent=(open?'Prices are intraday, delayed about 15 minutes; ':'Prices are US closes on '+fdl(j.asof)+'; ')+'scores refresh with every price update.';
   document.getElementById('pxdate').textContent=(open?'intraday on ':'the US close on ')+fdl(j.asof);
   if(j.vix&&j.vix.v!=null)document.getElementById('kvix').textContent=j.vix.v.toFixed(1);
-  drawK();drawT();drawC();drawS();
+  drawK();drawT();drawC();drawS();setWhen();
+  if(D.some(pv)){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();animate()}},{threshold:.4});io.observe(s)}
 }).catch(()=>{});
 fetch('data/brief.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(b=>{
   if(b.when)document.getElementById('briefWhen').textContent=b.when;
