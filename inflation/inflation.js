@@ -41,7 +41,7 @@
     const gas = D.nov_breakdown.find((r) => r.component === "Gasoline"), prev = full(M.last_cpi || "2026-10-01");
     const mid = D.dec_scenarios[Math.floor(D.dec_scenarios.length / 2)];
     let t = `The model expects ${full(NM)} CPI to ${nov.v3 < 0 ? "fall" : "rise"} ${Math.abs(nov.v3).toFixed(2)}% on the month, with gasoline ${gas.contribution < 0 ? "subtracting" : "adding"} ${Math.abs(gas.contribution).toFixed(2)} percentage points as pump prices ${gas.mom < 0 ? "fell" : "rose"} from ${prev}` +
-      (M.pump_avg && M.prev_pump ? ` (a $${M.pump_avg.toFixed(2)} average against $${M.prev_pump.toFixed(2)})` : "") + `. Core is expected at ${sg(nov.v3_core)}%.`;
+      (M.pump_avg && M.prev_pump ? ` (a $${M.pump_avg.toFixed(2)} average${M.pump_weeks < 4 ? " so far" : ""} against $${M.prev_pump.toFixed(2)})` : "") + `. Core is expected at ${sg(nov.v3_core)}%.`;
     if (mid && M.next_month) t += ` If pump prices hold near $${mid.dec_gas_price.toFixed(2)}, ${full(M.next_month)} headline CPI would be about ${sg(mid.headline)}% with core at ${sg(mid.core)}%.`;
     $("#inf-lede").textContent = t;
     if (D.meta) {
@@ -53,7 +53,7 @@
       $("#inf-dec-note").textContent = any
         ? `Diesel, crude and natural gas use ${full(M.next_month)} prices published so far against their ${full(NM)} averages (Brent ${sg(mt.brent?.chg_pct, 1)}%, Henry Hub ${sg(mt.hh?.chg_pct, 1)}%); ${full(NM)} CPI is taken at the model's nowcast.`
         : `Assumes diesel, crude and natural gas flat at ${full(NM)} levels, and ${full(NM)} CPI at the model's nowcast.`;
-      $("#inf-asof").innerHTML = `<b>Data as of:</b> EIA gasoline to ${day(M.gas_last)}, Brent to ${day(M.brent_last)}, Henry Hub to ${day(M.hh_last)}; BLS CPI to ${full(M.last_cpi)} ${M.last_cpi.slice(0, 4)}; Zillow rents to ${full(M.zori_last)} ${M.zori_last.slice(0, 4)}. ${full(NM)} uses all ${M.pump_weeks} weekly pump prices for the month. Model last run ${day(M.updated.slice(0, 10))}.`;
+      $("#inf-asof").innerHTML = `<b>Data as of:</b> EIA gasoline to ${day(M.gas_last)}, Brent to ${day(M.brent_last)}, Henry Hub to ${day(M.hh_last)}; BLS CPI to ${full(M.last_cpi)} ${M.last_cpi.slice(0, 4)}; Zillow rents to ${full(M.zori_last)} ${M.zori_last.slice(0, 4)}. ${full(NM)} uses ${M.pump_weeks >= 4 ? `all ${M.pump_weeks} weekly pump prices for the month` : `the ${M.pump_weeks} weekly pump price${M.pump_weeks === 1 ? "" : "s"} published so far, so the nowcast will move as more weeks arrive`}. Model last run ${day(M.updated.slice(0, 10))}.`;
     }
   }
 
