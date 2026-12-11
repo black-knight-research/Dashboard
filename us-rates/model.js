@@ -117,8 +117,14 @@
     const mid = band ? (band[0] + band[1]) / 2 : null;
     const lastN = (m, n) => [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-n).map((x) => x[1]);
     const avg = (a) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
-    const sofrSpot = avg(lastN(sofr, 5)) + lift, effrSpot = avg(lastN(effr, 5)) + lift;
-    return { sofr, effr, band, mid, sofrSpot, effrSpot, sofrSpread: mid == null ? 0.07 : avg(lastN(sofr, 20)) - oldMid, effrSpread: mid == null ? 0.005 : avg(lastN(effr, 20)) - oldMid };
+    // Measure each fixing against the midpoint in force on its own date, so spot and spreads stay
+    // right in the days after a range change (otherwise old-range fixings drag the average).
+    const mids = (D.fix?.effr || []).filter((r) => r[0] <= asOf && r[2] != null).map((r) => [r[0], (r[2] + r[3]) / 2]);
+    const midOn = (d) => { let m = null; for (const [k, v] of mids) if (k <= d) m = v; return m ?? oldMid; };
+    const rel = (m) => new Map([...m.entries()].map(([d, v]) => [d, v - midOn(d)]));
+    const sR = rel(sofr), eR = rel(effr), cur = oldMid ?? 0;
+    const sofrSpot = cur + avg(lastN(sR, 5)) + lift, effrSpot = cur + avg(lastN(eR, 5)) + lift;
+    return { sofr, effr, band, mid, sofrSpot, effrSpot, sofrSpread: mid == null ? 0.07 : avg(lastN(sR, 20)), effrSpread: mid == null ? 0.005 : avg(lastN(eR, 20)) };
   }
 
   // Market-implied path at date asOf. src: "SOFR" (SR1 + SR3) or "FF" (ZQ).
