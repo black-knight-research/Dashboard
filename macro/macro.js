@@ -38,6 +38,10 @@ const SPREADS = [
   ["us10y-de10y", "US − Bund 10Y", "us10y", "de10y", "bp", "Transatlantic gap"],
   ["us10y-jp10y", "US − JGB 10Y", "us10y", "jp10y", "bp", "Dollar-yen carry anchor"],
   ["us2s10s", "US 2s10s", "us10y", "us2y", "bp", "Curve slope"],
+  ["us2s30s", "US 2s30s", "us30y", "us2y", "bp", "Curve slope"],
+  ["us5s10s", "US 5s10s", "us10y", "us5y", "bp", "Belly slope"],
+  ["us5s30s", "US 5s30s", "us30y", "us5y", "bp", "Long-end slope"],
+  ["us10s30s", "US 10s30s", "us30y", "us10y", "bp", "Term-premium slope"],
   ["de2s10s", "Bund 2s10s", "de10y", "de2y", "bp", "Curve slope"],
   ["fr2s10s", "OAT 2s10s", "fr10y", "fr2y", "bp", "Curve slope"],
   ["jp2s10s", "JGB 2s10s", "jp10y", "jp2y", "bp", "Curve slope"],
@@ -45,7 +49,7 @@ const SPREADS = [
   ["gold/silver", "Gold / silver ratio", "gold", "silver", "x", "Fear vs industrial demand"],
 ];
 function spreadSeries(s) {
-  const [k, name, a, b, u] = s, A = IT[a].hist, B = IT[b].hist, mb = new Map(B.d.map((d, i) => [d, B.c[i]]));
+  const [k, name, a, b, u] = s; if (!IT[a] || !IT[b]) return null; const A = IT[a].hist, B = IT[b].hist, mb = new Map(B.d.map((d, i) => [d, B.c[i]]));
   const d = [], c = [];
   A.d.forEach((x, i) => { const y = mb.get(x); if (y == null) return; d.push(x); c.push(u === "bp" ? (A.c[i] - y) * 100 : u === "x" ? A.c[i] / y : A.c[i] - y); });
   return { k, name, unit: u, dp: u === "x" ? 1 : u === "$" ? 2 : 1, hist: { d, o: c, h: c, l: c, c }, line: true };
@@ -109,7 +113,7 @@ function board() {
 function spreads() {
   $("#t-spr thead").innerHTML = `<tr><th>Spread or ratio</th><th>What it tells you</th><th class="r">Level</th><th class="r">1D</th><th class="r">WTD</th><th class="r">MTD</th><th class="r">1Y low</th><th class="r">1Y high</th><th class="r">z (1Y)</th></tr>`;
   $("#t-spr tbody").innerHTML = SPREADS.map((s) => {
-    const x = spreadSeries(s), h = x.hist, c = h.c, n = c.length - 1, d = h.d[n];
+    const x = spreadSeries(s); if (!x) return ""; const h = x.hist, c = h.c, n = c.length - 1, d = h.d[n];
     const fmt = (v) => (v == null ? "–" : s[4] === "x" ? f(v, 1) + "x" : s[4] === "$" ? (v < 0 ? "−$" : "$") + f(Math.abs(v), 2) : f(v, 1) + "bp");
     const dd = (b) => (b == null ? null : c[n] - b);
     const yr = c.slice(-252), mu = yr.reduce((a, b) => a + b, 0) / yr.length, sd = Math.sqrt(yr.reduce((a, b) => a + (b - mu) ** 2, 0) / (yr.length - 1));
@@ -124,7 +128,7 @@ const LW_SRC = "https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/light
 let LW = null, charts = [], cur = null, range = "6M";
 const RANGES = { "1M": 22, "3M": 66, "6M": 130, "1Y": 252, "2Y": 9999 };
 const ensureLW = () => new Promise((res, rej) => { if (window.LightweightCharts) return res(window.LightweightCharts); const s = document.createElement("script"); s.src = LW_SRC; s.onload = () => res(window.LightweightCharts); s.onerror = rej; document.head.appendChild(s); });
-const series = (k) => (k.startsWith("sp:") ? spreadSeries(SPREADS.find((s) => s[0] === k.slice(3))) : IT[k]);
+const series = (k) => (k.startsWith("sp:") ? (SPREADS.find((s) => s[0] === k.slice(3)) ? spreadSeries(SPREADS.find((s) => s[0] === k.slice(3))) : null) : IT[k]);
 function pick(k) {
   cur = k; if (STRAT && STRAT.k !== k) { STRAT = null; $("#st-sel").value = ""; } $("#ch-sel").value = k;
   document.querySelectorAll("#t-board tr[data-k], #t-spr tr[data-k]").forEach((t) => t.classList.toggle("on", t.dataset.k === k));
@@ -246,19 +250,42 @@ function stratBox() {
     <table class="mini"><tbody>${STRAT.lines.map((l) => `<tr><td><i class="st-sw" style="color:${C[l.c] || l.c}"></i>${esc(l.t)}</td><td><b>${l.v.toFixed(1)}bp</b></td><td class="mut">${esc(l.why)}</td></tr>`).join("")}</tbody></table>
     ${STRAT.notes.map((n) => `<p>${n}</p>`).join("")}`;
 }
-function pickStrat(id) { STRAT = STRATS.find((s) => s.id === id) || null; if (STRAT) pick(STRAT.k); else draw(); stratBox(); }
+// rule-based levels for curves without hand-set levels: trade with the Parabolic SAR trend, sell/buy bounces, stop beyond SAR, 2:1 target
+function autoLines(st) {
+  const x = series(st.k), r = TA.read(x), L = r.last, S = r.sar, A = Math.max(r.atr || 1, 0.5), M = r.sma50, flat = st.side === "flat";
+  const withTrend = flat ? !r.sarUp : r.sarUp, sg = flat ? 1 : -1, R = (v) => Math.round(v * 2) / 2;
+  let e, stop, tgt, status, whyE, whyS;
+  if (withTrend) {
+    e = R(flat ? Math.min(L + 1.5 * A, S - 0.5 * A) : Math.max(L - 1.5 * A, S + 0.5 * A)); if (flat ? e < L : e > L) e = R(L);
+    stop = R(S + sg * A); tgt = R(e - sg * 2 * Math.abs(stop - e));
+    status = "With the trend: SAR favours this side. Enter on a bounce, not at the extreme.";
+    whyE = `${flat ? "Sell" : "Buy"} a ${flat ? "bounce" : "dip"} of about 1.5 ATR (ATR ${A.toFixed(1)}bp), kept inside the SAR stop`;
+    whyS = `Beyond the SAR stop (${S.toFixed(1)}bp) by 1 ATR. A close there flips the trend`;
+  } else {
+    e = R(S - sg * 0.5 * A); stop = R(e + sg * 2 * A); tgt = R(M != null && (flat ? e - M : M - e) >= 1.5 * Math.abs(stop - e) ? M : e - sg * 2 * Math.abs(stop - e));
+    status = "Contingent: against the current trend. Only act on a close through the SAR stop.";
+    whyE = `A close ${flat ? "below" : "above"} the SAR (${S.toFixed(1)}bp) flips the trend your way`;
+    whyS = `2 ATR back through the trigger means the break failed and the old trend has resumed`;
+  }
+  const rr = Math.abs(e - tgt) / Math.max(Math.abs(stop - e), 0.1);
+  return { status, lines: [
+    { t: `Entry (${flat ? "sell" : "buy"} the spread)`, v: e, c: "blue", why: whyE },
+    { t: "Target", v: tgt, c: "green", why: `${withTrend ? "2:1 on the risk" : M != null && tgt === R(M) ? "Back to the 50-day average" : "2:1 on the risk"}; reward/risk about ${rr.toFixed(1)}:1` },
+    { t: "Stop", v: stop, c: "red", why: whyS }] };
+}
+function pickStrat(id) { STRAT = STRATS.find((s) => s.id === id) || null; if (STRAT && STRAT.auto && series(STRAT.k)) Object.assign(STRAT, autoLines(STRAT)); if (STRAT) pick(STRAT.k); else draw(); stratBox(); }
 function fundRead() { const t = FUND[cur]; $("#ch-fund").hidden = !t; $("#ch-fund-txt").innerHTML = t || ""; }
 Promise.all([get("macro.json"), get("commentary.json"), get("quotes.json"), get("fundamentals.json")]).then(([d, c, lq, fu]) => {
   FUND = fu?.reads || {}; STRATS = fu?.strategies || [];
-  $("#st-sel").innerHTML = `<option value="">None</option>` + STRATS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
-  $("#st-sel").onchange = (e) => pickStrat(e.target.value);
   if (!d) { $("#recap-when").textContent = "Data not available yet."; return; }
   // defensive bad-tick filter for yields (same rule as the data job)
   for (const x of d.items) if (x.unit === "%") { const h = x.hist; for (let i = 0; i < h.d.length; i++) { const top = Math.max(h.o[i], h.c[i]), bot = Math.min(h.o[i], h.c[i]); if (h.h[i] - top > 0.25) h.h[i] = top; if (bot - h.l[i] > 0.25) h.l[i] = bot; } }
   D = d; CM = c; IT = Object.fromEntries(d.items.map((x) => [x.k, x]));
   palette(); recap(); board(); spreads();
+  $("#st-sel").innerHTML = `<option value="">None</option>` + STRATS.filter((s) => series(s.k)).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  $("#st-sel").onchange = (e) => pickStrat(e.target.value);
   try { liveQuotes(lq); } catch (e) { console.error(e); }
-  const opts = GROUPS.map(([g, gn]) => `<optgroup label="${gn}">${d.items.filter((x) => x.grp === g).map((x) => `<option value="${x.k}">${esc(x.name)}</option>`).join("")}</optgroup>`).join("") + `<optgroup label="Spreads and ratios">${SPREADS.map((s) => `<option value="sp:${s[0]}">${esc(s[1])}</option>`).join("")}</optgroup>`;
+  const opts = GROUPS.map(([g, gn]) => `<optgroup label="${gn}">${d.items.filter((x) => x.grp === g).map((x) => `<option value="${x.k}">${esc(x.name)}</option>`).join("")}</optgroup>`).join("") + `<optgroup label="Spreads and ratios">${SPREADS.filter((s) => IT[s[2]] && IT[s[3]]).map((s) => `<option value="sp:${s[0]}">${esc(s[1])}</option>`).join("")}</optgroup>`;
   $("#ch-sel").innerHTML = opts; $("#ch-sel").onchange = (e) => pick(e.target.value);
   seg($("#ch-range"), Object.keys(RANGES), range, (k) => { range = k; draw.setRange && draw.setRange(); });
   const focus = c?.focus && (IT[c.focus] || c.focus.startsWith("sp:")) ? c.focus : "us10y";

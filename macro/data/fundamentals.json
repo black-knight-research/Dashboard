@@ -78,6 +78,94 @@
         "<b>What turns it on:</b> another weak payrolls print, rising jobless claims or soft core PCE, together with the SAR flip. A failed long-end auction (bear steepener) also qualifies.",
         "<b>Why not now:</b> MACD and SAR still point down and the Fed has just guided to more hikes. A steepener today is a bet against momentum on oversold signals alone."
       ]
+    },
+    {
+      "id": "us2s30s-flat",
+      "k": "sp:us2s30s",
+      "name": "US 2s30s flattener",
+      "auto": true,
+      "side": "flat",
+      "notes": [
+        "<b>Driver:</b> the Fed hikes lift the 2-year, while the 30-year carries most of the supply and term premium. It flattens with 2s10s on Fed repricing, but holds up better when auctions are heavy or deficit worries return.",
+        "<b>How the levels are set:</b> these update automatically from the chart. With-trend trades enter on a 1.5-ATR bounce, with the stop 1 ATR beyond the Parabolic SAR and the target at 2:1. Counter-trend trades only trigger on a close through the SAR."
+      ]
+    },
+    {
+      "id": "us2s30s-steep",
+      "k": "sp:us2s30s",
+      "name": "US 2s30s steepener",
+      "auto": true,
+      "side": "steep",
+      "notes": [
+        "<b>Driver:</b> the cleanest expression of an end to the hiking cycle plus fiscal term premium. A weak payrolls print (front end rallies) or a soft long-bond auction (30-year cheapens) both steepen it.",
+        "<b>How the levels are set:</b> these update automatically from the chart. With-trend trades enter on a 1.5-ATR bounce, with the stop 1 ATR beyond the Parabolic SAR and the target at 2:1. Counter-trend trades only trigger on a close through the SAR."
+      ]
+    },
+    {
+      "id": "us5s10s-flat",
+      "k": "sp:us5s10s",
+      "name": "US 5s10s flattener",
+      "auto": true,
+      "side": "flat",
+      "notes": [
+        "<b>Driver:</b> the 5-year is the most sensitive point to how far the hikes go. 2027 hike pricing cheapens the belly against the 10-year. This was last week's pressure point as the 5-year and 10-year rallied together.",
+        "<b>How the levels are set:</b> these update automatically from the chart. With-trend trades enter on a 1.5-ATR bounce, with the stop 1 ATR beyond the Parabolic SAR and the target at 2:1. Counter-trend trades only trigger on a close through the SAR."
+      ]
+    },
+    {
+      "id": "us5s10s-steep",
+      "k": "sp:us5s10s",
+      "name": "US 5s10s steepener",
+      "auto": true,
+      "side": "steep",
+      "notes": [
+        "<b>Driver:</b> the belly rallies first when the market prices cuts, so weak growth data steepens 5s10s even before 2s10s. It's a lower-volatility way to position for a Fed pivot.",
+        "<b>How the levels are set:</b> these update automatically from the chart. With-trend trades enter on a 1.5-ATR bounce, with the stop 1 ATR beyond the Parabolic SAR and the target at 2:1. Counter-trend trades only trigger on a close through the SAR."
+      ]
+    },
+    {
+      "id": "us5s30s-flat",
+      "k": "sp:us5s30s",
+      "name": "US 5s30s flattener",
+      "auto": true,
+      "side": "flat",
+      "notes": [
+        "<b>Driver:</b> the belly sells off on more hikes while long-duration buyers anchor the 30-year near 5%. It works if inflation stays sticky (core CPI 0.245%) and the dots hold.",
+        "<b>How the levels are set:</b> these update automatically from the chart. With-trend trades enter on a 1.5-ATR bounce, with the stop 1 ATR beyond the Parabolic SAR and the target at 2:1. Counter-trend trades only trigger on a close through the SAR."
+      ]
+    },
+    {
+      "id": "us5s30s-steep",
+      "k": "sp:us5s30s",
+      "name": "US 5s30s steepener",
+      "auto": true,
+      "side": "steep",
+      "notes": [
+        "<b>Driver:</b> the classic pivot steepener: belly rallies on cuts while the 30-year keeps its term premium from deficits and supply. It's the curve's most direct link to fiscal risk.",
+        "<b>How the levels are set:</b> these update automatically from the chart. With-trend trades enter on a 1.5-ATR bounce, with the stop 1 ATR beyond the Parabolic SAR and the target at 2:1. Counter-trend trades only trigger on a close through the SAR."
+      ]
+    },
+    {
+      "id": "us10s30s-flat",
+      "k": "sp:us10s30s",
+      "name": "US 10s30s flattener",
+      "auto": true,
+      "side": "flat",
+      "notes": [
+        "<b>Driver:</b> it's flattened by pension and insurer demand for long bonds and by falling inflation risk premia (oil down 6% on Iran peace hopes). It barely reacts to the Fed itself.",
+        "<b>How the levels are set:</b> these update automatically from the chart. With-trend trades enter on a 1.5-ATR bounce, with the stop 1 ATR beyond the Parabolic SAR and the target at 2:1. Counter-trend trades only trigger on a close through the SAR."
+      ]
+    },
+    {
+      "id": "us10s30s-steep",
+      "k": "sp:us10s30s",
+      "name": "US 10s30s steepener",
+      "auto": true,
+      "side": "steep",
+      "notes": [
+        "<b>Driver:</b> a pure term-premium trade: Treasury supply, deficit headlines and Fed-independence worries (pressure from the White House) cheapen the 30-year. Watch the long-bond auctions and refunding sizes.",
+        "<b>How the levels are set:</b> these update automatically from the chart. With-trend trades enter on a 1.5-ATR bounce, with the stop 1 ATR beyond the Parabolic SAR and the target at 2:1. Counter-trend trades only trigger on a close through the SAR."
+      ]
     }
   ]
 }
