@@ -211,6 +211,7 @@ td.mut{color:var(--mute)}
 .ch-label{position:relative}.ch-label span{position:absolute;left:10px;top:6px;font-size:12px;color:var(--mute);z-index:3}
 .tread{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,36px);margin-top:22px}
 .tread p{max-width:none}
+.fund6{display:-webkit-box;-webkit-line-clamp:6;line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 #sigtab td{padding:7px 8px;font-size:14px}
 .focus-note{font-size:14px;color:var(--mute);margin:0 0 10px}
 @media(max-width:900px){.tread{grid-template-columns:minmax(0,1fr)}.ch-main{height:340px}}
@@ -383,7 +384,7 @@ table.fq-t tbody tr[data-k]{cursor:pointer}table.fq-t tbody tr[data-k]:hover td{
     <div class="ch-label"><span>RSI 14</span><div class="ch-sub" id="ch-rsi"></div></div>
   </div>
   <div class="tread">
-    <div><h3 style="font-size:19px;margin:0 0 8px">Technical read</h3><div id="ch-read"></div></div>
+    <div><h3 style="font-size:19px;margin:0 0 8px">Technical read</h3><div id="ch-read"></div><div id="ch-fund" hidden><h3 style="font-size:19px;margin:18px 0 8px">Fundamental read</h3><p id="ch-fund-txt" class="fund6"></p></div></div>
     <div><h3 style="font-size:19px;margin:0 0 8px">Signals now</h3><table id="sigtab" class="mini"><tbody></tbody></table></div>
   </div>
 </div></section>

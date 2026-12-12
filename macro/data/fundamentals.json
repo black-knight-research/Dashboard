@@ -1,0 +1,12 @@
+{
+  "written": "Sun 13 Dec 2026, 06:30 SGT",
+  "note": "Fundamental read per strategy, shown under the technical read. Keep each to 6 lines or fewer.",
+  "reads": {
+    "sp:us2s10s": "<b>Flattener: working, but the easy part is done.</b> The Fed hiked to 4.00–4.25% and the dots show two more hikes in 2027, which pins the 2-year. –6k November payrolls, the AI equity sell-off and auction demand at 5% hold the 10-year down. With the dots priced and RSI at 30, take partial profit, tighten the stop to 16–17bp and re-add on a bounce to 18–20bp. If payrolls weaken again, switch to a bull steepener.",
+    "sp:us10y-de10y": "<b>Receive US−Bund 10Y: in profit, hold.</b> US growth risk (negative payrolls, equity stress) and cheaper oil are pulling Treasuries lower faster than Bunds, and the Fed dots are already priced. Target 160bp, stop 185bp. Watch US PPI and retail sales on 15–16 Dec and the ECB on 17 Dec. The risk is firm US data that brings back January hike pricing.",
+    "gold": "<b>Short February gold: in profit, hold.</b> A hiking Fed with two more hikes pencilled in for 2027 keeps real yields high, and gold couldn't rally even as the dollar and yields eased. Weaker oil cuts the inflation-hedge bid. Target $3,600, stop on a close above $3,885. The risk is a deeper equity sell-off that pulls real yields down, or a dollar reversal.",
+    "sp:fr10y-de10y": "<b>Receive OAT–Bund 10Y: half on at 129.6bp.</b> The government survived censure and the RN won't censure either budget, which removes the main tail risk. The spread is still ~12bp above its 20-day average, so there's room to compress. Add the second half if the social security budget passes Monday. Target 118bp, stop 138bp. The risk is a surprise censure or a rating action.",
+    "brent": "<b>Oil: no position.</b> Brent fell 6% to $84.77 on Iran peace hopes, but the peace isn't real yet. Wait for the Senate's response to the House Iran resolution and for Gulf shipping data before chasing or fading the move. A confirmed ceasefire would open another leg lower; renewed Gulf attacks would bring a sharp rebound.",
+    "wti": "<b>Oil: no position.</b> WTI followed Brent lower on Iran peace hopes, but the peace isn't real yet. Wait for the Senate's response to the House Iran resolution and for Gulf shipping data before chasing or fading the move. A ceasefire would open another leg lower; renewed Gulf attacks would bring a sharp rebound."
+  }
+}

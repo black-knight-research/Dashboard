@@ -128,7 +128,7 @@ const series = (k) => (k.startsWith("sp:") ? spreadSeries(SPREADS.find((s) => s[
 function pick(k) {
   cur = k; $("#ch-sel").value = k;
   document.querySelectorAll("#t-board tr[data-k], #t-spr tr[data-k]").forEach((t) => t.classList.toggle("on", t.dataset.k === k));
-  draw(); techRead();
+  draw(); techRead(); fundRead();
 }
 async function draw() {
   try { LW = await ensureLW(); } catch (e) { $("#ch-main").textContent = "Chart library could not load."; return; }
@@ -236,7 +236,10 @@ function liveQuotes(Q) {
   body.onclick = (e) => { const r = e.target.closest("tr[data-k]"); if (!r || !IT[r.dataset.k]) return; const sel = $("#ch-sel"); if (sel) sel.value = r.dataset.k; pick(r.dataset.k); $("#chart")?.scrollIntoView({ behavior: "smooth" }); };
 }
 
-Promise.all([get("macro.json"), get("commentary.json"), get("quotes.json")]).then(([d, c, lq]) => {
+let FUND = {};
+function fundRead() { const t = FUND[cur]; $("#ch-fund").hidden = !t; $("#ch-fund-txt").innerHTML = t || ""; }
+Promise.all([get("macro.json"), get("commentary.json"), get("quotes.json"), get("fundamentals.json")]).then(([d, c, lq, fu]) => {
+  FUND = fu?.reads || {};
   if (!d) { $("#recap-when").textContent = "Data not available yet."; return; }
   // defensive bad-tick filter for yields (same rule as the data job)
   for (const x of d.items) if (x.unit === "%") { const h = x.hist; for (let i = 0; i < h.d.length; i++) { const top = Math.max(h.o[i], h.c[i]), bot = Math.min(h.o[i], h.c[i]); if (h.h[i] - top > 0.25) h.h[i] = top; if (bot - h.l[i] > 0.25) h.l[i] = bot; } }
