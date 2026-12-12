@@ -21,6 +21,7 @@ const ITEMS = [
   ["us2y", "US 2Y", "us", "%", 3, "US2Y", "TVC:US02Y"],
   ["us5y", "US 5Y", "us", "%", 3, "US5Y", "TVC:US05Y"],
   ["us10y", "US 10Y", "us", "%", 3, "US10Y", "TVC:US10Y"],
+  ["us30y", "US 30Y", "us", "%", 3, "US30Y", "TVC:US30Y"],
   ["de2y", "Bund 2Y", "de", "%", 3, "DE2Y-DE", "TVC:DE02Y"],
   ["de5y", "Bund 5Y", "de", "%", 3, "DE5Y-DE", "TVC:DE05Y"],
   ["de10y", "Bund 10Y", "de", "%", 3, "DE10Y-DE", "TVC:DE10Y"],
