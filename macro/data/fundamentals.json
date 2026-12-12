@@ -8,5 +8,76 @@
     "sp:fr10y-de10y": "<b>Receive OAT–Bund 10Y: half on at 129.6bp.</b> The government survived censure and the RN won't censure either budget, which removes the main tail risk. The spread is still ~12bp above its 20-day average, so there's room to compress. Add the second half if the social security budget passes Monday. Target 118bp, stop 138bp. The risk is a surprise censure or a rating action.",
     "brent": "<b>Oil: no position.</b> Brent fell 6% to $84.77 on Iran peace hopes, but the peace isn't real yet. Wait for the Senate's response to the House Iran resolution and for Gulf shipping data before chasing or fading the move. A confirmed ceasefire would open another leg lower; renewed Gulf attacks would bring a sharp rebound.",
     "wti": "<b>Oil: no position.</b> WTI followed Brent lower on Iran peace hopes, but the peace isn't real yet. Wait for the Senate's response to the House Iran resolution and for Gulf shipping data before chasing or fading the move. A ceasefire would open another leg lower; renewed Gulf attacks would bring a sharp rebound."
-  }
+  },
+  "strategies": [
+    {
+      "id": "us2s10s-flat",
+      "k": "sp:us2s10s",
+      "name": "US 2s10s flattener",
+      "status": "Existing position: hold a reduced size. New entries: wait for a bounce.",
+      "lines": [
+        {
+          "t": "Entry (sell the bounce)",
+          "v": 19.0,
+          "c": "blue",
+          "why": "Back into the 18–20bp zone after hot data, just under the 20.4bp SAR stop and the pre-FOMC level"
+        },
+        {
+          "t": "Target",
+          "v": 5.0,
+          "c": "green",
+          "why": "About 2 more hikes beyond the 2027 dots priced; near the Dec 2024 low (~15bp) then lower"
+        },
+        {
+          "t": "Stop (new entry)",
+          "v": 23.5,
+          "c": "red",
+          "why": "Close above the SAR flip plus about 1.5 ATR. Risk 4.5bp vs reward 14bp, about 3:1"
+        },
+        {
+          "t": "Trailing stop (existing)",
+          "v": 16.5,
+          "c": "gold",
+          "why": "Protects profit on the current position; a close above means the hawkish move has stalled",
+          "s": 1
+        }
+      ],
+      "notes": [
+        "<b>Why:</b> the Fed is hiking (4.00–4.25%, two more in the 2027 dots), which pins the 2-year, while negative payrolls, equity stress and buyers at 5% hold the 10-year down. That's a bear flattener.",
+        "<b>Don't chase at 12.6bp:</b> RSI is 30, the spread is at the 0th percentile of its 52-week range and the dots are already priced. Take partial profit now and re-sell the spread on a bounce.",
+        "<b>Exit early if:</b> payrolls are negative again or unemployment jumps. The front end will then rally hardest (bull steepening), as it did after the 4 Dec jobs report."
+      ]
+    },
+    {
+      "id": "us2s10s-steep",
+      "k": "sp:us2s10s",
+      "name": "US 2s10s steepener",
+      "status": "Contingent only: not active. Enter on a confirmed regime change.",
+      "lines": [
+        {
+          "t": "Entry trigger (buy the spread)",
+          "v": 21.0,
+          "c": "blue",
+          "why": "Daily close above the 20.4bp SAR stop, which flips SAR up and confirms the turn"
+        },
+        {
+          "t": "Target",
+          "v": 30.0,
+          "c": "green",
+          "why": "Back to the 50-day average (30.0bp); stretch to the 200-day (~40bp) if the Fed signals a pause"
+        },
+        {
+          "t": "Stop",
+          "v": 15.5,
+          "c": "red",
+          "why": "Back below the pre-FOMC low means the flattening trend has resumed. Risk 5.5bp vs reward 9bp, about 1.6:1"
+        }
+      ],
+      "notes": [
+        "<b>Why it could work:</b> a Fed hiking into falling payrolls often ends with the market pricing cuts. The 2-year then rallies faster than the 10-year, which is a bull steepener.",
+        "<b>What turns it on:</b> another weak payrolls print, rising jobless claims or soft core PCE, together with the SAR flip. A failed long-end auction (bear steepener) also qualifies.",
+        "<b>Why not now:</b> MACD and SAR still point down and the Fed has just guided to more hikes. A steepener today is a bet against momentum on oversold signals alone."
+      ]
+    }
+  ]
 }

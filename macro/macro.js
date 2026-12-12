@@ -126,9 +126,9 @@ const RANGES = { "1M": 22, "3M": 66, "6M": 130, "1Y": 252, "2Y": 9999 };
 const ensureLW = () => new Promise((res, rej) => { if (window.LightweightCharts) return res(window.LightweightCharts); const s = document.createElement("script"); s.src = LW_SRC; s.onload = () => res(window.LightweightCharts); s.onerror = rej; document.head.appendChild(s); });
 const series = (k) => (k.startsWith("sp:") ? spreadSeries(SPREADS.find((s) => s[0] === k.slice(3))) : IT[k]);
 function pick(k) {
-  cur = k; $("#ch-sel").value = k;
+  cur = k; if (STRAT && STRAT.k !== k) { STRAT = null; $("#st-sel").value = ""; } $("#ch-sel").value = k;
   document.querySelectorAll("#t-board tr[data-k], #t-spr tr[data-k]").forEach((t) => t.classList.toggle("on", t.dataset.k === k));
-  draw(); techRead(); fundRead();
+  draw(); techRead(); fundRead(); stratBox();
 }
 async function draw() {
   try { LW = await ensureLW(); } catch (e) { $("#ch-main").textContent = "Chart library could not load."; return; }
@@ -148,6 +148,7 @@ async function draw() {
   const s20 = ma(20, C.gold), s50 = ma(50, C.green), s200 = ma(200, C.ink);
   const p = TA.psar(h.h, h.l), sar = main.addLineSeries({ color: C.violet, lineVisible: false, pointMarkersVisible: true, pointMarkersRadius: 1.6, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
   sar.setData(h.d.map((d, i) => (p.sar[i] == null || i < 2 ? { time: t(d) } : { time: t(d), value: p.sar[i] })));
+  if (STRAT && STRAT.k === cur) { const vs = STRAT.lines.map((l) => l.v), g = main.addLineSeries({ lineVisible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }); g.setData([{ time: h.d[0], value: Math.min(...vs) }, { time: h.d[n - 1], value: Math.max(...vs) }]); } if (STRAT && STRAT.k === cur) STRAT.lines.forEach((l) => ps.createPriceLine({ price: l.v, color: C[l.c] || l.c, lineWidth: l.w || 2, lineStyle: l.s ?? 2, axisLabelVisible: true, title: l.t }));
   charts.push(main);
   const m = TA.macd(h.c), mc = LW.createChart($("#ch-macd"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true, localization: { priceFormatter: (v) => v.toFixed(y ? 3 : 2) } });
   const hs = mc.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false });
@@ -236,10 +237,21 @@ function liveQuotes(Q) {
   body.onclick = (e) => { const r = e.target.closest("tr[data-k]"); if (!r || !IT[r.dataset.k]) return; const sel = $("#ch-sel"); if (sel) sel.value = r.dataset.k; pick(r.dataset.k); $("#chart")?.scrollIntoView({ behavior: "smooth" }); };
 }
 
-let FUND = {};
+let FUND = {}, STRATS = [], STRAT = null;
+function stratBox() {
+  const b = $("#st-box"); if (!STRAT) { b.hidden = true; return; }
+  const last = series(STRAT.k).hist.c.at(-1);
+  b.hidden = false;
+  b.innerHTML = `<b>${esc(STRAT.name)}</b> · now ${last.toFixed(1)}bp · <span class="mute">${esc(STRAT.status)}</span>
+    <table class="mini"><tbody>${STRAT.lines.map((l) => `<tr><td><i class="st-sw" style="color:${C[l.c] || l.c}"></i>${esc(l.t)}</td><td><b>${l.v.toFixed(1)}bp</b></td><td class="mut">${esc(l.why)}</td></tr>`).join("")}</tbody></table>
+    ${STRAT.notes.map((n) => `<p>${n}</p>`).join("")}`;
+}
+function pickStrat(id) { STRAT = STRATS.find((s) => s.id === id) || null; if (STRAT) pick(STRAT.k); else draw(); stratBox(); }
 function fundRead() { const t = FUND[cur]; $("#ch-fund").hidden = !t; $("#ch-fund-txt").innerHTML = t || ""; }
 Promise.all([get("macro.json"), get("commentary.json"), get("quotes.json"), get("fundamentals.json")]).then(([d, c, lq, fu]) => {
-  FUND = fu?.reads || {};
+  FUND = fu?.reads || {}; STRATS = fu?.strategies || [];
+  $("#st-sel").innerHTML = `<option value="">None</option>` + STRATS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  $("#st-sel").onchange = (e) => pickStrat(e.target.value);
   if (!d) { $("#recap-when").textContent = "Data not available yet."; return; }
   // defensive bad-tick filter for yields (same rule as the data job)
   for (const x of d.items) if (x.unit === "%") { const h = x.hist; for (let i = 0; i < h.d.length; i++) { const top = Math.max(h.o[i], h.c[i]), bot = Math.min(h.o[i], h.c[i]); if (h.h[i] - top > 0.25) h.h[i] = top; if (bot - h.l[i] > 0.25) h.l[i] = bot; } }

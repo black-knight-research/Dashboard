@@ -211,6 +211,7 @@ td.mut{color:var(--mute)}
 .ch-label{position:relative}.ch-label span{position:absolute;left:10px;top:6px;font-size:12px;color:var(--mute);z-index:3}
 .tread{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,36px);margin-top:22px}
 .tread p{max-width:none}
+.st-box{border:1px solid var(--rule);border-left:4px solid var(--ink);padding:12px 16px;margin:0 0 12px;font-size:15px}.st-box table{margin:8px 0;border-collapse:collapse}.st-box td{padding:3px 14px 3px 0}.st-box p{margin:6px 0;max-width:none}.st-sw{display:inline-block;width:18px;height:0;border-top:2px dashed;vertical-align:middle;margin-right:6px}
 .fund6{display:-webkit-box;-webkit-line-clamp:6;line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 #sigtab td{padding:7px 8px;font-size:14px}
 .focus-note{font-size:14px;color:var(--mute);margin:0 0 10px}
@@ -374,9 +375,11 @@ table.fq-t tbody tr[data-k]{cursor:pointer}table.fq-t tbody tr[data-k]:hover td{
   </div>
   <div class="bar">
     <label class="mute" style="font-size:14px">Instrument <select id="ch-sel" style="font:inherit;font-size:14.5px;margin-left:6px;padding:4px 6px;background:var(--bg);color:var(--ink);border:1px solid var(--rule)"></select></label>
+    <label class="mute" style="font-size:14px">Curve strategy <select id="st-sel" style="font:inherit;font-size:14.5px;margin-left:6px;padding:4px 6px;background:var(--bg);color:var(--ink);border:1px solid var(--rule)"><option value="">None</option></select></label>
     <span class="seg" id="ch-range"></span>
   </div>
   <p class="focus-note" id="ch-focus"></p>
+  <div id="st-box" class="st-box" hidden></div>
   <div class="ch-wrap">
     <div class="ch-legend" id="ch-legend"></div>
     <div class="ch-main" id="ch-main" role="img" aria-label="Candlestick chart with moving averages and Parabolic SAR"></div>
