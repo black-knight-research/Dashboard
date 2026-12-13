@@ -1,6 +1,7 @@
 {
   "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
   "actions": [
+    ["2026-12-07", "StoneX", "Buy", "Buy", "main", 425, 545, "Lowers"],
     ["2026-12-03", "Susquehanna", "Positive", "Positive", "reit", 490, 490, "Maintains"],
     ["2026-12-03", "Citigroup", "Buy", "Buy", "main", 515, 515, "Maintains"],
     ["2026-12-02", "Oppenheimer", "Outperform", "Outperform", "reit", 535, 535, "Maintains"],

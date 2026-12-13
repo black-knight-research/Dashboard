@@ -1,6 +1,7 @@
 {
   "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
   "actions": [
+    ["2026-12-07", "Baird", "Neutral", "Outperform", "down", 375, 475, "Lowers"],
     ["2026-12-04", "Morgan Stanley", "Equal-Weight", "Equal-Weight", "main", 440, 410, "Raises"],
     ["2026-12-03", "StoneX", "Buy", "Buy", "reit", 475, 475, "Maintains"],
     ["2026-12-03", "Barclays", "Overweight", "Overweight", "main", 450, 450, "Maintains"],
