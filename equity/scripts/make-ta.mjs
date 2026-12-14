@@ -8,7 +8,7 @@ const STOCKS = [
   ["arm", "Arm", "Arm"], ["tesla", "Tesla", "特斯拉"], ["sndk", "Sandisk", "闪迪"], ["spcx", "SpaceX", "SpaceX"],
   ["mu", "Micron", "美光"], ["lite", "Lumentum", "Lumentum"], ["cohr", "Coherent", "Coherent"], ["googl", "Alphabet", "Alphabet"],
   ["meta", "Meta", "Meta"], ["skhy", "SK hynix", "SK 海力士"], ["tsm", "TSMC", "台积电"], ["avgo", "Broadcom", "博通"],
-  ["pltr", "Palantir", "Palantir"], ["mrvl", "Marvell", "迈威尔"], ["rok", "Rockwell", "罗克韦尔"], ["amat", "Applied Materials", "应用材料"],
+  ["pltr", "Palantir", "Palantir"], ["mrvl", "Marvell", "迈威尔"], ["rok", "Rockwell", "罗克韦尔"], ["be", "Bloom Energy", "Bloom Energy"],
   ["crwd", "CrowdStrike", "CrowdStrike"], ["ant", "Anthropic", "Anthropic"], ["zs", "Zscaler", "Zscaler"], ["brk", "Berkshire", "伯克希尔"],
 ];
 

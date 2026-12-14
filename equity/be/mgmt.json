@@ -1,0 +1,52 @@
+{
+ "ticker": "BE",
+ "asof": "2026-12-14",
+ "quarter": {
+  "en": "Q3 2026 (September quarter)",
+  "zh": "2026 年第三季（9 月季度）"
+ },
+ "reported": "2026-10-22",
+ "timing": "amc",
+ "review": {
+  "en": [
+   "Revenue rose 138% to a record $1.24B, about $190M above consensus, with product revenue up 179%. GAAP gross margin widened 4.5 points to 33.8% and operating income jumped to $225M from $8M. Non-GAAP EPS was $0.94 against roughly $0.68 expected, and management raised FY26 guidance for the third time to $4.4–4.6B of revenue and $3.10–3.40 of non-GAAP EPS.",
+   "The weak spot was cash: operating cash flow was −$27M after +$226M in Q2, and capex rose to $153M for new capacity. The shares had already fallen 8.7% on the day and slipped further after hours, as investors weighed the cash burn against the growth."
+  ],
+  "zh": [
+   "营收增长 138% 至创纪录的 12.4 亿美元，高出一致预期约 1.9 亿，产品营收增长 179%。GAAP 毛利率扩大 4.5 个百分点至 33.8%，营业利润由 800 万跃升至 2.25 亿。非 GAAP 每股收益 $0.94，预期约 $0.68；管理层第三度上调 2026 年指引至营收 44–46 亿、非 GAAP 每股 $3.10–3.40。",
+   "弱点在现金：经营现金流由第二季的 +2.26 亿转为 −2,700 万，资本开支因扩产升至 1.53 亿。股价当日已跌 8.7%，盘后续跌，投资者在增长与现金消耗之间权衡。"
+  ]
+ },
+ "ceo": {
+  "name": {
+   "en": "K. R. Sridhar",
+   "zh": "K. R. Sridhar"
+  },
+  "since": "2001",
+  "bio": {
+   "en": "Co-founder, chairman and CEO. A former NASA-funded researcher at the University of Arizona, where the fuel-cell technology began as a Mars oxygen project.",
+   "zh": "联合创始人、董事长兼 CEO。曾在亚利桑那大学从事 NASA 资助研究，燃料电池技术源于其火星制氧项目。"
+  }
+ },
+ "cfo": {
+  "name": {
+   "en": "Simon Edwards",
+   "zh": "Simon Edwards"
+  },
+  "since": "",
+  "bio": {
+   "en": "Chief financial officer; leads Bloom's financing of its capacity expansion and its investor communication on guidance.",
+   "zh": "首席财务官；负责公司扩产融资及业绩指引相关的投资者沟通。"
+  }
+ },
+ "sources": [
+  {
+   "t": "Q3 2026 results (Bloom Energy 8-K, SEC)",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001664703/000162828026066890/ex991_q326financialresults.htm"
+  },
+  {
+   "t": "Q3 2026 reaction (AskTraders)",
+   "u": "https://www.asktraders.com/?p=256972"
+  }
+ ]
+}

@@ -1,0 +1,654 @@
+{
+ "dir": "be",
+ "ticker": "BE",
+ "exchange": "NYSE",
+ "name": "Bloom Energy",
+ "shares": 280200000,
+ "beta": "3.62",
+ "snapshot": {
+  "price": "$185.62",
+  "date": "Dec 14, 2026",
+  "mcap": "$52B",
+  "range": "$75.70–351.28"
+ },
+ "eyebrow": {
+  "en": "Bloom Energy Corporation · Class A common stock · San Jose, California",
+  "zh": "Bloom Energy · A 类普通股 · 加州圣何塞"
+ },
+ "title": {
+  "en": "On-site fuel-cell power for AI data centres, <em>with revenue up 138% and the stock 47% off its high</em>.",
+  "zh": "为 AI 数据中心提供现场燃料电池供电，<em>营收增长 138%，股价较高点低 47%</em>。"
+ },
+ "lede": {
+  "en": "Bloom makes solid-oxide fuel cells that turn natural gas, biogas or hydrogen into electricity on site, which lets data centres get power without waiting years for a grid connection. Q3 2026 revenue rose 138% to a record $1.24B, product revenue 179%, and GAAP operating margin reached 18%. Management raised FY26 revenue guidance for the third time to $4.4–4.6B. The shares joined the S&P 500 this year but have fallen with the rest of AI hardware.",
+  "zh": "Bloom 生产固体氧化物燃料电池，可在现场把天然气、沼气或氢气转化为电力，让数据中心无需等待数年的电网接入即可获得供电。2026 年第三季营收增长 138% 至创纪录的 12.4 亿美元，产品营收增长 179%，GAAP 营业利润率达 18%。管理层第三度上调 2026 年营收指引至 44–46 亿美元。股票今年纳入标普 500，但随 AI 硬件板块一同下跌。"
+ },
+ "valuation": {
+  "k": {
+   "en": "P/E (forward)",
+   "zh": "市盈率（预期）"
+  },
+  "v": "~33×",
+  "s": {
+   "en": "consensus next-year EPS · trailing GAAP ~110×",
+   "zh": "一致预期下年每股收益 · GAAP 历史约 110 倍"
+  }
+ },
+ "analysts": {
+  "k": {
+   "en": "FY26 revenue guide",
+   "zh": "2026 营收指引"
+  },
+  "v": "$4.4–4.6B",
+  "s": {
+   "en": "+122% at midpoint · non-GAAP EPS $3.10–3.40",
+   "zh": "中值同比 +122% · 非 GAAP 每股 $3.10–3.40"
+  }
+ },
+ "earnings": {
+  "v": "Feb 4",
+  "s": {
+   "en": "Q4 2026 · date estimated",
+   "zh": "2026 年第四季 · 日期为估计"
+  }
+ },
+ "sub_price": {
+  "en": "Daily closes with the 50-day average. The shares are 47% below their 52-week high and under both the 50- and 200-day averages; with a beta near 3.6 they move far more than the market.",
+  "zh": "每日收盘价与50日均线。股价较 52 周高点低 47%，且低于 50 日与 200 日均线；贝塔约 3.6，波动远大于大盘。"
+ },
+ "sub_rev": {
+  "en": "GAAP revenue in US$ millions, with GAAP gross margin on the right axis. Bloom's fiscal year is the calendar year. The last bar is the Q4 revenue implied by the midpoint of full-year guidance.",
+  "zh": "GAAP 营收单位为百万美元，右轴为 GAAP 毛利率。Bloom 财年即日历年。最后一根柱为全年指引中值推算的第四季营收。"
+ },
+ "rev_cells": [
+  {
+   "k": {
+    "en": "Q3 2026 revenue",
+    "zh": "2026 Q3 营收"
+   },
+   "v": "$1.24B",
+   "s": {
+    "en": "+138% YoY · record",
+    "zh": "同比 +138% · 创纪录"
+   }
+  },
+  {
+   "k": {
+    "en": "Product revenue",
+    "zh": "产品营收"
+   },
+   "v": "$1.07B",
+   "s": {
+    "en": "+179% YoY",
+    "zh": "同比 +179%"
+   }
+  },
+  {
+   "k": {
+    "en": "Gross margin",
+    "zh": "毛利率"
+   },
+   "v": "33.8%",
+   "s": {
+    "en": "+453 bp YoY · non-GAAP 34.5%",
+    "zh": "同比 +453 基点 · 非 GAAP 34.5%"
+   }
+  },
+  {
+   "k": {
+    "en": "Operating income",
+    "zh": "营业利润"
+   },
+   "v": "$225M",
+   "s": {
+    "en": "18.2% margin · $8M a year ago",
+    "zh": "利润率 18.2% · 去年同期 800 万"
+   }
+  },
+  {
+   "k": {
+    "en": "Non-GAAP EPS",
+    "zh": "非 GAAP 每股收益"
+   },
+   "v": "$0.94",
+   "s": {
+    "en": "vs ~$0.68 expected",
+    "zh": "预期约 $0.68"
+   }
+  },
+  {
+   "k": {
+    "en": "Free cash flow",
+    "zh": "自由现金流"
+   },
+   "v": "−$181M",
+   "s": {
+    "en": "capex $153M · working-capital build",
+    "zh": "资本开支 1.53 亿 · 营运资金占用"
+   }
+  }
+ ],
+ "watch": [
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Data-centre demand",
+    "zh": "数据中心需求"
+   },
+   "p": {
+    "en": "Grid connections for new AI sites can take years; on-site fuel cells can be running in months, which is driving the product surge.",
+    "zh": "新 AI 园区接入电网可能需数年，现场燃料电池数月即可运行，这推动了产品销售激增。"
+   }
+  },
+  {
+   "kind": "plus",
+   "h": {
+    "en": "Margins scaling",
+    "zh": "利润率提升"
+   },
+   "p": {
+    "en": "Operating margin went from 1.5% to 18.2% in a year, and service gross margin has stayed above 20% for two quarters.",
+    "zh": "营业利润率一年内由 1.5% 升至 18.2%，服务毛利率连续两季高于 20%。"
+   }
+  },
+  {
+   "kind": "watch",
+   "h": {
+    "en": "Cash conversion",
+    "zh": "现金转换"
+   },
+   "p": {
+    "en": "Operating cash flow turned negative in Q3 as inventory, receivables and capex all rose. Q4 collections need to bring it back.",
+    "zh": "第三季库存、应收与资本开支齐升，经营现金流转负，需靠第四季回款扭转。"
+   }
+  },
+  {
+   "kind": "risk",
+   "h": {
+    "en": "Valuation and volatility",
+    "zh": "估值与波动"
+   },
+   "p": {
+    "en": "At about 33× forward earnings with a beta near 3.6, any slowdown in AI capex would hit the shares hard.",
+    "zh": "预期市盈率约 33 倍、贝塔约 3.6，AI 资本开支一旦放缓，股价将受重挫。"
+   }
+  }
+ ],
+ "calendar": [
+  {
+   "date": "Feb 4, 2027",
+   "h": {
+    "en": "Q4 2026 earnings (est.)",
+    "zh": "2026 年第四季财报（估）"
+   },
+   "p": {
+    "en": "Guide implies Q4 revenue of about $1.45B; FY26 revenue $4.4–4.6B, non-GAAP EPS $3.10–3.40.",
+    "zh": "指引隐含第四季营收约 14.5 亿美元；2026 年营收 44–46 亿，非 GAAP 每股 $3.10–3.40。"
+   }
+  }
+ ],
+ "sources": [
+  [
+   "Q3 2026 results (Bloom Energy 8-K, SEC)",
+   "https://www.sec.gov/Archives/edgar/data/0001664703/000162828026066890/ex991_q326financialresults.htm"
+  ],
+  [
+   "Q2 2026 results (Bloom Energy 8-K, SEC)",
+   "https://www.sec.gov/Archives/edgar/data/0001664703/000162828026050150/ex991_q226financialresults.htm"
+  ],
+  [
+   "Quarterly income statement (Stock Analysis)",
+   "https://stockanalysis.com/stocks/be/financials/?p=quarterly"
+  ],
+  [
+   "Quarterly cash flow statement (Stock Analysis)",
+   "https://stockanalysis.com/stocks/be/financials/cash-flow-statement/?p=quarterly"
+  ],
+  [
+   "Price and market data: Stocklake, Dec 14, 2026",
+   "https://www.bloomenergy.com"
+  ]
+ ],
+ "foot": {
+  "en": "Fundamentals as of Dec 14, 2026. For research and education only, not investment advice. Not affiliated with Bloom Energy Corporation.",
+  "zh": "基本面数据截至 2026年12月14日。仅供研究与学习，不构成投资建议。与 Bloom Energy Corporation 无关联。"
+ },
+ "quarters": [
+  [
+   "Q4 2021",
+   "Dec 2021",
+   342.5,
+   20.06,
+   -3.94,
+   -0.19
+  ],
+  [
+   "Q1 2022",
+   "Mar 2022",
+   201.0,
+   13.9,
+   -32.66,
+   -0.44
+  ],
+  [
+   "Q2 2022",
+   "Jun 2022",
+   243.2,
+   -0.81,
+   -42.0,
+   -0.67
+  ],
+  [
+   "Q3 2022",
+   "Sep 2022",
+   292.3,
+   17.43,
+   -17.99,
+   -0.31
+  ],
+  [
+   "Q4 2022",
+   "Dec 2022",
+   462.6,
+   5.75,
+   -18.46,
+   -0.23
+  ],
+  [
+   "Q1 2023",
+   "Mar 2023",
+   275.2,
+   19.72,
+   -23.14,
+   -0.35
+  ],
+  [
+   "Q2 2023",
+   "Jun 2023",
+   301.1,
+   18.71,
+   -18.09,
+   -0.32
+  ],
+  [
+   "Q3 2023",
+   "Sep 2023",
+   400.3,
+   -1.3,
+   -25.91,
+   -0.8
+  ],
+  [
+   "Q4 2023",
+   "Dec 2023",
+   356.9,
+   24.09,
+   1.83,
+   0.02
+  ],
+  [
+   "Q1 2024",
+   "Mar 2024",
+   235.3,
+   16.18,
+   -20.83,
+   -0.25
+  ],
+  [
+   "Q2 2024",
+   "Jun 2024",
+   335.8,
+   20.41,
+   -6.89,
+   -0.27
+  ],
+  [
+   "Q3 2024",
+   "Sep 2024",
+   330.4,
+   23.83,
+   -2.92,
+   -0.06
+  ],
+  [
+   "Q4 2024",
+   "Dec 2024",
+   572.4,
+   38.32,
+   18.29,
+   0.36
+  ],
+  [
+   "Q1 2025",
+   "Mar 2025",
+   326.0,
+   27.21,
+   -5.85,
+   -0.1
+  ],
+  [
+   "Q2 2025",
+   "Jun 2025",
+   401.2,
+   26.7,
+   -0.87,
+   -0.18
+  ],
+  [
+   "Q3 2025",
+   "Sep 2025",
+   519.0,
+   29.22,
+   1.51,
+   -0.1
+  ],
+  [
+   "Q4 2025",
+   "Dec 2025",
+   777.7,
+   32.48,
+   13.27,
+   0.0
+  ],
+  [
+   "Q1 2026",
+   "Mar 2026",
+   751.0,
+   30.03,
+   9.61,
+   0.23
+  ],
+  [
+   "Q2 2026",
+   "Jun 2026",
+   1065.4,
+   33.38,
+   17.11,
+   0.62
+  ],
+  [
+   "Q3 2026",
+   "Sep 2026",
+   1235.8,
+   33.75,
+   18.24,
+   0.78
+  ]
+ ],
+ "guide": [
+  "Q4 2026e",
+  1448.0,
+  "Dec 2026 · implied by FY guide midpoint",
+  "2026年12月 · 全年指引中值推算"
+ ],
+ "fcf": {
+  "sub": {
+   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from Q4 2021 to Q3 2026. Bloom's cash flow swings with working capital: Q4 is usually the strongest as year-end deliveries are collected. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 2021 年第四季至 2026 年第三季共 20 个季度。Bloom 的现金流随营运资金大幅波动：年底交付回款使第四季通常最强。浅色柱与斜体行为估算。"
+  },
+  "hist": [
+   [
+    "Q4 2021",
+    "Dec 2021",
+    47,
+    5,
+    42
+   ],
+   [
+    "Q1 2022",
+    "Mar 2022",
+    -92,
+    19,
+    -111
+   ],
+   [
+    "Q2 2022",
+    "Jun 2022",
+    -6,
+    26,
+    -32
+   ],
+   [
+    "Q3 2022",
+    "Sep 2022",
+    -70,
+    36,
+    -106
+   ],
+   [
+    "Q4 2022",
+    "Dec 2022",
+    -23,
+    36,
+    -59
+   ],
+   [
+    "Q1 2023",
+    "Mar 2023",
+    -315,
+    27,
+    -341
+   ],
+   [
+    "Q2 2023",
+    "Jun 2023",
+    -46,
+    20,
+    -66
+   ],
+   [
+    "Q3 2023",
+    "Sep 2023",
+    -133,
+    21,
+    -155
+   ],
+   [
+    "Q4 2023",
+    "Dec 2023",
+    122,
+    16,
+    106
+   ],
+   [
+    "Q1 2024",
+    "Mar 2024",
+    -147,
+    21,
+    -169
+   ],
+   [
+    "Q2 2024",
+    "Jun 2024",
+    -176,
+    12,
+    -188
+   ],
+   [
+    "Q3 2024",
+    "Sep 2024",
+    -69,
+    14,
+    -84
+   ],
+   [
+    "Q4 2024",
+    "Dec 2024",
+    484,
+    11,
+    473
+   ],
+   [
+    "Q1 2025",
+    "Mar 2025",
+    -111,
+    14,
+    -125
+   ],
+   [
+    "Q2 2025",
+    "Jun 2025",
+    -213,
+    7,
+    -220
+   ],
+   [
+    "Q3 2025",
+    "Sep 2025",
+    20,
+    12,
+    7
+   ],
+   [
+    "Q4 2025",
+    "Dec 2025",
+    418,
+    23,
+    395
+   ],
+   [
+    "Q1 2026",
+    "Mar 2026",
+    74,
+    26,
+    47
+   ],
+   [
+    "Q2 2026",
+    "Jun 2026",
+    226,
+    52,
+    175
+   ],
+   [
+    "Q3 2026",
+    "Sep 2026",
+    -27,
+    153,
+    -181
+   ]
+  ],
+  "est": [
+   [
+    "Q4 2026",
+    "Dec 2026",
+    520,
+    170,
+    350
+   ],
+   [
+    "Q1 2027",
+    "Mar 2027",
+    60,
+    160,
+    -100
+   ],
+   [
+    "Q2 2027",
+    "Jun 2027",
+    300,
+    150,
+    150
+   ],
+   [
+    "Q3 2027",
+    "Sep 2027",
+    330,
+    140,
+    190
+   ]
+  ],
+  "cash": {
+   "k": {
+    "en": "Q3 operating cash",
+    "zh": "Q3 经营现金流"
+   },
+   "v": "−$27M",
+   "s": {
+    "en": "capex $153M · FCF −$181M",
+    "zh": "资本开支 1.53 亿 · 自由现金流 −1.81 亿"
+   }
+  },
+  "read": [
+   {
+    "en": "Revenue more than doubled, but cash did not follow in Q3: inventory and receivables grew with the ramp, and capex jumped to $153M as Bloom adds factory capacity.",
+    "zh": "营收翻倍有余，但第三季现金未能同步：库存与应收随产能爬坡增加，资本开支因扩建工厂跃升至 1.53 亿美元。"
+   },
+   {
+    "en": "My base case has about $590M of free cash flow over the next four quarters, front-loaded into Q4 collections, with capex staying well above the 2025 run rate.",
+    "zh": "我的基准情形假设未来四季自由现金流约 5.9 亿美元，集中于第四季回款，资本开支维持在远高于 2025 年的水平。"
+   }
+  ],
+  "out": [
+   {
+    "h": {
+     "en": "Capacity build-out",
+     "zh": "产能扩建"
+    },
+    "p": {
+     "en": "Capex was $153M in Q3 versus $12M a year earlier.",
+     "zh": "Q3 资本开支 1.53 亿美元，去年同期为 1,200 万。"
+    }
+   },
+   {
+    "h": {
+     "en": "Working capital",
+     "zh": "营运资金"
+    },
+    "p": {
+     "en": "Inventory and receivables absorb cash while shipments ramp.",
+     "zh": "出货爬坡期间库存与应收占用现金。"
+    }
+   }
+  ],
+  "in": [
+   {
+    "h": {
+     "en": "Product sales",
+     "zh": "产品销售"
+    },
+    "p": {
+     "en": "$1.07B in Q3, up 179%.",
+     "zh": "Q3 为 10.7 亿美元，增长 179%。"
+    }
+   },
+   {
+    "h": {
+     "en": "Balance sheet",
+     "zh": "资产负债表"
+    },
+    "p": {
+     "en": "$2.5B of convertible notes raised in 2025 fund the expansion.",
+     "zh": "2025 年发行的 25 亿美元可转债为扩张提供资金。"
+    }
+   }
+  ],
+  "bridge": [
+   [
+    {
+     "en": "Free cash flow, 4 quarters (est.)",
+     "zh": "4季自由现金流（估）"
+    },
+    590
+   ]
+  ],
+  "bridgeEnd": {
+   "en": "Cash added, Sep 2027 (est.)",
+   "zh": "新增现金，2027年9月（估）"
+  },
+  "bridgeNote": {
+   "en": "Starts from zero to show the next year's cash generation only.",
+   "zh": "由零起算，仅显示未来一年的现金创造。"
+  },
+  "src": [
+   [
+    "Quarterly cash flow (Stock Analysis)",
+    "https://stockanalysis.com/stocks/be/financials/cash-flow-statement/?p=quarterly"
+   ],
+   [
+    "Q3 2026 results (Bloom Energy 8-K, SEC)",
+    "https://www.sec.gov/Archives/edgar/data/0001664703/000162828026066890/ex991_q326financialresults.htm"
+   ]
+  ]
+ }
+}

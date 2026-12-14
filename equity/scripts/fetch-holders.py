@@ -42,7 +42,7 @@ STOCKS = [
     ("pltr", "PLTR", "69608A108", r"^PALANTIR"),
     ("mrvl", "MRVL", "573874104", r"^MARVELL TECH"),
     ("rok", "ROK", "773903109", r"^ROCKWELL AUTOMATION"),
-    ("amat", "AMAT", "038222105", r"^APPLIED MATL|^APPLIED MATERIALS"),
+    ("be", "BE", "093712107", r"^BLOOM ENERGY"),
     ("crwd", "CRWD", "22788C105", r"^CROWDSTRIKE"),
     ("ant", "ANT", None, r"^ANTHROPIC"),
     ("zs", "ZS", "98980G102", r"^ZSCALER"),

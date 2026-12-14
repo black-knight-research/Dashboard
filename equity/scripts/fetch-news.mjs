@@ -22,7 +22,7 @@ const STOCKS = [
   { t: "PLTR", q: 'Palantir (stock OR shares OR PLTR OR earnings OR AIP OR Karp)', m: /Palantir|PLTR|Alex Karp/ },
   { t: "MRVL", q: 'Marvell (stock OR shares OR MRVL OR earnings OR "custom silicon" OR optics)', m: /Marvell|MRVL/i },
   { t: "ROK", q: '"Rockwell Automation" OR "NYSE:ROK"', m: /Rockwell Automation|\bROK\b/ },
-  { t: "AMAT", q: '"Applied Materials" OR "NASDAQ:AMAT"', m: /Applied Materials|AMAT/ },
+  { t: "BE", q: '"Bloom Energy" OR "NYSE:BE"', m: /Bloom Energy/ },
   { t: "CRWD", q: 'CrowdStrike (stock OR shares OR CRWD OR earnings OR Falcon OR Kurtz OR Zscaler)', m: /CrowdStrike|\bCRWD\b/ },
   { t: "ANT", q: 'Anthropic (stock OR shares OR ANT OR IPO OR Claude OR earnings)', m: /Anthropic|\bANT\b|Claude/ },
   { t: "ZS", q: 'Zscaler (stock OR shares OR earnings OR "zero trust" OR CrowdStrike OR Chaudhry)', m: /Zscaler|\bZS\b/ },

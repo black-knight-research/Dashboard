@@ -6,7 +6,7 @@
   var tb = document.querySelector("#stk-t tbody");
   if (!tb) return;
   var NAMES = {
-    amat: ["AMAT", "Applied Materials"], ant: ["ANT", "Anthropic"], arm: ["ARM", "Arm"],
+    be: ["BE", "Bloom Energy"], ant: ["ANT", "Anthropic"], arm: ["ARM", "Arm"],
     avgo: ["AVGO", "Broadcom"], brk: ["BRK-B", "Berkshire"], cohr: ["COHR", "Coherent"], crwd: ["CRWD", "CrowdStrike"],
     googl: ["GOOGL", "Alphabet"], lite: ["LITE", "Lumentum"], meta: ["META", "Meta"], mrvl: ["MRVL", "Marvell"],
     mu: ["MU", "Micron"], pltr: ["PLTR", "Palantir"], rok: ["ROK", "Rockwell"], skhy: ["SKHY", "SK hynix"],
