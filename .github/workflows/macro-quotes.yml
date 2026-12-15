@@ -57,6 +57,6 @@ jobs:
               echo "$(date -u +%H:%M) updated and redeployed"
             fi
             open_now || break
-            [ $(( $(date +%s) - start )) -gt 20400 ] && break   # hand over to the next run before the 355-min limit
+            [ $(( $(date +%s) - start )) -gt 20400 ] && { gh workflow run macro-quotes.yml --ref main || true; break; }   # chain the next run and hand over to the next run before the 355-min limit
             sleep 900
           done

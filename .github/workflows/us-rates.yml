@@ -60,9 +60,8 @@ jobs:
             else
               git pull -q --rebase origin main || true
             fi
-            [ $(( $(date +%s) - start )) -gt 19200 ] && break   # ~5h20m, leaves headroom
+            [ $(( $(date +%s) - start )) -gt 19200 ] && { gh workflow run us-rates.yml --ref main || true; break; }   # chain the next run; ~5h20m, leaves headroom
             open_now || break
-            [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ $first = 1 ] && [ "${{ github.run_attempt }}" = 0 ] && break
             first=0
             sleep 900
           done
