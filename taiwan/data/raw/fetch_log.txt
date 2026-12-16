@@ -1,20 +1,20 @@
-irs E: 766 days 2023-11-01..2026-12-15 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+irs E: 767 days 2023-11-01..2026-12-16 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
 irs B: 767 days 2023-11-01..2026-12-16 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
 irs I: 767 days 2023-11-01..2026-12-16 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
-ndf E: 766 days 2023-11-01..2026-12-15 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
-  [curves took 79s]
-Yahoo TWD=X: 1300 days to 2026-12-16, last 33.108, dividends 0
-Yahoo ^TWII: 1211 days to 2026-12-16, last 36695.840, dividends 0
-Yahoo 2330.TW: 1212 days to 2026-12-16, last 2010.000, dividends 21
-  [<lambda> took 1s]
+ndf E: 767 days 2023-11-01..2026-12-16 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
+  [curves took 55s]
+Yahoo TWD=X: 1300 days to 2026-12-16, last 33.079, dividends 0
+Yahoo ^TWII: 1211 days to 2026-12-16, last 36866.520, dividends 0
+Yahoo 2330.TW: 1212 days to 2026-12-16, last 2020.000, dividends 21
+  [<lambda> took 0s]
 TAIFEX 2330 futures: 43 rows for 20261215
-  [tsmc_futures took 4s]
+  [tsmc_futures took 32s]
 FRED DGS1MO failed: The read operation timed out
 US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-15
   [fred took 29s]
-USD/NTD reference: 766 days to 2026-12-15
+USD/NTD reference: 767 days to 2026-12-16
   [fxref took 3s]
-TWSE FINI: 758 days to 2026-12-15 (units: NT$100m)
-  [fini took 4s]
-TAIFEX inst raw: (2148, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
-  [fut_inst took 4s]
+TWSE FINI: 759 days to 2026-12-16 (units: NT$100m)
+  [fini took 3s]
+TAIFEX inst raw: (2151, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
+  [fut_inst took 3s]
