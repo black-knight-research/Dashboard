@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-12T03:05Z",
+ "updated": "2026-12-16T15:03Z",
  "now_month": "2026-12",
  "now_release": "2027-01-08",
- "now_v3": 59.8,
+ "now_v3": 59.9,
  "now_v1": 47.0,
- "now_v2": 81.2,
+ "now_v2": 81.3,
  "partial": true,
  "contrib": {
   "base": 45.1,
   "ic_chg": 1.8,
   "ic_z": 10.5,
   "cc_chg": 1.6,
-  "st_claims_yoy": -4.9,
+  "st_claims_yoy": -4.8,
   "st_breadth3": 3.3,
   "st_sum3_dev": 1.0,
   "jolts_hires": 0.2,
@@ -29,9 +29,9 @@
   "ic_chg": -4.558,
   "ic_z": -1.264,
   "cc_chg": -1.494,
-  "st_claims_yoy": -18.864,
-  "st_claims_improving": 84.829,
-  "st_cclaims_yoy": -12.511,
+  "st_claims_yoy": -18.676,
+  "st_claims_improving": 84.322,
+  "st_cclaims_yoy": -13.004,
   "st_breadth1": 76.002,
   "st_breadth3": 78.201,
   "st_sum3": 111.533,
@@ -50,7 +50,7 @@
   "indeed_front": 1.614,
   "indeed_3m": 3.326
  },
- "cutoff": "2026-12-12",
+ "cutoff": "2026-12-16",
  "labels": {
   "rt1": "Last month's payrolls (as known)",
   "rt3": "3-month payroll trend",
@@ -162,5 +162,5 @@
   "v3": 83.4,
   "trend": 92.4
  },
- "asof_html": "<b>Data as of:</b> jobless claims to the week of 5 Dec 2026 (51 states to 5 Dec 2026); ADP to November 2026; JOLTS to October 2026; Indeed postings to 4 Dec 2026; state payrolls to October 2026; payroll vintages from ALFRED to the 4 Dec 2026 release. Model last run 12 Dec 2026."
+ "asof_html": "<b>Data as of:</b> jobless claims to the week of 5 Dec 2026 (51 states to 5 Dec 2026); ADP to November 2026; JOLTS to October 2026; Indeed postings to 4 Dec 2026; state payrolls to October 2026; payroll vintages from ALFRED to the 4 Dec 2026 release. Model last run 16 Dec 2026."
 }
