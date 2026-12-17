@@ -1,49 +1,63 @@
 {
  "updated": "2026-12-15",
- "updatedLabel": "Wed 16 Dec 2026, 22:45 SGT: provisional, from delayed Wed 16 Dec benchmark screens. BNM had not posted the 16 Dec curve, so curve levels, percentiles and spreads are from the Tue 15 Dec BNM close",
- "headline": "Provisional: MGS firmed about 1bp on Wednesday's delayed screens, with 10Y at 3.828% and 30Y at 4.321%. The ringgit slipped to 4.1795 and the KLCI fell 0.65% for a 12th straight loss. On screens 10s30s is 49.4bp, about 4bp into profit on the flattener. BNM's 16 Dec curve isn't out yet, so curve and credit readings still use Tuesday's close.",
+ "updatedLabel": "Thu 17 Dec 2026, 21:30 SGT: provisional, from BNM's 17 Dec benchmark closes and trades. BNM has not posted its 16 or 17 Dec curves, so curve levels, percentiles and spreads are from the Tue 15 Dec BNM close (benchmark trades to 17 Dec)",
+ "headline": "Provisional: MGS were steady on Thursday. BNM's benchmark closes put 10Y at 3.83% and 30Y at 4.31%, both unchanged on the day, and RM3.97bn traded across 44 issues. The ringgit eased to 4.1805 after strong US retail sales, and the KLCI fell for a 13th straight session. At 48bp, 10s30s is 5.7bp into profit on the flattener. BNM's yield curve is still stuck at 15 Dec.",
  "paras": [
-  "<b>Government curve: a small bid along the curve on screens.</b> BNM had not posted its 16 Dec MGS or GII curve by 22:45 SGT, so today's moves come from delayed TradingView benchmark yields, last updated between 16:02 and 16:28 KL time. 10Y fell 1.1bp to 3.828%, 30Y 2.0bp to 4.321%, 20Y 0.9bp to 4.207% and 5Y 1.1bp to 3.529%, while 7Y rose 1.6bp to 3.772% and 1Y was unchanged at 3.07%. The 3Y and 15Y screens did not trade. On these screens 10s30s is 49.4bp, 0.9bp flatter, and 5s10s is 29.8bp. Treat the screen levels as indicative. On Tuesday they sat about 1bp above BNM's fitted 10Y (3.839% against 3.828%). BNM's close is the reference for the percentiles and trade levels below.",
-  "<b>Why: Treasuries rallied and the ringgit held up against everything but the dollar.</b> In New York on Tuesday, November PPI fell 0.1% (5.7% y/y), but core rose 0.4% against a 0.2% forecast. Even so, Treasuries closed firmer as equities sold off: by WSJ's 4:09pm ET quotes the 2Y was at 4.689% and the 10Y at 4.838%, against 4.72% and 4.86% a day earlier. New York Fed president Williams said some further tightening is likely next year. The ringgit touched 4.1690 early after the PPI release but gave the gain back, closing at 4.1795/1835 per dollar from 4.1755/1810. It firmed against the Singapore dollar to 3.2078/2112, and against the euro, pound and yen (Bernama). The KLCI fell 0.65% to 1,512.68, a 12th straight loss. Foreign investors sold a net RM395m of Malaysian equities on Tuesday, taking December's net selling to RM1.38bn (Rakuten Trade). MGS have again held firm while equities sold off.",
-  "<b>Data and policy: reserves dipped, November trade and CPI are still due, and money markets lean towards a hike.</b> BNM's reserves fell US$1.3bn to US$131.3bn at end-November (Kenanga via Business Today). November trade and CPI follow October CPI of 1.9% and October exports up 61.1% y/y (DOSM). The OPR is 2.75% against the Fed's 4.00–4.25%. KLIBOR 3M was 3.79% on Tuesday, 20bp above a month ago; BNM's Wednesday funding prints aren't in yet. The ECB decides and the December MGS futures expire on 17 Dec. The KLCI expands to 50 constituents next Monday, and BNM meets on 21 January.",
-  "<b>Supply, GII and credit: no new readings until BNM posts.</b> The bond tape, GII curve and corporate curves are still Tuesday's. On those, GII − MGS 10Y is 2.5bp (78th percentile) and AAA − MGS 5Y 57.6bp (100th percentile, on 14 Dec curves), with AA1 and AA at one-year highs. No auction is scheduled before the 2027 calendar, which is due late December.",
-  "<b>Our read: no change in view.</b> A 1bp rally on screens doesn't move MGS out of the fair-to-slightly-cheap range of 70th to 80th percentiles, and the long end still outperforms the belly. Trade check (provisional): on screens 10s30s is 49.4bp against the 53.7bp entry, about 4.3bp in profit, with the stop at entry. The AAA − MGS 5Y and GII − MGS 10Y trades can't be re-marked until BNM's curves are out. They stand at 57.6bp (entry 55.8bp, stop 65bp) and 2.5bp (entry 3.3bp). No target or stop was hit. The full recap, with BNM's curve, replaces this version when BNM posts."
+  "<b>Government curve: steady closes, with the short end bid in the cash tape.</b> BNM has not posted its MGS or GII yield curves for 16 or 17 Dec, so today's levels come from BNM's benchmark closes (two decimals) and the day's trades. 3Y closed at 3.36%, 10Y at 3.83% and 30Y at 4.31%, all unchanged on the day; 5Y and 7Y were each 1bp higher at 3.52% and 3.76%, and 20Y 1bp lower at 4.20%. Against BNM's 15 Dec curve, 10Y is unchanged and 30Y is 1bp lower over two sessions. On these closes 10s30s is 48bp and 5s10s 31bp. Delayed screens agree on the direction: 10Y 3.840% (+1.2bp) and 15Y 4.100% (+1.0bp) at about 16:00 KL time, with 3Y 2.3bp lower at 3.353%; the 20Y and 30Y screens didn't trade. RM3.97bn changed hands in 44 issues. The 10Y benchmark MGS 10/36 traded RM468.6m at 3.83% (+1bp), and short paper led: MGS 5/27 RM597.9m at 2.90%, MGS 4/28 RM463.5m at 3.19% (−1bp) and MGS 11/27 RM260.4m at 3.03% (−3bp).",
+  "<b>Why: a firmer dollar on US retail sales, and still no follow-through from equities.</b> The ringgit closed at 4.1805/1845 per dollar at 6pm, from 4.1795/1835 on Wednesday. Bank Muamalat's Afzanizam Rashid tied the move to stronger-than-expected US retail sales reinforcing a hawkish Fed, and said USD/MYR broke immediate resistance at 4.1869 during the session (Bernama via FMT). Treasuries were steady early on Wednesday at 4.843% on the 10Y and 4.689% on the 2Y, after two days of gains as equities sold off (WOL); the retail sales consensus had been for no growth. The KLCI fell 0.07% to 1,511.64, its 13th straight loss (The Edge). MGS have now shrugged off a weaker ringgit and two weeks of equity selling.",
+  "<b>Data and policy: November CPI is next, and funding stays firm.</b> A WSJ poll's median of 10 economists has November CPI at 2.0% y/y, up from 1.9% in October, on food prices and utility base effects. November trade is also due; October exports rose 61.1% y/y (DOSM). The OPR is 2.75% against the Fed's 4.00–4.25%. Overnight interbank eased to 2.75% on 17 Dec from 2.80%, but 3M interbank is 3.80% and KLIBOR 3M 3.79% (16 Dec), still pricing a hike. The ECB decides tonight, the December MGS futures expired today, and BNM meets on 21 January.",
+  "<b>Supply, GII and credit: GII firmed at the front; credit can't be re-marked.</b> GII 3Y closed unchanged at 3.38% and GII 7/28 traded RM242.8m at 3.22% (−3bp), while GII 10Y closed at 3.86% (+1bp) and GII 15Y at 4.11% (+1bp). On benchmark closes GII − MGS 10Y is 3bp and 3Y 2bp. BNM's corporate, Cagamas and Khazanah curves are still at 15 Dec, where AAA − MGS 5Y was 57.6bp (100th percentile) and AA1 and AA were at one-year highs. No auction is due before the 2027 calendar, expected late December.",
+  "<b>Our read: no change in view.</b> Steady closes leave MGS in the fair-to-slightly-cheap 70th–80th percentile range of 15 Dec (10Y 76th, 30Y 80th); the 10Y screen at 3.840% would rank 78th. The long end keeps outperforming the belly, and 5s10s was already at the 95th percentile on 15 Dec. The rotation signal was neutral at 0.02 on 15 Dec: weak equity (−1.11) and ringgit (−1.10) momentum offset a positive yield trend (0.51) and US Treasury trend (1.79). Trade check (provisional): 10s30s at 48bp on benchmark closes is 5.7bp in profit against the 53.7bp entry, with the stop at entry. GII − MGS 10Y at 3bp is 0.3bp in profit against 3.3bp. AAA − MGS 5Y stays at 57.6bp until BNM's curves update (entry 55.8bp, stop 65bp). No target or stop was hit. The full recap replaces this one once BNM posts."
  ],
  "data": [
   {
-   "date": "16 Dec",
+   "date": "17 Dec",
    "name": "Ringgit close",
-   "actual": "4.1795/1835 per US$; 3.2078/2112 per S$",
-   "prior": "4.1755/1810; 3.2109/2154",
-   "impact": "Touched 4.1690 after US PPI but faded; firmer against the S$, euro, pound and yen"
+   "actual": "4.1805/1845 per US$",
+   "prior": "4.1795/1835",
+   "impact": "Broke 4.1869 resistance intraday after strong US retail sales"
+  },
+  {
+   "date": "17 Dec",
+   "name": "FBM KLCI",
+   "actual": "1,511.64, −0.07%",
+   "prior": "1,512.68",
+   "impact": "13th straight loss"
+  },
+  {
+   "date": "17 Dec",
+   "name": "MGS benchmark closes (BNM)",
+   "actual": "3Y 3.36%, 10Y 3.83%, 30Y 4.31%",
+   "prior": "3.36%, 3.83%, 4.31%",
+   "impact": "RM3.97bn traded across 44 issues; MGS 10/36 RM468.6m"
+  },
+  {
+   "date": "17 Dec",
+   "name": "Overnight interbank / 3M interbank",
+   "actual": "2.75% / 3.80%",
+   "prior": "2.80% / 3.80%",
+   "impact": "Term funding still leans towards an OPR hike"
   },
   {
    "date": "16 Dec",
-   "name": "FBM KLCI",
-   "actual": "1,512.68, −0.65%",
-   "prior": "1,522.60",
-   "impact": "12th straight loss; December net foreign selling RM1.38bn"
+   "name": "US November retail sales",
+   "actual": "Stronger than expected",
+   "prior": "Consensus 0.0% m/m; October +0.2%",
+   "impact": "Firmer dollar; reinforces a hawkish Fed"
   },
   {
-   "date": "15 Dec",
-   "name": "US November PPI",
-   "actual": "−0.1% m/m (5.7% y/y); core +0.4% m/m",
-   "prior": "Consensus −0.2% headline; core +0.2%",
-   "impact": "Firm core, but Treasuries closed firmer: 10Y 4.838%, 2Y 4.689%"
+   "date": "17 Dec",
+   "name": "ECB decision; Dec MGS futures expiry",
+   "actual": "Due tonight / expired",
+   "prior": "—",
+   "impact": "Global yields set the tone for the long end"
   },
   {
-   "date": "15 Dec",
-   "name": "KLIBOR 3M / overnight interbank",
-   "actual": "3.79% / 2.78%",
-   "prior": "3.78% / 2.77%",
-   "impact": "3M up 20bp in a month: funding leans towards an OPR hike in 2027"
-  },
-  {
-   "date": "14 Dec",
-   "name": "US 10Y / 2Y Treasury",
-   "actual": "4.86% / 4.72%",
-   "prior": "4.88% / 4.74%",
-   "impact": "Both down 2bp as US equities fell 1.15%"
+   "date": "This week",
+   "name": "Malaysia November CPI",
+   "actual": "Due",
+   "prior": "1.9% (Oct); WSJ poll 2.0%",
+   "impact": "Last domestic inflation print before the January MPC"
   },
   {
    "date": "This week",
@@ -51,20 +65,6 @@
    "actual": "Due",
    "prior": "October exports +61.1% y/y",
    "impact": "Tests the export boom that has supported growth"
-  },
-  {
-   "date": "This week",
-   "name": "Malaysia November CPI",
-   "actual": "Due",
-   "prior": "1.9% (Oct)",
-   "impact": "Last domestic inflation print before the January MPC"
-  },
-  {
-   "date": "17 Dec",
-   "name": "ECB decision; Dec MGS futures expiry",
-   "actual": "Due",
-   "prior": "—",
-   "impact": "Global yields set the tone for the long end"
   },
   {
    "date": "End-Nov",
@@ -120,52 +120,52 @@
   {
    "bucket": "Short end (1–3Y)",
    "view": "Fair",
-   "text": "3Y 3.353% (72nd percentile) is 60bp over the 2.75% OPR, which already allows for a hike; KLIBOR 3M is 3.79%. The MGS 5/27 traded RM540m at 14.5bp rich to the curve."
+   "text": "3Y closed at 3.36% (72nd percentile on 15 Dec), 61bp over the 2.75% OPR; 3M interbank is 3.80%. Short paper led a RM3.97bn day: MGS 5/27 RM597.9m at 2.90% and MGS 11/27 3bp lower at 3.03%."
   },
   {
    "bucket": "Belly (5–7Y)",
    "view": "Fair",
-   "text": "5Y 3.544% (70th) and 7Y 3.752% (73rd) were flat on the curve, though the 6/31 benchmark closed 3bp lower at 3.52%. 5s10s at 28.4bp is at the 95th percentile, so the belly is rich to 10Y."
+   "text": "5Y 3.52% and 7Y 3.76% each closed 1bp higher. 5s10s is 31bp on benchmark closes, and it was at the 95th percentile on 15 Dec, so the belly stays rich to 10Y."
   },
   {
    "bucket": "10Y",
    "view": "Fair",
-   "text": "3.828%, 76th percentile, down 0.1bp on the day and up 0.4bp on the week. Kenanga's year-end forecast is 3.88%."
+   "text": "Closed at 3.83%, unchanged, after RM468.6m traded in MGS 10/36; the 3.840% screen would rank 78th in the one-year range. Kenanga's year-end forecast is 3.88%."
   },
   {
    "bucket": "Long end (15–30Y)",
    "view": "Cheap",
-   "text": "30Y 4.320% is at the 80th percentile and 15Y 4.089% at the 78th. 10s30s is 49.2bp (72nd percentile), with no more supply this year."
+   "text": "30Y closed at 4.31% and 20Y at 4.20%, both 1bp lower than on 15 Dec, when 30Y was at the 80th percentile. 10s30s is 48bp, and there's no more supply this year."
   },
   {
    "bucket": "GII vs MGS",
    "view": "Cheap",
-   "text": "GII 10Y is 2.5bp over MGS (78th percentile), 5Y 0.9bp (86th) and 3Y 3.7bp (74th). The GII 7/36 closed 2bp over the MGS 10/36."
+   "text": "On benchmark closes GII − MGS 10Y is 3bp (78th percentile at 2.5bp on 15 Dec) and 3Y 2bp. GII 7/28 traded RM242.8m 3bp lower."
   },
   {
    "bucket": "Credit and quasi-sovereign",
    "view": "Cheap",
-   "text": "On 14 Dec curves AAA − MGS 5Y is 57.6bp (100th percentile), and AA1 68.6bp and AA 77.6bp are one-year highs; Cagamas is 42.6bp and Khazanah 36.6bp (both 98th percentile)."
+   "text": "Not re-marked, because BNM's curves are still at 15 Dec. Then, AAA − MGS 5Y was 57.6bp (100th percentile), AA1 68.6bp and AA 77.6bp were one-year highs, and Cagamas (42.6bp) and Khazanah (36.6bp) were at the 98th percentile."
   }
  ],
  "trades": [
   {
    "name": "Flatten 10s30s: buy MGS 12/56 or 7/55 (30Y), sell MGS 10/36 (10Y), duration-weighted.",
-   "text": "Open and about 4.3bp in profit on screens: delayed quotes put 10s30s at 49.4bp (30Y 4.321%, 10Y 3.828%) against the 53.7bp entry, 0.9bp flatter on the day. BNM's 15 Dec close was 49.2bp; BNM's 16 Dec close isn't out yet. The spread is at the 72nd percentile and the year's long-end supply is done. Stop stays at entry. Risk: a heavy long-end share in the 2027 calendar.",
+   "text": "Open and 5.7bp in profit: BNM's 17 Dec benchmark closes put 10s30s at 48bp (30Y 4.31%, 10Y 3.83%) against the 53.7bp entry. BNM's last fitted curve (15 Dec) had it at 49.2bp, the 72nd percentile. The year's long-end supply is done. Stop stays at entry. Risk: a heavy long-end share in the 2027 calendar.",
    "entry": "53.7bp",
    "target": "40bp",
    "stop": "53.7bp"
   },
   {
    "name": "Buy AAA 5Y corporates against MGS 5Y.",
-   "text": "Open and 1.8bp offside on 14 Dec curves: the spread is 57.6bp against a 55.8bp entry, at the 100th percentile of the year (high 58.9bp), with AA1 and AA at one-year highs. It isn't re-marked today because BNM's corporate curves haven't updated. We hold because this is a broad credit lag behind the government rally, not single-name stress. The 65bp stop is 7.4bp away. Risk: a broader credit repricing once the 2027 supply calendar is out.",
+   "text": "Open and 1.8bp offside on the last corporate curves (15 Dec): 57.6bp against a 55.8bp entry, the 100th percentile of the year, with AA1 and AA at one-year highs. It can't be re-marked until BNM posts its curves. We hold because this is a broad credit lag behind the government rally, not single-name stress. The 65bp stop is 7.4bp away. Risk: a broader credit repricing once the 2027 supply calendar is out.",
    "entry": "55.8bp",
    "target": "40bp",
    "stop": "65bp"
   },
   {
    "name": "Switch into GII 7/36 from MGS 10/36 (10Y).",
-   "text": "Open and 0.8bp in profit on BNM's 15 Dec curves: GII 10Y is 2.5bp over MGS against a 3.3bp entry (78th percentile; one-year range −3.5bp to 5.3bp). There's no GII screen for Wednesday, so it isn't re-marked. We hold on valuation.",
+   "text": "Open and 0.3bp in profit: GII 10Y closed at 3.86% against MGS 10Y at 3.83% on BNM's 17 Dec benchmark closes, a 3bp spread against the 3.3bp entry (78th percentile on 15 Dec; one-year range −3.5bp to 5.3bp). We hold on valuation.",
    "entry": "3.3bp",
    "target": "0bp",
    "stop": "6bp"
