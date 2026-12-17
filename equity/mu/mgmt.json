@@ -1,31 +1,20 @@
 {
  "ticker": "MU",
- "asof": "2026-10-11",
+ "asof": "2026-12-17",
  "quarter": {
-  "en": "Q4 FY2026 (August quarter)",
-  "zh": "2026 财年第四季（8 月季度）"
+  "en": "Q1 FY2027 (November quarter)",
+  "zh": "2027 财年第一季（11 月季度）"
  },
- "reported": "2026-09-30",
+ "reported": "2026-12-17",
  "timing": "amc",
- "pre_close": 1065.11,
- "react": {
-  "date": "2026-10-01",
-  "close": 1097.39,
-  "pct": 3.0
- },
- "since": {
-  "date": "2026-10-09",
-  "close": 1029.0,
-  "pct": -3.4
- },
  "review": {
   "en": [
-   "Record revenue of $54.2B (+379%, +31% from Q3) at an 87% gross margin, with non-GAAP EPS of $33.42 beating the ~$31–32 consensus; fiscal 2026 revenue was $133.2B. The Q1 guide of $61.5B ±$1.5B and $38.15 EPS was about $4B above expectations. CEO Sanjay Mehrotra expects an even stronger fiscal 2027 and supply to stay tight through 2028, with over three-quarters of 2027 shipments under customer agreements. CFO Mark Murphy called Q1 the margin floor for the year, while capex is roughly doubling.",
-   "The reaction was muted for such a beat: shares rose about 2% after hours, dipped during the call and closed up 3.0% on Oct 1, even as a jump in Treasury yields pulled the market lower. After a more than five-fold gain in a year, investors focused on early signs of a maturing cycle: margins flattening, capex doubling and inventory edging up. The stock has since eased slightly below the pre-report close as chip stocks pulled back in early October."
+   "Revenue rose 366% to a record $63.6B, above the top of the $61.5B ±$1.5B guide and the roughly $62.0–62.2B expected, and adjusted EPS of $39.93 beat estimates of about $38.3–38.4; GAAP EPS was $41.19, helped by a $1.5B gain on equity investments. DRAM rose 330% to $46.5B and NAND 505% to $16.6B, with gross margin flat at 87%. Q2 is guided to $68.0B ±$1.5B and $43.50 of EPS, above consensus of about $67.4–67.6B and $42.25. CEO Sanjay Mehrotra said 2027 HBM is sold out and DRAM will be tighter in 2027–28 than in 2026, and first-half capex was cut to about $24B. The board added $36B to the buyback after about $19B of purchases this quarter.",
+   "The stock closed at $859.81 before the release, up 7.2% as the chip index jumped 8.65%, and fell 4.9% after hours to about $819. The first regular session after the report is Dec 18. After the September report it slid from $1,097.39 to a $594.51 close on Nov 20 as investors priced a memory peak, then rallied 45%, including 15.7% in the two sessions before results on Apple's $8.5B supply deal and the chip rebound. Selling a beat-and-raise suggests investors want proof that margins can rise from 87%, not just hold."
   ],
   "zh": [
-   "营收创纪录达 542 亿美元（同比 +379%，环比 +31%），毛利率 87%，非 GAAP 每股收益 33.42 美元，高于约 31–32 美元的预期；2026 财年营收 1,332 亿美元。第一季指引营收 615 亿美元（±15 亿）、每股收益 38.15 美元，较预期高出约 40 亿美元。CEO 桑杰·梅赫罗特拉预计 2027 财年会更强，供应紧张将持续到 2028 年，2027 年超过四分之三的出货已签客户协议。CFO 马克·墨菲称第一季是全年毛利率低点，同时资本开支将约翻倍。",
-   "如此大幅超预期，股价反应却平淡：盘后上涨约 2%，电话会期间回落，10 月 1 日收涨 3.0%，当天美债收益率飙升拖累大盘。股价一年内已涨逾五倍，投资者开始关注周期见顶的早期迹象：毛利率趋平、资本开支翻倍、库存小幅上升。10 月初芯片股回调，股价已略低于财报前收盘。"
+   "营收增长 366% 至创纪录的 636 亿美元，高于 615 亿 ±15 亿指引上限及约 620–622 亿的预期；经调整每股收益 $39.93，高于约 $38.3–38.4 的预期，GAAP 每股收益 $41.19，受益于 15 亿美元股权投资收益。DRAM 增长 330% 至 465 亿美元，NAND 增长 505% 至 166 亿，毛利率持平于 87%。第二季指引营收 680 亿 ±15 亿、每股 $43.50，高于约 674–676 亿及 $42.25 的一致预期。CEO 桑杰·梅赫罗特拉表示 2027 年 HBM 已售罄，2027–28 年 DRAM 将比 2026 年更紧，上半年资本开支下调至约 240 亿美元。本季已回购约 190 亿美元后，董事会再追加 360 亿美元回购授权。",
+   "公布前收盘价 $859.81，当日随芯片指数大涨 8.65% 而上涨 7.2%，盘后下跌 4.9% 至约 $819。财报后首个常规交易日为 12 月 18 日。9 月财报后股价由 $1,097.39 跌至 11 月 20 日收盘 $594.51，市场押注内存见顶；随后反弹 45%，其中财报前两个交易日因苹果 85 亿美元供货协议及芯片股反弹上涨 15.7%。超预期并上调指引仍遭抛售，说明投资者要看到毛利率从 87% 继续上升，而非仅仅守住。"
   ]
  },
  "ceo": {
@@ -52,12 +41,24 @@
  },
  "sources": [
   {
-   "t": "Q4 FY26 prepared remarks",
-   "u": "https://investors.micron.com/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf"
+   "t": "Q1 FY27 results (Micron 8-K)",
+   "u": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm"
   },
   {
-   "t": "Q4 FY26 reaction (StockTitan)",
-   "u": "https://stocktitan.net/articles/micron-q4-fy2026-earnings-memory-cycle"
+   "t": "Q1 FY27 call transcript (AlphaStreet)",
+   "u": "https://news.alphastreet.com/micron-technology-inc-mu-q1-2027-earnings-call-transcript"
+  },
+  {
+   "t": "Consensus and after-hours move (Investing.com)",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/micron-shares-slip-5-despite-214425369.html"
+  },
+  {
+   "t": "After-hours price (CVJ.AI)",
+   "u": "https://cvj.ai/briefing/finance-news/micron-q1-2027-earnings-beat-estimates-stock-drops-after-hours"
+  },
+  {
+   "t": "Dec 17 market close (Reuters via MarketScreener)",
+   "u": "https://marketscreener.com/news/stocks-surge-nasdaq-leaps-more-than-4-as-tech-powers-rally-ce7850dddc8bfe23"
   }
  ]
 }

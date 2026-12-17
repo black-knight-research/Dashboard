@@ -3,13 +3,13 @@
  "ticker": "MU",
  "exchange": "NASDAQ",
  "name": "Micron Technology",
- "shares": 1129400000.0,
- "beta": "2.23",
+ "shares": 1134000000.0,
+ "beta": "2.46",
  "snapshot": {
-  "price": "$1,029.00",
-  "date": "Oct 9, 2026",
-  "mcap": "$1.16T",
-  "range": "$180–1,255"
+  "price": "$859.81",
+  "date": "Dec 17, 2026",
+  "mcap": "$975B",
+  "range": "$245–1,255"
  },
  "eyebrow": {
   "en": "Micron Technology, Inc. · Common stock · Boise, Idaho",
@@ -20,56 +20,56 @@
   "zh": "内存成了瓶颈，<em>美光坐收过路费</em>。"
  },
  "lede": {
-  "en": "AI servers need more DRAM, HBM and flash than the industry can make. Micron's quarterly revenue went from $11.3B to $54.2B in a year at an 87% gross margin, and management sees supply staying tight through 2028. The catch: memory has always been cyclical, and capex is climbing fast.",
-  "zh": "AI 服务器所需的 DRAM、HBM 和闪存超出全行业产能。美光季度营收一年内由 113 亿美元增至 542 亿美元，毛利率 87%，管理层预计供应紧张将持续到 2028 年。隐忧是：内存一向具周期性，而资本开支正快速上升。"
+  "en": "AI servers need more DRAM, HBM and flash than the industry can make. Micron's quarterly revenue went from $13.6B to $63.6B in a year at an 87% gross margin, its HBM is sold out for 2027, and management sees supply staying tight through 2028. The catch: memory has always been cyclical, and capex keeps climbing.",
+  "zh": "AI 服务器所需的 DRAM、HBM 和闪存超出全行业产能。美光季度营收一年内由 136 亿美元增至 636 亿美元，毛利率 87%，2027 年 HBM 已售罄，管理层预计供应紧张将持续到 2028 年。隐忧是：内存一向具周期性，而资本开支仍在攀升。"
  },
  "valuation": {
   "k": {
    "en": "P/E",
    "zh": "市盈率"
   },
-  "v": "~7×",
+  "v": "~5×",
   "s": {
-   "en": "Q1 guide EPS $38.15 × 4 · trailing GAAP ~14×",
-   "zh": "Q1 指引每股 $38.15 × 4 · GAAP 历史约 14 倍"
+   "en": "Q2 guide EPS $43.50 × 4 · trailing GAAP ~8×",
+   "zh": "Q2 指引每股 $43.50 × 4 · GAAP 历史约 8 倍"
   }
  },
  "analysts": {
   "k": {
-   "en": "Q1 FY27 guide",
-   "zh": "FY27 Q1 指引"
+   "en": "Q2 FY27 guide",
+   "zh": "FY27 Q2 指引"
   },
-  "v": "$61.5B",
+  "v": "$68.0B",
   "s": {
-   "en": "±$1.5B · EPS $38.15 · GM ~86%",
-   "zh": "±15 亿 · 每股 $38.15 · 毛利率约 86%"
+   "en": "±$1.5B · EPS $43.50 · GM ~87% · 45 analysts, mean target $1,395",
+   "zh": "±15 亿 · 每股 $43.50 · 毛利率约 87% · 45 位分析师，平均目标价 $1,395"
   }
  },
  "earnings": {
-  "v": "Dec 17",
+  "v": "Late Mar",
   "s": {
-   "en": "Q1 FY27 · after the close · call 4:30pm ET",
-   "zh": "FY27 第一季 · 盘后 · 美东下午4:30电话会"
+   "en": "Q2 FY27 · date not yet announced",
+   "zh": "FY27 第二季 · 日期未公布"
   }
  },
  "sub_price": {
-  "en": "Daily closes with the 50-day average. Micron rose more than five-fold over the past year as memory prices surged.",
-  "zh": "每日收盘价与50日均线。随内存价格飙升，美光股价一年内涨逾五倍。"
+  "en": "Daily closes with the 50-day average. Micron closed Dec 17 at $859.81, 31% below its 52-week high, then fell about 5% after hours despite beating and raising on its Q1 report.",
+  "zh": "每日收盘价与50日均线。美光 12 月 17 日收于 $859.81，较 52 周高点低 31%；第一季财报超预期并上调指引，盘后仍下跌约 5%。"
  },
  "sub_rev": {
-  "en": "Revenue in US$ millions, with GAAP gross margin on the right axis. Micron's fiscal year ends around September 1, and FQ4 2026 had 14 weeks. The last bar is company guidance at the midpoint.",
-  "zh": "营收单位为百万美元，右轴为 GAAP 毛利率。美光财年约在9月1日结束，FY26 第四季为14周。最后一根柱为公司指引中值。"
+  "en": "Revenue in US$ millions, with GAAP gross margin on the right axis. Micron's fiscal year ends around September 1, and FQ4 2026 had 14 weeks. The last bar is Q2 FY27 company guidance at the midpoint.",
+  "zh": "营收单位为百万美元，右轴为 GAAP 毛利率。美光财年约在9月1日结束，FY26 第四季为14周。最后一根柱为 FY27 第二季公司指引中值。"
  },
  "rev_cells": [
   {
    "k": {
-    "en": "Q4 FY26",
-    "zh": "FY26 Q4"
+    "en": "Q1 FY27",
+    "zh": "FY27 Q1"
    },
-   "v": "$54.2B",
+   "v": "$63.6B",
    "s": {
-    "en": "+379% YoY · 14-week quarter",
-    "zh": "同比 +379% · 14周季度"
+    "en": "+366% YoY · +17% QoQ · record",
+    "zh": "同比 +366% · 环比 +17% · 创纪录"
    }
   },
   {
@@ -77,10 +77,10 @@
     "en": "DRAM",
     "zh": "DRAM"
    },
-   "v": "$39.8B",
+   "v": "$46.5B",
    "s": {
-    "en": "+343% YoY",
-    "zh": "同比 +343%"
+    "en": "+330% YoY · 73% of sales",
+    "zh": "同比 +330% · 占营收 73%"
    }
   },
   {
@@ -88,10 +88,10 @@
     "en": "NAND",
     "zh": "NAND"
    },
-   "v": "$14.1B",
+   "v": "$16.6B",
    "s": {
-    "en": "+526% YoY",
-    "zh": "同比 +526%"
+    "en": "+505% YoY · data-centre SSD ~$13B",
+    "zh": "同比 +505% · 数据中心 SSD 约 130 亿"
    }
   },
   {
@@ -101,30 +101,30 @@
    },
    "v": "87.0%",
    "s": {
-    "en": "non-GAAP · 45.7% a year ago",
-    "zh": "非GAAP · 一年前 45.7%"
+    "en": "non-GAAP · 56.8% a year ago",
+    "zh": "非GAAP · 一年前 56.8%"
    }
   },
   {
    "k": {
-    "en": "FY26 revenue",
-    "zh": "FY26 营收"
+    "en": "Net cash",
+    "zh": "净现金"
    },
-   "v": "$133.2B",
+   "v": "$114.4B",
    "s": {
-    "en": "vs $37.4B in FY25",
-    "zh": "FY25 为 374 亿"
+    "en": "$119.1B cash & investments · $4.7B debt",
+    "zh": "现金及投资 1,191 亿 · 债务 47 亿"
    }
   },
   {
    "k": {
-    "en": "FY27 committed",
-    "zh": "FY27 已锁定"
+    "en": "Contracted",
+    "zh": "已签合约"
    },
-   "v": ">75%",
+   "v": "$172B",
    "s": {
-    "en": "of shipments under customer agreements",
-    "zh": "出货量已签客户协议"
+    "en": "remaining obligations · 29 customer agreements",
+    "zh": "剩余履约义务 · 29 份客户协议"
    }
   }
  ],
@@ -136,41 +136,41 @@
     "zh": "供应持续紧张"
    },
    "p": {
-    "en": "Management expects memory supply and demand to be much tighter in 2027 and 2028 than in 2026, with no line of sight to balance. 26 strategic customer agreements cover about 35% of output through 2030.",
-    "zh": "管理层预计 2027、2028 年内存供需将比 2026 年更紧，看不到平衡时点。26 份战略客户协议覆盖至 2030 年约 35% 产量。"
+    "en": "Management expects DRAM to be tighter in 2027 and 2028 than in 2026 and NAND as tight, with customer demand above available supply in both years. 29 strategic customer agreements carry about $172B of remaining obligations.",
+    "zh": "管理层预计 2027、2028 年 DRAM 比 2026 年更紧，NAND 同样紧张，两年客户需求均高于可供应量。29 份战略客户协议对应约 1,720 亿美元剩余履约义务。"
    }
   },
   {
    "kind": "plus",
    "h": {
-    "en": "HBM pricing reset",
-    "zh": "HBM 重新定价"
+    "en": "HBM sold out for 2027",
+    "zh": "2027 年 HBM 售罄"
    },
    "p": {
-    "en": "HBM prices for calendar 2027 were raised significantly to close the profit gap with conventional DRAM. Over 75% of FY27 shipments are already committed.",
-    "zh": "2027 年 HBM 价格大幅上调，以缩小与普通 DRAM 的利润差距。FY27 逾 75% 出货已锁定。"
+    "en": "HBM pricing and volumes for calendar 2027 are finalized. Micron sees the industry HBM market tripling to near $200B in 2027, HBM4 shipments passing HBM3E early in the year, and has a first custom HBM5 program with a large customer.",
+    "zh": "2027 年 HBM 价格与数量已敲定。美光预计 2027 年行业 HBM 市场增至约三倍、接近 2,000 亿美元，HBM4 出货将于年初超过 HBM3E，并已与一家大客户启动首个定制 HBM5 项目。"
    }
   },
   {
    "kind": "watch",
    "h": {
-    "en": "Capex step-up",
-    "zh": "资本开支上升"
+    "en": "Capex and new fabs",
+    "zh": "资本开支与新厂"
    },
    "p": {
-    "en": "About $25B of capex in the first half of FY27, including ~$11.5B in Q1, mostly cleanrooms that produce from late 2028. Cost per bit is guided up by double digits in Q1.",
-    "zh": "FY27 上半年资本开支约 250 亿美元（Q1 约 115 亿），主要是 2028 年底起投产的洁净室。Q1 每比特成本预计上升两位数。"
+    "en": "First-half FY27 capex was cut to about $24B, with the second half higher as construction grows. Idaho's ID1 starts wafer output in mid-2027, the first New York fab in 2030, and a $25B packaging plant in Marcy, New York, from 2031.",
+    "zh": "FY27 上半年资本开支下调至约 240 亿美元，下半年随建设增加而上升。爱达荷 ID1 厂 2027 年中开始出片，纽约首座晶圆厂 2030 年，纽约马西 250 亿美元封装厂 2031 年起投产。"
    }
   },
   {
    "kind": "watch",
    "h": {
-    "en": "Capital returns",
-    "zh": "股东回报"
+    "en": "Buybacks",
+    "zh": "股票回购"
    },
    "p": {
-    "en": "Micron plans to return 100% of excess cash, mostly through buybacks, with larger returns starting Dec 9, 2026. It holds $73.5B of cash and investments.",
-    "zh": "美光计划将全部超额现金（主要以回购）回馈股东，自 2026年12月9日起加大回报。现金及投资 735 亿美元。"
+    "en": "Micron bought about $19B of stock this quarter through the call, 25M shares at an average of $765, and the board added $36B, leaving about $52B authorized. Repurchases follow its CHIPS Act funding agreements.",
+    "zh": "截至电话会，美光本季已回购约 190 亿美元股票（2,500 万股，均价 $765），董事会再追加 360 亿美元授权，剩余约 520 亿。回购须遵守 CHIPS 法案资助协议。"
    }
   },
   {
@@ -180,8 +180,8 @@
     "zh": "周期反转"
    },
    "p": {
-    "en": "Memory has always swung from shortage to glut. The 86.25% gross margin guided for Q1 is the first guide in this cycle below the prior quarter's actual.",
-    "zh": "内存行业历来在短缺与过剩之间摆动。Q1 指引毛利率 86.25%，是本轮周期首次低于上季实际。"
+    "en": "Gross margin is guided flat at about 87% for Q2 and price increases are slowing. NAND bit shipments fell slightly in Q1, and demand from Southeast Asia, neoclouds and consumer devices has weakened, offset so far by large data-centre buyers.",
+    "zh": "Q2 毛利率指引持平于约 87%，涨价步伐放缓。Q1 NAND 位元出货小幅下降，东南亚、新兴云厂商及消费电子需求走弱，目前由大型数据中心客户抵消。"
    }
   },
   {
@@ -191,8 +191,8 @@
     "zh": "波动"
    },
    "p": {
-    "en": "The stock is up more than five-fold in a year with a beta above 2. Daily swings are large, so position sizing matters.",
-    "zh": "股价一年涨逾五倍，贝塔值高于 2。日内波动大，仓位控制很重要。"
+    "en": "The stock has a beta near 2.5, fell 46% from its Oct 1 close to its Nov 20 low, and dropped about 5% after hours on a beat-and-raise. Position sizing matters.",
+    "zh": "股价贝塔值约 2.5，从 10 月 1 日收盘价到 11 月 20 日低点下跌 46%，财报超预期并上调指引后盘后仍跌约 5%。仓位控制很重要。"
    }
   }
  ],
@@ -204,19 +204,19 @@
     "zh": "FY27 第一季财报"
    },
    "p": {
-    "en": "Guide: $61.5B ±$1.5B revenue, ~86.25% non-GAAP gross margin, EPS $38.15 ±$1.00.",
-    "zh": "指引：营收 615 亿 ±15 亿美元，非GAAP毛利率约 86.25%，每股 $38.15 ±$1.00。"
+    "en": "Revenue $63.61B and adjusted EPS $39.93, both above the guide; Q2 guided to $68.0B ±$1.5B, ~87% gross margin, EPS $43.50 ±$1.00.",
+    "zh": "营收 636.1 亿美元、经调整每股 $39.93，均高于指引；Q2 指引营收 680 亿 ±15 亿美元，毛利率约 87%，每股 $43.50 ±$1.00。"
    }
   },
   {
-   "date": "Dec 9, 2026",
+   "date": "Jan 13, 2027",
    "h": {
-    "en": "Larger capital returns",
-    "zh": "加大股东回报"
+    "en": "Dividend paid",
+    "zh": "派发股息"
    },
    "p": {
-    "en": "Micron said its increased capital return starts on this date.",
-    "zh": "美光表示自该日起加大资本回报。"
+    "en": "$0.15 a share to holders of record on Dec 28, 2026.",
+    "zh": "每股 $0.15，登记日为 2026年12月28日。"
    }
   },
   {
@@ -229,28 +229,39 @@
     "en": "Date not yet announced; second-quarter results usually come in late March.",
     "zh": "日期未公布；第二季业绩通常在3月下旬发布。"
    }
+  },
+  {
+   "date": "Mid-2027",
+   "h": {
+    "en": "Idaho ID1 output",
+    "zh": "爱达荷 ID1 投产"
+   },
+   "p": {
+    "en": "Initial wafer output from the first new Idaho fab.",
+    "zh": "爱达荷首座新晶圆厂开始初步出片。"
+   }
   }
  ],
  "sources": [
   [
-   "Q4 FY26 results and Q1 FY27 guidance (Sayer)",
-   "https://sayer.news/article/micron-posts-record-q4-raises-guide-as-scas-lock-supply-sees-memory-tight-through-2028-2c1064d5"
+   "Q1 FY27 results and Q2 guidance (Micron 8-K)",
+   "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm"
   ],
   [
-   "Q4 FY26 recap: FY26 cash flow and deposits",
-   "https://quantabundance.com/articles/mu-q4-2026-earnings-recap"
+   "Q1 FY27 earnings call transcript (AlphaStreet)",
+   "https://news.alphastreet.com/micron-technology-inc-mu-q1-2027-earnings-call-transcript"
   ],
   [
-   "FY27 capex and capital return plans",
-   "https://insiderfinance.io/news/micron-earnings-show-record-quarter-and-tight-supply"
+   "Consensus, HBM outlook and after-hours move (Investing.com)",
+   "https://finance.yahoo.com/markets/stocks/articles/micron-shares-slip-5-despite-214425369.html"
   ],
   [
-   "Q4 FY26 earnings call transcript",
-   "https://fool.com/earnings/call-transcripts/2026/10/01/micron-mu-q4-2026-earnings-call-transcript"
+   "Segments, capex and buybacks (CTC News)",
+   "https://ctcnews.ca/2026/12/17/mu-stock-rises-micron-record-q1-2027-results"
   ],
   [
-   "Five-quarter 8-K summary",
-   "https://signalstack.news/blog/micron-fiscal-q4-2026-results"
+   "After-hours price (CVJ.AI, Benzinga data)",
+   "https://cvj.ai/briefing/finance-news/micron-q1-2027-earnings-beat-estimates-stock-drops-after-hours"
   ],
   [
    "Quarterly income statement (Stock Analysis)",
@@ -261,23 +272,15 @@
    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000723125"
   ],
   [
-   "Price, market cap and beta: Yahoo Finance and Financial Modeling Prep, as of Oct 9, 2026",
+   "Price, market cap and beta: Stocklake and the dashboard's price feed, as of Dec 17, 2026",
    "https://finance.yahoo.com/quote/MU"
   ]
  ],
  "foot": {
-  "en": "Fundamentals as of Oct 9, 2026. For information only, not investment advice. Not affiliated with Micron Technology, Inc..",
-  "zh": "基本面数据截至 2026年10月9日。仅供参考，不构成投资建议。与 Micron Technology, Inc. 无关联。"
+  "en": "Fundamentals as of Dec 17, 2026. For information only, not investment advice. Not affiliated with Micron Technology, Inc..",
+  "zh": "基本面数据截至 2026年12月17日。仅供参考，不构成投资建议。与 Micron Technology, Inc. 无关联。"
  },
  "quarters": [
-  [
-   "Q1 FY22",
-   "Dec 2021",
-   7687,
-   46.38,
-   34.79,
-   2.04
-  ],
   [
    "Q2 FY22",
    "Mar 2022",
@@ -429,27 +432,28 @@
    86.76,
    80.68,
    32.87
+  ],
+  [
+   "Q1 FY27",
+   "Dec 2026",
+   63613,
+   86.72,
+   82.94,
+   41.19
   ]
  ],
  "guide": [
-  "Q1 FY27e",
-  61500,
-  "Nov 2026 · guidance midpoint",
-  "2026年11月 · 指引中值"
+  "Q2 FY27e",
+  68000,
+  "Mar 2027 · guidance midpoint",
+  "2027年3月 · 指引中值"
  ],
  "fcf": {
   "sub": {
-   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from FQ1 2022 to FQ4 2026. Micron's fiscal year ends around September 1. Shaded bars and italic rows are estimates.",
-   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第一季至 FY26 第四季共 20 个季度。美光财年约在9月1日结束。浅色柱与斜体行为估算。"
+   "en": "Free cash flow is operating cash flow minus capital spending, in US$ millions, for the 20 quarters from FQ2 2022 to FQ1 2027. Micron's fiscal year ends around September 1. Shaded bars and italic rows are estimates.",
+   "zh": "自由现金流 = 经营现金流 − 资本开支，单位百万美元，涵盖 FY22 第二季至 FY27 第一季共 20 个季度。美光财年约在9月1日结束。浅色柱与斜体行为估算。"
   },
   "hist": [
-   [
-    "Q1 FY22",
-    "Dec 2021",
-    3938,
-    3265,
-    673
-   ],
    [
     "Q2 FY22",
     "Mar 2022",
@@ -582,36 +586,43 @@
     43973,
     11110,
     32863
+   ],
+   [
+    "Q1 FY27",
+    "Dec 2026",
+    48248,
+    13210,
+    35038
    ]
   ],
   "est": [
    [
-    "Q1 FY27",
-    "Nov 2026",
-    46000,
-    11500,
-    34500
-   ],
-   [
     "Q2 FY27",
-    "Feb 2027",
-    49000,
-    13500,
-    35500
+    "Mar 2027",
+    50000,
+    13000,
+    37000
    ],
    [
     "Q3 FY27",
-    "May 2027",
-    50000,
-    14000,
+    "Jun 2027",
+    51000,
+    15000,
     36000
    ],
    [
     "Q4 FY27",
-    "Aug 2027",
-    50000,
-    15000,
-    35000
+    "Sep 2027",
+    52000,
+    16000,
+    36000
+   ],
+   [
+    "Q1 FY28",
+    "Dec 2027",
+    52000,
+    16000,
+    36000
    ]
   ],
   "cash": {
@@ -619,20 +630,20 @@
     "en": "Cash & investments",
     "zh": "现金及投资"
    },
-   "v": "$73.5B",
+   "v": "$119.1B",
    "s": {
-    "en": "Sep 3, 2026",
-    "zh": "2026年9月3日"
+    "en": "Dec 3, 2026",
+    "zh": "2026年12月3日"
    }
   },
   "read": [
    {
-    "en": "Micron's cash flow follows the memory cycle. It burned cash for six straight quarters through the 2023 glut (about −$6.7B in total), hovered near zero through 2025, then took off: FQ4 2026 alone produced $32.9B, and the last four quarters add up to $59B.",
-    "zh": "美光的现金流随内存周期起伏。2023 年供过于求期间连续六个季度烧钱（合计约 −67 亿美元），2025 年徘徊在零附近，随后爆发：仅 FY26 第四季就产生 329 亿美元，近四季合计 590 亿。"
+    "en": "Micron's cash flow follows the memory cycle. It burned cash for six straight quarters through the 2023 glut (about −$6.7B in total), hovered near zero through 2025, then took off: FQ1 2027 produced $35.0B on $48.2B of operating cash flow, and the last four quarters add up to $91B.",
+    "zh": "美光的现金流随内存周期起伏。2023 年供过于求期间连续六个季度烧钱（合计约 −67 亿美元），2025 年徘徊在零附近，随后爆发：FY27 第一季经营现金流 482 亿美元，自由现金流 350 亿，近四季合计 910 亿。"
    },
    {
-    "en": "My base case uses Q1 FY27 guidance ($61.5B revenue at ~86% gross margin) and the capex plan (about $11.5B in Q1 and $25B in the first half), which gives roughly $35B of free cash flow a quarter and about $141B over four quarters. The biggest risk to this forecast is memory pricing: when supply catches up, margins and cash flow fall quickly, as 2023 showed.",
-    "zh": "我的基准情景采用 FY27 第一季指引（营收 615 亿美元、毛利率约 86%）及资本开支计划（Q1 约 115 亿、上半年 250 亿），得出每季约 350 亿美元、四季合计约 1410 亿的自由现金流。最大风险是内存价格：一旦供给追上，利润率与现金流会迅速下滑，2023 年即是前例。"
+    "en": "My base case uses Q2 guidance ($68B revenue at ~87% gross margin) with operating cash flow near three-quarters of revenue, and capex of about $13B in Q2 rising to $15–16B a quarter as second-half construction grows. That gives roughly $36–37B of free cash flow a quarter and about $145B over four quarters. The biggest risk is memory pricing: when supply catches up, margins and cash flow fall quickly, as 2023 showed.",
+    "zh": "我的基准情景采用 Q2 指引（营收 680 亿美元、毛利率约 87%），经营现金流约为营收的四分之三；资本开支 Q2 约 130 亿美元，下半年随建设增加升至每季 150–160 亿。由此每季自由现金流约 360–370 亿，四季合计约 1,450 亿。最大风险是内存价格：一旦供给追上，利润率与现金流会迅速下滑，2023 年即是前例。"
    }
   ],
   "out": [
@@ -642,8 +653,8 @@
      "zh": "洁净室与晶圆厂"
     },
     "p": {
-     "en": "About $25B of capex in the first half of FY27 ($11.5B in Q1), mostly construction for output from late calendar 2028.",
-     "zh": "FY27 上半年资本开支约 250 亿美元（Q1 115 亿），主要用于 2028 年底起投产的建设。"
+     "en": "Gross capex was $13.2B in FQ1 ($11.7B net of incentives). First-half FY27 capex is now about $24B, with the second half higher.",
+     "zh": "FY27 第一季资本开支总额 132 亿美元（扣除补贴后 117 亿）。FY27 上半年资本开支现约 240 亿，下半年更高。"
     }
    },
    {
@@ -652,8 +663,8 @@
      "zh": "股东回报"
     },
     "p": {
-     "en": "Plan to return 100% of excess cash, mostly buybacks, with a step-up from Dec 9, 2026. The dividend costs about $170M a quarter.",
-     "zh": "计划把全部超额现金回馈股东（主要为回购），自 2026年12月9日起加码。股息每季约 1.7 亿美元。"
+     "en": "About $19B of buybacks this quarter through Dec 17, with roughly $52B still authorized. The dividend costs about $175M a quarter.",
+     "zh": "截至 12 月 17 日本季回购约 190 亿美元，剩余授权约 520 亿。股息每季约 1.75 亿美元。"
     }
    },
    {
@@ -662,8 +673,8 @@
      "zh": "偿还债务"
     },
     "p": {
-     "en": "Micron repaid $4.8B of debt in FQ3 and $0.7B in FQ4 2026.",
-     "zh": "美光在 FY26 第三季偿债 48 亿美元，第四季 7 亿。"
+     "en": "Micron repaid $0.5B of debt in FQ1 2027, leaving $4.7B in total.",
+     "zh": "美光在 FY27 第一季偿债 5 亿美元，总债务余 47 亿。"
     }
    }
   ],
@@ -674,8 +685,8 @@
      "zh": "创纪录价格"
     },
     "p": {
-     "en": "Q1 FY27 is guided to $61.5B of revenue at about 86% gross margin, up 13% from a record quarter.",
-     "zh": "FY27 第一季营收指引 615 亿美元，毛利率约 86%，较创纪录季度再增 13%。"
+     "en": "Q2 FY27 is guided to $68.0B of revenue at about 87% gross margin, up 7% from a record quarter.",
+     "zh": "FY27 第二季营收指引 680 亿美元，毛利率约 87%，较创纪录季度再增 7%。"
     }
    },
    {
@@ -684,8 +695,8 @@
      "zh": "客户预付款"
     },
     "p": {
-     "en": "Strategic customer agreements came with about $12.7B of customer deposits, which flow through operating cash.",
-     "zh": "战略客户协议带来约 127 亿美元客户押金，计入经营现金流。"
+     "en": "Customers paid $13.7B of deposits in FQ1, and commitments under supply agreements reached $41B, mostly cash.",
+     "zh": "FY27 第一季客户支付押金 137 亿美元，供应协议下的承诺累计达 410 亿，大部分为现金。"
     }
    },
    {
@@ -694,55 +705,65 @@
      "zh": "合约需求"
     },
     "p": {
-     "en": "More than 75% of FY27 shipments are committed, and 26 agreements cover about 35% of output through 2030.",
-     "zh": "FY27 逾 75% 出货已锁定，26 份协议覆盖至 2030 年约 35% 产量。"
+     "en": "29 strategic customer agreements carry about $172B of remaining obligations, and 2027 HBM is sold out.",
+     "zh": "29 份战略客户协议对应约 1,720 亿美元剩余履约义务，2027 年 HBM 已售罄。"
     }
    }
   ],
   "bridge": [
    [
     {
-     "en": "Cash & investments, Sep 2026",
-     "zh": "2026年9月现金及投资"
+     "en": "Cash & investments, Dec 2026",
+     "zh": "2026年12月现金及投资"
     },
-    73480
+    119150
    ],
    [
     {
      "en": "Free cash flow, 4 quarters (est.)",
      "zh": "4季自由现金流（估）"
     },
-    141000
+    145000
+   ],
+   [
+    {
+     "en": "Buybacks to Dec 17 (reported)",
+     "zh": "截至12月17日回购（已披露）"
+    },
+    -19000
+   ],
+   [
+    {
+     "en": "Dividends (est.)",
+     "zh": "股息（估）"
+    },
+    -700
    ]
   ],
   "bridgeEnd": {
-   "en": "Before buybacks, Aug 2027 (est.)",
-   "zh": "2027年8月，未计回购（估）"
+   "en": "Before further buybacks, Dec 2027 (est.)",
+   "zh": "2027年12月，未计后续回购（估）"
   },
   "bridgeNote": {
-   "en": "Micron plans to return 100% of excess cash, so most of this would go to buybacks rather than sit on the balance sheet.",
-   "zh": "美光计划回馈全部超额现金，因此大部分将用于回购，而非留在资产负债表上。"
+   "en": "With about $52B of buyback authority left and a plan to return excess cash, much of this would go to buybacks rather than sit on the balance sheet.",
+   "zh": "回购授权余约 520 亿美元，且计划回馈超额现金，因此大部分将用于回购，而非留在资产负债表上。"
   },
   "extraNote": {
-   "en": "Capex here is gross purchases of property, plant and equipment. Micron's adjusted free cash flow uses net capex after government incentives (FY26: $62.3B adjusted).",
-   "zh": "此处资本开支为物业、厂房及设备的总购置额。美光的调整后自由现金流采用扣除政府补贴后的净资本开支（FY26 调整后为 623 亿美元）。"
+   "en": "Capex here is gross purchases of property, plant and equipment. Micron's adjusted free cash flow uses net capex after government incentives (FQ1 2027: $36.5B adjusted).",
+   "zh": "此处资本开支为物业、厂房及设备的总购置额。美光的调整后自由现金流采用扣除政府补贴后的净资本开支（FY27 第一季调整后为 365 亿美元）。"
   },
   "src": [
    [
+    "Q1 FY27 cash flow statement (Micron 8-K)",
+    "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm"
+   ],
+   [
+    "Q1 FY27 call: capex, deposits, buybacks",
+    "https://news.alphastreet.com/micron-technology-inc-mu-q1-2027-earnings-call-transcript"
+   ],
+   [
     "Quarterly cash flow statement (Stock Analysis)",
     "https://stockanalysis.com/stocks/mu/financials/cash-flow-statement/?p=quarterly"
-   ],
-   [
-    "Q4 FY26 recap",
-    "https://quantabundance.com/articles/mu-q4-2026-earnings-recap"
-   ],
-   [
-    "FY27 capex plan",
-    "https://insiderfinance.io/news/micron-earnings-show-record-quarter-and-tight-supply"
-   ],
-   [
-    "Q4 FY26 call transcript",
-    "https://fool.com/earnings/call-transcripts/2026/10/01/micron-mu-q4-2026-earnings-call-transcript"
    ]
   ]
  }
