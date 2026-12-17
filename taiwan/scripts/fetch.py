@@ -97,6 +97,50 @@ def yahoo(sym, name):
     except Exception as e:
         log.append(f"Yahoo {sym} failed: {e}")
 
+
+# ---------------------------------------------------------------- TWSE fallback when Yahoo lags (fills missing days only)
+def _twse_date(x):
+    x = str(x).strip().replace("-", "/")
+    y, m, d = x.split("/")
+    y = int(y); y = y + 1911 if y < 1911 else y
+    return f"{y:04d}-{int(m):02d}-{int(d):02d}"
+
+def twse_patch(name, url_fn, cols):
+    path = f"{RAW}/{name}.csv"
+    if not os.path.exists(path): return
+    df = pd.read_csv(path, index_col=0, dtype={0: str})
+    last = pd.Timestamp(df.index.max()).date()
+    if last >= TODAY: return
+    months = sorted({(last.year, last.month), (TODAY.year, TODAY.month)})
+    add = {}
+    for y, m in months:
+        try:
+            j = json.loads(http(url_fn(dt.date(y, m, 1))))
+            f = [c.strip().lower() for c in j.get("fields", [])]
+            idx = {k: next(i for i, c in enumerate(f) if any(w in c for w in ws)) for k, ws in cols.items()}
+            for row in j.get("data", []):
+                d = _twse_date(row[0])
+                if d <= str(last) or d > str(TODAY): continue
+                v = {k: float(str(row[i]).replace(",", "")) for k, i in idx.items()}
+                add[d] = v
+        except Exception as e:
+            log.append(f"TWSE {name} patch {y}-{m}: {e}")
+        time.sleep(1.2)
+    if add:
+        new = pd.DataFrame.from_dict(add, orient="index")
+        for c in ("open", "high", "low"):
+            if c not in new: new[c] = new["close"]
+        if "volume" in df.columns and "volume" not in new: new["volume"] = float("nan")
+        new = new.reindex(columns=df.columns)
+        df = pd.concat([df, new]).sort_index(); df = df[~df.index.duplicated(keep="first")]
+        df.index.name = "date"; df.to_csv(path)
+        log.append(f"TWSE {name} patch: added {sorted(add)} (Yahoo lagging)")
+
+def twse_fallbacks():
+    ohlc = {"open": ("open",), "high": ("highest", "high"), "low": ("lowest", "low"), "close": ("closing", "close")}
+    twse_patch("taiex", lambda d: f"https://www.twse.com.tw/rwd/en/TAIEX/MI_5MINS_HIST?date={d:%Y%m%d}&response=json", ohlc)
+    twse_patch("tsmc", lambda d: f"https://www.twse.com.tw/rwd/en/afterTrading/STOCK_DAY?date={d:%Y%m%d}&stockNo=2330&response=json", ohlc)
+
 # ---------------------------------------------------------------- TWSE foreign investors' net buying (daily)
 def fini():
     old = load("fini", index_col=0, dtype={"date": str})
@@ -217,7 +261,7 @@ def fred():
     if frames:
         df = pd.concat(frames, axis=1).sort_index(); df.to_csv(f"{RAW}/us_rates.csv"); log.append(f"US rates {list(df.columns)} to {df.dropna(how='all').index.max()}")
 
-for f in (curves, lambda: [yahoo("TWD=X", "usdtwd"), yahoo("^TWII", "taiex"), yahoo("2330.TW", "tsmc")], tsmc_futures, fred, fxref, fini, fut_inst):
+for f in (curves, lambda: [yahoo("TWD=X", "usdtwd"), yahoo("^TWII", "taiex"), yahoo("2330.TW", "tsmc"), twse_fallbacks()], tsmc_futures, fred, fxref, fini, fut_inst):
     t0 = time.time()
     try: f()
     except Exception as e: log.append(f"{getattr(f, '__name__', 'step')} crashed: {e}")
