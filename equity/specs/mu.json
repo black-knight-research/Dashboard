@@ -6,9 +6,9 @@
  "shares": 1134000000.0,
  "beta": "2.46",
  "snapshot": {
-  "price": "$859.81",
-  "date": "Dec 17, 2026",
-  "mcap": "$975B",
+  "price": "$806.37",
+  "date": "Dec 18, 2026",
+  "mcap": "$914B",
   "range": "$245–1,255"
  },
  "eyebrow": {
@@ -41,8 +41,8 @@
   },
   "v": "$68.0B",
   "s": {
-   "en": "±$1.5B · EPS $43.50 · GM ~87% · 45 analysts, mean target $1,395",
-   "zh": "±15 亿 · 每股 $43.50 · 毛利率约 87% · 45 位分析师，平均目标价 $1,395"
+   "en": "±$1.5B · EPS $43.50 · GM ~87% · 45 analysts, mean target $1,353",
+   "zh": "±15 亿 · 每股 $43.50 · 毛利率约 87% · 45 位分析师，平均目标价 $1,353"
   }
  },
  "earnings": {
@@ -53,8 +53,8 @@
   }
  },
  "sub_price": {
-  "en": "Daily closes with the 50-day average. Micron closed Dec 17 at $859.81, 31% below its 52-week high, then fell about 5% after hours despite beating and raising on its Q1 report.",
-  "zh": "每日收盘价与50日均线。美光 12 月 17 日收于 $859.81，较 52 周高点低 31%；第一季财报超预期并上调指引，盘后仍下跌约 5%。"
+  "en": "Daily closes with the 50-day average. Micron closed Dec 18 at $806.37, down 6.2% in its first session after a beat-and-raise Q1 report, 36% below its 52-week high and 1.8% above its 50-day average.",
+  "zh": "每日收盘价与50日均线。美光 12 月 18 日收于 $806.37，第一季财报超预期并上调指引后的首个交易日下跌 6.2%，较 52 周高点低 36%，高于 50 日均线 1.8%。"
  },
  "sub_rev": {
   "en": "Revenue in US$ millions, with GAAP gross margin on the right axis. Micron's fiscal year ends around September 1, and FQ4 2026 had 14 weeks. The last bar is Q2 FY27 company guidance at the midpoint.",
@@ -191,8 +191,8 @@
     "zh": "波动"
    },
    "p": {
-    "en": "The stock has a beta near 2.5, fell 46% from its Oct 1 close to its Nov 20 low, and dropped about 5% after hours on a beat-and-raise. Position sizing matters.",
-    "zh": "股价贝塔值约 2.5，从 10 月 1 日收盘价到 11 月 20 日低点下跌 46%，财报超预期并上调指引后盘后仍跌约 5%。仓位控制很重要。"
+    "en": "The stock has a beta near 2.5, fell 46% from its Oct 1 close to its Nov 20 low, and dropped 6.2% in the first session after a beat-and-raise, after trading 11% lower intraday. Position sizing matters.",
+    "zh": "股价贝塔值约 2.5，从 10 月 1 日收盘价到 11 月 20 日低点下跌 46%，财报超预期并上调指引后的首个交易日下跌 6.2%，盘中一度跌逾 11%。仓位控制很重要。"
    }
   }
  ],
@@ -264,6 +264,18 @@
    "https://cvj.ai/briefing/finance-news/micron-q1-2027-earnings-beat-estimates-stock-drops-after-hours"
   ],
   [
+   "Dec 18 close and intraday low (Motley Fool)",
+   "https://fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-micron-stock-finds-its-footing-after-post-earnings-plunge-despite-record-results"
+  ],
+  [
+   "Analyst reaction and target changes (Yahoo Finance)",
+   "https://yahoo.com/finance/markets/stocks/article/micron-stock-slumps-as-wall-street-says-some-guidance-was-underwhelming-171536827.html"
+  ],
+  [
+   "BofA target cut and guidance read (InvestorsHub via Yahoo Finance)",
+   "https://finance.yahoo.com/markets/stocks/articles/micron-technology-shares-fall-6-111409616.html"
+  ],
+  [
    "Quarterly income statement (Stock Analysis)",
    "https://stockanalysis.com/stocks/mu/financials/?p=quarterly"
   ],
@@ -272,13 +284,13 @@
    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000723125"
   ],
   [
-   "Price, market cap and beta: Stocklake and the dashboard's price feed, as of Dec 17, 2026",
+   "Price, market cap and beta: Stocklake and the dashboard's price feed, as of Dec 18, 2026",
    "https://finance.yahoo.com/quote/MU"
   ]
  ],
  "foot": {
-  "en": "Fundamentals as of Dec 17, 2026. For information only, not investment advice. Not affiliated with Micron Technology, Inc..",
-  "zh": "基本面数据截至 2026年12月17日。仅供参考，不构成投资建议。与 Micron Technology, Inc. 无关联。"
+  "en": "Fundamentals as of Dec 18, 2026. For information only, not investment advice. Not affiliated with Micron Technology, Inc..",
+  "zh": "基本面数据截至 2026年12月18日。仅供参考，不构成投资建议。与 Micron Technology, Inc. 无关联。"
  },
  "quarters": [
   [

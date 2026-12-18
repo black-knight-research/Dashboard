@@ -8,20 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../assets/stock.css?v=2">
-<style>.chart.rev{height:320px} tr.guide td{color:var(--muted);font-style:italic}
-#hedge h3{font-size:18px;margin:16px 0 6px}
-#hedge .item h3{font-size:15px;margin:0 0 3px}
-#hedge table.prose td{white-space:normal}
-#hedge .formula{font-family:var(--f-mono);font-size:12.5px;line-height:1.65;margin:0}
-#hedge .formula+.formula{margin-top:4px}
-#hedge .end{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-</style>
+<style>.chart.rev{height:320px} tr.guide td{color:var(--muted);font-style:italic}</style>
 <link rel="stylesheet" href="../assets/theme.css?v=3">
 </head>
 <body>
 <header class="bar"><div class="bar-in">
   <span class="tick">NASDAQ: MU</span>
-  <span class="bar-px" id="barPx">$859.81</span>
+  <span class="bar-px" id="barPx">$806.37</span>
   <span class="chg" id="barChg"></span>
   <span class="live" id="barLive"><i class="dot"></i><span id="barTime">snapshot</span></span>
   <nav class="sec" aria-label="Sections">
@@ -29,10 +22,8 @@
     <a href="#overview" data-i="n_over">Overview</a>
     <a href="#price" data-i="n_price">Price</a>
     <a href="#revenue" data-i="n_rev">Revenue</a>
-    <a href="#earnings">Earnings review</a>
     <a href="#cashflow" data-i="n_fcf">Cash flow</a>
     <a href="#watch" data-i="n_watch">Watch list</a>
-    <a href="#hedge" data-i="n_hedge">MU Hedge</a>
     <a href="#news" data-i="n_news">News</a>
     <a href="#sources" data-i="n_src">Sources</a>
   </nav>
@@ -50,8 +41,8 @@
       <p data-i="lede" class="lede">AI servers need more DRAM, HBM and flash than the industry can make. Micron's quarterly revenue went from $13.6B to $63.6B in a year at an 87% gross margin, its HBM is sold out for 2027, and management sees supply staying tight through 2028. The catch: memory has always been cyclical, and capex keeps climbing.</p>
     </div>
     <div class="pxbox">
-      <div class="eyebrow" id="pxLabel">Last close · Dec 17, 2026</div>
-      <div class="pxbig" id="pxBig">$859.81</div>
+      <div class="eyebrow" id="pxLabel">Last close · Dec 18, 2026</div>
+      <div class="pxbig" id="pxBig">$806.37</div>
       <div class="chg" id="pxChg"></div>
       <div class="pxnote" id="pxNote"></div>
       <div id="tv" style="margin-top:12px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>
@@ -59,17 +50,17 @@
   </div>
 
   <div class="cells" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px">
-    <div class="cell"><div class="k"><span data-i="k_mcap">Market cap</span></div><div class="v" id="mcap">$975B</div><div class="s"><span data-i="s_mcap">at current price</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_mcap">Market cap</span></div><div class="v" id="mcap">$914B</div><div class="s"><span data-i="s_mcap">at current price</span></div></div>
     <div class="cell"><div class="k"><span data-i="k_52">52-week range</span></div><div class="v" id="r52">$245–1,255</div><div class="s"><span data-i="s_52">closing low / high</span></div></div>
     <div class="cell"><div class="k"><span data-i="k_val">P/E</span></div><div class="v">~5×</div><div class="s"><span data-i="s_val">Q2 guide EPS $43.50 × 4 · trailing GAAP ~8×</span></div></div>
     <div class="cell"><div class="k"><span data-i="k_ttm">Revenue TTM</span></div><div class="v" id="ttmV"></div><div class="s" id="ttmS"></div></div>
-    <div class="cell"><div class="k"><span data-i="k_an">Q2 FY27 guide</span></div><div class="v">$68.0B</div><div class="s"><span data-i="s_an">±$1.5B · EPS $43.50 · GM ~87% · 45 analysts, mean target $1,395</span></div></div>
+    <div class="cell"><div class="k"><span data-i="k_an">Q2 FY27 guide</span></div><div class="v">$68.0B</div><div class="s"><span data-i="s_an">±$1.5B · EPS $43.50 · GM ~87% · 45 analysts, mean target $1,353</span></div></div>
     <div class="cell"><div class="k"><span data-i="k_er">Next earnings</span></div><div class="v">Late Mar</div><div class="s"><span data-i="s_er">Q2 FY27 · date not yet announced</span></div></div>
   </div>
 
   <section id="price">
     <h2><span data-i="h_price">Price, last 12 months</span></h2>
-    <p data-i="sub_price" class="sub">Daily closes with the 50-day average. Micron closed Dec 17 at $859.81, 31% below its 52-week high, then fell about 5% after hours despite beating and raising on its Q1 report.</p>
+    <p data-i="sub_price" class="sub">Daily closes with the 50-day average. Micron closed Dec 18 at $806.37, down 6.2% in its first session after a beat-and-raise Q1 report, 36% below its 52-week high and 1.8% above its 50-day average.</p>
     <div class="grid">
       <div class="panel">
         <div class="range" role="group" aria-label="Range">
@@ -114,48 +105,6 @@
     </div>
   </section>
 
-  <section id="earnings" aria-label="Earnings review">
-    <h2>Earnings review · Q1 FY27</h2>
-    <p class="sub">Reported Thu 17 Dec 2026 after the close (quarter ended 3 Dec 2026). Micron beat consensus on revenue and EPS and guided above it for next quarter. The stock still fell about 5% after hours, because the beat was smaller than investors had hoped and management flagged weaker demand.</p>
-    <div class="panel tbl">
-      <table>
-        <thead><tr><th>Metric</th><th>Actual / guide</th><th>Consensus</th><th>Result</th></tr></thead>
-        <tbody>
-          <tr><td>Revenue</td><td>$63.61B (+17% QoQ, +366% YoY)</td><td>$62.16B</td><td>Beat by 2.3%</td></tr>
-          <tr><td>Adjusted EPS</td><td>$39.93</td><td>$38.44</td><td>Beat by 3.9%</td></tr>
-          <tr><td>Gross margin (non-GAAP)</td><td>87.0%, flat QoQ</td><td>Not available</td><td>—</td></tr>
-          <tr><td>Q2 FY27 revenue guide</td><td>$68.0B ± $1.5B</td><td>$67.4B</td><td>Midpoint slightly above</td></tr>
-          <tr><td>Q2 FY27 EPS guide</td><td>$43.50 ± $1.00</td><td>$42.25</td><td>Midpoint above</td></tr>
-          <tr><td>Q2 FY27 gross margin guide</td><td>About 87%</td><td>Not available</td><td>—</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="wl" style="margin-top:16px">
-      <div class="item"><span class="pill p-plus">Quarter</span><div><h3>Where the revenue came from</h3><p>DRAM: $46.5B, 73% of revenue. Prices rose about 10% and bit volumes grew by a mid-single-digit percentage. NAND: $16.6B, with prices up about 20–25% while bit volumes fell slightly. Data-center SSDs: nearly $13B, up about 30% on the quarter.</p></div></div>
-      <div class="item"><span class="pill p-plus">HBM</span><div><h3>HBM sold out for 2027</h3><p>Pricing and volumes for calendar 2027 are fixed. HBM4 shipments should pass HBM3E in early 2027. Micron expects the industry HBM market to roughly triple in 2027 to close to $200B.</p></div></div>
-      <div class="item"><span class="pill p-plus">Cash</span><div><h3>Cash and buybacks</h3><p>Free cash flow was $36.5B and cash and investments $119.1B. The board added $36B to the buyback, and about $52B of authorization remains. 29 long-term supply agreements are now signed, up from 19 last quarter, with about $172B of contracted future revenue.</p></div></div>
-      <div class="item"><span class="pill p-risk">Reaction</span><div><h3>Why the stock fell</h3><p>Shares had risen about 7% during the session, then fell about 5% after hours. The Q2 guide midpoint implies about 7% growth on the quarter, down from 17% in Q1, and some investors had looked for more than $70B. The CEO warned that "export control licensing, data center regulations and financing, and consumer market weakness… have impacted our demand outlook." That fed existing worries about a peak in AI spending; Bernstein downgraded the stock earlier in December, forecasting that memory prices peak within a year.</p></div></div>
-    </div>
-
-    <h3 style="font-size:18px;margin:16px 0 6px">Main questions on the call</h3>
-    <p class="sub">From a summary of the Investing.com transcript, not verbatim. Check exact wording against the full transcript if it matters.</p>
-    <div class="wl">
-      <div class="item"><div><h3>China and export controls: reports that some Chinese customers want to exit their memory contracts.</h3><p><b>Tim Arcuri, UBS.</b> The export-control licensing problem hits NAND more than DRAM, and DRAM is still "extremely tight". China falls to a single-digit share of FY27 revenue, and Micron has no long-term agreements with Chinese customers.</p></div></div>
-      <div class="item"><div><h3>How big the demand hit is.</h3><p><b>Vivek Arya, BofA.</b> Export controls, data-center financing and consumer weakness together amount to a single-digit percentage of the industry market for 2027–28. HBM prices reset on 1 Jan 2027 at levels "significantly higher" than in 2026.</p></div></div>
-      <div class="item"><div><h3>Whether the 87% gross margin lasts.</h3><p><b>Ben Reitzes, Melius.</b> In Q2, higher prices are largely offset by rising costs. The CFO expects margins at similar levels for the rest of FY27 but gave no formal guidance.</p></div></div>
-      <div class="item"><div><h3>Consumer NAND weakness vs data-center strength.</h3><p><b>Joe Moore, Morgan Stanley.</b> Shifting SSD supply from PCs to data centers takes "a couple of quarters". Management expects PC and smartphone demand to recover in the second half of 2027.</p></div></div>
-      <div class="item"><div><h3>Whether Micron could slow its new fabs if demand moderates.</h3><p><b>Krish Sankar, TD Cowen.</b> Nearly half of FY27 capex is construction that doesn't add near-term supply. The first Idaho fab starts output in mid-2027 and the second fab's cleanroom is ready in late 2028.</p></div></div>
-      <div class="item"><div><h3>Why industry DRAM supply grows less in 2027.</h3><p><b>Srini Pajjuri, RBC.</b> Cleanroom space is the bottleneck, driven by HBM. HBM4 also uses more wafer capacity per bit than HBM3E. About 80% of FY27 volume and roughly half of FY28 volume is already committed.</p></div></div>
-      <div class="item"><div><h3>Buybacks over the next one to two years.</h3><p><b>Melissa Weathers, Deutsche Bank.</b> About $19B has been repurchased so far this quarter. Weaker demand from Southeast Asia and neocloud customers is more than offset by other large data-center customers.</p></div></div>
-    </div>
-
-    <div class="panel" style="margin-top:16px">
-      <p style="margin:0;font-size:14px"><b>Takeaway.</b> There was no miss. The debate is about how long the cycle lasts: growth is slowing, margins look close to their peak, and some demand is softening at the edges, set against sold-out HBM, $172B of contracted revenue, and supply that management says stays tight through 2028.</p>
-    </div>
-    <p class="end" style="margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px">Sources: <a href="https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm" target="_blank" rel="noopener">Micron 8-K</a> · <a href="https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf" target="_blank" rel="noopener">prepared remarks</a> · <a href="https://www.investing.com/news/transcripts/earnings-call-transcript-micron-tops-q1-2026-estimates-shares-reverse-lower-93CH-5093836" target="_blank" rel="noopener">call transcript (Investing.com)</a> · <a href="https://au.investing.com/news/stock-market-news/micron-shares-slip-5-despite-record-quarter-strong-outlook-4841927" target="_blank" rel="noopener">Investing.com</a> · <a href="https://duke.fm/2026/12/17/micron-forecasts-second-quarter-revenue-above-estimates-on-steady-memory-chip-demand-2/" target="_blank" rel="noopener">Reuters</a> · <a href="https://en.sedaily.com/world/2026/12/18/micron-beats-estimates-but-shares-slide-as-investors-want" target="_blank" rel="noopener">Seoul Economic Daily</a>. Research, not investment advice.</p>
-  </section>
-
   <section id="cashflow" aria-label="Free cash flow"></section>
 
   <section id="holders" aria-label="Top shareholders"></section>
@@ -165,143 +114,7 @@
   <section id="watch">
     <h2><span data-i="h_watch">Watch list</span></h2>
     <p data-i="sub_watch" class="sub">What moves the thesis, sorted by direction.</p>
-    <div class="wl"><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w0h">Supply stays tight</h3><p data-i="w0p">Management expects DRAM to be tighter in 2027 and 2028 than in 2026 and NAND as tight, with customer demand above available supply in both years. 29 strategic customer agreements carry about $172B of remaining obligations.</p></div></div><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w1h">HBM sold out for 2027</h3><p data-i="w1p">HBM pricing and volumes for calendar 2027 are finalized. Micron sees the industry HBM market tripling to near $200B in 2027, HBM4 shipments passing HBM3E early in the year, and has a first custom HBM5 program with a large customer.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w2h">Capex and new fabs</h3><p data-i="w2p">First-half FY27 capex was cut to about $24B, with the second half higher as construction grows. Idaho's ID1 starts wafer output in mid-2027, the first New York fab in 2030, and a $25B packaging plant in Marcy, New York, from 2031.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w3h">Buybacks</h3><p data-i="w3p">Micron bought about $19B of stock this quarter through the call, 25M shares at an average of $765, and the board added $36B, leaving about $52B authorized. Repurchases follow its CHIPS Act funding agreements.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w4h">The cycle turns</h3><p data-i="w4p">Gross margin is guided flat at about 87% for Q2 and price increases are slowing. NAND bit shipments fell slightly in Q1, and demand from Southeast Asia, neoclouds and consumer devices has weakened, offset so far by large data-centre buyers.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w5h">Volatility</h3><p data-i="w5p">The stock has a beta near 2.5, fell 46% from its Oct 1 close to its Nov 20 low, and dropped about 5% after hours on a beat-and-raise. Position sizing matters.</p></div></div></div>
-  </section>
-
-  <section id="hedge" aria-label="MU Hedge">
-    <h2>MU Hedge</h2>
-    <p class="sub">Data as of the Fri 11 Dec 2026 close. Yahoo Finance daily OHLC, cross-checked with Nasdaq. The tables record what the prices did. The inference at the end is a reading of those moves.</p>
-    <div class="cells" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px">
-      <div class="cell"><div class="k">MU</div><div class="v">US$756.75</div><div class="s">Fri 11 Dec close · Nasdaq</div></div>
-      <div class="cell"><div class="k">MUD</div><div class="v">US$10.53</div><div class="s">−1× daily inverse · Nasdaq</div></div>
-      <div class="cell"><div class="k">MUZ</div><div class="v">US$6.88</div><div class="s">−2× daily inverse · NYSE Arca</div></div>
-      <div class="cell"><div class="k">3-lot notional</div><div class="v">US$227.0k</div><div class="s">300 shares at the MU close</div></div>
-    </div>
-
-    <h3>Inverse MU ETFs</h3>
-    <div class="wl">
-      <div class="item"><div>
-        <h3><a href="https://www.direxion.com/product/daily-mu-bull-and-bear-leveraged-single-stock-etfs" target="_blank" rel="noopener">MUD</a> · Direxion Daily MU Bear 1X ETF</h3>
-        <p>−1× daily inverse, listed on Nasdaq. Net expense ratio 1.02% (gross 1.42%). Assets about US$36 million. 20-day average volume about 6.4 million shares (about US$76 million). Split-adjusted for the 1-for-10 reverse split effective 10 Mar 2026.</p>
-      </div></div>
-      <div class="item"><div>
-        <h3><a href="https://www.defianceetfs.com/muz/" target="_blank" rel="noopener">MUZ</a> · Defiance Daily Target 2X Short MU ETF</h3>
-        <p>−2× daily inverse, listed on NYSE Arca. Expense ratio 1.31%. Assets US$9.07 million, with a 0.11% median 30-day spread as of 11 Dec. 20-day average volume about 12.4 million shares (about US$113 million). Launched Jun 2026.</p>
-      </div></div>
-    </div>
-
-    <h3>Hedge sizing</h3>
-    <p class="sub">3 lots = 300 shares, or 3 short puts near assignment. Notional at the 11 Dec close is US$227.0k. Counts use that close and the delta in the row.</p>
-    <p class="sub">Hedge ratio at 1.00 delta.</p>
-    <div class="panel tbl">
-      <table>
-        <thead><tr><th>Hedge</th><th>MUD shares</th><th>MUD notional</th><th>MUZ shares</th><th>MUZ notional</th></tr></thead>
-        <tbody>
-          <tr><td>50%</td><td>10,780</td><td>US$113.5k</td><td>8,249</td><td>US$56.8k</td></tr>
-          <tr><td>75%</td><td>16,170</td><td>US$170.3k</td><td>12,374</td><td>US$85.1k</td></tr>
-          <tr><td>100%</td><td>21,560</td><td>US$227.0k</td><td>16,499</td><td>US$113.5k</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sub" style="margin-top:14px">Delta scaling for those 3 short puts, held at a 50% hedge. Equivalent shares are 300 × delta.</p>
-    <div class="panel tbl">
-      <table>
-        <thead><tr><th>Delta</th><th>Eq. shares</th><th>Target</th><th>MUD shares</th><th>MUD notional</th><th>MUZ shares</th><th>MUZ notional</th></tr></thead>
-        <tbody>
-          <tr><td>1.00</td><td>300</td><td>US$113.5k</td><td>10,780</td><td>US$113.5k</td><td>8,249</td><td>US$56.8k</td></tr>
-          <tr><td>0.70</td><td>210</td><td>US$79.5k</td><td>7,546</td><td>US$79.5k</td><td>5,775</td><td>US$39.7k</td></tr>
-          <tr><td>0.50</td><td>150</td><td>US$56.8k</td><td>5,390</td><td>US$56.8k</td><td>4,125</td><td>US$28.4k</td></tr>
-          <tr><td>0.30</td><td>90</td><td>US$34.1k</td><td>3,234</td><td>US$34.1k</td><td>2,475</td><td>US$17.0k</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="panel" style="margin-top:12px">
-      <p class="formula">MUD shares = 150 × delta × P<sub>MU</sub> / P<sub>MUD</sub></p>
-      <p class="formula">MUZ shares = 75 × delta × P<sub>MU</sub> / P<sub>MUZ</sub></p>
-      <p class="sub" style="margin:8px 0 0">Both lines are a 50% hedge on 3 lots. The 75 on MUZ is half of 150 because the fund targets −2× each day, so one dollar of MUZ lines up with about two dollars of MU. Hedging intraday before expiry, while delta is below 1.0, over-hedges the position if the share count is still set to 300.</p>
-    </div>
-
-    <h3>Facts — historical hedge behaviour</h3>
-    <p class="sub">9 Jun to 11 Dec 2026. A static 50% hedge, marked from close to close.</p>
-    <div class="panel tbl">
-      <table>
-        <thead><tr><th>Window</th><th>MUD realised hedge</th><th>MUZ realised hedge</th></tr></thead>
-        <tbody>
-          <tr><td>Single-day drops of at least 3% (36 days), average</td><td>50.2% (46.3%–56.1%)</td><td>49.7% (43.7%–58.4%)</td></tr>
-          <tr><td>Worst single day, 5 Nov, MU −17.46%</td><td>49.3%</td><td>48.6%</td></tr>
-          <tr><td>Multi-day selloffs, average of 10 swings</td><td>57.7%</td><td>60.4%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sub" style="margin-top:14px">Straight multi-day selloffs of at least 10% peak to trough, 10 swings since Jun. Daily compounding lifted the realised hedge above 50%.</p>
-    <div class="panel tbl">
-      <table>
-        <thead><tr><th>Window</th><th>Sessions</th><th>MU</th><th>MU P&amp;L</th><th>MUD</th><th>MUZ</th></tr></thead>
-        <tbody>
-          <tr><td>28 Oct → 5 Nov</td><td>6</td><td class="down">−33.2%</td><td class="down">−US$98.1k</td><td class="up">+US$63.3k (64.6%)</td><td class="up">+US$71.6k (73.1%)</td></tr>
-          <tr><td>25 Jun → 17 Jul</td><td>15</td><td class="down">−30.0%</td><td class="down">−US$109.3k</td><td class="up">+US$70.1k (64.1%)</td><td class="up">+US$75.5k (69.0%)</td></tr>
-          <tr><td>11 Nov → 20 Nov</td><td>7</td><td class="down">−26.7%</td><td class="down">−US$65.0k</td><td class="up">+US$40.5k (62.3%)</td><td class="up">+US$44.0k (67.7%)</td></tr>
-          <tr><td>3 Dec → 8 Dec</td><td>3</td><td class="down">−12.6%</td><td class="down">−US$28.8k</td><td class="up">+US$15.8k (54.9%)</td><td class="up">+US$16.5k (57.4%)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sub" style="margin-top:14px">Whipsaws, with the hedge held through the rebound.</p>
-    <div class="panel tbl">
-      <table>
-        <thead><tr><th>Window</th><th>MU path</th><th>MUD</th><th>MUZ</th></tr></thead>
-        <tbody>
-          <tr><td>16 Nov → 1 Dec</td><td>Dipped −17.3%, ended +1.75%</td><td class="down">−US$10.2k (−9.5%)</td><td class="down">−US$14.5k (−27.0%)</td></tr>
-          <tr><td>23 Jul → 20 Aug</td><td>Dipped −25.4%, ended −1.60%</td><td class="down">−US$8.6k (−5.8%)</td><td class="down">−US$16.1k (−21.7%)</td></tr>
-          <tr><td>10 Nov → 9 Dec</td><td>Dipped −18.0%, ended +1.93%</td><td class="down">−US$14.4k (−13.2%)</td><td class="down">−US$20.1k (−36.9%)</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Facts — exit timing after sharp selloff days</h3>
-    <p class="sub">Day 0 is an MU drop of at least 5% (24 events since Jun; 47 for MUD since Oct 2024) or at least 7% (11 events since Jun; 24 since Oct 2024). The 50% hedge is entered at the Day 0 close and scaled to US$227k.</p>
-    <div class="panel tbl">
-      <table class="prose">
-        <thead><tr><th>Exit</th><th>MU</th><th>Hedge result</th></tr></thead>
-        <tbody>
-          <tr><td>D+1 open</td><td>Tended to gap up. Average +1.42% since Jun, and lower on 25% of days.</td><td class="down">Lifting at the open averaged −US$1.5k on both hedges.</td></tr>
-          <tr><td>D+1 close, drops of at least 5%</td><td>Roughly flat. Lower on 50% of days.</td><td>MUD −US$127, MUZ −US$156.</td></tr>
-          <tr><td>D+1 close, drops of at least 7%</td><td>Closed lower 73% of the time. On 8 of 8 non-overlapping fresh shocks, the average was −5.59%.</td><td class="up">Hedges averaged +US$6.4k.</td></tr>
-          <tr><td>D+2 to D+5 close</td><td>Mean-reverted on average. +3.85% by D+5 since Jun, and +5.45% since Oct 2024.</td><td class="down">Hedge down −US$5.6k (MUD) to −US$6.6k (MUZ) by D+5.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sub" style="margin-top:14px">Rule-based exits since Jun, on days MU fell at least 5%. Figures are the average hedge result.</p>
-    <div class="panel tbl">
-      <table>
-        <thead><tr><th>Rule that was measured</th><th>MUD</th><th>MUZ</th></tr></thead>
-        <tbody>
-          <tr><td>First green close</td><td class="down">−US$3.9k</td><td class="down">−US$4.5k</td></tr>
-          <tr><td>+3% or +5% bounce stop</td><td class="down">−US$4.1k</td><td class="down">−US$5.3k</td></tr>
-          <tr><td>Profit-take at a further −5% drop, or 3 days at most</td><td class="down">−US$1.1k</td><td class="down">−US$1.4k</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sub" style="margin-top:14px">Compounding drag of the daily reset, in percentage points. Near zero at D+1, then material from D+3 on MUZ and from D+5 on MUD.</p>
-    <div class="panel tbl">
-      <table>
-        <thead><tr><th>Session</th><th>MUD</th><th>MUZ</th></tr></thead>
-        <tbody>
-          <tr><td>D+1</td><td>near zero</td><td>near zero</td></tr>
-          <tr><td>D+3</td><td>—</td><td class="down">−1.6 pp</td></tr>
-          <tr><td>D+5</td><td class="down">−1.1 pp</td><td class="down">−3.9 pp</td></tr>
-          <tr><td>D+10</td><td class="down">−2.2 pp</td><td class="down">−8.1 pp</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sub" style="margin-top:14px">Drawdown protection. A 50% hedge cut the average worst close-to-close loss by 49%–52% through D+5. The worst single 5-day cascade was −US$58.6k unhedged, against −US$25.4k with MUD and −US$24.0k with MUZ.</p>
-    <p class="sub">Caveats. The path uses open and close prices, without bid-ask spreads or slippage. It assumes a static share delta rather than option gamma that changes as the price moves. The count of drops of at least 7% is a small sample.</p>
-
-    <h3>Inference</h3>
-    <div class="panel">
-      <p style="margin:0 0 8px;font-size:14px">Historically, the hedge earned its keep mainly in the first 1 to 3 sessions: holding through the D+1 close rather than lifting at the D+1 open, and especially after a fresh drop of at least 7%.</p>
-      <p style="margin:0;font-size:14px">Waiting for a bounce, or holding past D+3 on MUZ and past D+5 on MUD, tended to give the protection back to MU's rebound and to the daily-reset drag. Time-capped exits of 1 to 3 days, or a downside target of a further 5% to 10% drop, kept more of that protection and bled less across extra sessions.</p>
-    </div>
-    <p class="end">Map of what moved, not a recommendation.</p>
+    <div class="wl"><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w0h">Supply stays tight</h3><p data-i="w0p">Management expects DRAM to be tighter in 2027 and 2028 than in 2026 and NAND as tight, with customer demand above available supply in both years. 29 strategic customer agreements carry about $172B of remaining obligations.</p></div></div><div class="item"><span class="pill p-plus" data-i="pl_plus">Tailwind</span><div><h3 data-i="w1h">HBM sold out for 2027</h3><p data-i="w1p">HBM pricing and volumes for calendar 2027 are finalized. Micron sees the industry HBM market tripling to near $200B in 2027, HBM4 shipments passing HBM3E early in the year, and has a first custom HBM5 program with a large customer.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w2h">Capex and new fabs</h3><p data-i="w2p">First-half FY27 capex was cut to about $24B, with the second half higher as construction grows. Idaho's ID1 starts wafer output in mid-2027, the first New York fab in 2030, and a $25B packaging plant in Marcy, New York, from 2031.</p></div></div><div class="item"><span class="pill p-watch" data-i="pl_watch">Watch</span><div><h3 data-i="w3h">Buybacks</h3><p data-i="w3p">Micron bought about $19B of stock this quarter through the call, 25M shares at an average of $765, and the board added $36B, leaving about $52B authorized. Repurchases follow its CHIPS Act funding agreements.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w4h">The cycle turns</h3><p data-i="w4p">Gross margin is guided flat at about 87% for Q2 and price increases are slowing. NAND bit shipments fell slightly in Q1, and demand from Southeast Asia, neoclouds and consumer devices has weakened, offset so far by large data-centre buyers.</p></div></div><div class="item"><span class="pill p-risk" data-i="pl_risk">Risk</span><div><h3 data-i="w5h">Volatility</h3><p data-i="w5p">The stock has a beta near 2.5, fell 46% from its Oct 1 close to its Nov 20 low, and dropped 6.2% in the first session after a beat-and-raise, after trading 11% lower intraday. Position sizing matters.</p></div></div></div>
   </section>
 
   <section id="news" data-src="../data/news.json" data-tickers="MU" aria-label="Latest news"></section>
@@ -313,10 +126,10 @@
 
   <section id="sources">
     <h2><span data-i="h_src">Sources</span></h2>
-    <ol class="src"><li><a href="https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm" target="_blank" rel="noopener">Q1 FY27 results and Q2 guidance (Micron 8-K)</a></li><li><a href="https://news.alphastreet.com/micron-technology-inc-mu-q1-2027-earnings-call-transcript" target="_blank" rel="noopener">Q1 FY27 earnings call transcript (AlphaStreet)</a></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/micron-shares-slip-5-despite-214425369.html" target="_blank" rel="noopener">Consensus, HBM outlook and after-hours move (Investing.com)</a></li><li><a href="https://ctcnews.ca/2026/12/17/mu-stock-rises-micron-record-q1-2027-results" target="_blank" rel="noopener">Segments, capex and buybacks (CTC News)</a></li><li><a href="https://cvj.ai/briefing/finance-news/micron-q1-2027-earnings-beat-estimates-stock-drops-after-hours" target="_blank" rel="noopener">After-hours price (CVJ.AI, Benzinga data)</a></li><li><a href="https://stockanalysis.com/stocks/mu/financials/?p=quarterly" target="_blank" rel="noopener">Quarterly income statement (Stock Analysis)</a></li><li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0000723125" target="_blank" rel="noopener">SEC EDGAR filings (CIK 723125)</a></li><li><a href="https://finance.yahoo.com/quote/MU" target="_blank" rel="noopener">Price, market cap and beta: Stocklake and the dashboard&#x27;s price feed, as of Dec 17, 2026</a></li></ol>
+    <ol class="src"><li><a href="https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm" target="_blank" rel="noopener">Q1 FY27 results and Q2 guidance (Micron 8-K)</a></li><li><a href="https://news.alphastreet.com/micron-technology-inc-mu-q1-2027-earnings-call-transcript" target="_blank" rel="noopener">Q1 FY27 earnings call transcript (AlphaStreet)</a></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/micron-shares-slip-5-despite-214425369.html" target="_blank" rel="noopener">Consensus, HBM outlook and after-hours move (Investing.com)</a></li><li><a href="https://ctcnews.ca/2026/12/17/mu-stock-rises-micron-record-q1-2027-results" target="_blank" rel="noopener">Segments, capex and buybacks (CTC News)</a></li><li><a href="https://cvj.ai/briefing/finance-news/micron-q1-2027-earnings-beat-estimates-stock-drops-after-hours" target="_blank" rel="noopener">After-hours price (CVJ.AI, Benzinga data)</a></li><li><a href="https://fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-micron-stock-finds-its-footing-after-post-earnings-plunge-despite-record-results" target="_blank" rel="noopener">Dec 18 close and intraday low (Motley Fool)</a></li><li><a href="https://yahoo.com/finance/markets/stocks/article/micron-stock-slumps-as-wall-street-says-some-guidance-was-underwhelming-171536827.html" target="_blank" rel="noopener">Analyst reaction and target changes (Yahoo Finance)</a></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/micron-technology-shares-fall-6-111409616.html" target="_blank" rel="noopener">BofA target cut and guidance read (InvestorsHub via Yahoo Finance)</a></li><li><a href="https://stockanalysis.com/stocks/mu/financials/?p=quarterly" target="_blank" rel="noopener">Quarterly income statement (Stock Analysis)</a></li><li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0000723125" target="_blank" rel="noopener">SEC EDGAR filings (CIK 723125)</a></li><li><a href="https://finance.yahoo.com/quote/MU" target="_blank" rel="noopener">Price, market cap and beta: Stocklake and the dashboard&#x27;s price feed, as of Dec 18, 2026</a></li></ol>
   </section>
 
-  <footer><span id="footTime"></span> <span data-i="foot">Fundamentals as of Dec 17, 2026. For information only, not investment advice. Not affiliated with Micron Technology, Inc..</span></footer>
+  <footer><span id="footTime"></span> <span data-i="foot">Fundamentals as of Dec 18, 2026. For information only, not investment advice. Not affiliated with Micron Technology, Inc..</span></footer>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -330,7 +143,7 @@ const G = ["Q2 FY27e", 68000, "Mar 2027 \u00b7 guidance midpoint", "2027\u5e743\
 const TTM = null;
 window.CUR_SYM = "$";
 let P = {d:[],c:[]};
-const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_hedge": "MU对冲", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "FY27 Q1", "sc0": "同比 +366% · 环比 +17% · 创纪录", "kc1": "DRAM", "sc1": "同比 +330% · 占营收 73%", "kc2": "NAND", "sc2": "同比 +505% · 数据中心 SSD 约 130 亿", "kc3": "毛利率", "sc3": "非GAAP · 一年前 56.8%", "kc4": "净现金", "sc4": "现金及投资 1,191 亿 · 债务 47 亿", "kc5": "已签合约", "sc5": "剩余履约义务 · 29 份客户协议", "w0h": "供应持续紧张", "w0p": "管理层预计 2027、2028 年 DRAM 比 2026 年更紧，NAND 同样紧张，两年客户需求均高于可供应量。29 份战略客户协议对应约 1,720 亿美元剩余履约义务。", "w1h": "2027 年 HBM 售罄", "w1p": "2027 年 HBM 价格与数量已敲定。美光预计 2027 年行业 HBM 市场增至约三倍、接近 2,000 亿美元，HBM4 出货将于年初超过 HBM3E，并已与一家大客户启动首个定制 HBM5 项目。", "w2h": "资本开支与新厂", "w2p": "FY27 上半年资本开支下调至约 240 亿美元，下半年随建设增加而上升。爱达荷 ID1 厂 2027 年中开始出片，纽约首座晶圆厂 2030 年，纽约马西 250 亿美元封装厂 2031 年起投产。", "w3h": "股票回购", "w3p": "截至电话会，美光本季已回购约 190 亿美元股票（2,500 万股，均价 $765），董事会再追加 360 亿美元授权，剩余约 520 亿。回购须遵守 CHIPS 法案资助协议。", "w4h": "周期反转", "w4p": "Q2 毛利率指引持平于约 87%，涨价步伐放缓。Q1 NAND 位元出货小幅下降，东南亚、新兴云厂商及消费电子需求走弱，目前由大型数据中心客户抵消。", "w5h": "波动", "w5p": "股价贝塔值约 2.5，从 10 月 1 日收盘价到 11 月 20 日低点下跌 46%，财报超预期并上调指引后盘后仍跌约 5%。仓位控制很重要。", "c0h": "FY27 第一季财报", "c0p": "营收 636.1 亿美元、经调整每股 $39.93，均高于指引；Q2 指引营收 680 亿 ±15 亿美元，毛利率约 87%，每股 $43.50 ±$1.00。", "c1h": "派发股息", "c1p": "每股 $0.15，登记日为 2026年12月28日。", "c2h": "FY27 第二季财报", "c2p": "日期未公布；第二季业绩通常在3月下旬发布。", "c3h": "爱达荷 ID1 投产", "c3p": "爱达荷首座新晶圆厂开始初步出片。", "eyebrow": "美光科技 · 普通股 · 爱达荷州博伊西", "title": "内存成了瓶颈，<em>美光坐收过路费</em>。", "lede": "AI 服务器所需的 DRAM、HBM 和闪存超出全行业产能。美光季度营收一年内由 136 亿美元增至 636 亿美元，毛利率 87%，2027 年 HBM 已售罄，管理层预计供应紧张将持续到 2028 年。隐忧是：内存一向具周期性，而资本开支仍在攀升。", "k_val": "市盈率", "s_val": "Q2 指引每股 $43.50 × 4 · GAAP 历史约 8 倍", "k_an": "FY27 Q2 指引", "s_an": "±15 亿 · 每股 $43.50 · 毛利率约 87% · 45 位分析师，平均目标价 $1,395", "s_er": "FY27 第二季 · 日期未公布", "sub_price": "每日收盘价与50日均线。美光 12 月 17 日收于 $859.81，较 52 周高点低 31%；第一季财报超预期并上调指引，盘后仍下跌约 5%。", "sub_rev": "营收单位为百万美元，右轴为 GAAP 毛利率。美光财年约在9月1日结束，FY26 第四季为14周。最后一根柱为 FY27 第二季公司指引中值。", "foot": "基本面数据截至 2026年12月17日。仅供参考，不构成投资建议。与 Micron Technology, Inc. 无关联。"}};
+const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "FY27 Q1", "sc0": "同比 +366% · 环比 +17% · 创纪录", "kc1": "DRAM", "sc1": "同比 +330% · 占营收 73%", "kc2": "NAND", "sc2": "同比 +505% · 数据中心 SSD 约 130 亿", "kc3": "毛利率", "sc3": "非GAAP · 一年前 56.8%", "kc4": "净现金", "sc4": "现金及投资 1,191 亿 · 债务 47 亿", "kc5": "已签合约", "sc5": "剩余履约义务 · 29 份客户协议", "w0h": "供应持续紧张", "w0p": "管理层预计 2027、2028 年 DRAM 比 2026 年更紧，NAND 同样紧张，两年客户需求均高于可供应量。29 份战略客户协议对应约 1,720 亿美元剩余履约义务。", "w1h": "2027 年 HBM 售罄", "w1p": "2027 年 HBM 价格与数量已敲定。美光预计 2027 年行业 HBM 市场增至约三倍、接近 2,000 亿美元，HBM4 出货将于年初超过 HBM3E，并已与一家大客户启动首个定制 HBM5 项目。", "w2h": "资本开支与新厂", "w2p": "FY27 上半年资本开支下调至约 240 亿美元，下半年随建设增加而上升。爱达荷 ID1 厂 2027 年中开始出片，纽约首座晶圆厂 2030 年，纽约马西 250 亿美元封装厂 2031 年起投产。", "w3h": "股票回购", "w3p": "截至电话会，美光本季已回购约 190 亿美元股票（2,500 万股，均价 $765），董事会再追加 360 亿美元授权，剩余约 520 亿。回购须遵守 CHIPS 法案资助协议。", "w4h": "周期反转", "w4p": "Q2 毛利率指引持平于约 87%，涨价步伐放缓。Q1 NAND 位元出货小幅下降，东南亚、新兴云厂商及消费电子需求走弱，目前由大型数据中心客户抵消。", "w5h": "波动", "w5p": "股价贝塔值约 2.5，从 10 月 1 日收盘价到 11 月 20 日低点下跌 46%，财报超预期并上调指引后的首个交易日下跌 6.2%，盘中一度跌逾 11%。仓位控制很重要。", "c0h": "FY27 第一季财报", "c0p": "营收 636.1 亿美元、经调整每股 $39.93，均高于指引；Q2 指引营收 680 亿 ±15 亿美元，毛利率约 87%，每股 $43.50 ±$1.00。", "c1h": "派发股息", "c1p": "每股 $0.15，登记日为 2026年12月28日。", "c2h": "FY27 第二季财报", "c2p": "日期未公布；第二季业绩通常在3月下旬发布。", "c3h": "爱达荷 ID1 投产", "c3p": "爱达荷首座新晶圆厂开始初步出片。", "eyebrow": "美光科技 · 普通股 · 爱达荷州博伊西", "title": "内存成了瓶颈，<em>美光坐收过路费</em>。", "lede": "AI 服务器所需的 DRAM、HBM 和闪存超出全行业产能。美光季度营收一年内由 136 亿美元增至 636 亿美元，毛利率 87%，2027 年 HBM 已售罄，管理层预计供应紧张将持续到 2028 年。隐忧是：内存一向具周期性，而资本开支仍在攀升。", "k_val": "市盈率", "s_val": "Q2 指引每股 $43.50 × 4 · GAAP 历史约 8 倍", "k_an": "FY27 Q2 指引", "s_an": "±15 亿 · 每股 $43.50 · 毛利率约 87% · 45 位分析师，平均目标价 $1,353", "s_er": "FY27 第二季 · 日期未公布", "sub_price": "每日收盘价与50日均线。美光 12 月 18 日收于 $806.37，第一季财报超预期并上调指引后的首个交易日下跌 6.2%，较 52 周高点低 36%，高于 50 日均线 1.8%。", "sub_rev": "营收单位为百万美元，右轴为 GAAP 毛利率。美光财年约在9月1日结束，FY26 第四季为14周。最后一根柱为 FY27 第二季公司指引中值。", "foot": "基本面数据截至 2026年12月18日。仅供参考，不构成投资建议。与 Micron Technology, Inc. 无关联。"}};
 </script>
 <script src="../assets/stock-page.js?v=1"></script>
 <script src="fcf-data.js?v=1"></script>

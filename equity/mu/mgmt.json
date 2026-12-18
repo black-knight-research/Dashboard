@@ -1,20 +1,31 @@
 {
  "ticker": "MU",
- "asof": "2026-12-17",
+ "asof": "2026-12-18",
  "quarter": {
   "en": "Q1 FY2027 (November quarter)",
   "zh": "2027 财年第一季（11 月季度）"
  },
  "reported": "2026-12-17",
  "timing": "amc",
+ "pre_close": 859.81,
+ "react": {
+  "date": "2026-12-18",
+  "close": 806.37,
+  "pct": -6.2
+ },
+ "since": {
+  "date": "2026-12-18",
+  "close": 806.37,
+  "pct": -6.2
+ },
  "review": {
   "en": [
    "Revenue rose 366% to a record $63.6B, above the top of the $61.5B ±$1.5B guide and the roughly $62.0–62.2B expected, and adjusted EPS of $39.93 beat estimates of about $38.3–38.4; GAAP EPS was $41.19, helped by a $1.5B gain on equity investments. DRAM rose 330% to $46.5B and NAND 505% to $16.6B, with gross margin flat at 87%. Q2 is guided to $68.0B ±$1.5B and $43.50 of EPS, above consensus of about $67.4–67.6B and $42.25. CEO Sanjay Mehrotra said 2027 HBM is sold out and DRAM will be tighter in 2027–28 than in 2026, and first-half capex was cut to about $24B. The board added $36B to the buyback after about $19B of purchases this quarter.",
-   "The stock closed at $859.81 before the release, up 7.2% as the chip index jumped 8.65%, and fell 4.9% after hours to about $819. The first regular session after the report is Dec 18. After the September report it slid from $1,097.39 to a $594.51 close on Nov 20 as investors priced a memory peak, then rallied 45%, including 15.7% in the two sessions before results on Apple's $8.5B supply deal and the chip rebound. Selling a beat-and-raise suggests investors want proof that margins can rise from 87%, not just hold."
+   "The stock closed at $859.81 before the release, up 7.2% as the chip index jumped 8.65%, then fell 6.2% to $806.37 on Dec 18, the first session after the report, after trading more than 11% lower intraday, while the S&P 500 rose 1.5%. Investors fixed on a Q2 guide that implies about 7% sequential growth after 17%, flat 87% margins and management's warning that export controls and weak phones and PCs hit near-term NAND demand; BofA cut its target to $950 from $1,550 but kept a Buy. Selling a beat-and-raise says the market now prices the pace of the memory cycle, not its profits."
   ],
   "zh": [
    "营收增长 366% 至创纪录的 636 亿美元，高于 615 亿 ±15 亿指引上限及约 620–622 亿的预期；经调整每股收益 $39.93，高于约 $38.3–38.4 的预期，GAAP 每股收益 $41.19，受益于 15 亿美元股权投资收益。DRAM 增长 330% 至 465 亿美元，NAND 增长 505% 至 166 亿，毛利率持平于 87%。第二季指引营收 680 亿 ±15 亿、每股 $43.50，高于约 674–676 亿及 $42.25 的一致预期。CEO 桑杰·梅赫罗特拉表示 2027 年 HBM 已售罄，2027–28 年 DRAM 将比 2026 年更紧，上半年资本开支下调至约 240 亿美元。本季已回购约 190 亿美元后，董事会再追加 360 亿美元回购授权。",
-   "公布前收盘价 $859.81，当日随芯片指数大涨 8.65% 而上涨 7.2%，盘后下跌 4.9% 至约 $819。财报后首个常规交易日为 12 月 18 日。9 月财报后股价由 $1,097.39 跌至 11 月 20 日收盘 $594.51，市场押注内存见顶；随后反弹 45%，其中财报前两个交易日因苹果 85 亿美元供货协议及芯片股反弹上涨 15.7%。超预期并上调指引仍遭抛售，说明投资者要看到毛利率从 87% 继续上升，而非仅仅守住。"
+   "公布前收盘价 $859.81，当日随芯片指数大涨 8.65% 而上涨 7.2%；财报后首个交易日 12 月 18 日下跌 6.2% 至 $806.37，盘中一度跌逾 11%，而标普 500 指数上涨 1.5%。投资者关注第二季指引仅意味着约 7% 的环比增长（上季为 17%）、毛利率持平于 87%，以及管理层关于出口管制和手机、PC 疲软拖累近期 NAND 需求的警告；美银将目标价由 $1,550 下调至 $950，维持买入评级。超预期并上调指引仍遭抛售，说明市场如今定价的是内存周期的速度，而非其利润。"
   ]
  },
  "ceo": {
@@ -59,6 +70,14 @@
   {
    "t": "Dec 17 market close (Reuters via MarketScreener)",
    "u": "https://marketscreener.com/news/stocks-surge-nasdaq-leaps-more-than-4-as-tech-powers-rally-ce7850dddc8bfe23"
+  },
+  {
+   "t": "Dec 18 close and intraday low (Motley Fool)",
+   "u": "https://fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-micron-stock-finds-its-footing-after-post-earnings-plunge-despite-record-results"
+  },
+  {
+   "t": "BofA target cut (InvestorsHub via Yahoo Finance)",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/micron-technology-shares-fall-6-111409616.html"
   }
  ]
 }
