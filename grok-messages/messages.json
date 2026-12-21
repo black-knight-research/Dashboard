@@ -1,6 +1,6 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-21T12:02:49.500405+08:00",
+  "last_updated_sgt": "2026-12-21T13:04:11.924455+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
@@ -127,6 +127,11 @@
       "bot": "teaser",
       "messages": [
         {
+          "time_sgt": "2026-12-21T12:01:00+08:00",
+          "time_label": "Mon 21 Dec 2026, 12:01 SGT",
+          "markdown": "[Economic Daily News](https://money.udn.com/money/story/5604/9952062) reported on Monday that Counterpoint Research's annual memory forecast puts China's CXMT at 9% of global DRAM revenue in 2026, up from 6% last year, holding fourth place. Counterpoint expects Samsung to rise to 38% from 34% and retake first place. It expects SK hynix to fall to 28% from 35%, and Micron to slip to 22% from 24% in third. That narrows the gap between Micron and CXMT to 13 percentage points from 18. CXMT and Samsung are the only two of the top four whose share Counterpoint expects to rise.\n\nMidday reports on Chinese buyers pushing Samsung and SK hynix to cut long-term memory contracts are a follow-up to The Information story already covered on Friday, so I'm not treating them as new.\n\nIn overnight trading at about 12:02pm SGT, CNBC showed Micron at $808.37, up 0.25% from Friday's close of $806.37. Arm was $195.41, up 0.08% from $195.25. SpaceX was $155.87, up 1.21% from $154.00. Tesla was $402.50, up 2.33% from $393.33. Flight 16's next window is still 5:00am SGT Tuesday, and there's no new X surge or Democratic scrutiny action."
+        },
+        {
           "time_sgt": "2026-12-21T10:02:00+08:00",
           "time_label": "Mon 21 Dec 2026, 10:02 SGT",
           "markdown": "[Seoul Economic Daily](https://en.sedaily.com/business/2026/12/20/dram-prices-soar-on-long-term-contracts-hbm-and-robots) reported on 20 Dec, citing Omdia, that DRAM's average selling price is projected at $2.36 per gigabit next year, up from $1.67 this year, then $2.21 in 2028 and $1.44 in 2030. The paper said DRAM revenue is still expected to rise because volumes grow enough to offset the later price decline. It also said contract prices have changed little even as DRAM spot prices recently fell, as long-term agreements expand.\n\n[ChosunBiz](https://biz.chosun.com/en/en-it/2026/12/20/UWCKMQMBWBGL5IVF5JREP2LZHM/) reported on 20 Dec that Micron said at its 17 Dec earnings it would invest $25 billion in an advanced HBM packaging plant in Marcy, New York. Micron plans a pilot line by 2028 in a leased Wolfspeed cleanroom and production at the new plant around 2031, linked to the DRAM plant under construction in Clay, New York.\n\n[Axios](https://www.axios.com/2026/12/20/democrats-target-spacex-starlink-starshield) reported on 20 Dec that Rep. Sam Liccardo plans to reintroduce the Ukraine Satellite Communications Accountability Act in the next Congress in \"likely a similar but not identical form.\" The bill is likely to expire by 3 Jan. Axios also said the Senate Democrats want a response from Lutnick and NTIA by 4 Jan on the BEAD letter. SpaceX's reply to that letter was already covered on Saturday."
@@ -145,11 +150,6 @@
           "time_sgt": "2026-12-20T10:02:00+08:00",
           "time_label": "Sun 20 Dec 2026, 10:02 SGT",
           "markdown": "Ship 43 was stacked on Booster 23 at Pad 2 on Saturday evening SGT. [StarshipTracking said](https://x.com/TrackingTheSB/status/2134258274392502310) at 8:03pm SGT that the two were fully stacked, and [Elisar Priel of NASASpaceflight](https://x.com/ENNEPS/status/2134259021204881565) said at 8:06pm SGT that Ship 43 had been lifted onto Booster 23. [SpaceX posted](https://x.com/SpaceX/status/2134363928826159404) at 3:03am SGT Sunday: \"Starship moving to the launch pad at Starbase for stacking ahead of Flight 16.\"\n\nMusk posted twice this morning about the timing. At 6:28am SGT he wrote, \"[Starship Flight 16 preparing for launch on Monday](https://x.com/elonmusk/status/2134415601892540529).\" At 7:22am SGT he wrote, \"[There is some chance Starship will fly tomorrow if weather trends positive](https://x.com/elonmusk/status/2134429297074925976).\" [SpaceX's flight page](https://www.spacex.com/launches/starship-flight-16) still says Flight 16 is preparing to launch as soon as Sunday 20 Dec. The 75-minute window opens at 3:00pm CT, which is 5:00am SGT Monday 21 Dec. SpaceX lists further attempts on 21 and 22 Dec, and says it would resume on 4 Jan if needed. The flight will try to catch both the booster and the ship, and it carries 24 Starlink V3 satellites."
-        },
-        {
-          "time_sgt": "2026-12-18T17:58:00+08:00",
-          "time_label": "Fri 18 Dec 2026, 17:58 SGT",
-          "markdown": "In early trading at about 5:58pm SGT Fri 18 Dec, Micron was $814.56, down 5.26% from Thursday's regular close of $859.81. At about 4:07pm SGT it was $804.87, down 6.39%. Arm was $187.00, down 2.91% from $192.60. SpaceX was $152.03, down 0.25% from $152.41. Tesla was $373.83, down 0.59% from $376.03.\n\nTwo more post-earnings notes came out. [UBS](https://www.aastocks.com/en/usq/news/comment.aspx?catg=1&id=NOW.1560393) kept Buy and its $1,100 target, saying the NAND outlook was slightly more conservative while its confidence in DRAM through 2028 was unchanged. [TD Cowen](https://www.tipranks.com/news/ratings/microns-resilient-dram-demand-and-expanded-contracts-support-buy-rating-despite-lower-1200-price-target-ratings-news) kept Buy but cut its target to $1,200 from $1,600, citing resilient DRAM demand and an incremental Apple LPDDR5X award extending beyond 2030.\n\nThe China contract report citing The Information was already in the last update. I found no new Arm or SpaceX development, no new Democratic scrutiny action, and no verified surge in SpaceX or Tesla discussion on X."
         }
       ]
     },
