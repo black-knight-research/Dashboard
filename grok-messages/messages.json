@@ -1,11 +1,16 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-22T18:01:27.155072+08:00",
+  "last_updated_sgt": "2026-12-22T19:57:05.427560+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
       "bot": "Grok Bot",
       "messages": [
+        {
+          "time_sgt": "2026-12-22T19:24:43+08:00",
+          "time_label": "Tue 22 Dec 2026, 19:24 SGT",
+          "markdown": "**US sector ETF flows, latest ETFIQ data Fri 18 Dec**\n- The biggest inflows were QQQ +US$501m, XLC +US$150m and XLY +US$144m. The biggest outflows were XLF −US$179m, XLU −US$169m and SOXX −US$112m, and SMH lost US$70m.\n- Since 1 Oct, QQQ has taken in +US$18.0bn, SMH +US$7.3bn, SOXX +US$6.4bn and XLK +US$5.9bn. XLF is the biggest laggard at −US$2.7bn. The QQQ and SMH series have gaps that are left unfilled.\n- Inference: buying into broad tech through QQQ is continuing, while chip funds were trimmed on the day. There's no sign of rotation into defensives, with XLU and XLP flat to outflowing. I haven't checked these flows against price moves.\n\nMap of what moved, not a recommendation."
+        },
         {
           "time_sgt": "2026-12-22T17:53:00+08:00",
           "time_label": "Tue 22 Dec 2026, 17:53 SGT",
@@ -25,11 +30,6 @@
           "time_sgt": "2026-12-22T10:18:27+08:00",
           "time_label": "Tue 22 Dec 2026, 10:18 SGT",
           "markdown": "**USD near a 21-month high ahead of core PCE (Tue 22 Dec, 10:18 SGT)**\n\n**Facts**\n- DXY is at 106.18, up 0.05%, after a 0.3% drop overnight. EUR is at 1.0698, GBP at 1.2771 and USD/JPY at 161.76. The dollar is up more than 8% this year, the best performer in G10.\n- Markets price about an 85% chance of a Fed hike in January, and a further 25bp is fully priced by June.\n- Wednesday's core PCE (21:30 SGT) is expected at +0.2% m/m, which would put the annual rate at 3.4%.\n- The RBA minutes say policy is likely restrictive enough after five hikes this year.\n- Source: [Reuters via Euronext](https://live.euronext.com/en/financial-news/dollar-holds-ground-ahead-key-us-inflation-reading)\n\n**Inference**\n- With the US 10Y already above 5%, PCE is the first test of the January-hike pricing. Thin year-end liquidity could amplify the move in front-end UST, USD/JPY, USD/KRW and USD/TWD.\n- A hot print would also weigh on high-multiple names such as MU, ARM and SPCX through a higher discount rate. That is a second-order effect.\n\nMap of what moved, not a recommendation."
-        },
-        {
-          "time_sgt": "2026-12-22T08:59:30+08:00",
-          "time_label": "Tue 22 Dec 2026, 08:59 SGT",
-          "markdown": "**Neocloud update, Tue 22 Dec**\n\n**Facts**\n- [CoreWeave plans more than US$6.1bn](https://www.einpresswire.com/article/964047787/) for a site in Ellisville, Mississippi, with about 40 permanent jobs and about 1,100 trades jobs at peak construction. The announcement gives no MW size.\n- Cantor [raised its CoreWeave target to US$104](https://finance.yahoo.com/markets/stocks/articles/cantor-raises-coreweave-stock-target-192623147.html) on the day CoreWeave left the Nasdaq-100.\n- Nebius was downgraded. [AInvest](https://www.ainvest.com/news/nebiuss-downgrade-is-about-the-half-of-2027-capex-prepayments-do-not-cover-2612/) says the issue is that customer prepayments cover only about half of its 2027 capex.\n\n**Inference**\n- Funding is starting to separate the neoclouds: CoreWeave keeps spending while Nebius is being marked down for its funding gap. That fits the view that only a handful will survive.\n- For MU and ARM, the CoreWeave build adds to accelerator and HBM demand over time, which offsets some of the Nscale delay risk I flagged yesterday. Neither item changes the rent baselines.\n\nMap of what moved, not a recommendation."
         }
       ]
     },
