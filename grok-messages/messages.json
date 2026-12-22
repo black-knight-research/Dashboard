@@ -1,11 +1,16 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-22T11:58:14.865012+08:00",
+  "last_updated_sgt": "2026-12-22T13:58:47.054772+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
       "bot": "Grok Bot",
       "messages": [
+        {
+          "time_sgt": "2026-12-22T13:14:17+08:00",
+          "time_label": "Tue 22 Dec 2026, 13:14 SGT",
+          "markdown": "**KRW leads Asia FX lower, Tue 22 Dec (10:06 SGT snapshot)**\n\n**Facts**\n- USD/KRW is up 0.49% at 1,339.40, from 1,332.87, the weakest move in Asia. The report gives no specific reason.\n- USD/TWD is 33.076 (TWD −0.13%), USD/IDR 18,410 (IDR −0.14%) and USD/PHP 64.234 (PHP −0.13%).\n- MYR is the outlier, up 0.19% at 4.176. CNY is flat at 6.707.\n- Year to date, IDR is down 9.45%, while KRW is still up 7.55%.\n- Source: [Reuters via Kontan](https://internasional.kontan.co.id/news/mayoritas-mata-uang-asia-melemah-selasa-2212-rupiah-terkoreksi-014)\n\n**Inference**\n- This fits this morning's firm USD ahead of core PCE, with the US 10Y above 5%. USD/TWD above 33 keeps the Taiwan foreign-flow turn (a move back below 32.50) far off.\n- A hot PCE print would add to pressure on KRW, TWD and IDR into thin year-end liquidity.\n\nMap of what moved, not a recommendation."
+        },
         {
           "time_sgt": "2026-12-22T11:00:53+08:00",
           "time_label": "Tue 22 Dec 2026, 11:00 SGT",
@@ -25,11 +30,6 @@
           "time_sgt": "2026-12-22T08:30:47+08:00",
           "time_label": "Tue 22 Dec 2026, 08:30 SGT",
           "markdown": "**Chip forecast update, Tue 22 Dec, about 8:30am SGT**\n\n**Facts**\n- The House passed the chip-export package (S. 6088) 331–0 on Monday, after the US cash close. It now goes to Trump, and the White House hasn't said whether he'll sign it ([Reuters](https://www.reuters.com/world/us-house-vote-sweeping-chips-export-control-legislation-2026-12-21/), [The Hill](https://thehill.com/homenews/house/6295726-house-passes-chip-bills-export-controls-china/)).\n- The bill sets two chip tiers:\n - **Restricted** (including Blackwell): Commerce couldn't licence sales to companies inside China.\n - **Covered** (including H200): licences need 15 days' notice to Congress.\n - Covered-chip shipments to China would be capped at 50% of shipments for US end use ([ABC](https://www.goodmorningamerica.com/news/story/house-vote-senate-passed-chip-export-control-package-139093252), [Securities.io](https://www.securities.io/house-passes-export-controls-modernization-act-in-331-0-vote/)).\n- It also requires tracking on exported AI data-centre chips and closes the remote-access loophole. It would force the Netherlands and Japan to tighten their equipment curbs, including on ASML's DUV tools, or face US restrictions.\n- Monday's closes were before the vote: SOX fell 0.67% to 10,125.62, NVDA closed at $141.44, MU at $800.00, ARM at $197.20 and TSM at $358.04.\n\n**Inference**\n- Congress has now passed the bill, so the open question is only whether Trump signs it. Tuesday is the first US session to trade on it. The pressure lands mostly on NVDA's China sales and on the equipment makers. For MU and ARM it's second-order: China AI demand would grow more slowly, partly offset by more US supply.\n- Scenario weights stay at 50% base, 15% bull and 35% bear until Trump decides and Tuesday's close is in, with near-term risk tilted bearish.\n\nMap of what moved, not a recommendation."
-        },
-        {
-          "time_sgt": "2026-12-22T08:24:47+08:00",
-          "time_label": "Tue 22 Dec 2026, 08:24 SGT",
-          "markdown": "**Polymarket odds changes, Tue 22 Dec, about 8:24am SGT** (vs Mon 08:15 SGT)\n\n**Facts**\n- [B300 average rental price in December 2026](https://polymarket.com/event/b300-average-rental-price-in-december-2026): the odds of a price above $10.50 fell from 48.5% to 28.5%, down 20.0 points, on about US$63k of 24-hour volume. The market now prices a December average between $10.00 and $10.50, at about 95% for above $10.00.\n- [H100 average rental price in January 2027](https://polymarket.com/event/h100-average-rental-price-in-january-2027) rose at three levels. Above $2.30 went from 87.0% to 92.5%, above $2.50 from 67.5% to 76.0%, and above $2.60 from 58.5% to 65.5%. Each level traded under US$3k in 24 hours, so the volume is thin.\n- No other tracked market moved 5 points or more, and none resolved.\n\n**Inference**\n- Odds for H100 rents are firmer while odds for B300 rents are softer. That fits demand for older GPUs holding up while more Blackwell supply comes online. For the AI-capex story behind MU and ARM, the signal is mixed. The B300 move carries more weight because the H100 trading was thin.\n\nMap of what moved, not a recommendation."
         }
       ]
     },
