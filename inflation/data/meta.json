@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-15T02:55Z",
+ "updated": "2026-12-22T07:33Z",
  "now_month": "2026-12-01",
  "next_month": "2027-01-01",
  "last_cpi": "2026-11-01",
- "gas_last": "2026-12-07",
- "brent_last": "2026-12-08",
- "hh_last": "2026-12-08",
- "zori_last": "2026-10-01",
- "pump_avg": 3.464,
- "pump_weeks": 1,
+ "gas_last": "2026-12-14",
+ "brent_last": "2026-12-15",
+ "hh_last": "2026-12-15",
+ "zori_last": "2026-11-01",
+ "pump_avg": 3.428,
+ "pump_weeks": 2,
  "latest_gas": {
-  "week": "2026-12-07",
-  "price": 3.464
+  "week": "2026-12-14",
+  "price": 3.393
  },
  "next_drivers_mtd": {
   "diesel": {

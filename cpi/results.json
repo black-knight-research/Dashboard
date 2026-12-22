@@ -64,65 +64,65 @@
  },
  "aggregation_error_mae": 0.005,
  "nov2026": {
-  "v1_all": -0.056,
+  "v1_all": -0.093,
   "v1_core": 0.292,
-  "v1_gas": -9.783,
+  "v1_gas": -10.813,
   "v1_oec": 2.766,
   "v1_elec": 0.638,
   "v1_ugas": -0.916,
   "v1_food": 0.348,
   "v1_shelter": 0.368,
   "v1_cxs": 0.231,
-  "v2_all": null,
-  "v2_core": null,
-  "v2_gas": -4.692,
-  "v2_oec": -8.092,
+  "v2_all": 0.023,
+  "v2_core": 0.242,
+  "v2_gas": -5.743,
+  "v2_oec": -9.963,
   "v2_elec": 0.474,
-  "v2_ugas": 0.416,
-  "v2_food": null,
-  "v2_shelter": null,
-  "v2_cxs": 0.164,
-  "v3_all": 0.072,
-  "v3_core": 0.26,
-  "v3_gas": -4.739,
-  "v3_oec": -7.518,
+  "v2_ugas": 0.446,
+  "v2_food": 0.4,
+  "v2_shelter": 0.355,
+  "v2_cxs": 0.151,
+  "v3_all": 0.029,
+  "v3_core": 0.25,
+  "v3_gas": -5.795,
+  "v3_oec": -9.269,
   "v3_elec": 0.487,
-  "v3_ugas": 0.161,
-  "v3_food": 0.348,
-  "v3_shelter": 0.368,
-  "v3_cxs": 0.172
+  "v3_ugas": 0.182,
+  "v3_food": 0.405,
+  "v3_shelter": 0.361,
+  "v3_cxs": 0.161
  },
  "dec2026_scenarios": {
-  "3.3": {
-   "all": 0.154,
-   "core": 0.283,
-   "gas": -5.07
+  "3.25": {
+   "all": 0.118,
+   "core": 0.276,
+   "gas": -5.55
   },
-  "3.45": {
-   "all": 0.278,
-   "core": 0.283,
-   "gas": -0.76
+  "3.4": {
+   "all": 0.245,
+   "core": 0.276,
+   "gas": -1.17
   },
-  "3.6": {
-   "all": 0.398,
-   "core": 0.283,
-   "gas": 3.37
+  "3.55": {
+   "all": 0.366,
+   "core": 0.276,
+   "gas": 3.01
   }
  },
  "nov2026_final_week": {
-  "all": 0.072,
-  "core": 0.26,
-  "gas": -4.74,
-  "pump_avg": 3.464,
-  "pump_weeks": 1,
+  "all": 0.029,
+  "core": 0.25,
+  "gas": -5.79,
+  "pump_avg": 3.428,
+  "pump_weeks": 2,
   "components": {
-   "gas": -4.739,
-   "oec": -7.518,
+   "gas": -5.795,
+   "oec": -9.269,
    "elec": 0.487,
-   "ugas": 0.161,
-   "food": 0.348,
-   "shelter": 0.368,
-   "cxs": 0.172
+   "ugas": 0.182,
+   "food": 0.405,
+   "shelter": 0.361,
+   "cxs": 0.161
   },
   "weights": {
    "food": 13.574,
@@ -136,7 +136,7 @@
    "cxs": 43.79
   }
  },
- "pump_nov": 3.464,
+ "pump_nov": 3.428,
  "pump_oct": 3.82,
  "gas_season_nov": 1.0509,
  "gas_season_dec": 0.9945,
@@ -167,10 +167,18 @@
    "ridge_strong": 0.292
   },
   "food": {
-   "persist": 1.0
+   "persist": 0.183,
+   "ridge": 0.198,
+   "ridge_recent": 0.204,
+   "ridge_recent_seas": 0.187,
+   "ridge_strong": 0.228
   },
   "shelter": {
-   "persist": 1.0
+   "persist": 0.173,
+   "ridge": 0.198,
+   "ridge_recent": 0.205,
+   "ridge_recent_seas": 0.189,
+   "ridge_strong": 0.235
   },
   "cxs": {
    "persist": 0.154,
@@ -184,8 +192,8 @@
  "next_month": "2027-01",
  "last_actual": "2026-11",
  "latest_gas": {
-  "week": "2026-12-07",
-  "price": 3.464
+  "week": "2026-12-14",
+  "price": 3.393
  },
  "dec_drivers_mtd": {
   "diesel": {
