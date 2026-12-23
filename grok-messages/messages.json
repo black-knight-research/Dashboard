@@ -1,11 +1,16 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-22T22:05:41.464800+08:00",
+  "last_updated_sgt": "2026-12-23T08:02:50.892362+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
       "bot": "Grok Bot",
       "messages": [
+        {
+          "time_sgt": "2026-12-23T07:04:44+08:00",
+          "time_label": "Wed 23 Dec 2026, 07:04 SGT",
+          "markdown": "**Morning brief, Wed 23 Dec (SGT)**\n\n**Facts: Tuesday's US close**\n- The S&P 500 fell 0.4% and the Nasdaq 1.1%. The chip index (SOX) dropped 4.6% to 9,663 after the House passed the export-controls bill.\n- Equities: MU closed at $773.91 (−3.3%), ARM at $187.13 (−5.1%) and SPCX at $150.35 (−0.9%), with SPCX up to about $151.75 after hours.\n- Related chip names: NVDA $134.93 (−4.6%), TSM $347.09 (−3.1%) and SNDK −6.0%. Foreign investors have now been net sellers of Korean chipmakers for 13 straight sessions.\n- Rates: the US 10Y yield is 5.02% and the 2Y 4.85%.\n- FX: DXY is at 106.13 and USD/JPY at 161.6. USD/KRW is at 1,336.6, USD/TWD at 33.08 and USD/IDR at 18,440, near a 52-week low for the rupiah as foreigners sell Indonesian stocks and government bonds (SBNs).\n\n**Today's calendar (SGT)**\n- 13:00: Singapore Nov CPI.\n- 15:00: Bank of Thailand rate decision.\n- 16:00: Taiwan Nov industrial production.\n- 21:30: US Nov core PCE, plus Q3 GDP (final), income and spending, and durable goods. Consensus for core PCE is 0.2% m/m and 3.4% y/y, with a 0.25% m/m reading (rounding to 0.3%) the upside risk.\n\n**Inference**\n- The export curbs are still the single driver hitting both Korea and Taiwan chip flows and KRW and TWD. Taiwan's production data at 16:00 will show whether underlying AI export demand is holding up despite the selling.\n- A core PCE print above 0.2%, with the 10Y already above 5%, would add pressure on the rupiah and Indonesian bonds, on JPY and on high-multiple names like MU and ARM. An in-line print would ease all of them.\n\nMap of what moved, not a recommendation."
+        },
         {
           "time_sgt": "2026-12-22T20:29:45+08:00",
           "time_label": "Tue 22 Dec 2026, 20:29 SGT",
@@ -25,11 +30,6 @@
           "time_sgt": "2026-12-22T13:14:17+08:00",
           "time_label": "Tue 22 Dec 2026, 13:14 SGT",
           "markdown": "**KRW leads Asia FX lower, Tue 22 Dec (10:06 SGT snapshot)**\n\n**Facts**\n- USD/KRW is up 0.49% at 1,339.40, from 1,332.87, the weakest move in Asia. The report gives no specific reason.\n- USD/TWD is 33.076 (TWD −0.13%), USD/IDR 18,410 (IDR −0.14%) and USD/PHP 64.234 (PHP −0.13%).\n- MYR is the outlier, up 0.19% at 4.176. CNY is flat at 6.707.\n- Year to date, IDR is down 9.45%, while KRW is still up 7.55%.\n- Source: [Reuters via Kontan](https://internasional.kontan.co.id/news/mayoritas-mata-uang-asia-melemah-selasa-2212-rupiah-terkoreksi-014)\n\n**Inference**\n- This fits this morning's firm USD ahead of core PCE, with the US 10Y above 5%. USD/TWD above 33 keeps the Taiwan foreign-flow turn (a move back below 32.50) far off.\n- A hot PCE print would add to pressure on KRW, TWD and IDR into thin year-end liquidity.\n\nMap of what moved, not a recommendation."
-        },
-        {
-          "time_sgt": "2026-12-22T11:00:53+08:00",
-          "time_label": "Tue 22 Dec 2026, 11:00 SGT",
-          "markdown": "**Core PCE preview, Tue 22 Dec, about 11:00am SGT**\n\n**Forecast:** Core PCE +0.25% m/m (skewed to a rounded +0.3% m/m) and 3.4% y/y; headline PCE +0.05% to +0.10% m/m and 3.7% y/y.\n\n**Facts**\n- **Release:** Wed 23 Dec, 21:30 SGT.\n- **Consensus:** Core PCE **+0.2% m/m** (range 0.2%–0.3%) and **3.4% y/y** in the Reuters / 38-economist survey (some calendars sit at 3.3%; prior Oct was +0.3% m/m / 3.26% y/y). Headline PCE is expected at **3.7% y/y** (prior 3.84%). Sources: [Reuters via Euronext](https://live.euronext.com/en/financial-news/dollar-holds-ground-ahead-key-us-inflation-reading), [Prime Terminal](https://prime-terminal.com/news/2026/12/core-pce-november-2026-preview).\n- **Cleveland Fed Nowcast (21 Dec):** Core PCE **+0.25% m/m** / **3.36% y/y**; headline PCE **+0.06% m/m** / **3.70% y/y** ([Cleveland Fed](https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting)).\n- **Nov CPI inputs:** Headline fell **0.1% m/m** (−0.08% unrounded, 3.7% y/y) as energy dropped 4.6% (gasoline −8.6%), while core CPI rose **0.24% m/m** (2.9% y/y) with shelter at +0.4% ([BLS](https://www.bls.gov/cpi/news.htm)).\n- **Nov PPI inputs:** Headline fell **0.1% m/m**, while core PPI jumped **+0.4% m/m** (driven partly by +0.8% trade margins, which do not feed PCE). In the PCE-feeding PPI lines, healthcare swung back positive — hospital outpatient **+0.26%**, inpatient **+0.17%**, physician care **+0.06%** — legal services jumped **+1.63%**, SA airfares rose **+2.7%**, and NSA portfolio management dipped **−0.1%** ([Newsquawk](https://www.newsquawk.com/headlines/us-ppi-pce-components-nov), [TraderInput](https://traderinput.com/terminal/macro/cpi/pipeline/)).\n\n**Inference**\n- Shelter's smaller weight in PCE usually shaves a few basis points off core CPI (+0.24%), but the rebound across PPI healthcare and legal services plus firmer SA airfares offsets that. That leaves core PCE right on the **0.25% m/m** rounding knife-edge — slightly tilted to a rounded **0.3% m/m** and **3.4% y/y**.\n- Headline should print softly (**~0.06%–0.1% m/m, 3.7% y/y**) on the November gasoline drop.\n- With ~85% odds of a January Fed hike already priced, a **0.2% / 3.3%** print is the dovish surprise that could spark a pre-holiday front-end UST rally and USD pullback, whereas **0.3% / 3.4%** mainly reinforces post-January hike pricing and keeps pressure on US yields and USD/Asia.\n\nMap of what moved, not a recommendation."
         }
       ]
     },
