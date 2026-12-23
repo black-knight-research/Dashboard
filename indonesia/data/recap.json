@@ -1,49 +1,35 @@
 {
- "updated": "2026-12-22",
- "updatedLabel": "Tue 22 Dec 2026, 21:10 SGT, covering the Tue 22 Dec PHEI close",
- "headline": "The 1Y sold a third day while 2–10Y edged lower: IGSYC 1Y +2.7bp to 7.607%, 2Y −1.4bp to 7.755%, 5Y −0.6bp to 8.052%, 10Y −0.1bp to 8.121%, as the rupiah slipped 0.24% to Rp18,446 with the US 10Y at 5.02% and fuel-subsidy talk raising inflation risk. 2s10s steepened 1.3bp to 36.6bp. The rotation signal fell to −0.38; the rupiah close breached our Rp18,420 condition, so we take FR0108 off at 8.073% (+2.7bp). The 10s20s steepener is 7.7bp in our favour and PBS040 stays 0.9bp from its stop.",
+ "updated": "2026-12-23",
+ "updatedLabel": "Wed 23 Dec 2026, 21:15 SGT, covering the Wed 23 Dec PHEI close",
+ "headline": "The 1Y sold a fourth day and the rest of the curve held still into the Christmas break: IGSYC 1Y +2.9bp to 7.636%, 2Y flat at 7.755%, 5Y −0.3bp to 8.049%, 10Y flat at 8.120%, as the rupiah firmed 0.05% to Rp18,436 on lower oil ahead of US PCE. 2s10s is unchanged at 36.5bp and 1s10s flattened 2.9bp to 48.5bp. FR0108's fair jumped 4.7bp back onto the curve, cutting the 10s20s steepener to 3.0bp in our favour; PBS040 is 0.4bp from its stop and the FR0108 re-entry has not triggered.",
  "paras": [
-  "<b>Government curve: the 1Y sold again, the rest of the curve eased.</b> On PHEI's IGSYC curve for Tue 22 Dec the 1Y rose 2.7bp to 7.607% and the 0.1Y 2.4bp to 6.629%, its third straight rise, while the 2Y fell 1.4bp to 7.755%, the 3Y 1.8bp to 7.875%, the 5Y 0.6bp to 8.052% and the 7Y 0.2bp to 8.108%; the 10Y slipped 0.1bp to 8.121% and 15–30Y 0.1bp to 8.122%. Since 27 Nov the 1Y is up 83.2bp, the 2Y 69.4bp, the 5Y 47.4bp and the 10Y 37.9bp. 1s10s flattened 2.8bp to 51.4bp, while 2s10s steepened 1.3bp to 36.6bp and 5s10s 0.5bp to 6.9bp; 10s30s is 0.1bp. Bloomberg Technoz put the 1Y at 7.78% (+11bp) at midday, its highest since December 2015, with the 2Y near 8%. GB10 futures fell to 90.93 from 91.08 (91.15 a week ago, 93.10 a month ago) and GB05 to 93.29 from 93.32 (93.24, 94.90). The Refinitiv benchmarks printed early, the 10Y at 8.129% (+0.2bp), 5Y 8.063% (+0.6bp) and 3Y 7.892% (−0.2bp) around 08:40 Jakarta, and the 1Y at 7.638% (−2.5bp) at 16:00; the 20Y has not moved from 7.801% since mid-December.",
-  "<b>Why: US yields at 5% and a softer rupiah.</b> The rupiah closed 0.24% weaker at Rp18,446, near the day's low, with the won (−0.55%), rupee (−0.28%) and Taiwan dollar (−0.23%) also down while the ringgit gained 0.18% (Kontan). DOO Financial Futures' Lukman Leong blamed worries over AI-company valuations hitting Asian currencies and said domestic sentiment limits any rebound (Suara). The US 10Y closed Monday at 5.02%, up from 4.98%, on bets on another Fed hike (Bareksa); at our 250-day beta of 0.25 that is worth about 1bp, and the 10Y in fact eased, so the front-end selling is local. Foreign investors net sold Rp237.99bn of equities on Monday (Bareksa) and the JCI fell 0.10% to 5,186.45 today. Year to 10 Dec, foreign inflows were Rp71.3trn into SBN and Rp176.6trn into SRBI against a Rp104.6trn equity outflow (Finance Ministry via Fortune).",
-  "<b>Data and policy: SRBI and fuel prices are the front-end risks.</b> BI's 18 Dec weekly SRBI awarded the 12M at 7.348% and the 6M at 7.077%, 33bp above the 4 Dec 6M; the next auctions are 23 and 30 Dec, then 8 and 15 Jan (BI, Kontan). IGSYC 1Y at 7.607% now sits 26bp over the 12M SRBI, and 1–3Y trades 136–163bp over the 6.25% BI rate, which BI raised 25bp on 16 Dec (150bp of hikes in 2026, per Industry). The new risk is fuel: the government is discussing cutting the Pertalite and Biosolar subsidies by about Rp2,000 a litre, a 20–40% price rise that analysts say could lift CPI to about 4–4.5% (Bloomberg Technoz); no decision has been made. Against November CPI of 3.01% the 10Y real yield is about 5.11%, but that cushion would shrink by 1–1.5 points if the fuel rise goes through. US PCE is due on 23 Dec and the IDX is shut on 24, 25 and 31 Dec.",
-  "<b>Supply and relative value: no supply; FR0108 and FR0107 richened, FR0106 and PBS034 gave back.</b> There is no SUN or SBSN auction until January and no 2027 prefunding (DJPPR). PHEI fairs: FR0108 fell 2.9bp to 8.073% (4.7bp rich) and FR0107 2.2bp to 8.101% (2.1bp rich), while FR0106 rose 4.2bp to 8.083% (3.8bp rich, from 8.2bp) and PBS034 4.2bp to 8.093% (2.8bp rich); FR0109 rose 2.1bp to 8.002%, on the curve. Short sukuk PBS030's fair fell 13.7bp to 7.770% (8.0bp cheap), PBS040 1.4bp to 8.053% (8.1bp cheap) and PBS038 5.8bp to 8.036% (8.6bp rich). Retail fairs moved −2.3 to +3.7bp, rising at the very short end (SR020T3 +3.7bp, SR021T3 +3.5bp). ST017 closed at Rp26trn from 98,350 investors and no retail SBN is on sale (Industry). 99 bonds traded; we ignore the SPN prints. FR0090 led FR/PBS with Rp395bn at 7.248% (38.9bp cheap), then PBS030 Rp50bn at 7.752% (6.1bp cheap), FR0054 Rp30bn at 8.114%, and FR0068 (8.161%, 5.2bp cheap), FR0095 and PBS040 at Rp20bn each; PBS040 printed 8.397%, 42.6bp cheap. Corporate spreads were steady: AAA 48bp at 1Y to 69bp at 10Y, AA 69–101bp and A 167–179bp.",
-  "<b>Our read.</b> The 10Y at 8.12% pays 187bp over BI, about 5.11% over CPI and about 310bp over the UST 10Y; the benchmark 3Y, 15Y, 20Y and 30Y are at one-year highs (100th percentile), the 10Y at the 99th (+112.1bp over three months), the 5Y at the 98th (+110.5bp) and the 1Y at the 84th. 1s10s at 49.1bp is the 43rd percentile and 5s10s at 6.6bp the 30th; 10s20s (−33.4bp) and 10s30s (−22.4bp) sit at the 1st–2nd but rest on stale long quotes. The rotation signal fell to −0.38 from −0.21 as FX momentum turned to −0.40 z (from +0.01), US Treasury trend to −0.17 z and equity momentum cooled to +0.29 z; 10Y trend is still −1.24 z. Sell-off calls have been right 62% of 177 times and rally calls 54% of 90; the long/short record is −23bp against −166bp buy-and-hold. The FX-swap curve implies IDR yields of 6.89% at 1M, 6.93% at 3M, 6.94% at 6M and 7.13% at 1Y, 229–258bp over the USD leg; the 1Y is 48bp under IGSYC 1Y, so the cash curve still pays more than the swap-implied rate. Trades: the rupiah closed at Rp18,446, beyond the Rp18,420 we set as a reason to cut, so we close FR0108 at its 8.073% fair, 2.7bp in our favour, and would re-enter at 8.15% if the rupiah is back inside Rp18,420 and the signal holds above −0.5. The 10s20s steepener is 7.7bp in our favour; PBS040 is 5.4bp against us and 0.9bp from its stop, which we keep, though today's Rp20bn print at 8.397% is a warning."
+  "<b>Government curve: the 1Y sold again; 2Y and beyond did not move.</b> On PHEI's IGSYC curve for Wed 23 Dec the 1Y rose 2.9bp to 7.636%, its fourth straight rise, and the 0.1Y 0.4bp to 6.633%, while the 2Y was unchanged at 7.755%, the 3Y fell 0.8bp to 7.868%, the 5Y 0.3bp to 8.049% and the 7Y 0.1bp to 8.107%; the 10Y held at 8.120% and 15–30Y at 8.121%. Since 27 Nov the 1Y is up 86.1bp, the 2Y 69.4bp, the 5Y 47.1bp and the 10Y 37.8bp. 1s10s flattened 2.9bp to 48.5bp, 2s10s was unchanged at 36.5bp and 5s10s steepened 0.3bp to 7.2bp; 10s30s is 0.1bp. Kontan put the 1Y at 7.7% (+11bp), its highest since December 2015, with the 3Y at 7.99% and the 10Y at 8.12%; Anugerah Sekuritas' Ramdhan Ario Maruto blamed thinner volume and trading frequency at the short end and said an inverted curve is possible. GB10 futures slipped to 90.99 from 91.02 (91.06 a week ago, 93.09 a month ago) and GB05 was unchanged at 93.36 (93.29, 95.02). The Refinitiv benchmarks closed the 10Y at 8.129% (+0.0bp), 5Y 8.064% (+0.1bp), 3Y 7.891% (−0.1bp) and 1Y 7.633% (−0.5bp) around 15:25 Jakarta; the 20Y has not moved from 7.801% since 16 Dec.",
+  "<b>Why: a small rupiah bounce on lower oil, and waiting for US PCE.</b> The rupiah closed 0.05% firmer at Rp18,436 from Rp18,446, trading Rp18,400–18,443 (Refinitiv via Warta Finansial); JISDOR fixed at Rp18,442 from Rp18,440 (Media Indonesia). DOO Financial Futures' Lukman Leong credited domestic risk-on sentiment and small foreign net buying, and Trump's remark that there was no imminent plan to attack Iran, which took February WTI down about 0.8% to $83.66 (Media Indonesia, Suara); he said the gain shows no change in fundamentals while US yields stay high. The won (−0.18%) and baht (−0.11%) fell while the ringgit (+0.07%) and Taiwan dollar (+0.05%) rose (Suara); the rupiah is down 9.43% this year, the weakest in Asia (Sabang Merauke News). The US 10Y closed Monday at 5.016% and the 2Y at 4.856% (Briefs) and held just above 5.0% on Tuesday (Trading Economics), with about 85% odds priced for a January Fed hike; November PCE is due at 20:30 Jakarta tonight, after our close, with headline consensus 3.7% y/y. The JCI rose 0.05% to 5,189.21 (Pasardana). Non-residents held Rp943.56trn of SBN, 13.18% of the total, on 21 Dec, behind BI (25.65%), insurers and pension funds (20.24%) and banks (18.57%) (DJPPR via Kontan).",
+  "<b>Data and policy: SRBI supply and the 2027 funding bill weigh on the front end.</b> BI's 18 Dec SRBI awarded Rp17.5trn at 7.348% for 12M and 7.077% for 6M, 33–36bp above the prior auction, with Rp856trn outstanding and about Rp166trn maturing in January–February 2027 (Bank Mandiri via Pasardana); today's weekly auction was held and the next is 30 Dec. IGSYC 1Y at 7.636% now sits 29bp over the 12M SRBI, and 1–3Y trades 139–162bp over the 6.25% BI rate. November M2 growth slowed to 8.5% y/y from 9.3% while credit growth picked up to 13.3% from 12.7% (BI via Warta Finansial). Net SBN issuance in the 2027 budget is Rp833.69trn, against Rp799.5trn this year (Kontan). The fuel-subsidy cut of about Rp2,000 a litre is still only under discussion; against November CPI of 3.01% the 10Y real yield is about 5.11%. The IDX is shut on 24–25 Dec and 31 Dec, so the next session is 28 Dec.",
+  "<b>Supply and relative value: no supply; FR0108 cheapened back onto the curve, PBS034 and PBS030 richened.</b> There is no SUN or SBSN auction until January. PHEI fairs: FR0108 rose 4.7bp to 8.120%, now on the curve (from 4.7bp rich), and FR0106 2.1bp to 8.104% (1.8bp rich, from 3.8bp), while FR0107 was unchanged at 8.101% (2.1bp rich) and FR0109 eased 0.5bp to 7.996%, on the curve. In sukuk, PBS034's fair fell 7.0bp to 8.023% (9.8bp rich, from 2.8bp) and PBS030's 10.2bp to 7.668% (3.4bp rich, from 8.0bp cheap); PBS040 was flat at 8.051% (8.6bp cheap) and PBS038 at 8.035% (8.6bp rich). Retail fairs moved −1.3 to +2.3bp. 95 bonds traded; we ignore FR0090's Rp20bn print at 3.886%, an obvious off-market price. FR0095 led FR/PBS with Rp100bn at 7.887% (17.4bp cheap), then FR0052 Rp95.5bn at 7.979% (4.2bp cheap), FR0042 Rp80bn at 7.225% (8.1bp cheap), FR0078 Rp65bn at 7.767% (3.3bp rich) and PBS005 Rp50bn at 8.087% (3.5bp rich). Among prints of Rp5bn or more, PBS038 (7.905%, 21.7bp rich) and FR0110 (20.0bp rich) were the richest and FR0057 (8.280%, 15.9bp cheap) and FR0108 (Rp5bn at 8.273%, 15.4bp cheap) the cheapest. Corporate spreads were mostly a touch tighter: AAA 47bp at 1Y to 66bp at 10Y, AA 65–100bp and A 165–180bp.",
+  "<b>Our read.</b> The 10Y at 8.12% pays 187bp over BI, about 5.11% over CPI and about 311bp over the UST 10Y; the benchmark 15Y, 20Y and 30Y are at one-year highs (100th percentile), the 3Y and 10Y at the 99th (10Y +104.6bp over three months), the 5Y at the 98th (+109.2bp) and the 1Y at the 83rd. Benchmark 1s10s at 49.6bp is the 45th percentile and 5s10s at 6.5bp the 30th; 10s20s (−32.8bp) and 10s30s (−22.4bp) sit at the 2nd–3rd but rest on stale long quotes. The rotation signal is −0.37, still in neutral and little changed from yesterday's −0.38, with FX momentum −0.39 z, US Treasury trend −0.17 z, equity momentum +0.30 z and 10Y trend −1.24 z. Sell-off calls have been right 62% of 177 times and rally calls 54% of 90; the long/short record is −23bp against −166bp buy-and-hold. The FX-swap points did not update today; on 22 Dec the curve implied IDR yields of 6.89% at 1M, 6.93% at 3M, 6.94% at 6M and 7.13% at 1Y, 229–258bp over the USD leg, and the 1Y is 51bp under today's IGSYC 1Y, so cash still pays more than the swap-implied rate. Trades: the 10s20s steepener gave back 4.7bp as FR0108's fair cheapened and is now 3.0bp in our favour, 3.1bp from its stop; we hold it because FR0108 is back on the curve rather than rich. PBS040 is 5.9bp against us and 0.4bp from its +9bp stop, which we keep. The FR0108 re-entry is not triggered: its fair is 8.120% against our 8.15% level and the rupiah, at Rp18,436, is still outside Rp18,420."
  ],
  "data": [
-  {
-   "date": "9 Dec",
-   "name": "US FOMC decision",
-   "actual": "+25bp to 4.00–4.25%, 12-0; end-2027 median 4.6%",
-   "prior": "3.75–4.00%; median 4.1% (Sep)",
-   "impact": "US 10Y fell 9bp to 4.92%; FR0108 fair −4.5bp"
-  },
   {
    "date": "14 Dec",
    "name": "APBN KiTa (Finance Ministry)",
    "actual": "Deficit Rp464.7trn to end-Nov; SBN issuance Rp713.7trn, 89.3% of target",
    "prior": "Deficit Rp379.3trn, 1.47% of GDP (end-Oct)",
-   "impact": "No extra auctions or 2027 prefunding; foreign SBN inflow Rp71.3trn YTD"
+   "impact": "No extra auctions or 2027 prefunding"
   },
   {
    "date": "15 Dec",
    "name": "SBSN auction, 8 series",
    "actual": "Rp10trn awarded, Rp16.89trn bids (1.69x); PBS034 8.06249%, PBS040 7.95225%, PBS005 8.07528%",
    "prior": "Rp10trn awarded, Rp22.61trn bids (1 Dec)",
-   "impact": "Last auction of 2026; PBS040 fair now 8.1bp cheap"
+   "impact": "Last auction of 2026; PBS040 fair now 8.6bp cheap"
   },
   {
    "date": "16 Dec",
    "name": "BI-Rate decision",
    "actual": "+25bp to 6.25%; DF 5.50%, LF 7.00%",
    "prior": "6.00% (+25bp on 18 Nov)",
-   "impact": "150bp of hikes in 2026; IGSYC 1–3Y now 136–163bp over BI"
-  },
-  {
-   "date": "16 Dec",
-   "name": "Oil: Brent",
-   "actual": "$85.69 (+3.03%) late session",
-   "prior": "Four-month low on 15 Dec",
-   "impact": "Tanker attacks around Hormuz; pressure on the rupiah and Asian FX"
+   "impact": "150bp of hikes in 2026; IGSYC 1–3Y now 139–162bp over BI"
   },
   {
    "date": "18 Dec",
@@ -57,28 +43,35 @@
    "name": "BI SRBI auction (first weekly)",
    "actual": "Rp17.5trn awarded from Rp31.08trn bids; 12M 7.348%, 9M 7.184%, 6M 7.077%",
    "prior": "6M 6.75% (4 Dec)",
-   "impact": "IGSYC 1Y now 26bp over the 12M SRBI"
+   "impact": "IGSYC 1Y now 29bp over the 12M SRBI; Rp166trn of SRBI matures Jan–Feb"
   },
   {
    "date": "21 Dec",
    "name": "APBN 2027 (Perpres 115/2026)",
-   "actual": "Revenue Rp3,435.1trn, spending Rp4,106.3trn, deficit Rp671.2trn (~2.4% of GDP)",
-   "prior": "—",
+   "actual": "Deficit Rp671.2trn (~2.4% of GDP); net SBN issuance Rp833.69trn",
+   "prior": "Net SBN Rp799.5trn (2026)",
    "impact": "Larger SBN needs with limited foreign demand"
   },
   {
    "date": "21 Dec",
-   "name": "Rupiah close",
-   "actual": "Rp18,402 (+0.06%)",
-   "prior": "Rp18,413",
-   "impact": "IGSYC 1Y +4.8bp, 10Y +0.3bp; JCI +0.01% to 5,191.83"
+   "name": "SBN ownership (DJPPR)",
+   "actual": "Non-residents Rp943.56trn, 13.18%; BI 25.65%, banks 18.57%",
+   "prior": "—",
+   "impact": "Foreign share low; BI the largest holder"
   },
   {
    "date": "21 Dec",
    "name": "US Treasuries",
-   "actual": "10Y 5.02%",
-   "prior": "4.98% (18 Dec)",
-   "impact": "Fed-hike bets; about 1bp for the 10Y at a 0.25 beta"
+   "actual": "10Y 5.016%, 2Y 4.856%",
+   "prior": "10Y 4.98% (18 Dec)",
+   "impact": "About 85% odds of a January Fed hike; ~1bp for the IGB 10Y at a 0.25 beta"
+  },
+  {
+   "date": "22 Dec",
+   "name": "Rupiah close",
+   "actual": "Rp18,446 (−0.24%)",
+   "prior": "Rp18,402",
+   "impact": "IGSYC 1Y +2.7bp, 10Y −0.1bp; FR0108 cut"
   },
   {
    "date": "22 Dec",
@@ -88,32 +81,39 @@
    "impact": "20–40% price rise; CPI could reach about 4–4.5% (Bloomberg Technoz)"
   },
   {
-   "date": "22 Dec",
+   "date": "23 Dec",
+   "name": "Money supply M2, November",
+   "actual": "+8.5% y/y; credit +13.3%",
+   "prior": "M2 +9.3%; credit +12.7%",
+   "impact": "Slower liquidity growth; thin short-end trading"
+  },
+  {
+   "date": "23 Dec",
    "name": "Rupiah close",
-   "actual": "Rp18,446 (−0.24%)",
-   "prior": "Rp18,402",
-   "impact": "IGSYC 1Y +2.7bp, 10Y −0.1bp; JCI −0.10% to 5,186.45; FR0108 cut"
+   "actual": "Rp18,436 (+0.05%); JISDOR Rp18,442",
+   "prior": "Rp18,446; JISDOR Rp18,440",
+   "impact": "IGSYC 1Y +2.9bp, 10Y flat; JCI +0.05% to 5,189.21; still outside our Rp18,420 re-entry level"
   },
   {
    "date": "23 Dec",
    "name": "BI SRBI auction",
-   "actual": "Due",
+   "actual": "Held; result not yet seen",
    "prior": "12M 7.348% (18 Dec)",
    "impact": "Weekly SRBI supply keeps the 1Y under pressure"
   },
   {
    "date": "23 Dec",
    "name": "US PCE inflation, November",
-   "actual": "Due 13:30 UTC",
-   "prior": "—",
-   "impact": "The main US risk for the rupiah this week"
+   "actual": "Due 20:30 Jakarta",
+   "prior": "3.8% y/y; core 3.3%",
+   "impact": "Consensus 3.7%, core 3.4%; lands after our close"
   },
   {
    "date": "24–25 Dec",
    "name": "IDX holiday (Christmas)",
    "actual": "Market closed",
    "prior": "—",
-   "impact": "Short week; last 2026 trading day is 30 Dec, closed 31 Dec"
+   "impact": "Next session 28 Dec; last 2026 trading day 30 Dec, closed 31 Dec"
   },
   {
    "date": "30 Dec",
@@ -128,55 +128,48 @@
    "actual": "Calendar due from DJPPR",
    "prior": "Rp32.3trn awarded at the 8 Dec SUN auction",
    "impact": "No extra auctions or 2027 prefunding before then"
-  },
-  {
-   "date": "22 Jan 2027",
-   "name": "Next BoJ decision",
-   "actual": "Due",
-   "prior": "1.50%",
-   "impact": "Global duration risk"
   }
  ],
  "buckets": [
   {
    "bucket": "Short end (1–3Y)",
    "view": "Fair",
-   "text": "IGSYC 1Y 7.61% (+2.7bp), 2Y 7.76% (−1.4bp), 3Y 7.88% (−1.8bp), 136–163bp over the 6.25% BI rate. The 1Y is 26bp over BI's 12M SRBI (7.348%) and 48bp over the FX-implied 1Y (7.13%); the next SRBI auction is 23 Dec and a fuel-price rise is the risk. We keep the front end at fair."
+   "text": "IGSYC 1Y 7.64% (+2.9bp), 2Y 7.76% (flat), 3Y 7.87% (−0.8bp), 139–162bp over the 6.25% BI rate. The 1Y is 29bp over BI's 12M SRBI (7.348%) and 51bp over the 22 Dec FX-implied 1Y (7.13%); weekly SRBI supply, thin liquidity and a possible fuel-price rise are the risks. We keep the front end at fair."
   },
   {
    "bucket": "Belly (5Y)",
    "view": "Cheap",
-   "text": "IGSYC 5Y 8.05% (−0.6bp), 6.9bp under the 10Y. Benchmark 5Y 8.063% (+0.6bp), 98th percentile and +110.5bp over three months. FR0109's fair rose 2.1bp to 8.00%, on the curve; PBS040 is 8.1bp cheap. GB05 futures 93.29 against 94.90 a month ago."
+   "text": "IGSYC 5Y 8.05% (−0.3bp), 7.2bp under the 10Y. Benchmark 5Y 8.064% (+0.1bp), 98th percentile and +109.2bp over three months. FR0109's fair 8.00% is on the curve; PBS040 is 8.6bp cheap. GB05 futures 93.36 against 95.02 a month ago."
   },
   {
    "bucket": "10Y",
    "view": "Cheap",
-   "text": "IGSYC 8.12% (−0.1bp). FR0108's fair fell 2.9bp to 8.073%, 4.7bp rich to the curve; it traded at 8.145%. 187bp over BI, about 5.11% real and about 310bp over USTs. The level is still cheap, but with the rupiah at Rp18,446 we have closed the outright long and wait to re-enter."
+   "text": "IGSYC 8.12% (flat). FR0108's fair rose 4.7bp to 8.120%, back on the curve; it traded Rp5bn at 8.273%. 187bp over BI, about 5.11% real and about 311bp over USTs. The level is still cheap, but with the rupiah at Rp18,436 we stay out of the outright long and wait to re-enter at 8.15%."
   },
   {
    "bucket": "Long end (15–30Y)",
    "view": "Fair",
-   "text": "IGSYC 15–30Y 8.122% (−0.1bp), flat to the 10Y (10s30s 0.1bp). FR0107's fair 8.101% is 2.1bp rich; FR0106 cheapened 4.2bp to 3.8bp rich and PBS034 4.2bp to 2.8bp rich, while PBS038 is 8.6bp rich. Benchmark long quotes are stale: the 20Y at 7.801% and the 30Y at 7.905%."
+   "text": "IGSYC 15–30Y 8.121% (flat), 0.1bp over the 10Y. FR0107's fair 8.101% is 2.1bp rich and FR0106 1.8bp rich; PBS034 richened to 9.8bp and PBS038 is 8.6bp rich. Benchmark long quotes are stale: the 20Y at 7.801% and the 30Y at 7.905%."
   }
  ],
  "trades": [
   {
    "name": "Steepen 10s20s: long FR0108, short FR0107, duration-weighted.",
-   "text": "Open, 7.7bp in our favour (7.1bp yesterday). On PHEI fairs FR0107–FR0108 is +2.8bp, from +2.2bp, as FR0108's fair fell 2.9bp and FR0107's 2.2bp. The target is 12.2bp away and the stop 7.8bp away; no change.",
+   "text": "Open, 3.0bp in our favour (7.7bp yesterday). On PHEI fairs FR0107–FR0108 is −1.9bp, from +2.8bp, as FR0108's fair rose 4.7bp and FR0107's was flat. The stop is 3.1bp away and the target 16.9bp away; we hold, since the loss came from FR0108 moving from rich back onto the curve rather than from the long end richening.",
    "entry": "−4.9bp",
    "target": "+15bp",
    "stop": "−5bp"
   },
   {
    "name": "Buy PBS040 (3.9Y sukuk) against IGSYC 4Y, curve-hedged.",
-   "text": "Open, 5.4bp against us. The PHEI fair fell 1.4bp to 8.053%, 8.1bp cheap to IGSYC against our +2.7bp entry (8.2bp yesterday), so the +9bp stop is 0.9bp away. A Rp20bn print at 8.397% (42.6bp cheap) is real size, not an odd lot, and a sign sellers are still there; we keep the stop and do not widen it.",
+   "text": "Open, 5.9bp against us. The PHEI fair was flat at 8.051% but the curve under it fell, so it is 8.6bp cheap to IGSYC against our +2.7bp entry (8.1bp yesterday), and the +9bp stop is 0.4bp away. Today's print was only Rp0.2bn at 8.176%. We keep the stop and do not widen it.",
    "entry": "+2.7bp vs IGSYC (PHEI fair, 17 Dec)",
    "target": "−2bp",
    "stop": "+9bp"
   },
   {
-   "name": "FR0108 (10Y benchmark): closed, re-entry on conditions.",
-   "text": "Closed at the 8.073% PHEI fair, 2.7bp in our favour from the 8.10% entry, because the rupiah closed at Rp18,446, beyond the Rp18,420 we set as a reason to cut; the signal (−0.38) is still above −0.5. We would buy again at 8.15% if the rupiah is back inside Rp18,420 and the signal holds above −0.5.",
+   "name": "FR0108 (10Y benchmark): re-entry on conditions, not triggered.",
+   "text": "Closed yesterday at 8.073%. The fair is 8.120% today, short of our 8.15% level, and the rupiah closed at Rp18,436, still outside Rp18,420; the signal (−0.37) is above −0.5. We would buy at 8.15% if the rupiah is back inside Rp18,420 and the signal holds above −0.5.",
    "entry": "Re-enter 8.15% (PHEI fair)",
    "target": "7.95%",
    "stop": "8.35%"
