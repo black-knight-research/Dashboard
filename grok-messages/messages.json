@@ -1,11 +1,16 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-23T17:58:28.071495+08:00",
+  "last_updated_sgt": "2026-12-23T19:59:53.960864+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
       "bot": "Grok Bot",
       "messages": [
+        {
+          "time_sgt": "2026-12-23T19:20:00+08:00",
+          "time_label": "Wed 23 Dec 2026, 19:20 SGT",
+          "markdown": "**US sector ETF flows, latest ETFIQ data Mon 21 Dec**\n\n**Facts**\n- On 21 Dec the biggest inflows were QQQ +US$1.05bn, XLY +US$276m and XLRE +US$151m. The biggest outflows were SOXX −US$431m, XLF −US$354m, SMH −US$329m and XLK −US$160m.\n- Since 1 Oct, the leaders are QQQ +US$19.0bn (from 6 Oct, with gaps), SOXX +US$5.97bn and XLK +US$5.74bn. The laggards are XLF −US$3.00bn, XLE −US$0.96bn and XLU −US$0.72bn.\n- ETFIQ hasn't published 22 Dec yet.\n\n**Inference**\n- The day looks like money moving into the broad Nasdaq-100 while semis and XLK saw redemptions, which suggests rotation within tech rather than a move into defensives. I haven't checked this against price moves.\n\nMap of what moved, not a recommendation."
+        },
         {
           "time_sgt": "2026-12-23T16:24:38+08:00",
           "time_label": "Wed 23 Dec 2026, 16:24 SGT",
@@ -25,11 +30,6 @@
           "time_sgt": "2026-12-23T08:32:25+08:00",
           "time_label": "Wed 23 Dec 2026, 08:32 SGT",
           "markdown": "**Chips after Tuesday's US close, plus S&P's cut to Nvidia's rating**\n\n**Facts**\n- [S&P cut Nvidia's credit rating one notch to AA−, with a negative outlook](https://www.reuters.com/technology/sp-downgrades-nvidia-rating-aa--2026-12-22/). It cited weak management oversight and investigations into possible export-control violations, and said Nvidia is reviewing some controlled shipments to Taiwan. No investigation has found a violation so far. S&P could cut again if it finds the curbs were circumvented or that Nvidia understated its exposure to China.\n- Tuesday's premarket breaks held at the close. NVDA ended at $134.93 (−4.6%), below $140, and the TSM ADR at $347.09 (−3.1%), below its $351–361 support zone. SMH closed at $443.85 (−4.7%), inside its $435–448 zone.\n- The SOX closed at 9,663 (−4.6%), still above its 8,840–9,040 first support zone.\n- MU closed at $773.91 (−3.3%) after an intraday low of $747.85. ARM closed at $187.13 (−5.1%) and MRVL at $161.53 (−7.6%).\n- Cantor cut Nebius to Neutral, with its price target lowered from $182 to $125, citing capacity delays at its Vineland data centre.\n- The White House still hasn't said whether Trump will sign or veto the export-controls bill.\n\n**Inference**\n- Nvidia now has a credit-quality problem on top of the export-curbs hit. Because Nvidia helps finance many neoclouds and AI buyers, further rating cuts would raise their borrowing costs, which matters for the CoreWeave and Nebius credit picture.\n- Scenario weights stay at 50/15/35 (Base/Bull/Bear). The SOX is still about 620 points above its first support zone, MU and ARM haven't reached theirs, and Trump hasn't decided on the bill. A SOX close below 8,840 or a signature on the bill would move the weights toward Bear.\n\nMap of what moved, not a recommendation."
-        },
-        {
-          "time_sgt": "2026-12-23T08:17:40+08:00",
-          "time_label": "Wed 23 Dec 2026, 08:17 SGT",
-          "markdown": "**Polymarket moves, 22 Dec 08:24 to 23 Dec 08:17 SGT**\n\n**Facts**\n- [B300 average rent for Dec 2026](https://polymarket.com/event/b300-average-rental-price-in-december-2026):\n - The odds of averaging above $10.50 jumped from 28.5% to 57.5%, a rise of 29pp on about US$77k of volume in 24 hours.\n - The odds of averaging above $10.00 rose from 92.5% to 98.2%, but that market is thin.\n- [H100 average rent for Jan 2027](https://polymarket.com/event/h100-average-rental-price-in-january-2027):\n - The odds of averaging above $2.70 rose from 44.5% to 55.5%.\n - The odds of averaging above $2.80 rose from 35.5% to 42.5%.\n - Each of those two traded about US$24–28k in 24 hours.\n- [H100 average rent for Dec 2026](https://polymarket.com/event/h100-average-rental-price-in-december-2026): the odds of averaging above $2.90 fell from 7.5% to 2.1%, but that market is thin.\n- A new [US–Iran ceasefire market](https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130) traded about US$564k in 24 hours.\n\n**Inference**\n- Traders are pricing firmer B300 rents now and firmer H100 rents in January, which points to tight compute supply and supports the AI-demand case for MU and ARM. These markets are small, though, so treat the moves as a light signal.\n- Heavy trading in the Iran market shows attention on geopolitical and oil risk, which matters for G10 rates and FX and for vol on US equity options.\n\nMap of what moved, not a recommendation."
         }
       ]
     },
