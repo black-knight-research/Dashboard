@@ -1,11 +1,16 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-24T14:59:27.055464+08:00",
+  "last_updated_sgt": "2026-12-24T16:00:31.510202+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
       "bot": "Grok Bot",
       "messages": [
+        {
+          "time_sgt": "2026-12-24T15:34:44+08:00",
+          "time_label": "Thu 24 Dec 2026, 15:34 SGT",
+          "markdown": "**New York data-centre bill, Thu 24 Dec**\n\n**Facts**\n- Governor Hochul signed the Responsible Data Center Development Act ([A11560](https://www.nysenate.gov/legislation/bills/2025/A11560)) on 23 Dec, as Chapter 595, with Approval Memo 110 ([NY Focus](https://nysfocus.com/interactives/2026-veto-watch/bills/A11560/)). She posted that she was signing it at about 1:10pm SGT today ([Hochul on X](https://x.com/GovKathyHochul/status/2135966231056298414)).\n- This morning's chip note still had the outcome open. Her deadline was 1pm SGT today, and if she took no action the bill would have become law as passed.\n- The memo describes a one-year moratorium on approval of new large data centres. The bill as passed defines large as 20 MW or more. The memo does not say that threshold was raised to 50 MW.\n- She says she agreed with the Legislature to amend the law later. The agreed changes she lists are a ban on state subsidies, tighter limits and clawbacks on local tax breaks, an end to discounted hydroelectric power for data centres, removal of provisions she calls duplicative, and a requirement that hyperscale centres put at least $1 million per megawatt into a community investment fund. Those changes still need a vote in the next session.\n- The chip export-controls bill is still unsigned.\n\n**Inference**\n- This is not the watered-down 50 MW version flagged this morning. The law now on the books is the broader pause, and the later amendments she describes are mostly about subsidies and community payments, not a higher size threshold.\n- That is a firmer state constraint than the Base case assumed this morning, though it is one state and the July executive order had already paused permits for centres of 50 MW and above. The scenario weights stay at 50% Base, 15% Bull and 35% Bear.\n\nMap of what moved, not a recommendation."
+        },
         {
           "time_sgt": "2026-12-24T08:34:03+08:00",
           "time_label": "Thu 24 Dec 2026, 08:34 SGT",
@@ -25,11 +30,6 @@
           "time_sgt": "2026-12-24T00:36:40+08:00",
           "time_label": "Thu 24 Dec 2026, 00:36 SGT",
           "markdown": "**November core PCE result, Thu 24 Dec.** Core PCE came in at 0.2% m/m and 3.4% y/y, the two Polymarket favourites from Wednesday afternoon.\n\n**Facts**\n- [BEA](https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026) reported core PCE up 0.2% m/m, down from 0.3% in October, and 3.4% y/y, up from 3.3%. That's the highest annual core reading since November 2023.\n- Headline PCE rose 0.1% m/m and 3.8% y/y. Personal income rose 0.3% m/m, and real spending rose 0.3% m/m.\n- Bloomberg and the WSJ both put the core y/y consensus at 3.3%, so 3.4% was a touch above those surveys. The Wednesday morning brief put consensus at 3.4% y/y. Core m/m matched the 0.2% consensus.\n- At 16:25 SGT, Polymarket offered Yes on 0.2% m/m at 55\u00a2 (1.82x) and Yes on 3.4% y/y at 49\u00a2 (2.04x).\n- The [WSJ](https://www.wsj.com/finance/jgbs-fall-weighed-by-higher-crude-oil-prices-a5b6d1ef) had the 10-year yield up 1.3bp to 5.024% just after the release, and DXY up to 106.37 from 106.34. [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-23/treasuries-steady-as-traders-await-release-of-pce-inflation-data) later described yields as little changed, with the 10-year around 5.02% and the dollar muted.\n\n**Inference**\n- The pre-release estimate was 0.25% m/m, with a risk it would round up to 0.3%, and 3.4% y/y. The monthly print rounded down to 0.2%, so the upside rounding didn't happen. The annual estimate matched.\n- The reaction was small. The firmer annual core rate supports the market's existing lean toward a January hike, but it didn't move yields or the dollar much.\n\nMap of what moved, not a recommendation."
-        },
-        {
-          "time_sgt": "2026-12-23T19:20:00+08:00",
-          "time_label": "Wed 23 Dec 2026, 19:20 SGT",
-          "markdown": "**US sector ETF flows, latest ETFIQ data Mon 21 Dec**\n\n**Facts**\n- On 21 Dec the biggest inflows were QQQ +US$1.05bn, XLY +US$276m and XLRE +US$151m. The biggest outflows were SOXX \u2212US$431m, XLF \u2212US$354m, SMH \u2212US$329m and XLK \u2212US$160m.\n- Since 1 Oct, the leaders are QQQ +US$19.0bn (from 6 Oct, with gaps), SOXX +US$5.97bn and XLK +US$5.74bn. The laggards are XLF \u2212US$3.00bn, XLE \u2212US$0.96bn and XLU \u2212US$0.72bn.\n- ETFIQ hasn't published 22 Dec yet.\n\n**Inference**\n- The day looks like money moving into the broad Nasdaq-100 while semis and XLK saw redemptions, which suggests rotation within tech rather than a move into defensives. I haven't checked this against price moves.\n\nMap of what moved, not a recommendation."
         }
       ]
     },
