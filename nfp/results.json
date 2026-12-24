@@ -524,8 +524,8 @@
  "contrib": {
   "base": 45.02781350194951,
   "ic_chg": 4.542299765187643,
-  "ic_z": 23.929693453172824,
-  "cc_chg": -0.40686075280668377,
+  "ic_z": 21.94857912574126,
+  "cc_chg": 2.4279716942658043,
   "st_claims_yoy": -7.0049075484477035,
   "st_breadth3": 4.03147820739594,
   "st_sum3_dev": 0.83639661463282,
@@ -542,8 +542,8 @@
   "rt6": 58.0,
   "rt12": 63.333,
   "ic_chg": -10.977,
-  "ic_z": -2.217,
-  "cc_chg": -0.178,
+  "ic_z": -2.076,
+  "cc_chg": -2.037,
   "st_claims_yoy": -22.69,
   "st_claims_improving": 87.921,
   "st_cclaims_yoy": -15.002,
@@ -554,7 +554,7 @@
   "jolts_hires": 2.93,
   "jolts_layoffs": -5.086,
   "jolts_quits": 5.016,
-  "cc_z": -1.684,
+  "cc_z": -2.088,
   "rev_drift": -7.667,
   "temp3": -0.967,
   "fed3": -3.667,
@@ -567,6 +567,6 @@
  },
  "ic_ref_known": true,
  "adp_source": "vint_adpmnusnersa.csv",
- "cutoff": "2026-12-23",
+ "cutoff": "2026-12-24",
  "revision_mae": 62.2
 }
