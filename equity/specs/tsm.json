@@ -46,10 +46,10 @@
   }
  },
  "earnings": {
-  "v": "Mid-Jan",
+  "v": "Jan 14",
   "s": {
-   "en": "Q4 2026 results and 2027 capex",
-   "zh": "2026 第四季业绩及 2027 资本开支"
+   "en": "Q4 2026 results · 2pm Taipei (1am ET) · Q1 2027 outlook",
+   "zh": "2026 第四季业绩 · 台北时间下午2点（美东凌晨1点）· 2027 第一季展望"
   }
  },
  "sub_price": {
@@ -198,29 +198,33 @@
  ],
  "calendar": [
   {
-   "date": "Dec 10, 2026",
+   "date": "Jan 8, 2027",
    "h": {
-    "en": "November sales",
-    "zh": "11 月营收"
+    "en": "December sales",
+    "zh": "12 月营收"
    },
    "p": {
-    "en": "TSMC publishes monthly revenue around the 10th of each month.",
-    "zh": "台积电约在每月 10 日公布月度营收。"
+    "en": "December revenue completes the fourth quarter against the $52.3–54.3B guide.",
+    "zh": "12 月营收将补齐第四季数据，对照 523–543 亿美元指引。"
    }
   },
   {
-   "date": "Mid-Jan 2027",
+   "date": "Jan 14, 2027",
    "h": {
     "en": "Q4 2026 earnings",
     "zh": "2026 第四季财报"
    },
    "p": {
-    "en": "Guide: $52.3–54.3B revenue, 65–67% gross margin. Full-year results and the 2027 capex budget.",
-    "zh": "指引：营收 523–543 亿美元，毛利率 65–67%。将公布全年业绩及 2027 年资本开支。"
+    "en": "Confirmed for 2pm Taipei time. Guide: $52.3–54.3B revenue, 65–67% gross margin. Full-year results, the Q1 2027 outlook and the 2027 capex budget.",
+    "zh": "已确认于台北时间下午2点举行。指引：营收 523–543 亿美元，毛利率 65–67%。将公布全年业绩、2027 年第一季展望及 2027 年资本开支。"
    }
   }
  ],
  "sources": [
+  [
+   "Q4 2026 earnings conference date (TSMC filing, Dec 24)",
+   "https://news.cnyes.com/news/id/6704060"
+  ],
   [
    "TSMC 3Q26 earnings release",
    "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf"
