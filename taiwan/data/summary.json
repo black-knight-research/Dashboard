@@ -9,7 +9,7 @@
  },
  "fx": {
   "spot": 33.096,
-  "imp3m": 5.039,
+  "imp3m": 5.049,
   "pts1y": -72.0
  },
  "flows": {
@@ -22,29 +22,29 @@
   "regime": "Neutral"
  },
  "tsmc": {
-  "spot": 2145.0,
+  "spot": 2065.0,
   "front": {
    "contract": "CDF",
    "size": 2000,
    "month": "202701",
    "expiry": "2027-01-20",
-   "days": 29,
+   "days": 28,
    "session": "Regular",
-   "last": 2157.0,
-   "settle": 2155.0,
-   "chg": -54.0,
-   "chg_pct": "-2.44%",
-   "volume": 5951,
-   "oi": 23941,
-   "bid": "2155",
-   "ask": "2157",
-   "basis": 10.0,
-   "basis_pct": 0.47,
-   "carry_ann": 5.87,
+   "last": 2073.0,
+   "settle": 2072.0,
+   "chg": -82.0,
+   "chg_pct": "-3.81%",
+   "volume": 6556,
+   "oi": 23609,
+   "bid": "2072",
+   "ask": "2073",
+   "basis": 7.0,
+   "basis_pct": 0.34,
+   "carry_ann": 4.42,
    "divs": 0.0,
-   "fair": 2148.1,
-   "rich": 6.9,
-   "rich_pct": 0.32
+   "fair": 2067.9,
+   "rich": 4.1,
+   "rich_pct": 0.2
   }
  }
 }
