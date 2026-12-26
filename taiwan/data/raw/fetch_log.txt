@@ -6,19 +6,19 @@ TAIFEX irs I 2026-12-17: HTTP Error 403: Forbidden
 irs I: 773 days 2023-11-01..2026-12-24 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
 TAIFEX ndf E 2026-12-17: HTTP Error 403: Forbidden
 ndf E: 773 days 2023-11-01..2026-12-24 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
-  [curves took 79s]
-Yahoo TWD=X: 1300 days to 2026-12-25, last 32.984, dividends 0
+  [curves took 78s]
+Yahoo TWD=X: 1299 days to 2026-12-24, last 33.054, dividends 0
 Yahoo ^TWII: 1212 days to 2026-12-24, last 38040.020, dividends 0
 Yahoo 2330.TW: 1212 days to 2026-12-24, last 2120.000, dividends 20
-  [<lambda> took 6s]
+  [<lambda> took 5s]
 TAIFEX 2330 futures: 33 rows for 20261224
-  [tsmc_futures took 1s]
+  [tsmc_futures took 2s]
 FRED DGS1MO failed: The read operation timed out
 US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-24
-  [fred took 29s]
+  [fred took 31s]
 TAIFEX fx 2026-12-17: HTTP Error 403: Forbidden
 USD/NTD reference: 773 days to 2026-12-24
-  [fxref took 20s]
+  [fxref took 19s]
 TWSE FINI: 765 days to 2026-12-24 (units: NT$100m)
   [fini took 4s]
 TAIFEX inst 2026-12-17: HTTP Error 403: Forbidden
