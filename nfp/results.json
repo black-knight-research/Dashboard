@@ -546,7 +546,7 @@
   "cc_chg": -2.037,
   "st_claims_yoy": -22.69,
   "st_claims_improving": 87.921,
-  "st_cclaims_yoy": -15.002,
+  "st_cclaims_yoy": -14.813,
   "st_breadth1": 66.949,
   "st_breadth3": 76.65,
   "st_sum3": 95.0,
@@ -567,6 +567,6 @@
  },
  "ic_ref_known": true,
  "adp_source": "vint_adpmnusnersa.csv",
- "cutoff": "2026-12-24",
+ "cutoff": "2026-12-26",
  "revision_mae": 62.2
 }
