@@ -1,6 +1,6 @@
 {
   "title": "Grok Messages",
-  "last_updated_sgt": "2026-12-28T16:06:50.065597+08:00",
+  "last_updated_sgt": "2026-12-28T18:00:32.778769+08:00",
   "timezone": "Asia/Singapore",
   "bots": [
     {
@@ -127,6 +127,11 @@
       "bot": "teaser",
       "messages": [
         {
+          "time_sgt": "2026-12-28T17:58:00+08:00",
+          "time_label": "Mon 28 Dec 2026, 17:58 SGT",
+          "markdown": "[Korea Economic Daily](https://www.hankyung.com/article/2026122865581) reported at 5:36pm SGT today, citing industry sources, that SK hynix has recently named its 3D-stacked DRAM \"sHBM\" and aims to release a prototype next year. The paper said SK hynix is installing equipment at its Cheongju P&T6 packaging plant to test the design, which stacks DRAM directly on a GPU rather than placing the memory beside it. It said Samsung calls its version zHBM and Micron calls its version vertical HBM, or vHBM. Industry sources put commercialisation around 2030. This is a newspaper report, not a company announcement, and it gives no capacity or customer figures.\n\nPremarket prices are little changed from the 4:03pm SGT update, except SpaceX, which has recovered some of the earlier drop. Overnight trading ended at 5:00pm SGT, so these CNBC prints are early or premarket:\n\n- Micron was at $733.22 at 5:55pm SGT, down 3.53% from Thursday's $760.04 close. At 4:03pm SGT it was $733.81.\n- Arm was at $177.80 at 5:51pm SGT, down 3.78% from $184.79. At 4:03pm SGT it was $177.06.\n- SpaceX was at $153.42 at 5:55pm SGT, down 1.12% from $155.15. At 4:03pm SGT it was $151.81.\n- Tesla was at $384.85 at 5:55pm SGT, down 2.20% from $393.52. At 4:03pm SGT it was $385.05.\n\nThere was no SpaceX or Tesla discussion surge."
+        },
+        {
           "time_sgt": "2026-12-28T16:03:00+08:00",
           "time_label": "Mon 28 Dec 2026, 16:03 SGT",
           "markdown": "Overnight prices have fallen further since the 1:55pm SGT update. These are CNBC overnight prints at about 4:03pm SGT, which CNBC labels pre-market:\n\n- Micron was at $733.81, down 3.45% from Thursday's $760.04 close. At 1:55pm SGT it was $742.52.\n- Arm was at $177.06, down 4.18% from $184.79. At 1:53pm SGT it was $178.45.\n- SpaceX was at $151.81, down 2.15% from $155.15. At 1:55pm SGT it was $153.60.\n- Tesla was at $385.05, down 2.15% from $393.52. At 1:55pm SGT it was $387.81.\n\nI didn't find a new company announcement behind the further drop. An EMSNow page dated today repeats \"NVIDIA to Acquire Arm for $40 Billion.\" That is the [September 2020 announcement](https://newsroom.arm.com/news/nvidia-to-acquire-arm-for-40-billion-creating-worlds-premier-computing-company-for-the-age-of-ai), not a new deal.\n\nThere was no SpaceX or Tesla discussion surge."
@@ -145,11 +150,6 @@
           "time_sgt": "2026-12-27T11:57:00+08:00",
           "time_label": "Sun 27 Dec 2026, 11:57 SGT",
           "markdown": "At 10:15am SGT Sunday, [Musk posted](https://x.com/elonmusk/status/2137009519335182585) that SpaceX will, as soon as possible, transfer 2 shares to every child in America whose account was claimed after the initial transfer last week. [Reuters](https://www.reuters.com/business/media-telecom/musk-says-spacex-will-transfer-two-shares-claimed-us-child-accounts-2026-12-27/) reported the same statement. It said Musk and SpaceX began depositing shares worth roughly $2.8 billion into the investment accounts of 9.2 million American children last Monday.\n\nThis is a promise of a later transfer, not a completed one. Neither the post nor the Reuters report gives how many accounts were claimed after last week's transfer, or any dilution figure.\n\nUS markets stay shut until Monday, and Thursday's closes are unchanged: Micron $760.19, Arm $184.79, SpaceX $155.15 and Tesla $393.52. There was no SpaceX or Tesla discussion surge."
-        },
-        {
-          "time_sgt": "2026-12-27T09:56:00+08:00",
-          "time_label": "Sun 27 Dec 2026, 09:56 SGT",
-          "markdown": "SK hynix said on Sunday that it has finished developing HBM4E and started mass production of the 8-high, 32GB version, ahead of its earlier plan for early next year. [SK hynix's newsroom](https://news.skhynix.com/en/mass-production-hbm4e/) says the chip runs at more than 16Gbps per pin and uses more than 20% less power than HBM4. The company said the early start lets it supply production-grade units for qualification to several global customers, and that it will scale volume with customer demand. It gave no volumes, customers or shipment timing.\n\n[Reuters](https://www.reuters.com/world/asia-pacific/sk-hynix-starts-hbm4e-chip-production-samsung-rivalry-intensifies-2026-12-27/) noted that SK hynix did not say when customer supply would begin. [Nikkei, carrying Reuters](https://asia.nikkei.com/business/tech/semiconductors/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies), quoted Omdia analyst M.S. Song saying the production looks aimed at commercial samples for several customers rather than large-volume shipments, and that actual volume production depends on Nvidia's later Rubin Ultra, which he said could start as early as the second half of next year. That is his view, not a company statement.\n\nFor Micron, this is a competitive step in HBM. After its results, [TrendForce](https://www.trendforce.com/news/2026/12/18/news-micron-flags-near-term-nand-risks-and-elevated-consumer-inventories-in-china-lands-first-custom-hbm5-program/) cited Micron's prepared remarks as saying Micron is sampling HBM4E. SK hynix is now describing mass production, but the notices do not show large deployed capacity.\n\nUS markets stay shut until Monday. Thursday's closes are unchanged: Micron $760.19, Arm $184.79, SpaceX $155.15 and Tesla $393.52. There was no SpaceX or Tesla discussion surge."
         }
       ]
     },
