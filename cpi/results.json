@@ -64,65 +64,65 @@
  },
  "aggregation_error_mae": 0.005,
  "nov2026": {
-  "v1_all": -0.093,
+  "v1_all": -0.13,
   "v1_core": 0.292,
-  "v1_gas": -10.813,
+  "v1_gas": -11.834,
   "v1_oec": 2.766,
   "v1_elec": 0.638,
   "v1_ugas": -0.916,
   "v1_food": 0.348,
   "v1_shelter": 0.368,
   "v1_cxs": 0.231,
-  "v2_all": 0.023,
-  "v2_core": 0.242,
-  "v2_gas": -5.743,
-  "v2_oec": -9.963,
+  "v2_all": -0.02,
+  "v2_core": 0.241,
+  "v2_gas": -6.785,
+  "v2_oec": -11.684,
   "v2_elec": 0.474,
-  "v2_ugas": 0.446,
-  "v2_food": 0.4,
+  "v2_ugas": 0.471,
+  "v2_food": 0.406,
   "v2_shelter": 0.355,
-  "v2_cxs": 0.151,
-  "v3_all": 0.029,
-  "v3_core": 0.25,
-  "v3_gas": -5.795,
-  "v3_oec": -9.269,
+  "v2_cxs": 0.148,
+  "v3_all": -0.014,
+  "v3_core": 0.249,
+  "v3_gas": -6.841,
+  "v3_oec": -10.878,
   "v3_elec": 0.487,
-  "v3_ugas": 0.182,
-  "v3_food": 0.405,
+  "v3_ugas": 0.2,
+  "v3_food": 0.413,
   "v3_shelter": 0.361,
-  "v3_cxs": 0.161
+  "v3_cxs": 0.158
  },
  "dec2026_scenarios": {
-  "3.25": {
-   "all": 0.118,
+  "3.15": {
+   "all": 0.057,
    "core": 0.276,
-   "gas": -5.55
+   "gas": -7.59
   },
-  "3.4": {
-   "all": 0.245,
+  "3.3": {
+   "all": 0.188,
    "core": 0.276,
-   "gas": -1.17
+   "gas": -3.08
   },
-  "3.55": {
-   "all": 0.366,
+  "3.45": {
+   "all": 0.313,
    "core": 0.276,
-   "gas": 3.01
+   "gas": 1.23
   }
  },
  "nov2026_final_week": {
-  "all": 0.029,
-  "core": 0.25,
-  "gas": -5.79,
-  "pump_avg": 3.428,
-  "pump_weeks": 2,
+  "all": -0.014,
+  "core": 0.249,
+  "gas": -6.84,
+  "pump_avg": 3.394,
+  "pump_weeks": 3,
   "components": {
-   "gas": -5.795,
-   "oec": -9.269,
+   "gas": -6.841,
+   "oec": -10.878,
    "elec": 0.487,
-   "ugas": 0.182,
-   "food": 0.405,
+   "ugas": 0.2,
+   "food": 0.413,
    "shelter": 0.361,
-   "cxs": 0.161
+   "cxs": 0.158
   },
   "weights": {
    "food": 13.574,
@@ -136,7 +136,7 @@
    "cxs": 43.79
   }
  },
- "pump_nov": 3.428,
+ "pump_nov": 3.394,
  "pump_oct": 3.82,
  "gas_season_nov": 1.0509,
  "gas_season_dec": 0.9945,
@@ -192,8 +192,8 @@
  "next_month": "2027-01",
  "last_actual": "2026-11",
  "latest_gas": {
-  "week": "2026-12-14",
-  "price": 3.393
+  "week": "2026-12-21",
+  "price": 3.324
  },
  "dec_drivers_mtd": {
   "diesel": {
