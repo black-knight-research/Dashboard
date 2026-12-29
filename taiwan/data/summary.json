@@ -9,7 +9,7 @@
  },
  "fx": {
   "spot": 33.031,
-  "imp3m": 5.124,
+  "imp3m": 5.164,
   "pts1y": -66.0
  },
  "flows": {
@@ -28,23 +28,23 @@
    "size": 2000,
    "month": "202701",
    "expiry": "2027-01-20",
-   "days": 27,
+   "days": 23,
    "session": "Regular",
-   "last": 2131.0,
-   "settle": 2131.0,
-   "chg": 59.0,
-   "chg_pct": "2.85%",
-   "volume": 6213,
-   "oi": 23496,
-   "bid": "2132",
-   "ask": "2133",
-   "basis": 11.0,
-   "basis_pct": 0.52,
-   "carry_ann": 7.01,
+   "last": 2128.0,
+   "settle": 2129.0,
+   "chg": -3.0,
+   "chg_pct": "-0.14%",
+   "volume": 6788,
+   "oi": 23289,
+   "bid": "2128",
+   "ask": "2130",
+   "basis": 9.0,
+   "basis_pct": 0.42,
+   "carry_ann": 6.74,
    "divs": 0.0,
-   "fair": 2122.8,
-   "rich": 8.2,
-   "rich_pct": 0.38
+   "fair": 2122.4,
+   "rich": 6.6,
+   "rich_pct": 0.31
   }
  }
 }
