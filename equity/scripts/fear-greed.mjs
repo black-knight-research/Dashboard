@@ -56,6 +56,9 @@ async function yahoo(sym, range = "5y") {
       const res = j?.chart?.result?.[0]; if (!res) throw new Error("empty");
       const cl = res.indicators?.quote?.[0]?.close || [], m = new Map();
       (res.timestamp || []).forEach((t, i) => { if (cl[i] != null) m.set(nyDate(t * 1000), cl[i]); });
+      // for some hours after the close Yahoo's daily history can lack the latest session; its quote has that close
+      const { regularMarketPrice: lp, regularMarketTime: lt } = res.meta || {};
+      if (lp > 0 && lt && !m.has(nyDate(lt * 1000))) { m.set(nyDate(lt * 1000), lp); log(`${sym}: ${nyDate(lt * 1000)} close taken from the quote (${lp})`); }
       if (m.size < 50) throw new Error("short history");
       return m;
     } catch (e) { err = e; }
@@ -310,7 +313,23 @@ const out = {
   notes: idx.map((k) => note(k, D, P, N, C, tnx, tlt, vxn, vix, events)),
   sources: ["Yahoo Finance daily closes (SPY, QQQ, SMH, ^VIX, ^VXN, TLT, ^TNX)", "Cboe delayed option chains (SPY, QQQ, SMH)", "alphaquery 30-day put/call implied volatility history"],
 };
-writeFileSync(OUT, JSON.stringify(out) + "\n");
+// never replace a newer session with an older one, and leave the file alone when nothing but the timestamp changed
+let prev = null;
+try { if (!process.env.FG_MOCK && existsSync(OUT)) prev = JSON.parse(readFileSync(OUT, "utf8")); } catch (e) {}
+if (prev?.mock) prev = null;
+const older = prev && prev.asof > out.asof, same = prev && JSON.stringify({ ...prev, updated: 0 }) === JSON.stringify({ ...out, updated: 0 });
+if (older) msgs.push(`kept the saved ${prev.asof} index: this run only had prices to ${out.asof}`);
+else if (same) msgs.push("no change since the last run");
+else writeFileSync(OUT, JSON.stringify(out) + "\n");
 const line = `Fear & greed ${D[i]}: S&P ${out.spx.latest.score} (${out.spx.latest.label}), Nasdaq ${out.nasdaq.latest.score} (${out.nasdaq.latest.label}), chips ${out.chips.latest.score} (${out.chips.latest.label})`;
 log(line); msgs.forEach((m) => log("  " + m));
 summary(`### ${line}\n` + msgs.map((m) => `- ${m}`).join("\n"));
+// fail the run (GitHub flags it) when the index is more than one weekday behind the last US close; one day's slack covers holidays
+if (!process.env.FG_MOCK) {
+  const shown = older ? prev.asof : out.asof, ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+  if (ny.getHours() * 60 + ny.getMinutes() < 16 * 60 + 15) ny.setDate(ny.getDate() - 1);
+  const wk = () => { while (ny.getDay() % 6 === 0) ny.setDate(ny.getDate() - 1); };
+  wk(); ny.setDate(ny.getDate() - 1); wk();
+  const min = `${ny.getFullYear()}-${String(ny.getMonth() + 1).padStart(2, "0")}-${String(ny.getDate()).padStart(2, "0")}`;
+  if (shown < min) { log(`::error::Fear & greed index is stale: ${shown}, expected ${min} or later`); process.exitCode = 1; }
+}

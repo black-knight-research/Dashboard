@@ -11,6 +11,9 @@ on:
   schedule:
     # After the US close, Mon–Fri (UTC): 30 minutes after the closing price refresh
     - cron: "45 21 * * 1-5"
+    # Back-up runs, because GitHub can start scheduled jobs hours late or skip them. A run never replaces newer data with older
+    - cron: "20 0 * * 2-6"
+    - cron: "40 11 * * 2-6"
 
 permissions:
   contents: write
