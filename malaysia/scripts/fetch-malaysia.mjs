@@ -3,12 +3,14 @@
 // Writes malaysia/data/{curves,bench,bonds,funding,rotation}.json, and quotes.json (every run; alone when ONLY=quotes)
 //   curves   BNM (data.bnm.gov.my) MGS and GII yield curves 3M–20Y, the 30Y benchmark, and BNM indicative
 //            yields for corporate ratings (AAA, AA+, AA, A+), Cagamas and Khazanah, ~3 years of daily history
+//            (days BNM has not posted yet are estimated from the benchmark closes: see estimate-curves.mjs)
 //   bench    BNM benchmark MGS and GII trading yields (low/high/close, volume) for daily candles
 //   bonds    Every government security traded in the past year from BNM's daily trading data, by stock code
 //   funding  OPR, interbank rates, KLIBOR, Treasury bill yields and foreign holdings of Malaysian debt (BNM)
 //   rotation FBM KLCI, MGS 10Y, USD/MYR, US 10Y -> Bond Rotation Signal with a walk-forward back-test
 //   quotes   delayed MGS benchmark yields and Bursa MGS futures from TradingView
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync } from "node:fs";
+import { estimateCurves } from "./estimate-curves.mjs";
 
 const OUT = process.argv[2] || "malaysia/data";
 mkdirSync(OUT, { recursive: true });
@@ -77,10 +79,14 @@ async function curves() {
   }
   const res = { updated: new Date().toISOString(), source: "Bank Negara Malaysia open data (data.bnm.gov.my): yield_curves_daily, benchmark_yields_daily (30Y), indicative_yields_daily", key: KEY, curves: {} };
   for (const [k, c] of Object.entries(CURVES)) { const ds = [...maps[k].keys()].sort(); res.curves[k] = { ...c, hist: { d: ds, v: ds.map((d) => maps[k].get(d)) } }; }
-  res.asOf = res.curves.mgs.hist.d.at(-1);
-  if (!res.asOf) throw new Error("no MGS curve");
+  res.bnmAsOf = res.curves.mgs.hist.d.at(-1); // last curve BNM posted
+  if (!res.bnmAsOf) throw new Error("no MGS curve");
+  const closes = {};
+  for (const r of (await bnm("benchmark_yields_daily")).filter((r) => r.date >= from && num(r.close) != null).sort((a, b) => a.date.localeCompare(b.date))) { const s = (closes[`${r.instrument.toUpperCase()} ${r.tenure.toUpperCase()}`] ||= { d: [], c: [] }); s.d.push(r.date); s.c.push(num(r.close)); }
+  estimateCurves(res.curves, KEY, closes);
+  res.asOf = res.curves.mgs.hist.d.at(-1); // last curve shown, estimated when curves.mgs.est is set
   save("curves.json", res);
-  summary(`### Malaysia curves as of ${res.asOf}: ` + Object.entries(res.curves).map(([k, c]) => `${c.name} ${c.hist.d.length}d`).join(", "));
+  summary(`### Malaysia curves as of ${res.asOf} (BNM posted to ${res.bnmAsOf}): ` + Object.entries(res.curves).map(([k, c]) => `${c.name} ${c.hist.d.length}d`).join(", "));
   log("curves", res.asOf, Object.entries(res.curves).map(([k, c]) => `${k}:${c.hist.d.length}/${c.hist.d.at(-1)}`).join(" "));
   return res;
 }
@@ -110,7 +116,7 @@ async function bonds(cv) {
   const first = new Map(), by = new Map();
   for (const r of all) { const c = r.stock_code; if (!first.has(c) || r.date < first.get(c)) first.set(c, r.date); if (r.date >= from) (by.get(c) || by.set(c, []).get(c)).push(r); }
   const asOf = [...by.values()].flat().reduce((m, r) => (r.date > m ? r.date : m), "");
-  const curvePts = (k) => { const c = cv?.curves?.[k]; if (!c) return null; const v = c.hist.v.at(-1); return KEY.map((t, i) => [t, v[i]]).filter((x) => x[1] != null); };
+  const curvePts = (k) => { const c = cv?.curves?.[k]; if (!c) return null; const v = c.hist.v[c.hist.d.findLastIndex((d) => d <= asOf)] || c.hist.v.at(-1); return KEY.map((t, i) => [t, v[i]]).filter((x) => x[1] != null); };
   const P = { MGS: curvePts("mgs"), GII: curvePts("gii") };
   const reg = {};
   for (const [code, rs] of by) {
@@ -197,7 +203,7 @@ async function rotation(cv) {
     if (i - 1 + H < T) { const fwd = yy[i - 1 + H] - yy[i - 1]; if (pos === 1) { rc++; if (fwd < 0) rh++; } if (pos === -1) { sc++; if (fwd > 0) sh++; } }
   }
   const comp = { eqMom, fxMom, yTr, ustTr };
-  const out = { updated: new Date().toISOString(), asOf: d.at(-1), source: "Yahoo Finance: FBM KLCI (^KLSE), USD/MYR; MGS 10Y: BNM yield curve; US 10Y: US Treasury",
+  const out = { updated: new Date().toISOString(), asOf: d.at(-1), source: "Yahoo Finance: FBM KLCI (^KLSE), USD/MYR; MGS 10Y: BNM yield curve, estimated from benchmark closes until BNM posts it; US 10Y: US Treasury",
     d, klci: px.map((x) => Math.round(x * 100) / 100), y10: yy, usdmyr: usdmyr.map((x) => (x == null ? null : r4(x))), ust10: ustPrior, sig, cumLS, cumBH,
     comp: Object.fromEntries(Object.entries(comp).map(([k, a]) => [k, a.map(r4)])), ust: beta,
     stats: { horizon: H, rallyCalls: rc, rallyHit: rc ? rh / rc : null, selloffCalls: sc, selloffHit: sc ? sh / sc : null, lsBp: Math.round(cum), bhBp: Math.round(bh), from: d[start + 1] } };

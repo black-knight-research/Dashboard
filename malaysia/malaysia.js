@@ -45,6 +45,7 @@ const backN = { "1D": 1, "1W": 5, "1M": 21, "3M": 63 };
 const chg = (k, t, n) => { const a = at(k, t), b = at(k, t, n); return a && b ? (a.v - b.v) * 100 : null; };
 const interp = (pts, t) => { if (!pts?.length) return null; if (t <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (pts[i][0] >= t) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return y0 + ((y1 - y0) * (t - x0)) / (x1 - x0); } return pts.at(-1)[1]; };
 const rowPts = (k, back = 0) => { const c = CV?.curves?.[k]; if (!c) return null; const i = c.hist.d.length - 1 - back; if (i < 0) return null; return { d: c.hist.d[i], pts: CV.key.map((t, j) => [t, c.hist.v[i][j]]).filter((x) => x[1] != null) }; };
+const isEst = (k, d) => { const e = CV?.curves?.[k]?.est; return !!e && !!d && d >= e; }; // day not posted by BNM yet: estimated from benchmark closes
 const curveNow = (k, t) => interp(rowPts(k)?.pts, t);
 const sp = (a, b, t, back = 0) => { const x = at(a, t, back); if (!x) return null; const s2 = ser(b, t); if (!s2) return null; let i = s2.d.length - 1; while (i >= 0 && (s2.d[i] > x.d || s2.v[i] == null)) i--; return i >= 0 && s2.d[i] === x.d ? (x.v - s2.v[i]) * 100 : null; };
 const NM = { mgs: "MGS", gii: "GII", cag: "Cagamas", khz: "Khazanah", aaa: "AAA", aa1: "AA+", aa: "AA", a1: "A+" };
@@ -55,10 +56,10 @@ function recap() {
   const m10 = at("mgs", 10), g10 = at("gii", 10), m3 = at("mgs", 3), a5 = sp("aaa", "mgs", 5);
   const s310 = m10 && m3 ? (m10.v - m3.v) * 100 : null, s310p = at("mgs", 10, 1) && at("mgs", 3, 1) ? (at("mgs", 10, 1).v - at("mgs", 3, 1).v) * 100 : null;
   $("#recap-figs").innerHTML = [
-    ["MGS 10Y", m10 && f2(m10.v, 3) + "%", chg("mgs", 10, 1)],
-    ["GII 10Y", g10 && f2(g10.v, 3) + "%", chg("gii", 10, 1)],
-    ["MGS 3s10s", s310 != null && f2(s310, 1) + "bp", s310 != null && s310p != null ? s310 - s310p : null],
-    ["AAA − MGS 5Y", a5 != null && f2(a5, 1) + "bp", a5 != null && sp("aaa", "mgs", 5, 1) != null ? a5 - sp("aaa", "mgs", 5, 1) : null],
+    [isEst("mgs", m10?.d) ? "MGS 10Y (est.)" : "MGS 10Y", m10 && f2(m10.v, 3) + "%", chg("mgs", 10, 1)],
+    [isEst("gii", g10?.d) ? "GII 10Y (est.)" : "GII 10Y", g10 && f2(g10.v, 3) + "%", chg("gii", 10, 1)],
+    [isEst("mgs", m10?.d) ? "MGS 3s10s (est.)" : "MGS 3s10s", s310 != null && f2(s310, 1) + "bp", s310 != null && s310p != null ? s310 - s310p : null],
+    [isEst("mgs", m10?.d) ? `AAA − MGS 5Y (${fmtD(at("aaa", 5)?.d)})` : "AAA − MGS 5Y", a5 != null && f2(a5, 1) + "bp", a5 != null && sp("aaa", "mgs", 5, 1) != null ? a5 - sp("aaa", "mgs", 5, 1) : null],
   ].map(([l, v, c]) => `<div><b>${v || "–"}</b><span>${l}${c != null ? ` · <em class="${cls(c)}">${sgn(c)}bp 1D</em>` : ""}</span></div>`).join("");
   if (!RC) { el.innerHTML = "<p class='mute'>Commentary not available yet.</p>"; $("#recap-when").textContent = "Commentary not available yet."; return; }
   { const bx = $("#rc-buckets"); if (bx) { bx.innerHTML = RC.buckets?.length ? `<h3>Curve buckets: rich or cheap <small>1Y range</small></h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b><span class="tag ${b.view === "Rich" ? "neg" : b.view === "Cheap" ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p>${bucketRanges(b.bucket)}</div>`).join("")}</div><p class="fq-note">Bars show each measure's 1-year low–high from BNM curves; the dot is today. Left is rich (lower yield or tighter spread), right is cheap. Pctile is the share of the past year's closes below today.</p>` : ""; bx.hidden = !RC.buckets?.length; } }
@@ -112,11 +113,11 @@ function curveCharts() {
   const opt = { scales: { x: { title: { display: true, text: "maturity", color: C.mute } }, y: { title: { display: true, text: "yield %", color: C.mute } } },
     plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${f2(it.raw, 3)}${it.dataset.yAxisID === "y2" ? "bp" : "%"}` } } } };
   const row = (k, back) => { const c = CV.curves[k], i = c.hist.d.length - 1 - back; return i >= 0 ? { d: c.hist.d[i], v: c.hist.v[i] } : null; };
-  const mk = (k, back, color, dash, label, w) => { const r = row(k, back); return r && { label: `${label} ${fmtD(r.d)}`, data: r.v, borderColor: color, borderDash: dash || [], borderWidth: w || (dash ? 1.4 : 2.2), pointRadius: dash ? 0 : 2.5, tension: 0.25, spanGaps: true }; };
+  const mk = (k, back, color, dash, label, w) => { const r = row(k, back); return r && { label: `${label} ${fmtD(r.d)}${isEst(k, r.d) ? " (est.)" : ""}`, data: r.v, borderColor: color, borderDash: dash || [], borderWidth: w || (dash ? 1.4 : 2.2), pointRadius: dash ? 0 : 2.5, tension: 0.25, spanGaps: true }; };
   chart("c-cgb", { type: "line", data: { labels: lab, datasets: [mk("mgs", 0, C.red, null, "MGS"), mk("mgs", 1, C.blue, [5, 4], "MGS"), mk("mgs", 5, C.gold, [3, 3], "MGS"), mk("mgs", 21, C.mute, [2, 3], "MGS")].filter(Boolean) }, options: opt });
   const a = row(pbIssuer, 0), m = rowAt("mgs", a?.d);
   chart("c-pb", { type: "line", data: { labels: lab, datasets: [
-    { label: `${NM[pbIssuer]} ${fmtD(a?.d)}`, data: a?.v || [], borderColor: C.red, borderWidth: 2.2, pointRadius: 2.5, tension: 0.25, spanGaps: true },
+    { label: `${NM[pbIssuer]} ${fmtD(a?.d)}${isEst(pbIssuer, a?.d) ? " (est.)" : ""}`, data: a?.v || [], borderColor: C.red, borderWidth: 2.2, pointRadius: 2.5, tension: 0.25, spanGaps: true },
     { label: "MGS", data: m || [], borderColor: C.mute, borderDash: [2, 3], pointRadius: 0, tension: 0.25, spanGaps: true },
     { label: `${NM[pbIssuer]} − MGS, bp (right)`, data: (a?.v || []).map((v, i) => (v != null && m?.[i] != null ? +((v - m[i]) * 100).toFixed(1) : null)), borderColor: C.blue, borderWidth: 1.2, pointRadius: 2, spanGaps: true, yAxisID: "y2" }] },
     options: { ...opt, scales: { ...opt.scales, y2: { position: "right", grid: { display: false }, ticks: { color: C.mute }, title: { display: true, text: "bp", color: C.mute } } } } });
@@ -125,7 +126,10 @@ function curveCharts() {
     const v = (k) => at(k, t)?.v, gm = sp("gii", "mgs", t), am = sp("aaa", "mgs", t);
     return `<tr><td>${tenLab(t)}</td><td class="r">${f2(v("mgs"), 3)}</td><td class="r">${f2(v("gii"), 3)}</td><td class="r">${f2(gm, 1)}</td><td class="r">${f2(v("cag"), 2)}</td><td class="r">${f2(v("aaa"), 2)}</td><td class="r">${f2(am, 1)}</td>${["1D", "1W", "1M"].map((p) => { const c = chg("mgs", t, backN[p]); return `<td class="r ${cls(c)}">${sgn(c)}</td>`; }).join("")}</tr>`;
   }).join("");
-  $("#curve-date").innerHTML = `<b>Curve date ${fmtD(CV.curves.mgs.hist.d.at(-1))}</b> · BNM MGS and GII curves; indicative curves to ${fmtD(CV.curves.aaa.hist.d.at(-1))}`;
+  const md = CV.curves.mgs.hist.d.at(-1), cd = fmtD(CV.curves.aaa.hist.d.at(-1));
+  $("#curve-date").innerHTML = isEst("mgs", md)
+    ? `<b>Curve date ${fmtD(md)} (estimated)</b> · BNM has posted its curves only to ${fmtD(CV.bnmAsOf)}. Later MGS and GII points are estimated from BNM's benchmark closes; Cagamas, Khazanah and corporate curves, and AAA − MGS, are still at ${cd}`
+    : `<b>Curve date ${fmtD(md)}</b> · BNM MGS and GII curves; indicative curves to ${cd}`;
 }
 const rowAt = (k, d) => { const c = CV.curves[k]; if (!d) return null; let i = c.hist.d.length - 1; while (i >= 0 && c.hist.d[i] > d) i--; return i >= 0 ? c.hist.v[i] : null; };
 
@@ -307,7 +311,7 @@ function benchInit() {
   $("#fut-tiles").innerHTML = Object.entries(BE.c || {}).filter(([k]) => k.startsWith("MGS")).map(([k, o]) => { const n = o.c.length, y = o.c[n - 1], d1 = n > 1 ? (y - o.c[n - 2]) * 100 : null, w = n > 5 ? (y - o.c[n - 6]) * 100 : null;
     return `<button type="button" class="tile" data-s="${k}" aria-pressed="${k === kcCode}"><b>${k}</b><span>matures ${esc(o.mat || "–")}</span><strong>${f2(y, 2)}%</strong><em class="${cls(d1)}">${sgn(d1)}bp 1D</em><small>${sgn(w)}bp 1W · ${fmtD(o.d[n - 1])}</small></button>`; }).join("");
   $("#fut-tiles").onclick = (e) => { const b = e.target.closest(".tile"); if (!b) return; kcPick(b.dataset.s); $("#kc").scrollIntoView({ behavior: "smooth", block: "start" }); };
-  $("#t-fair tbody").innerHTML = Object.entries(BE.c || {}).map(([k, o]) => { const n = o.c.length, y = o.c[n - 1], c = (j) => (n > j ? (y - o.c[n - 1 - j]) * 100 : null), cv = curveNow(k.startsWith("GII") ? "gii" : "mgs", TEN(k)), vs = cv != null ? (y - cv) * 100 : null;
+  $("#t-fair tbody").innerHTML = Object.entries(BE.c || {}).map(([k, o]) => { const n = o.c.length, y = o.c[n - 1], c = (j) => (n > j ? (y - o.c[n - 1 - j]) * 100 : null), cv = curveNow(k.startsWith("GII") ? "gii" : "mgs", TEN(k)), ck = k.startsWith("GII") ? "gii" : "mgs", vs = cv != null && !isEst(ck, CV.curves[ck].hist.d.at(-1)) ? (y - cv) * 100 : null;
     return `<tr data-s="${k}" style="cursor:pointer"><td>${esc(k)}</td><td>${esc(o.mat || "–")}</td><td class="r">${f2(o.cpn, 3)}</td><td class="r"><b>${f2(y, 2)}</b></td><td class="r ${cls(c(1))}">${sgn(c(1))}</td><td class="r ${cls(c(5))}">${sgn(c(5))}</td><td class="r ${cls(c(21))}">${sgn(c(21))}</td><td class="r">${f2(o.v.at(-1), 1)}</td><td class="r ${vs > 0 ? "pos" : vs < 0 ? "neg" : ""}">${sgn(vs)}</td></tr>`; }).join("");
   $("#t-fair tbody").onclick = (e) => { const r = e.target.closest("tr[data-s]"); if (!r) return; kcPick(r.dataset.s); $("#kc").scrollIntoView({ behavior: "smooth", block: "start" }); };
   const F = QT?.fut || {};

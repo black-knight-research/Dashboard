@@ -356,7 +356,7 @@ table.fq-t tr.g th{text-align:left}
       <tbody></tbody>
     </table>
   </div>
-  <p class="tbl-cap">MGS and GII are BNM's fitted government curves (3 months to 20 years) with the 30-year benchmark close added. Cagamas, Khazanah and the corporate rating curves are BNM's indicative yields by tenor, from 1 to 30 years.</p>
+  <p class="tbl-cap">MGS and GII are BNM's fitted government curves (3 months to 20 years) with the 30-year benchmark close added. When BNM has not posted a day's curve, it is marked (est.): benchmark tenors use BNM's benchmark close, and the other tenors move with them from BNM's last curve. BNM's curve replaces the estimate once posted. Cagamas, Khazanah and the corporate rating curves are BNM's indicative yields by tenor, from 1 to 30 years.</p>
 </div></section>
 
 <section class="band" id="history"><div class="wrap">
@@ -434,7 +434,7 @@ table.fq-t tr.g th{text-align:left}
   <div class="scroll gap">
     <table id="t-fair" class="mini"><thead><tr><th>Benchmark</th><th>Maturity</th><th class="r">Coupon %</th><th class="r">Close %</th><th class="r">1D bp</th><th class="r">1W bp</th><th class="r">1M bp</th><th class="r">Volume RM mil</th><th class="r">vs curve bp</th></tr></thead><tbody></tbody></table>
   </div>
-  <p class="tbl-cap">BNM benchmark MGS and GII trading yields. Candles use the previous close as the open and BNM's trading low and high. vs curve is the benchmark's close minus BNM's fitted curve at the same tenor.</p>
+  <p class="tbl-cap">BNM benchmark MGS and GII trading yields. Candles use the previous close as the open and BNM's trading low and high. vs curve is the benchmark's close minus BNM's fitted curve at the same tenor; it is blank while the latest curve is an estimate, because the estimate uses the same close.</p>
   <div class="pair gap">
     <figure class="plate">
       <figcaption><span><b>Bursa MGS futures</b></span><span>3Y FMG3, 5Y FMG5, 10Y FMGA</span></figcaption>
@@ -512,7 +512,7 @@ table.fq-t tr.g th{text-align:left}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="ta.js?v=1"></script>
-<script src="malaysia.js?v=2"></script>
+<script src="malaysia.js?v=3"></script>
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>
