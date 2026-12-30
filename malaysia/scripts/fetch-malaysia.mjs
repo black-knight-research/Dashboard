@@ -84,10 +84,11 @@ async function curves() {
   const closes = {};
   for (const r of (await bnm("benchmark_yields_daily")).filter((r) => r.date >= from && num(r.close) != null).sort((a, b) => a.date.localeCompare(b.date))) { const s = (closes[`${r.instrument.toUpperCase()} ${r.tenure.toUpperCase()}`] ||= { d: [], c: [] }); s.d.push(r.date); s.c.push(num(r.close)); }
   estimateCurves(res.curves, KEY, closes);
-  res.asOf = res.curves.mgs.hist.d.at(-1); // last curve shown, estimated when curves.mgs.est is set
+  res.asOf = res.bnmAsOf; // stays the last date BNM posted: the recap task reads it to tell official curves from estimates
+  res.shownAsOf = res.curves.mgs.hist.d.at(-1); // last curve row, estimated when curves.mgs.est is set
   save("curves.json", res);
-  summary(`### Malaysia curves as of ${res.asOf} (BNM posted to ${res.bnmAsOf}): ` + Object.entries(res.curves).map(([k, c]) => `${c.name} ${c.hist.d.length}d`).join(", "));
-  log("curves", res.asOf, Object.entries(res.curves).map(([k, c]) => `${k}:${c.hist.d.length}/${c.hist.d.at(-1)}`).join(" "));
+  summary(`### Malaysia curves as of ${res.shownAsOf} (BNM posted to ${res.bnmAsOf}): ` + Object.entries(res.curves).map(([k, c]) => `${c.name} ${c.hist.d.length}d`).join(", "));
+  log("curves", res.shownAsOf, "BNM to", res.bnmAsOf, Object.entries(res.curves).map(([k, c]) => `${k}:${c.hist.d.length}/${c.hist.d.at(-1)}`).join(" "));
   return res;
 }
 
