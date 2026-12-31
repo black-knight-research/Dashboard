@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-30",
-  "updatedLabel": "Wed 30 Dec 2026, 18:41 SGT, covering the Wed 30 Dec TAIFEX close",
-  "headline": "TWD swaps steepened again beyond the 5Y (2Y −0.6bp, 5Y +0.3bp, 10Y +1.4bp, 15Y +2.7bp) as the US 10-year rose 6bp to about 5.10%, while foreigners sold NT$16.44bn of Taiwan stocks even as the Taiex rose 301.47 points (+0.78%) to 39,075.91 and USDTWD closed 2.5 cents weaker at 33.05. The 5s15s flattener is stopped out at 72.2bp for a 7.6bp loss; the pay-the-fly trade is 0.6bp in the money at −19.0bp.",
+  "updated": "2026-12-31",
+  "updatedLabel": "Thu 31 Dec 2026, 18:55 SGT, covering the Thu 31 Dec TAIFEX close",
+  "headline": "TWD swaps sold off across the curve into year-end (2Y +2.4bp, 5Y +2.7bp, 10Y +2.2bp, 15Y +3.1bp) after hawkish FOMC minutes, as foreigners sold NT$21.47bn of Taiwan stocks, the Taiex fell 240.64 points (−0.62%) to 38,835.27 and USDTWD closed 3.8 cents weaker at 33.088, the weakest year-end close since 2003. The pay-the-fly trade gained 0.8bp to −18.2bp, now 1.4bp in the money.",
   "paras": [
-    "<b>The curve: a second day of steepening, led by the long end, with the front end pinned.</b> On TAIFEX’s end-of-day TWD IRS curve the 3M was unchanged at 1.810%, still at its 1-year high, and the 1Y rose 0.2bp to 1.890% (98th percentile); the 2Y slipped 0.6bp to 1.960% and the 3Y rose 0.8bp to 2.044%, while the 5Y rose 0.3bp to 2.182%, the 7Y eased 0.1bp to 2.325%, the 10Y rose 1.4bp to 2.593% and the 15Y 2.7bp to 2.904%. 2s10s steepened to 63.3bp from 61.3bp (85th percentile; 1-year range 39.8–71.0bp, average 56.4bp) and 5s15s to 72.2bp from 69.7bp (98th; range 39.6–74.4bp, average 58.0bp), 2.2bp short of its 1-year high. 3M–2Y narrowed to 15.0bp from 15.6bp (7th percentile) and 1Y–5Y was little changed at 29.2bp (14th). The 2s5s10s fly slipped to −19.0bp from −18.7bp (12th percentile; range −24.8 to +2.5bp, average −9.3bp) as the 5Y lagged the 10Y. Outright, the 2Y is at the 44th percentile and 17.4bp above its 1-year low, the 5Y at the 46th (23.2bp above), the 10Y at the 72nd and the 15Y at the 84th (40.6bp above). Since 17 December, the eve of the hike, the 2Y is up 13.5bp, the 5Y 16.0bp, the 10Y 17.7bp and the 15Y 21.7bp: the move has grown with maturity. Parallel shifts explain 80.1% of daily curve moves.",
-    "<b>Why: the US long end, not local news or the Taiex.</b> Overnight the US 10-year rose 6bp to 5.096% and the 30-year 6bp to 5.5%, with the 2-year at 4.893%, ahead of a US$44bn 7-year auction and the December FOMC minutes; CME FedWatch put the odds of a January hike at 83% (Cryptonomist). US stocks fell (Dow −0.05% to 50,455.94, S&amp;P 500 −0.34% to 7,393.40, Nasdaq −0.62% to 24,936.33) and the SOX dropped 1.94% to 9,634.80, with CNA citing worries about military spending and debt after the US strike on Cuba as well as higher yields. In Taipei the Taiex opened at 38,718.55, fell to 38,373.31 and closed near its 39,122.56 high, 301.47 points (+0.78%) up at 39,075.91, on turnover of NT$458.41bn, down from NT$527.17bn; TSMC rose 35 to NT$2,175 and accounted for about 283.5 points, or over 90% of the gain, while cybersecurity names hit limit-up and PCB names cooled (CNA, Newtalk, vocus). Foreigners sold NT$16.44bn, ending four days of buying, while investment trusts bought NT$1.49bn and dealers NT$6.41bn, a combined net sale of NT$8.54bn (CNA, Newtalk). In futures foreigners added 2,558 contracts to their net short, taking it to 104,552 (Newtalk). Thursday 31 December is the last trading day of the year; markets are shut on 1 January.",
-    "<b>The dollar: the four-day TWD rally ends as foreigners sell.</b> USDTWD opened at 33.032, traded between 32.998 and 33.124 and closed in Taipei at 33.05, 2.5 cents weaker, on US$1.359bn of Taipei turnover according to CNA (LTN reports US$1.868bn). Dealers said the morning gain came from the previous day’s delayed foreign inflows before importer buying, foreign selling and outward remittances pushed it weaker in the afternoon, with exporters selling dollars for year-end settlement; TaiSounds reports the CBC pulled the rate back near the close, and LTN notes the TWD needs to get back above 33 on Thursday to avoid its first year-end close beyond 33 in 11 years. The 7.6bp rise in USDTWD is in line with the 6.2bp our −3.78bp-per-NT$10bn flow beta implies for NT$16.44bn of foreign selling, unlike yesterday’s buying, which did not reach the spot market. USDTWD is at the 96.8th percentile of its 1-year range, 7.6 cents below the 33.126 high. The NDF curve held most of yesterday’s jump, so we still treat it as unreliable: the 1M is at +115 pips from +125, the 3M +100 from +107.5, the 1Y 0 from +2.5 and the 2Y −75 from −90. Taken at face value the 3M implies a TWD yield of 5.76% (395bp over onshore IRS) and the 1Y 4.82% (292.6bp). The US 1M bill rate again failed to update (FRED timeout), so the 1W and 1M basis use a stale US rate.",
-    "<b>Policy and data: no CBC news, and the market still prices one more half-step.</b> Beyond the near-close adjustment TaiSounds reported, we found no CBC operations or speakers today. Bloomberg reports swaps fully price another 12.5bp hike by December 2027, after pricing only a March 2027 half-step before the 17 December move; Governor Yang Chin-long said the bank will judge quarterly whether to enter a tightening cycle (CNA). Six of eight economists in Bloomberg’s survey expect more hikes in 2027: Citi sees half-steps in June and December, to 2.375%, or as early as March if household electricity prices rise early, SocGen and UOB see one half-step in March or Q1, Morgan Stanley one by June and Barclays not until December, while ING, Capital Economics and HSBC expect no change (TVBS, World Journal, CNA). The next meeting is on 18 March 2027. Domestic data still lean hawkish: record November export orders of US$130.98bn (+79.4% y/y), 3.31% unemployment, 2.53% CPI and a 12th straight red cycle light. Next up are the FOMC minutes at 03:00 Taipei time on 31 December, the year’s last session the same day, the US chip export-control act becoming law around 1–2 January, Taiwan’s December FX reserves, CPI and exports in early January, TSMC’s results in mid-January and the 26–27 January FOMC.",
-    "<b>Our read.</b> For a second day rates traded the US long end: with the 10-year Treasury near 5.10%, TWD 10Y–15Y rose 1.4–2.7bp while the 2Y fell 0.6bp. That took 5s15s to 72.2bp, above our 71bp stop, so we close the flattener for a 7.6bp loss from the 64.6bp entry. We said a close above 71bp would mean term-premium pressure is overriding value, and it has; at the 98th percentile and 14.2bp above its average the spread is cheap, but we do not re-enter before the FOMC minutes and a stable US long end. The pay-the-fly trade lost 0.3bp to −19.0bp, still 0.6bp in the money against the −19.6bp entry, with the −13bp target 6.0bp away and the −24bp stop 5.0bp away; at the 12th percentile and 9.7bp below its average the belly is still rich, so we hold. Paid 2Y closed at 1.960%, 1.0bp above our 1.95% exit; we stay out and would revisit nearer 1.85%. On the currency, the TWD Flow Regime Signal eased to +0.33 and stays neutral (streak 19), below the ±0.5 trigger: foreign futures covering over five days (+1.66 z) and 20-day flows (+0.56 z) point to a firmer TWD, the Taiex (−0.99 z) leans the other way and the TWD’s trend (+0.08 z) is flat. Since March 2024 it has earned 321bp a year (Sharpe 0.8, t-stat 1.33). Foreigners bought NT$43.2bn over five days and sold NT$35.3bn over 20. The walk-forward model, on the 5-day change in futures positioning, moved to −0.4 from −0.2, which the page now reads as short USDTWD; out of sample it loses 30bp a year against 310bp for holding long USD for carry and 279bp for following 5-day foreign flows. We add no FX risk: the signal is neutral, the model has no out-of-sample edge, carry of 257bp a year favours long dollars and the NDF quotes are not tradeable signals."
+    "<b>The curve: a bear shift on the last day of the year, led by the 7Y and 15Y, with the belly cheapening.</b> On TAIFEX’s end-of-day TWD IRS curve the 3M was unchanged at 1.810% and the 1Y rose 1.3bp to 1.903%, both at 1-year highs; the 2Y rose 2.4bp to 1.984% and the 3Y 1.8bp to 2.063%, the 5Y 2.7bp to 2.208%, the 7Y 3.8bp to 2.363%, the 10Y 2.2bp to 2.615% and the 15Y 3.1bp to 2.935%. The selling came in the afternoon: TAIFEX’s intraday snapshot had the 2Y at 1.959% and the 5Y at 2.191%, before the TWD weakened to 33.17 and the Taiex slid to its low. 2s10s was little changed at 63.1bp from 63.3bp (84th percentile; 1-year range 39.8–71.0bp, average 56.5bp), while 5s15s rose to 72.7bp from 72.2bp (99th; range 39.6–74.4bp, average 58.0bp), 1.7bp short of its 1-year high. 3M–2Y widened to 17.4bp from 15.0bp (12th percentile) and 1Y–5Y to 30.6bp from 29.2bp (17th). The 2s5s10s fly rose to −18.2bp from −19.0bp (15th percentile; range −24.8 to +2.5bp, average −9.3bp) as the 5Y underperformed both wings. Outright, the 2Y is at the 51st percentile and 19.8bp above its 1-year low, the 5Y at the 51st (25.5bp above), the 10Y at the 76th and the 15Y at the 86th (43.8bp above). Since 17 December, the eve of the hike, the 2Y is up 15.9bp, the 5Y 18.7bp, the 10Y 19.9bp and the 15Y 24.9bp. Over 2026 the 2Y rose 13.6bp, the 5Y 22.8bp, the 10Y 27.2bp and the 15Y 22.8bp. Parallel shifts explain 80.2% of daily curve moves.",
+    "<b>Why: hawkish FOMC minutes, weaker US tech and foreign selling into the close of the year.</b> The minutes of the 8–9 December FOMC, released overnight, said almost all participants saw inflation risks as elevated and tilted to the upside, and CME FedWatch put the odds of a January hike at about 85% (Briefs). US yields were mixed: the 10-year eased to about 5.06% and the 2-year to 4.843%, while the 30-year rose to 5.475% (Briefs). US stocks fell, the Dow 0.98%, the S&amp;P 500 0.84%, the Nasdaq 0.83% and the SOX 1.49% (vocus, citing market data). In Taipei the Taiex opened at 38,903.94, fell to 38,490.02 and closed 240.64 points (−0.62%) lower at 38,835.27 on NT$535.66bn of turnover; TSMC fell 25 to NT$2,150 and took about 196 points off the index, over 80% of the fall (vocus, CTEE). Foreigners sold NT$21.47bn and investment trusts NT$1.87bn, while dealers bought NT$1.93bn, a combined net sale of NT$21.41bn (CTEE, Newtalk); in futures foreigners cut their net short by 1,642 contracts to 102,910 (Newtalk). For 2026 the Taiex rose 9,871.67 points (+34.08%), a record annual point gain, even as foreigners sold a record NT$3.51tn (Newtalk; CTEE gives NT$3.48tn). Markets are shut on 1 January and reopen on Monday 4 January.",
+    "<b>The dollar: USDTWD ends 2026 at 33.088, the weakest year-end close in 23 years.</b> USDTWD opened at 33.06, weakened as far as 33.17 and closed in Taipei at 33.088, 3.8 cents weaker, on US$1.146bn of Taipei turnover (CNA, UDN). That is the weakest year-end close since 2003, and the TWD lost 1.65 (4.99%) over 2026, giving back all of 2025’s 1.343 gain (UDN). Taishin Bank’s Chen Yu-chung blamed foreign outflows, saying Taiwan stocks are treated as an “ATM” and exporters’ dollar sales have shrunk as chipmakers invest abroad; eight of the ten largest daily turnover records were set in 2026, led by US$9.115bn on 15 October (CNA). The 11.5bp rise in USDTWD is close to the 8.1bp our −3.78bp-per-NT$10bn flow beta implies for NT$21.47bn of foreign selling. The Taipei close is above the 33.05 TAIFEX reference (96.8th percentile of its 1-year range, 7.6 cents below the 33.126 high); the reference for 31 December is not yet out, so the FX and flow files still run to 30 December. The NDF quotes did not change from the 30 December snapshot (1M +115, 3M +100, 1Y 0 and 2Y −75 pips), which we read as stale, not a market: taken at face value the 3M implies a TWD yield of 5.75% (394bp over onshore IRS) and the 1Y 4.81% (291.6bp). The US 1M bill rate again failed to update (FRED timeout), so the 1W and 1M basis use a stale US rate.",
+    "<b>Policy and data: no CBC FX action reported, and one more half-step still priced.</b> We found no reports of CBC intervention today; the bank sold 364-day CDs at 1.596% (UDN). Bloomberg reports swaps fully price another 12.5bp hike by December 2027 (CNA, TVBS); six of eight economists in Bloomberg’s survey expect more hikes in 2027, from Citi’s half-steps in June and December to Barclays not until December, while ING, Capital Economics and HSBC expect no change. Mega Bank expects the US dollar to gain against the TWD in the first half of 2027 (Taiwan News). From 1 January the securities transaction tax suspension for bonds and bond ETFs is extended for ten years (VOCO News). The next CBC meeting is on 18 March 2027. Domestic data still lean hawkish: record November export orders of US$130.98bn (+79.4% y/y), 3.31% unemployment, 2.53% CPI and a 12th straight red cycle light. Next up: the US chip export-control act becoming law around 1–2 January, Taiwan’s December FX reserves, CPI and exports in early January, TSMC’s results in mid-January and the 26–27 January FOMC.",
+    "<b>Our read.</b> The year ended with the curve repricing higher in a parallel move: 2s10s barely changed while the 5Y lagged both wings. That helped the pay-the-fly trade, which rose 0.8bp to −18.2bp, 1.4bp in the money against the −19.6bp entry, with the −13bp target 5.2bp away and the −24bp stop 5.8bp away; at the 15th percentile and 9.0bp below its average the belly is still rich, so we hold. 5s15s rose another 0.5bp to 72.7bp (99th percentile), so yesterday’s stop at 71bp saved a further 0.5bp; it is cheap on value, but we stay out until the US long end steadies after the minutes. Paid 2Y closed at 1.984%, 3.4bp above our 1.95% exit; we stay out and would revisit nearer 1.85%. On the currency, the TWD Flow Regime Signal, still as of 30 December, is +0.33 and neutral (streak 19), below the ±0.5 trigger: foreign futures covering over five days (+1.66 z) and 20-day flows (+0.56 z) lean to a firmer TWD, the Taiex (−0.99 z) leans the other way and the TWD’s trend (+0.08 z) is flat. Today’s NT$21.47bn sale cuts five-day foreign buying to NT$11.3bn from NT$43.2bn and takes 20-day selling to NT$56.5bn from NT$35.3bn, which should pull the flow component lower when the file updates. Since March 2024 the signal has earned 321bp a year (Sharpe 0.8, t-stat 1.33). The walk-forward model, on the 5-day change in futures positioning, sits at −0.4, short USDTWD; out of sample it loses 30bp a year against 310bp for holding long USD for carry and 279bp for following 5-day foreign flows. We add no FX risk: the signal is neutral, the model has no out-of-sample edge, carry of 256bp a year favours long dollars and the NDF quotes are stale."
   ],
   "data": [
     {
@@ -67,20 +67,6 @@
       "impact": "Record 12th straight red; leading index turned down after revision"
     },
     {
-      "date": "28 Dec (US)",
-      "name": "US 2Y note auction",
-      "actual": "US$69bn at 4.864%; bid-to-cover 2.47",
-      "prior": "4.700%; 2.65",
-      "impact": "Highest since May 2024; weakest cover since March"
-    },
-    {
-      "date": "28 Dec (US)",
-      "name": "US 5Y note auction",
-      "actual": "US$70bn at 4.888%; bid-to-cover 2.26",
-      "prior": "4.719%; 2.37",
-      "impact": "Weakest cover since September; TWD 5Y +4.4bp"
-    },
-    {
       "date": "29 Dec",
       "name": "Taiex",
       "actual": "38,774.44 (+2.39%); foreigners +NT$22.44bn",
@@ -93,13 +79,6 @@
       "actual": "33.025 (TWD +0.6 cents)",
       "prior": "33.031",
       "impact": "Taipei turnover US$0.855bn (US$1.237bn with Yuanta, year low); fourth day of TWD gains"
-    },
-    {
-      "date": "29 Dec (US)",
-      "name": "US Treasuries and stocks",
-      "actual": "10Y +6bp to 5.096%; 30Y 5.5%; S&amp;P 500 −0.34%",
-      "prior": "—",
-      "impact": "Nasdaq −0.62%; SOX −1.94% to 9,634.80; TWD 15Y +2.7bp"
     },
     {
       "date": "30 Dec",
@@ -116,18 +95,46 @@
       "impact": "Range 32.998–33.124; turnover US$1.359bn (CNA); four-day TWD rally ends"
     },
     {
-      "date": "31 Dec (03:00 Taipei)",
+      "date": "30 Dec (US)",
       "name": "FOMC minutes, December meeting",
-      "actual": "Due",
-      "prior": "Hiked to 4.00–4.25%",
-      "impact": "FedWatch 83% odds of a January hike"
+      "actual": "Almost all saw inflation risks elevated and tilted up",
+      "prior": "Hiked to 4.00–4.25%, unanimous",
+      "impact": "FedWatch ~85% odds of a January hike; US 10Y ~5.06%, 30Y 5.475%"
+    },
+    {
+      "date": "30 Dec (US)",
+      "name": "US stocks",
+      "actual": "S&amp;P 500 −0.84%; Nasdaq −0.83%",
+      "prior": "—",
+      "impact": "Dow −0.98%; SOX −1.49%"
     },
     {
       "date": "31 Dec",
-      "name": "Last Taiwan trading day of 2026",
+      "name": "Taiex (year-end close)",
+      "actual": "38,835.27 (−0.62%); foreigners −NT$21.47bn",
+      "prior": "39,075.91",
+      "impact": "Range 38,490.02–39,039.16; TSMC −25 to 2,150; foreign futures net short −1,642 to 102,910; 2026 +34.08%, foreigners sold ~NT$3.5tn"
+    },
+    {
+      "date": "31 Dec",
+      "name": "USDTWD close (Taipei)",
+      "actual": "33.088 (TWD −3.8 cents)",
+      "prior": "33.05",
+      "impact": "Weakest year-end since 2003; turnover US$1.146bn; TWD −4.99% in 2026"
+    },
+    {
+      "date": "1 Jan",
+      "name": "Bond transaction tax suspension",
+      "actual": "Extended 10 years",
+      "prior": "—",
+      "impact": "Covers bonds and bond ETFs"
+    },
+    {
+      "date": "4 Jan",
+      "name": "Taiwan markets reopen",
       "actual": "Due",
       "prior": "—",
-      "impact": "Markets shut 1 Jan; TWD needs a close below 33 to avoid its first year-end above 33 in 11 years"
+      "impact": "Closed 1 Jan"
     },
     {
       "date": "Early Jan",
@@ -162,42 +169,42 @@
     {
       "bucket": "Front end (3M–2Y)",
       "view": "Rich",
-      "text": "2Y 1.960% (−0.6bp), 44th percentile; 3M 1.810% (unchanged) at a 1-year high after the reset. 3M–2Y at 15.0bp (7th percentile) prices about one more half-step over two years, in line with swaps pricing a hike by December 2027 but rich against six of eight economists expecting more; we stay out after the 13.5bp move since the hike and would pay again nearer 1.85%."
+      "text": "2Y 1.984% (+2.4bp), 51st percentile; 3M 1.810% (unchanged) and 1Y 1.903% (+1.3bp) at 1-year highs. 3M–2Y widened to 17.4bp (12th percentile), still pricing only about one more half-step over two years, in line with swaps but rich against six of eight economists expecting more; after a 15.9bp move since the hike we stay out and would pay again nearer 1.85%."
     },
     {
       "bucket": "Belly (5Y)",
       "view": "Rich",
-      "text": "5Y 2.182% (+0.3bp), 46th percentile and 23.2bp above its 1-year low; the 2s5s10s fly at −19.0bp (12th percentile, 9.7bp below its 1-year average) richened 0.3bp today as the 5Y lagged the 10Y. Still the richest point on the curve; we keep paying the fly."
+      "text": "5Y 2.208% (+2.7bp), 51st percentile and 25.5bp above its 1-year low; the 2s5s10s fly cheapened 0.8bp to −18.2bp but is still at the 15th percentile, 9.0bp below its 1-year average. Still the richest point on the curve; we keep paying the fly."
     },
     {
       "bucket": "10Y",
       "view": "Fair",
-      "text": "10Y 2.593% (+1.4bp), 72nd percentile; 2s10s 63.3bp (85th percentile) after steepening 2.0bp. Fair for a gradual-hike path, but the US 10-year near 5.10% keeps the pressure on the long side of the curve."
+      "text": "10Y 2.615% (+2.2bp), 76th percentile; 2s10s 63.1bp (84th percentile), little changed. Fair for a gradual-hike path, with the US 10-year near 5.06% after hawkish FOMC minutes."
     },
     {
       "bucket": "Long end (15Y)",
       "view": "Cheap",
-      "text": "15Y 2.904% (+2.7bp), 84th percentile; 5s15s at 72.2bp is at the 98th percentile of its 1-year range (39.6–74.4bp) and 14.2bp above its average. Cheap on value, but our flattener was stopped out today: we wait for the FOMC minutes and a steadier US long end before receiving again."
+      "text": "15Y 2.935% (+3.1bp), 86th percentile; 5s15s at 72.7bp is at the 99th percentile of its 1-year range (39.6–74.4bp) and 14.6bp above its average. Cheap on value, but we wait for a steadier US long end before receiving again after yesterday’s stop."
     }
   ],
   "trades": [
     {
       "name": "Pay the 2s5s10s fly (pay 5Y, receive 2Y and 10Y), DV01-weighted.",
-      "text": "Opened 21 Dec at −19.6bp; now −19.0bp, 0.6bp in the money, 0.3bp worse today as the 5Y rose 0.3bp against −0.6bp for the 2Y and +1.4bp for the 10Y. Target −13bp is 6.0bp away; stop at −24bp not hit (5.0bp away). Held: at the 12th percentile of its 1-year range (−24.8 to +2.5bp) and 9.7bp below its −9.3bp average the belly is still rich while swaps price only one more half-step and six of eight economists expect more. With the 5s15s flattener closed, this is now our only paid-5Y position.",
+      "text": "Opened 21 Dec at −19.6bp; now −18.2bp, 1.4bp in the money, 0.8bp better today as the 5Y rose 2.7bp against 2.4bp for the 2Y and 2.2bp for the 10Y. Target −13bp is 5.2bp away; stop at −24bp not hit (5.8bp away). Held: at the 15th percentile of its 1-year range (−24.8 to +2.5bp) and 9.0bp below its −9.3bp average the belly is still rich while swaps price only one more half-step and six of eight economists expect more.",
       "entry": "−19.6bp",
       "target": "−13bp",
       "stop": "−24bp"
     },
     {
       "name": "Flatten 5s15s: receive 15Y, pay 5Y, DV01-weighted (stopped 30 Dec).",
-      "text": "Opened 7 Dec at 64.6bp; closed at 72.2bp on 30 Dec, above the 71bp stop, for a 7.6bp loss, as the 15Y rose 2.7bp against 0.3bp for the 5Y with the US 10-year near 5.10%. We said a close above 71bp would mean term-premium pressure was overriding value, and we exit rather than widen the stop. The spread is at the 98th percentile and 14.2bp above its average, so we would look again after the FOMC minutes if the US long end steadies, not before.",
+      "text": "Opened 7 Dec at 64.6bp; closed at 72.2bp on 30 Dec, above the 71bp stop, for a 7.6bp loss. Today the spread rose another 0.5bp to 72.7bp (99th percentile, 14.6bp above its average), so the stop saved a further 0.5bp. Not re-entered: the 15Y rose 3.1bp after hawkish FOMC minutes, and we want the US long end to steady before receiving the long end again.",
       "entry": "64.6bp",
       "target": "55bp",
       "stop": "71bp (hit)"
     },
     {
       "name": "Pay 2Y TWD IRS (closed at target 21 Dec).",
-      "text": "Booked at 1.95% on 21 Dec for +10.1bp from the 1.849% entry (opened 7 Dec). Today the 2Y closed at 1.960%, 1.0bp above the exit. Not re-entered: 3M–2Y at 15.0bp is still low (7th percentile), but after a 13.5bp move since the hike and with the FOMC minutes and the chip bill ahead in thin year-end liquidity, we want a better entry; we would revisit nearer 1.85%.",
+      "text": "Booked at 1.95% on 21 Dec for +10.1bp from the 1.849% entry (opened 7 Dec). Today the 2Y closed at 1.984%, 3.4bp above the exit. Not re-entered: 3M–2Y at 17.4bp is still low (12th percentile), but after a 15.9bp move since the hike and with the chip bill and early-January data ahead we want a better entry; we would revisit nearer 1.85%.",
       "entry": "1.849%",
       "target": "1.95% (hit)",
       "stop": "1.85%"
