@@ -1,27 +1,41 @@
 {
-  "updated": "2026-12-30",
-  "updatedLabel": "Wed 30 Dec 2026, 20:00 SGT, covering the Wed 30 Dec CCDC close",
-  "headline": "The curve pivoted at 7Y: the front end made new lows (1Y −3.3bp to 1.004%, 2Y −3.2bp to 1.073%) while 10Y rose 2.8bp to 1.559%, so 2s10s steepened 5.9bp to 48.6bp and 7s10s hit a one-year high. 30Y rose only 1.0bp to 1.920% and 10s30s compressed to a new one-year low of 36.1bp, despite futures closing higher and a CNY 108.5bn PBOC injection. The 2Y short and the 10s30s steepener were both stopped; CDB−CGB 7Y is 5bp in our favour.",
+  "updated": "2026-12-31",
+  "updatedLabel": "Thu 31 Dec 2026, 20:00 SGT, covering the Thu 31 Dec CCDC close",
+  "headline": "A year-end funding squeeze hit the front end while the long end made new lows. 1Y rose 5.3bp to 1.056% as Shibor overnight jumped 10.4bp to 1.357%, despite a CNY 782bn PBOC net injection. 30Y fell 1.1bp to a one-year low of 1.909% and 10s30s compressed to 34.5bp, another one-year low; 10Y was up 0.5bp at 1.564%. December PMI came in at 49.5, as expected. NCD−CGB 1Y reached its 31bp target and the 2s10s flattener is 2.4bp in our favour.",
   "paras": [
-    "<b>Government curve: a bull steepener at the front and a sell-off at 10Y.</b> On the CCDC curve 10Y rose 2.76bp to 1.5589% (8th percentile), 6.8bp above its 1.4908% one-year low and 3.8bp higher on the week. The front end went the other way: 3M fell 5.80bp to 0.8734%, 6M 4.23bp to 1.000% and 1Y 3.34bp to 1.0035%, all one-year lows, and 2Y fell 3.16bp to 1.0729% (1st percentile). 3Y fell 1.11bp to 1.1435% and 5Y 1.49bp to 1.2449%; 7Y rose 0.29bp to 1.3389%. 2s10s steepened 5.92bp to 48.6bp (81st), its biggest one-day move in a year, and 7s10s widened 2.47bp to 22.0bp, a one-year high. 2s5s10s fell 2.58bp to −14.2bp (18th) and 5s7s10s 0.69bp to −12.6bp (1st). Futures did not confirm the 10Y move: at the 15:15 close TS was 102.848 (+0.02%), TF 107.205 (+0.05%), T 110.740 (+0.07%) on 105,148 lots against 79,579 on Tuesday, and TL 120.33 (+0.28%). At midday the 10Y 260016 was 0.4bp higher at 1.5190% (10jqka); its last CFETS trade, at 18:52, was 1.5325%, 1.75bp above Tuesday, so most of the cash weakness came after futures closed. CSI 300 rose 0.98% to 3,950.52.",
-    "<b>Long end: 30Y held near its low and 10s30s compressed again.</b> 30Y rose 1.00bp to 1.9200% (0th percentile), 1.0bp above Tuesday’s one-year low, 2.0bp lower on the week and 12.7bp lower on the month. 20Y rose 0.76bp to 1.9275%, 15Y 1.76bp to 1.8037% and 50Y 0.40bp to 2.0353%. With 10Y underperforming, 10s30s compressed 1.76bp to 36.1bp, another one-year low, and 30Y−20Y is −0.75bp (7th). The active 30Y 2600006 traded 0.3bp higher at 1.881%. TL traded 120.14–120.50 on 99,859 lots, up from 90,161. Year-end liquidity was generous: the PBOC ran CNY 211.5bn of overnight reverse repo at 1.25% against CNY 103bn maturing, a CNY 108.5bn net injection (Guandian), after Tuesday’s CNY 200bn 7-day and CNY 103bn overnight. On Tuesday DR001 was 1.249% and DR007 1.356% (Yicai via 21st Century). AAA 1Y NCD fell 1.0bp to 1.370%, a one-year low, but less than CGB 1Y, so NCD 1Y−CGB 1Y widened 2.34bp to 36.7bp (98th), 1.6bp below its one-year high. Year-end mark-to-market pressure is visible in wealth products: of 399 3–6-month pure fixed-income products, 63.2% lost money over the month to 23 Dec, with an average annualised −0.87% (21st Century, citing Nancai).",
-    "<b>Policy banks and credit: CDB tightened to CGBs at 10Y, AAA spreads tightened again.</b> CDB 10Y rose 1.05bp to 1.6153%, less than CGB, so CDB−CGB 10Y tightened 1.71bp to 5.6bp (26th), 4.7bp tighter on the week; the active 260205 was 0.15bp lower at 1.595%. CDB 3Y fell 0.38bp to 1.3157%, a one-year low, but CDB−CGB 3Y widened 0.73bp to 17.2bp (22nd); CDB 5Y was flat at 1.3538% and CDB−CGB 5Y widened 1.54bp to 10.9bp (14th). CDB 7Y fell 0.84bp to 1.5237%, so CDB−CGB 7Y tightened 1.13bp to 18.5bp (70th), still the cheapest point on the CDB curve. ADBC 10Y fell 0.37bp to 1.6337% and EXIM 10Y 0.37bp to 1.6278%, both one-year lows; ADBC−CDB 10Y tightened 1.42bp to 1.8bp (47th) and EXIM−CDB to 1.25bp (12th). ADBC 5Y fell 1.25bp to 1.3914%, a one-year low, while EXIM 5Y was flat at 1.3924%. In credit, MTN 3Y fell 1.68bp to 1.5949% and MTN 3Y−CGB tightened 0.57bp to 45.1bp (86th), 8.7bp tighter on the week; MTN 5Y fell 1.74bp to 1.6892% and its spread is 44.4bp (−0.25bp, 93rd). Bank senior 5Y fell 1.88bp to 1.5727% and bank 5Y−CGB 5Y is 32.8bp (−0.39bp, 96th). Huafa remains the stress point: Lianhe cut Huafa Group to AA+ from AAA on 11 Dec, three of its offshore bonds have been suspended in Hong Kong since 21 Dec, and Huafa Shares converted a CNY 11bn shareholder loan into perpetual debt (CLS, 22 Dec). Analysts quoted by 21st Century say only high grades have recovered and low-grade repricing is unfinished.",
-    "<b>Macro and signal: PMI on Thursday, trade-in funding extended, and the signal turned neutral.</b> The Ministry of Finance and five other departments extended four loan-interest subsidy policies to end-2027, and ultra-long special CGB funds for consumer trade-ins will be allocated directly to localities (Jin10 digest). Panda bond issuance passed CNY 310bn this year, a record. The December official PMI is due at 09:30 on Thursday 31 Dec after November manufacturing at 49.4; Shanghai is closed 1–3 Jan. CNY FX swaps imply 1.380% at 1Y, 4.5bp lower and 37.7bp above CGB 1Y; 1Y points are −2,148 and spot USD/CNY is 6.6662 from 6.6732. The swap spot date has rolled to 4 Jan and the USD rates are Tuesday’s, so the 0.89% 1M implied yield is a year-end turn effect, not a funding signal. The Bond Rotation Signal fell to −0.01 from 0.33, its twelfth day below 0.5 and in the neutral band, as the yield-trend component dropped to −1.00 from 0.20 and equity momentum eased to 0.52 from 0.80; margin flow rose to 0.20 from 0.09. Scoring the ideas: short CGB 2Y was stopped at 1.10% as 2Y fell 3.2bp to 1.073%, locking in 3.7bp from the 1.063% entry. The 10s30s steepener was stopped at 36.5bp as 10s30s compressed to 36.1bp, a 2.3bp loss from 38.8bp. CDB−CGB 7Y is 18.5bp, 5.0bp in our favour from 23.5bp and 2.5bp from the 16bp target."
+    "<b>Government curve: the front end gave back the year-end rally.</b> On the CCDC curve 1Y rose 5.29bp to 1.0564% (4th percentile), 5.3bp above Wednesday’s one-year low, and 2Y rose 2.92bp to 1.1021% (3rd). 3Y rose 2.45bp to 1.1680% (6th) and is 4.7bp higher on the week; 5Y rose 1.88bp to 1.2637% (3rd). Further out the moves were smaller: 7Y +0.45bp to 1.3434% (4th) and 10Y +0.52bp to 1.5641% (9th), 7.3bp above its 1.4908% one-year low and 2.7bp higher on the week. The broker screen agreed: the 1Y benchmark was 6bp higher and the active 10Y 0.55bp lower at 1.5375% at 16:30 (24TopNews). 2s10s flattened 2.40bp to 46.2bp (59th), close to its one-year median of 44.9bp. 7s10s is 22.1bp, a one-year high again, and 5s7s10s fell 1.50bp to −14.1bp, a one-year low, so 7Y is still the rich point. 2s5s10s is −13.9bp (20th). Futures fell across the strip into the holiday: TS closed at 102.800 (−0.05%), TF 107.075 (−0.12%), T 110.525 (−0.19%) on 119,768 lots against 105,148 on Wednesday, and TL 119.68 (−0.54%). CSI 300 rose 0.89% to 3,985.80.",
+    "<b>Long end: 30Y made a new low in cash while TL sold off.</b> 30Y fell 1.07bp to 1.9093%, a one-year low, 3.9bp lower on the week and 12.9bp lower on the month. 50Y fell 1.60bp to 2.0193%, also a one-year low; 20Y fell 0.19bp to 1.9256% and 15Y rose 0.17bp to 1.8054%. 10s30s compressed 1.59bp to 34.5bp, a third straight one-year low and 14.2bp tighter on the month, and 30Y is now 1.6bp below 20Y (2nd percentile). The signals do not agree: TL fell 0.54% on 144,118 lots, its heaviest volume of the week, and the active 30Y traded 0.2bp higher at 1.911% (24TopNews), so the CCDC close overstates the day’s long-end bid. Funding tightened over the turn even as the PBOC added cash. It ran CNY 993.5bn of overnight reverse repo against CNY 211.5bn maturing, a CNY 782bn net injection, and CNY 775.5bn net for the week (Guandian). By 16:00 DR001 was 1.34% and DR007 1.51%, up from 1.24% and 1.38% on Wednesday (Economic Information Daily via Sina), and Shibor overnight rose 10.43bp to 1.3573%, its highest since July. Monday brings CNY 993.5bn of overnight repo maturities, and on Tuesday CNY 200bn of 7-day and CNY 1.2tn of 89-day outright reverse repo fall due.",
+    "<b>Policy banks and credit: the policy-bank front end cheapened and AAA MTN 3Y kept tightening.</b> Policy-bank paper sold off more than CGBs out to 7Y. CDB 3Y rose 2.77bp to 1.3434% and CDB 5Y 2.51bp to 1.3789%, so CDB−CGB 3Y widened 0.32bp to 17.5bp (25th) and 5Y 0.63bp to 11.5bp (21st). ADBC 5Y rose 3.74bp to 1.4288% and EXIM 5Y 3.75bp to 1.4299%. CDB 7Y rose 1.80bp to 1.5417%, and CDB−CGB 7Y widened 1.35bp to 19.8bp (77th), still the cheapest point on the CDB curve. At 10Y, CDB rose 0.67bp to 1.6220% (2nd) and CDB−CGB 10Y is 5.8bp (+0.15bp, 28th); the active CDB 10Y was at 1.6175% (24TopNews). ADBC 10Y rose 0.75bp to 1.6412% and EXIM 10Y 0.75bp to 1.6353%; ADBC−CDB 10Y is 1.9bp (48th) and EXIM−CDB 1.3bp (12th). AAA 1Y NCD fell 0.5bp to 1.365%, a one-year low, while CGB 1Y sold off, so NCD 1Y−CGB 1Y tightened 5.79bp to 30.9bp (76th). MTN 3Y fell 0.48bp to 1.5901%, and MTN 3Y−CGB tightened 2.93bp to 42.2bp (60th), 9.7bp tighter on the week. MTN 5Y lagged: it rose 0.75bp to 1.6967%, and its spread is 43.3bp (−1.13bp, 92nd), only 2.2bp tighter on the week. Bank senior 5Y−CGB is 31.7bp (−1.13bp, 94th). Huafa is still the stress point. Huafa Group and Huafa Shares paid four public bonds totalling CNY 3.48bn in December, and Huafa-system bonds outstanding were about CNY 109.8bn as of 22 Dec, about CNY 26.7bn of them maturing in 2027 (Debon Securities via Sina, 24 Dec).",
+    "<b>Macro and signal: PMI in line, the signal still neutral.</b> The NBS December manufacturing PMI rose to 49.5 from 49.4, matching consensus and the third month below 50 (FXStreet); the composite output index rose to 50.4 from 50.0, its highest since September (Trading Economics). The RatingDog manufacturing PMI is due at 09:45 on Monday 4 Jan, after 51.6 in November. Shanghai is closed 1–3 Jan. CNY FX swaps imply 1.445% at 1Y, 6.5bp higher and 38.9bp above CGB 1Y. 1M implied rose to 1.424% from 0.888% as the year-end turn effect unwound; 1Y points are −2,130 and spot USD/CNY is 6.6696 from 6.6662. The Bond Rotation Signal fell to −0.12 from 0.00, its thirteenth day below 0.5 and still in the neutral band. The yield-trend component held at −0.95 and equity momentum eased to 0.21 from 0.52; the ETF-turnover component fell to −0.04 from 0.21. Margin flow rose to 0.31, but the margin balance has not updated since Wednesday. Scoring the ideas: NCD 1Y−CGB 1Y reached its 31bp target at 30.9bp, a 5.8bp gain from the 36.7bp entry, and we close it. The 2s10s flattener is at 46.2bp, 2.4bp in our favour from 48.6bp and 1.7bp from target. CDB−CGB 7Y widened to 19.8bp; that is still 3.7bp in our favour from 23.5bp, but only 0.7bp from the 20.5bp stop."
   ],
   "data": [
+    {
+      "date": "31 Dec",
+      "name": "NBS December PMI",
+      "actual": "Manufacturing 49.5; composite 50.4",
+      "prior": "Manufacturing 49.4; composite 50.0",
+      "impact": "In line with the 49.5 consensus; a third month below 50. Front-end CGBs sold off on funding, not on the data."
+    },
+    {
+      "date": "31 Dec",
+      "name": "PBOC overnight reverse repo",
+      "actual": "CNY 993.5bn",
+      "prior": "CNY 211.5bn maturing",
+      "impact": "CNY 782bn net injection (CNY 775.5bn for the week), but DR001 rose to 1.34%, DR007 to 1.51% and Shibor O/N to 1.3573%."
+    },
+    {
+      "date": "31 Dec",
+      "name": "CGB 1Y, 10Y, 30Y and futures",
+      "actual": "CCDC 1Y 1.056% (+5.29bp), 10Y 1.564% (+0.52bp), 30Y 1.909% (−1.07bp); T 110.525, TL 119.68",
+      "prior": "1Y 1.004%, 10Y 1.559%, 30Y 1.920%; T 110.740, TL 120.33",
+      "impact": "2s10s −2.4bp to 46.2bp; 10s30s 34.5bp, a one-year low; TL −0.54%."
+    },
     {
       "date": "30 Dec",
       "name": "PBOC overnight reverse repo",
       "actual": "CNY 211.5bn at 1.25%",
       "prior": "CNY 103bn maturing",
-      "impact": "CNY 108.5bn net injection; 1Y CGB fell 3.3bp to 1.004%, a one-year low."
-    },
-    {
-      "date": "30 Dec",
-      "name": "CGB 10Y, 30Y and futures",
-      "actual": "CCDC 10Y 1.559% (+2.76bp), 30Y 1.920% (+1.00bp); T 110.740, TL 120.33",
-      "prior": "10Y 1.531%, 30Y 1.910%; T 110.660, TL 120.00",
-      "impact": "2s10s +5.9bp to 48.6bp; 10s30s 36.1bp, a one-year low; futures rose."
+      "impact": "CNY 108.5bn net injection; 1Y CGB at a one-year low of 1.004%."
     },
     {
       "date": "30 Dec",
@@ -32,17 +46,10 @@
     },
     {
       "date": "29 Dec",
-      "name": "PBOC 7-day and overnight reverse repo",
-      "actual": "CNY 200bn 7-day; CNY 103bn overnight at 1.25%",
-      "prior": "CNY 400bn 14-day and CNY 56bn overnight maturing",
-      "impact": "CNY 153bn net drain; DR001 1.249%, DR007 1.356%."
-    },
-    {
-      "date": "29 Dec",
       "name": "Futures exchanges: CGBs as margin",
       "actual": "Collateral discount 90%, fee zero",
       "prior": "80% discount",
-      "impact": "Supports futures demand; TL volume rose to 99,859 lots on 30 Dec."
+      "impact": "Supports futures demand; TL volume rose to 144,118 lots on 31 Dec."
     },
     {
       "date": "25 Dec",
@@ -52,13 +59,6 @@
       "impact": "A sharper warning on the long-end rally; no cut announced. Policy rate 1.25%."
     },
     {
-      "date": "25 Dec",
-      "name": "PBOC 1Y MLF",
-      "actual": "CNY 200bn",
-      "prior": "CNY 400bn maturing",
-      "impact": "Net medium-term liquidity flat in December with outright reverse repo (Yicai)."
-    },
-    {
       "date": "27 Dec",
       "name": "Industrial profits",
       "actual": "Nov +4.9% y/y; Jan–Nov +14.8%",
@@ -66,94 +66,87 @@
       "impact": "Sharp monthly slowdown; supports the long-end rally."
     },
     {
-      "date": "22 Dec",
-      "name": "Huafa Shares shareholder loan",
-      "actual": "CNY 11bn converted to perpetual debt",
+      "date": "Dec",
+      "name": "Huafa public bond payments",
+      "actual": "Four bonds, CNY 3.48bn, paid",
       "prior": "Huafa Group cut to AA+ by Lianhe on 11 Dec",
-      "impact": "Low-grade stress contained; AAA MTN 3Y−CGB 45.1bp, 8.7bp tighter on the week."
+      "impact": "About CNY 26.7bn of Huafa public bonds mature in 2027; AAA MTN 3Y−CGB still tightened to 42.2bp."
     },
     {
-      "date": "15 Dec",
-      "name": "November activity: IP / retail / FAI",
-      "actual": "IP 4.6% y/y; retail 0.5%; FAI −8.9% ytd",
-      "prior": "Oct 4.8% / 0.4% / −8.1% ytd",
-      "impact": "A miss on every line."
-    },
-    {
-      "date": "31 Dec",
-      "name": "December official PMI (09:30)",
+      "date": "4 Jan",
+      "name": "RatingDog December manufacturing PMI (09:45)",
       "actual": "–",
-      "prior": "Nov manufacturing 49.4",
-      "impact": "A third sub-50 reading would support Q1 easing calls; Shanghai closed 1–3 Jan."
+      "prior": "Nov 51.6",
+      "impact": "First data after the holiday; Shanghai closed 1–3 Jan."
     },
     {
-      "date": "5–25 Jan",
-      "name": "PBOC outright reverse repo and MLF maturities",
+      "date": "4–5 Jan",
+      "name": "PBOC maturities",
       "actual": "–",
-      "prior": "About CNY 1.2tn and 1.4tn of outright reverse repo and CNY 900bn of MLF on 5, 15 and 25 Jan",
-      "impact": "Rollover sizes will show whether the PBOC keeps net medium-term liquidity flat."
+      "prior": "CNY 993.5bn overnight (Mon); CNY 200bn 7-day and CNY 1.2tn 89-day outright reverse repo (Tue)",
+      "impact": "Rollover sizes will show whether the PBOC keeps the front end supported after the turn."
     },
     {
       "date": "Q1 2027",
       "name": "Local government bond plans",
       "actual": "About CNY 1.30tn across 24 provinces; over CNY 450bn in January",
       "prior": "–",
-      "impact": "Early-year supply for the 10–30Y sector with 10s30s at 36.1bp."
+      "impact": "Early-year supply for the 10–30Y sector with 10s30s at 34.5bp."
     }
   ],
   "buckets": [
     {
       "bucket": "1–3Y CGB",
       "view": "Rich",
-      "text": "3M 0.873%, 6M 1.000% and 1Y 1.004% are one-year lows, with 1Y 24.7bp below the 1.25% policy rate; 2Y fell 3.2bp to 1.073% (1st percentile) and 3Y 1.1bp to 1.144% (4th). A CNY 108.5bn injection into year-end drove the rally. Levels price an early cut; NCD 1Y is 36.7bp over CGB 1Y (98th), so bills are rich even against bank paper."
+      "text": "1Y rose 5.3bp to 1.056% and 2Y 2.9bp to 1.102%, but both are still at the 4th and 3rd percentiles, and 1Y is 19.4bp below the 1.25% policy rate. The sell-off came from the year-end funding squeeze (DR007 1.51%, Shibor O/N 1.357%), not the data. NCD 1Y−CGB 1Y fell to 30.9bp (76th), so bills are less rich to bank paper than on Wednesday."
     },
     {
       "bucket": "5–7Y CGB",
       "view": "Rich",
-      "text": "5Y 1.245% (2nd percentile) and 7Y 1.339% (3rd). 7Y was the pivot of today’s move: 5s7s10s fell to −12.6bp (1st percentile) and 7s10s widened to 22.0bp, a one-year high, so 7Y is rich to 10Y."
+      "text": "5Y 1.264% (3rd percentile) and 7Y 1.343% (4th). 5s7s10s fell to −14.1bp, a one-year low, and 7s10s is 22.1bp, a one-year high, so 7Y is the richest point on the curve."
     },
     {
       "bucket": "10Y CGB",
       "view": "Cheap",
-      "text": "1.559% (+2.8bp, 8th percentile), 6.8bp above the one-year low and the weakest point on the curve today. 2s10s is 48.6bp (81st) against a one-year median of 44.9bp, and 7s10s is at a one-year high. T rose 0.07% to 110.740, so futures did not follow the late cash sell-off."
+      "text": "1.564% (+0.5bp, 9th percentile), 7.3bp above the one-year low and 2.7bp higher on the week, while 30Y and 7Y are near their lows. 2s10s is back to 46.2bp (59th) against a one-year median of 44.9bp. T fell 0.19% to 110.525."
     },
     {
       "bucket": "20–30Y CGB",
       "view": "Rich",
-      "text": "30Y 1.920% and 20Y 1.928% (both 0th percentile), 1.0bp and 0.8bp above Tuesday’s lows. 10s30s is 36.1bp, a one-year low, and 30Y is 0.75bp below 20Y. 12.7bp of 30Y rally in a month has come with a PBOC warning on irrational trading and about CNY 1.30tn of Q1 local supply ahead."
+      "text": "30Y 1.909% and 50Y 2.019% are one-year lows; 20Y is 1.926% (0th percentile). 10s30s is 34.5bp, a one-year low, and 30Y is 1.6bp below 20Y. TL fell 0.54% on the heaviest volume of the week, and about CNY 1.30tn of Q1 local supply is ahead."
     },
     {
       "bucket": "Policy banks 5–10Y",
       "view": "Rich",
-      "text": "CDB 3Y (1.316%), ADBC 5Y (1.391%), ADBC 10Y (1.634%) and EXIM 10Y (1.628%) are at one-year lows; CDB 5Y (1.354%) is 0.05bp above its low. CDB−CGB 5Y is 10.9bp (14th) and 10Y 5.6bp (26th), the latter tightened by the CGB sell-off. 7Y at 18.5bp (70th) is the only point that is not rich."
+      "text": "CDB 10Y 1.622% (2nd percentile) and CDB−CGB 10Y 5.8bp (28th) are still rich. The 5Y sector cheapened by 2.5–3.8bp on funding, and CDB−CGB 5Y is 11.5bp (21st). 7Y at 19.8bp (77th) is the only cheap point."
     },
     {
       "bucket": "AAA bank and MTN 3–5Y",
       "view": "Cheap",
-      "text": "Bank 5Y−CGB is 32.8bp (96th) and MTN 5Y−CGB 44.4bp (93rd). MTN 3Y−CGB tightened 0.6bp to 45.1bp (86th), 8.7bp on the week. High grades keep tightening while Huafa-linked stress stays in lower-rated names, so AAA carry is still wide."
+      "text": "Bank 5Y−CGB is 31.7bp (94th) and MTN 5Y−CGB 43.3bp (92nd). MTN 3Y−CGB has tightened 9.7bp on the week to 42.2bp (60th) and is no longer cheap, so the value has moved to 5Y."
     }
   ],
   "trades": [
     {
+      "name": "CGB 2s10s flattener (DV01-neutral).",
+      "text": "Entry 48.6bp, now 46.2bp, 2.4bp in our favour after the front end sold off 2.9bp at 2Y against +0.5bp at 10Y. The target of 44.5bp is near the one-year median of 44.9bp and is 1.7bp away. We lower the stop to breakeven at 48.6bp. The risk is a front-end rally on Monday if the PBOC rolls the CNY 993.5bn of overnight repo.",
+      "entry": "48.6bp",
+      "target": "44.5bp",
+      "stop": "48.6bp"
+    },
+    {
       "name": "Buy CDB 7Y, sell CGB 7Y.",
-      "text": "Entry 23.5bp, now 18.5bp, 5.0bp in our favour after tightening 1.1bp today. CDB 7Y fell 0.8bp while CGB 7Y rose 0.3bp, and 7Y (70th percentile) is still the cheapest point on the CDB curve. Target 16bp is 2.5bp away; we lower the stop to 20.5bp to lock in 3bp.",
+      "text": "Entry 23.5bp, now 19.8bp, 3.7bp in our favour, but the spread widened 1.35bp today as CDB 7Y rose 1.8bp against 0.45bp for CGB 7Y. 7Y (77th percentile) is still the cheapest point on the CDB curve. We keep the 20.5bp stop, 0.7bp away, which would lock in 3bp; target 16bp.",
       "entry": "23.5bp",
       "target": "16bp",
       "stop": "20.5bp"
     },
     {
-      "name": "CGB 2s10s flattener (DV01-neutral).",
-      "text": "New. Entry 48.6bp (81st percentile) after a 5.9bp steepening in one session, against a one-year median of 44.9bp. The 10Y leg sold off in cash after futures closed higher (T +0.07%), so we expect part of the move to reverse. A strong PMI on Thursday is the main risk.",
-      "entry": "48.6bp",
-      "target": "44.5bp",
-      "stop": "51.5bp"
-    },
-    {
-      "name": "Buy AAA 1Y NCD, sell CGB 1Y.",
-      "text": "New. Entry 36.7bp, 98th percentile and 1.6bp below the one-year high, against a one-year median of 27.2bp. CGB bills rallied 3.3bp into year-end while NCDs lagged by 2.3bp. After last year-end the spread rose to 36.9bp in mid-January before falling to 29.5bp by end-January, so the stop allows for a January squeeze.",
-      "entry": "36.7bp",
-      "target": "31bp",
-      "stop": "39.5bp"
+      "name": "Buy AAA MTN 5Y, sell CGB 5Y.",
+      "text": "New. Entry 43.3bp, at the 92nd percentile against a one-year median of 36.1bp. MTN 3Y−CGB has tightened 9.7bp this week to 42.2bp, but 5Y has tightened only 2.2bp, so 5Y spreads are now wider than 3Y. Huafa-linked stress is in lower grades; the stop sits below the 52.5bp one-year high.",
+      "entry": "43.3bp",
+      "target": "39bp",
+      "stop": "46.5bp"
     }
   ]
 }
