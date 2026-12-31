@@ -1,22 +1,20 @@
 irs E: 776 days 2023-11-01..2026-12-30 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
-irs B: 776 days 2023-11-01..2026-12-30 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
-irs I: 776 days 2023-11-01..2026-12-30 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+irs B: 777 days 2023-11-01..2026-12-31 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+irs I: 777 days 2023-11-01..2026-12-31 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
 ndf E: 776 days 2023-11-01..2026-12-30 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
-  [curves took 6s]
-Yahoo TWD=X: 1299 days to 2026-12-30, last 33.042, dividends 0
-Yahoo ^TWII: 1210 days to 2026-12-29, last 38774.441, dividends 0
-Yahoo 2330.TW: 1210 days to 2026-12-29, last 2140.000, dividends 20
-TWSE taiex patch: added ['2026-12-30'] (Yahoo lagging)
-TWSE tsmc patch: added ['2026-12-30'] (Yahoo lagging)
-  [<lambda> took 10s]
-TAIFEX 2330 futures: 28 rows for 20261229
+  [curves took 7s]
+Yahoo TWD=X: 1299 days to 2026-12-31, last 33.063, dividends 0
+Yahoo ^TWII: 1211 days to 2026-12-31, last 38913.250, dividends 0
+Yahoo 2330.TW: 1211 days to 2026-12-31, last 2155.000, dividends 20
+  [<lambda> took 0s]
+TAIFEX 2330 futures: 31 rows for 20261230
   [tsmc_futures took 2s]
 FRED DGS1MO failed: The read operation timed out
-US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-29
-  [fred took 29s]
+US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-30
+  [fred took 28s]
 USD/NTD reference: 776 days to 2026-12-30
   [fxref took 2s]
 TWSE FINI: 768 days to 2026-12-30 (units: NT$100m)
-  [fini took 0s]
+  [fini took 4s]
 TAIFEX inst raw: (2178, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
-  [fut_inst took 2s]
+  [fut_inst took 4s]
