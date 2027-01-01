@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#dots">Dot plot</a><a href="#prices">Live futures</a><a href="#strip">SOFR strip</a><a href="#curve">Strip curve</a><a href="#path">Fed path</a><a href="#lab">Forecast lab</a><a href="#spreads">Spreads</a><a href="#history">History</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#dots">Dot plot</a><a href="#prices">Live futures</a><a href="#rangetrades">Range trades</a><a href="#strip">SOFR strip</a><a href="#curve">Strip curve</a><a href="#path">Fed path</a><a href="#lab">Forecast lab</a><a href="#spreads">Spreads</a><a href="#history">History</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -88,7 +88,18 @@
   <details class="more"><summary>How prices update</summary><p id="fq-note"></p><p id="data-when"></p></details>
 </div></section>
 
-<section class="band" id="strip"><div class="wrap">
+<section class="band" id="rangetrades"><div class="wrap">
+  <div class="head"><h2>Range trades</h2><p>SOFR futures, spreads and packs that have held the same floor and ceiling for about six months and have just turned at one edge.</p></div>
+  <div class="rt-status" id="rtStatus"><b>Loading…</b></div>
+  <div class="rt-grid">
+    <div class="rt-list" id="rtList"></div>
+    <div class="rt-plate"><div class="cap" id="rtCap"></div><div id="rtChart"></div></div>
+  </div>
+  <p class="rt-rec" id="rtRec"></p>
+  <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+</div></section>
+
+<section class="band paperband" id="strip"><div class="wrap">
   <div class="head"><h2>Every listed SOFR future</h2><p>The implied rate is 100 minus the price, so a falling price means a rising rate. Pick a row to chart it.</p></div>
   <div class="bar">
     <div class="seg" id="strip-set"></div>
@@ -98,7 +109,7 @@
   <details class="more"><summary>How changes are measured</summary><p>3-month (SR3) and 1-month (SR1) SOFR futures, with 30-day Fed funds (ZQ) for comparison. One tick of 0.005 is 0.5bp, worth $12.50 on SR3 and $20.84 on SR1. DTD compares with the previous session's close, WTD with last Friday, MTD with the last session of the previous month. Yield changes are in basis points (red = yields higher, prices lower). Reference period is the window of daily SOFR the contract settles on. </p></details>
 </div></section>
 
-<section class="band paperband" id="curve"><div class="wrap">
+<section class="band" id="curve"><div class="wrap">
   <div class="head"><h2>Strip curve</h2><p>Implied rates along the strip today against an earlier date, with the change underneath.</p></div>
   <figure class="plate sheet">
     <figcaption><span><b>SOFR strip</b>, implied rate %</span><span class="seg" id="curve-cmp"></span></figcaption>
@@ -108,7 +119,7 @@
   </figure>
 </div></section>
 
-<section class="band" id="path"><div class="wrap">
+<section class="band paperband" id="path"><div class="wrap">
   <div class="head"><h2>Market-implied Fed path</h2><p>The policy rate that SOFR futures price after every Fed meeting.</p></div>
   <figure class="plate sheet">
     <figcaption><span><b>Fed funds target midpoint</b> priced after each meeting, %</span><span class="seg" id="path-cmp"></span></figcaption>
@@ -124,7 +135,7 @@
   <details class="more"><summary>How the path is built</summary><p>A least-squares step path fitted to all SR1 and SR3 prices, net of the gap between SOFR and the target, compounding and convexity. Fed funds futures are shown as a cross-check.</p><p id="path-cap"></p></details>
 </div></section>
 
-<section class="band paperband" id="lab"><div class="wrap">
+<section class="band" id="lab"><div class="wrap">
   <div class="head"><h2>Forecast lab: our path against the market's</h2><p>Pick a scenario or build your own, meeting by meeting. Every SOFR future is repriced on that path.</p></div>
   <div class="lab">
     <div class="ctl">
@@ -149,13 +160,13 @@
   <details class="more"><summary>How fair value works</summary><p>Fair value is the futures price implied by the selected path: compounded daily SOFR at the path plus today's SOFR–target spread, with the same convexity adjustment as the bootstrap. It is a pure-expectations value, so it ignores term premium; back-month contracts usually look cheap on this basis because forwards carry a risk premium. P&amp;L is per long contract held to expiry at today's price.</p></details>
 </div></section>
 
-<section class="band" id="spreads"><div class="wrap">
+<section class="band paperband" id="spreads"><div class="wrap">
   <div class="head"><h2>Calendar spreads, packs and flies</h2><p>How the market trades the cycle. z-scores compare today with the past three months. Pick a row to chart it.</p></div>
   <div class="scroll"><table id="t-spreads"><thead></thead><tbody></tbody></table></div>
   <details class="more"><summary>How to read spreads and packs</summary><p>A positive 1-year calendar means the strip prices higher rates a year out; a negative one means cuts are priced. Spreads and flies are in price basis points (100 × price difference); buy the spread = buy the first leg, sell the second. Packs are the average implied rate of four consecutive quarterlies: whites are the first four, reds the second year, greens the third, blues the fourth. </p></details>
 </div></section>
 
-<section class="band paperband" id="history"><div class="wrap">
+<section class="band" id="history"><div class="wrap">
   <div class="head"><h2>History</h2><p>Any contract or spread over time, with a 20-day average and two-standard-deviation bands.</p></div>
   <figure class="plate sheet">
     <figcaption><span id="hist-title"><b>SR3</b></span><span class="seg" id="hist-range"></span></figcaption>
@@ -170,7 +181,7 @@
   </figure>
 </div></section>
 
-<section class="band" id="method"><div class="wrap">
+<section class="band paperband" id="method"><div class="wrap">
   <div class="head"><h2>Method and sources</h2></div>
   <div class="wt">
     <div><b>Prices and fixings</b><span>TradingView's delayed CME feed for the latest price and daily change. History is the last trade of each CME session from Yahoo Finance hourly bars, so it can differ from settlement by a tick. SOFR and EFFR: Federal Reserve Bank of New York. Treasury yields: US Treasury par curve.</span></div>
@@ -191,5 +202,6 @@
 <script src="model.js?v=2"></script>
 <script src="rates.js?v=3"></script>
 <script src="dots.js?v=2"></script>
+<script src="range.js?v=1"></script>
 </body>
 </html>

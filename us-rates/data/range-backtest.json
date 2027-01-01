@@ -1,0 +1,60 @@
+{
+  "run": "2027-01-01",
+  "from": "2025-12-10",
+  "to": "2026-12-31",
+  "instruments": 49,
+  "all": {
+    "n": 48,
+    "days": 22,
+    "win": 0.375,
+    "stop": 0.5833,
+    "avg": -4.54,
+    "avgWin": 14.58,
+    "avgLoss": -16.02
+  },
+  "futures": {
+    "n": 33,
+    "days": 15,
+    "win": 0.2121,
+    "stop": 0.7576,
+    "avg": -7.36,
+    "avgWin": 29.64,
+    "avgLoss": -17.32
+  },
+  "spreads": {
+    "n": 15,
+    "days": 9,
+    "win": 0.7333,
+    "stop": 0.2,
+    "avg": 1.65,
+    "avgWin": 5,
+    "avgLoss": -7.56
+  },
+  "cal": {
+    "n": 10,
+    "days": 7,
+    "win": 0.7,
+    "stop": 0.2,
+    "avg": 0.95,
+    "avgWin": 4.64,
+    "avgLoss": -7.67
+  },
+  "fly": {
+    "n": 1,
+    "days": 1,
+    "win": 1,
+    "stop": 0,
+    "avg": 3.5,
+    "avgWin": 3.5,
+    "avgLoss": 0
+  },
+  "packsp": {
+    "n": 4,
+    "days": 4,
+    "win": 0.75,
+    "stop": 0.25,
+    "avg": 2.94,
+    "avgWin": 6.33,
+    "avgLoss": -7.25
+  }
+}
