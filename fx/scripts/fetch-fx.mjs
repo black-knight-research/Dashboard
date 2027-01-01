@@ -43,6 +43,25 @@ const ITEMS = [
   ["audjpy", "AUD/JPY", "cross", 3, "AUDJPY=", "FX_IDC:AUDJPY", "AUD", "JPY"],
   ["eurgbp", "EUR/GBP", "cross", 5, "EURGBP=", "FX_IDC:EURGBP", "EUR", "GBP"],
   ["eurchf", "EUR/CHF", "cross", 5, "EURCHF=", "FX_IDC:EURCHF", "EUR", "CHF"],
+  ["gbpjpy", "GBP/JPY", "cross", 3, "GBPJPY=", "FX_IDC:GBPJPY", "GBP", "JPY"],
+  ["cadjpy", "CAD/JPY", "cross", 3, "CADJPY=", "FX_IDC:CADJPY", "CAD", "JPY"],
+  ["chfjpy", "CHF/JPY", "cross", 3, "CHFJPY=", "FX_IDC:CHFJPY", "CHF", "JPY"],
+  ["nzdjpy", "NZD/JPY", "cross", 3, "NZDJPY=", "FX_IDC:NZDJPY", "NZD", "JPY"],
+  ["sgdjpy", "SGD/JPY", "cross", 3, "SGDJPY=", "FX_IDC:SGDJPY", "SGD", "JPY"],
+  ["euraud", "EUR/AUD", "cross", 5, "EURAUD=", "FX_IDC:EURAUD", "EUR", "AUD"],
+  ["eurcad", "EUR/CAD", "cross", 5, "EURCAD=", "FX_IDC:EURCAD", "EUR", "CAD"],
+  ["eurnzd", "EUR/NZD", "cross", 5, "EURNZD=", "FX_IDC:EURNZD", "EUR", "NZD"],
+  ["eursgd", "EUR/SGD", "cross", 5, "EURSGD=", "FX_IDC:EURSGD", "EUR", "SGD"],
+  ["gbpaud", "GBP/AUD", "cross", 5, "GBPAUD=", "FX_IDC:GBPAUD", "GBP", "AUD"],
+  ["gbpcad", "GBP/CAD", "cross", 5, "GBPCAD=", "FX_IDC:GBPCAD", "GBP", "CAD"],
+  ["gbpchf", "GBP/CHF", "cross", 5, "GBPCHF=", "FX_IDC:GBPCHF", "GBP", "CHF"],
+  ["gbpnzd", "GBP/NZD", "cross", 5, "GBPNZD=", "FX_IDC:GBPNZD", "GBP", "NZD"],
+  ["audcad", "AUD/CAD", "cross", 5, "AUDCAD=", "FX_IDC:AUDCAD", "AUD", "CAD"],
+  ["audchf", "AUD/CHF", "cross", 5, "AUDCHF=", "FX_IDC:AUDCHF", "AUD", "CHF"],
+  ["audnzd", "AUD/NZD", "cross", 5, "AUDNZD=", "FX_IDC:AUDNZD", "AUD", "NZD"],
+  ["nzdcad", "NZD/CAD", "cross", 5, "NZDCAD=", "FX_IDC:NZDCAD", "NZD", "CAD"],
+  ["nzdchf", "NZD/CHF", "cross", 5, "NZDCHF=", "FX_IDC:NZDCHF", "NZD", "CHF"],
+  ["cadchf", "CAD/CHF", "cross", 5, "CADCHF=", "FX_IDC:CADCHF", "CAD", "CHF"],
 ];
 // Short-dated government yields per currency, for carry: [ccy, CNBC symbol or null, TradingView symbols].
 // Two TradingView symbols = the average of the 1-year and 3-year yields, used where no 2-year is quoted.
@@ -174,20 +193,6 @@ for (const [k, name, grp, dp, cn, tvs, base, quote] of ITEMS) {
   const live = newer(cq[cn], tq[tvs]) || byK[k]?.live || null;
   items.push({ k, name, grp, dp, base, quote, cn, tv: tvs, live, hist });
 }
-// Real daily candles for the crosses the page otherwise derives from two dollar pairs; used by the range-trade scan
-const CROSS = ["AUD/NZD", "AUD/CAD", "EUR/SGD", "CHF/JPY", "GBP/JPY", "GBP/CHF", "EUR/AUD", "CAD/JPY", "SGD/JPY"];
-const oldX = Object.fromEntries((load("crosses.json", {}).items || []).map((x) => [x.name, x])), crosses = [];
-for (const name of CROSS) {
-  const [base, quote] = name.split("/"), h0 = oldX[name]?.hist;
-  const m = new Map((h0?.d || []).map((d, i) => [d, [h0.o[i], h0.h[i], h0.l[i], h0.c[i]]]));
-  for (const [d, v] of await bars(`${base}${quote}=`)) m.set(d, v);
-  fixBars(m);
-  const d = [...m.keys()].sort().slice(-1300), col = (i) => d.map((x) => m.get(x)[i]);
-  if (d.length) crosses.push({ k: "x:" + name, name, grp: "cross", base, quote, hist: { d, o: col(0), h: col(1), l: col(2), c: col(3) } });
-}
-if (crosses.length) writeFileSync(`${OUT}/crosses.json`, JSON.stringify({ updated: new Date().toISOString(), source: "CNBC chart service", items: crosses }));
-log(`crosses: ${crosses.map((x) => x.name + ":" + x.hist.d.length + " to " + x.hist.d.at(-1)).join(" ") || "none"}`);
-
 const yields = [];
 for (const [ccy, cn, tvs] of YLD) {
   let live = null;

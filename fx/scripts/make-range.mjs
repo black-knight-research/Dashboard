@@ -28,13 +28,12 @@ export function history(b, cost) {
   return out;
 }
 function main() {
-  const fx = read("fx.json"), cr = read("crosses.json"); if (!fx?.items) { console.log("no fx.json"); return; }
-  const items = [...fx.items, ...(cr?.items || [])], want = ["AUD/NZD", "AUD/CAD", "EUR/SGD", "CHF/JPY", "GBP/JPY", "GBP/CHF", "EUR/AUD", "CAD/JPY", "SGD/JPY"];
+  const fx = read("fx.json"); if (!fx?.items) { console.log("no fx.json"); return; }
+  const items = fx.items;
   const yl = Object.fromEntries((fx.yields || []).map((y) => [y.ccy, y.live?.px ?? y.hist?.c?.at(-1)]));
   const ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })), p2 = (x) => String(x).padStart(2, "0");
   const today = `${ny.getFullYear()}-${p2(ny.getMonth() + 1)}-${p2(ny.getDate())}`, done = ny.getHours() * 60 + ny.getMinutes() >= 1025;
   const sig = (x) => (x == null ? null : +x.toPrecision(7)), setups = [], watch = [], log = [], skipped = [], last = {};
-  for (const n of want) if (!items.some((x) => x.name === n)) skipped.push({ sym: n, why: "no daily highs and lows" });
   for (const it of items) {
     const b = clean(it.hist); while (b.d.length && (b.d.at(-1) > today || (b.d.at(-1) === today && !done))) for (const k of ["d", "o", "h", "l", "c"]) b[k].pop();
     const n = b.d.length; if (n < P.W + 1) { skipped.push({ sym: it.name, why: `only ${n} days of history` }); continue; }
@@ -61,7 +60,7 @@ function main() {
   const edge = (x) => (x.side === "buy" ? x.pos : 1 - x.pos);
   setups.sort((a, b) => a.age - b.age || b.rr - a.rr); watch.sort((a, b) => edge(a) - edge(b)); log.sort((a, b) => (a.sig < b.sig ? 1 : -1));
   const past = log.slice(0, 12).map(({ mk, ...x }) => ({ ...x, bars: mk() }));
-  writeFileSync(DIR + "range.json", JSON.stringify({ asof, generated: new Date().toISOString(), total: fx.items.length + want.length, scanned: Object.keys(last), skipped, setups, watch, log: past, bt: read("range-backtest.json") }) + "\n");
+  writeFileSync(DIR + "range.json", JSON.stringify({ asof, generated: new Date().toISOString(), total: items.length, scanned: Object.keys(last), skipped, setups, watch, log: past, bt: read("range-backtest.json") }) + "\n");
   const msg = `FX range trades (${asof}): ${setups.map((s) => `${s.side} ${s.sym} fired ${s.fired}`).join(", ") || "no trade found"}; waiting: ${watch.map((s) => `${s.side} ${s.sym}`).join(", ") || "none"}; scanned ${Object.keys(last).length}`;
   console.log(msg); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n${msg}\n`);
 }

@@ -115,9 +115,14 @@ function board() {
 const CROSSES = [["AUD/NZD", "AUD", "NZD", ["audusd", 1], ["nzdusd", -1]], ["AUD/CAD", "AUD", "CAD", ["audusd", 1], ["usdcad", 1]], ["EUR/SGD", "EUR", "SGD", ["eurusd", 1], ["usdsgd", 1]],
   ["CHF/JPY", "CHF", "JPY", ["usdjpy", 1], ["usdchf", -1]], ["GBP/JPY", "GBP", "JPY", ["gbpusd", 1], ["usdjpy", 1]], ["GBP/CHF", "GBP", "CHF", ["gbpusd", 1], ["usdchf", 1]],
   ["EUR/AUD", "EUR", "AUD", ["eurusd", 1], ["audusd", -1]], ["CAD/JPY", "CAD", "JPY", ["usdjpy", 1], ["usdcad", -1]], ["SGD/JPY", "SGD", "JPY", ["usdjpy", 1], ["usdsgd", -1]],
-  ["EUR/GBP", "EUR", "GBP", ["eurgbp", 1]], ["EUR/CHF", "EUR", "CHF", ["eurchf", 1]], ["EUR/JPY", "EUR", "JPY", ["eurjpy", 1]], ["AUD/JPY", "AUD", "JPY", ["audjpy", 1]]];
+  ["EUR/GBP", "EUR", "GBP", ["eurgbp", 1]], ["EUR/CHF", "EUR", "CHF", ["eurchf", 1]], ["EUR/JPY", "EUR", "JPY", ["eurjpy", 1]], ["AUD/JPY", "AUD", "JPY", ["audjpy", 1]],
+  ["NZD/JPY", "NZD", "JPY", ["nzdusd", 1], ["usdjpy", 1]], ["GBP/AUD", "GBP", "AUD", ["gbpusd", 1], ["audusd", -1]], ["GBP/CAD", "GBP", "CAD", ["gbpusd", 1], ["usdcad", 1]],
+  ["GBP/NZD", "GBP", "NZD", ["gbpusd", 1], ["nzdusd", -1]], ["EUR/CAD", "EUR", "CAD", ["eurusd", 1], ["usdcad", 1]], ["EUR/NZD", "EUR", "NZD", ["eurusd", 1], ["nzdusd", -1]],
+  ["AUD/CHF", "AUD", "CHF", ["audusd", 1], ["usdchf", 1]], ["NZD/CAD", "NZD", "CAD", ["nzdusd", 1], ["usdcad", 1]], ["NZD/CHF", "NZD", "CHF", ["nzdusd", 1], ["usdchf", 1]],
+  ["CAD/CHF", "CAD", "CHF", ["usdchf", 1], ["usdcad", -1]]];
+const realX = (name) => D.items.find((x) => x.name === name);
 function crossSeries([name, b, q, ...legs]) {
-  if (legs.length === 1 && legs[0][1] === 1) return IT[legs[0][0]];   // a quoted cross: use its real candles
+  const real = realX(name); if (real) return real;   // quoted with its own daily candles  if (legs.length === 1 && legs[0][1] === 1) return IT[legs[0][0]];   // a quoted cross: use its real candles
   const maps = legs.map(([k]) => new Map(IT[k].hist.d.map((d, i) => [d, i])));
   const d = IT[legs[0][0]].hist.d.filter((x) => maps.every((m) => m.has(x)));
   const val = (fld) => d.map((x) => legs.reduce((a, [k, p], j) => a * IT[k].hist[fld][maps[j].get(x)] ** p, 1));
@@ -148,7 +153,7 @@ const RANGES = { "1M": 22, "3M": 66, "6M": 130, "1Y": 252, "2Y": 9999 };
 const ensureLW = () => new Promise((res, rej) => { if (window.LightweightCharts) return res(window.LightweightCharts); const s = document.createElement("script"); s.src = LW_SRC; s.onload = () => res(window.LightweightCharts); s.onerror = rej; document.head.appendChild(s); });
 const series = (k) => (k.startsWith("x:") ? crossSeries(CROSSES.find((c) => c[0] === k.slice(2))) : IT[k]);
 const base = () => ({ layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Literata, Georgia, serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 } });
-function pick(k) { cur = k; const sel = $("#ch-sel"); if ([...sel.options].some((o) => o.value === k)) sel.value = k; document.querySelectorAll("#t-board tr[data-k], #t-rv tr[data-k]").forEach((t) => t.classList.toggle("on", t.dataset.k === k)); draw(); techRead(); }
+function pick(k) { if (k.startsWith("x:")) k = realX(k.slice(2))?.k ?? k; cur = k; const sel = $("#ch-sel"); if ([...sel.options].some((o) => o.value === k)) sel.value = k; document.querySelectorAll("#t-board tr[data-k], #t-rv tr[data-k]").forEach((t) => t.classList.toggle("on", t.dataset.k === k)); draw(); techRead(); }
 async function draw() {
   try { LW = await ensureLW(); } catch (e) { $("#ch-main").textContent = "Chart library could not load."; return; }
   charts.forEach((c) => c.remove()); charts = [];
@@ -436,7 +441,7 @@ Promise.all([get("data/fx.json"), get("data/commentary.json"), get("../us-rates/
   const run = (fn, ...a) => { try { return fn(...a); } catch (e) { console.error(e); } };
   run(recap); run(top); run(board); run(rv); run(snapshot, q); run(liveQuotes); run(startLive); run(nfpTable, b, m); run(ideas); run(pricer);
   $("#ch-sel").innerHTML = GROUPS.map(([g, gn]) => `<optgroup label="${gn}">${d.items.filter((x) => x.grp === g).map((x) => `<option value="${x.k}">${esc(x.name)}</option>`).join("")}</optgroup>`).join("") +
-    `<optgroup label="Synthetic crosses">${CROSSES.filter((cx) => cx.length > 4).map((cx) => `<option value="x:${cx[0]}">${esc(cx[0])}</option>`).join("")}</optgroup>`;
+    ((syn) => (syn.length ? `<optgroup label="Synthetic crosses">${syn.map((cx) => `<option value="x:${cx[0]}">${esc(cx[0])}</option>`).join("")}</optgroup>` : ""))(CROSSES.filter((cx) => !realX(cx[0])));
   $("#ch-sel").onchange = (e) => pick(e.target.value);
   seg($("#ch-range"), Object.keys(RANGES), range, (k) => { range = k; draw.setRange && draw.setRange(); });
   pick(c?.focus && (IT[c.focus] || c.focus.startsWith("x:")) ? c.focus : "dxy");
