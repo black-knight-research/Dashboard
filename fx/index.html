@@ -345,6 +345,28 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
 .fq h3 small.st{font-size:11.5px;font-weight:600;letter-spacing:.05em}
 .fq h3 small.st.live{color:light-dark(#2f855a,#68d391)}.fq h3 small.st.del{color:light-dark(#b7791f,#f6c453)}
 .fq-note b{color:var(--ink);font-weight:600}
+/* range trades */
+.rt-status{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:14px}
+.rt-status.on{border-top-color:var(--red)}
+.rt-status b{font-size:clamp(20px,2vw,26px);font-weight:600;line-height:1.25}
+.rt-status span{color:var(--mute);font-size:14.5px}
+.rt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px 24px;align-items:start}
+.rt-list h3{font-size:16px;margin:0 0 4px}
+.rt-list h3:not(:first-child){margin-top:16px}
+.rt-it{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:9px 10px;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.45}
+.rt-it[aria-pressed=true]{background:color-mix(in srgb,var(--rule) 38%,transparent);box-shadow:inset 3px 0 0 var(--red)}
+.rt-it:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.rt-it .a{display:flex;justify-content:space-between;gap:12px;font-size:15.5px}
+.rt-it .a b{font-weight:600}
+.rt-it .m{color:var(--mute);font-variant-numeric:tabular-nums}
+.rt-plate{background:var(--bg);border:1px solid var(--rule);padding:12px clamp(10px,1.4vw,18px);min-width:0}
+.rt-plate .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.rt-plate .cap b{color:var(--ink);font-weight:600;font-size:15.5px}
+.rt-plate svg{display:block;width:100%;height:auto}
+.rt-plate svg text{font-size:12px;fill:var(--mute)}
+.rt-rec{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+.rt-rec b{font-weight:600}
+@media(max-width:900px){.rt-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -363,6 +385,7 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
     <a href="../macro/">Macro</a>
     <a href="./" aria-current="page">FX</a>
     <a href="#recap">Commentary</a>
+    <a href="#rangetrades">Range trades</a>
     <a href="#top">Top call</a>
     <a href="#chart">Chart</a>
     <a href="#ideas">Trades</a>
@@ -391,6 +414,20 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
     <h1 id="recap-head" style="font-size:clamp(26px,3.2vw,36px);margin-bottom:18px"></h1>
     <div id="recap-body"></div>
   </div>
+</div></section>
+
+<section class="band" id="rangetrades" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <div class="head">
+    <h2>Range trades</h2>
+    <p>Pairs that have moved between the same floor and ceiling for about six months and have just turned at one edge: buy near the floor, sell near the ceiling. Checked on the dollar index and every pair on this page after each New York close.</p>
+  </div>
+  <div class="rt-status" id="rtStatus"><b>Loading…</b></div>
+  <div class="rt-grid">
+    <div class="rt-list" id="rtList"></div>
+    <div class="rt-plate"><div class="cap" id="rtCap"></div><div id="rtChart"></div></div>
+  </div>
+  <p class="rt-rec" id="rtRec"></p>
+  <p class="tbl-cap" id="rtNote"></p>
 </div></section>
 
 <section class="band paper" id="top"><div class="wrap">
@@ -497,6 +534,7 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
 <script src="../macro/ta.js?v=1"></script>
 <script src="../us-rates/model.js?v=1"></script>
 <script src="fx.js?v=2"></script>
+<script src="range.js?v=1"></script>
 
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>

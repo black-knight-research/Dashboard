@@ -35,7 +35,7 @@ for (const s of base) {
   };
   if (hit) { const k = pack(hit.r, hit.age); if (!k.dead && k.rr >= 1 && c > k.stop) { delete k.dead; setups.push(k); continue; } }
   const now = scan(b, atr, n - 1);
-  if (now?.setup) { const k = pack(now, 0); delete k.dead; watch.push(k); }
+  if (now?.setup && (now.target - b.h.at(-1)) / (b.h.at(-1) - now.stop) >= P.minRR) { const k = pack(now, 0); delete k.dead; watch.push(k); }
 }
 const asof = Object.values(last).sort().at(-1) || null;
 for (const k of Object.keys(last)) if (last[k] !== asof) skipped.push({ sym: k, why: `prices stop at ${last[k]}` });

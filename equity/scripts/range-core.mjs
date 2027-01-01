@@ -1,6 +1,6 @@
 // Range-trade rules, shared by make-range.mjs and the back-test. Bars run oldest first: {d,o,h,l,c}.
 // Everything is decided on completed daily bars; a trade is taken at the next session's open.
-export const P = {
+const RULES = {
   W: 120,        // sessions in the range window
   ex: 10,        // the latest sessions are left out when support and resistance are drawn
   piv: 3,        // a swing low/high must beat the 3 bars either side
@@ -15,6 +15,7 @@ export const P = {
   tgt: 0.8,      // target 80% of the way up the range
   minRR: 1.5, hold: 60, cost: 0.002,
 };
+export { RULES as P };
 export function atr14(b) {
   const n = b.d.length, out = Array(n).fill(null); let s = 0, a = null;
   for (let i = 1; i < n; i++) {
@@ -23,7 +24,7 @@ export function atr14(b) {
   }
   return out;
 }
-export function scan(b, atr, t) {
+export function scan(b, atr, t, P = RULES) {
   const a0 = t - P.W + 1; if (a0 < 0 || atr[t] == null) return null;
   const e = t - P.ex, A = atr[t];
   let S = Infinity, R = -Infinity;
@@ -52,10 +53,10 @@ export function scan(b, atr, t) {
   return { S, R, A, pos, lows, highs, drift, range, held, near, turn, stop, target, rr, setup, signal: setup && turn && rr >= P.minRR };
 }
 // One trade at a time per stock. If stop and target fall on the same day the stop is assumed to come first.
-export function trades(b, atr = atr14(b)) {
+export function trades(b, atr = atr14(b), P = RULES) {
   const out = [], n = b.d.length; let t = P.W;
   while (t < n - 1) {
-    const r = scan(b, atr, t), i = t + 1, en = b.o[i];
+    const r = scan(b, atr, t, P), i = t + 1, en = b.o[i];
     if (!r?.signal || en <= r.stop || en >= r.target) { t++; continue; }
     let x = null, xi = null, why;
     for (let j = i; j < Math.min(n, i + P.hold); j++) {

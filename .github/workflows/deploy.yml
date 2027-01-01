@@ -69,7 +69,9 @@ jobs:
           node scripts/make-ranking.mjs
 
       - name: Scan for range-trade setups
-        run: node scripts/make-range.mjs || true
+        run: |
+          node scripts/make-range.mjs || true
+          node ../fx/scripts/make-range.mjs || true
 
       - name: Write the technical read and key levels
         run: node scripts/make-ta.mjs
