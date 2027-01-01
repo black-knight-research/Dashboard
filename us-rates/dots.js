@@ -8,6 +8,7 @@ const alpha = (c, a) => (c.startsWith("rgba") ? c : c.replace(/^rgb\(/, "rgba(")
 const pct = (x, d = 3) => (x == null || !isFinite(x) ? "–" : (+x).toFixed(d) + "%");
 const bpTxt = (v, zero = "unch.") => (v == null || !isFinite(v) ? "–" : Math.abs(v) < 0.5 ? zero : (v > 0 ? "+" : "−") + Math.abs(Math.round(v)) + "bp");
 const yc = (v) => (v > 0.5 ? "neg" : v < -0.5 ? "pos" : ""); // rates up = red, as elsewhere on the page
+const rich = (t) => esc(t).replace(/&lt;(\/?)b&gt;/g, "<$1b>"); // the written read may use <b>
 let C = {}, D = null;
 const charts = {};
 const palette = () => { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), bg: getComputedStyle(document.body).backgroundColor }; };
@@ -57,7 +58,7 @@ function annotations(side) {
           ctx.beginPath(); ctx.moveTo(ax, y0); ctx.lineTo(ax, y1 - s * h); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(ax, y1); ctx.lineTo(ax - 4, y1 - s * h); ctx.lineTo(ax + 4, y1 - s * h); ctx.closePath(); ctx.fill();
         }
-        ctx.setLineDash([]); ctx.font = "600 12.5px Literata, Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+        ctx.setLineDash([]); ctx.font = "600 12.5px Archivo, Helvetica, Arial, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
         ctx.fillStyle = d >= 0.5 ? C.red : d <= -0.5 ? C.blue : C.mute;
         ctx.fillText(bpTxt(d), x.getPixelForValue(i), a.bottom - 7);
       });
@@ -69,7 +70,7 @@ function annotations(side) {
 function dotChart(id, side) {
   const el = $(id); if (!el || !window.Chart) return;
   if (charts[id]) charts[id].destroy();
-  const R = D[side], font = { family: "Literata", size: 12 };
+  const R = D[side], font = { family: "Archivo", size: 12 };
   charts[id] = new Chart(el, {
     type: "scatter",
     data: { datasets: [{ data: points(R.dots), backgroundColor: side === "dec" ? C.ink : alpha(C.ink, 0.72), borderColor: C.bg, borderWidth: 1,
@@ -81,7 +82,7 @@ function dotChart(id, side) {
       plugins: {
         legend: { display: false },
         tooltip: { backgroundColor: C.bg, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, displayColors: false,
-          titleFont: { family: "Literata", weight: "600" }, bodyFont: { family: "Literata" },
+          titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" },
           callbacks: {
             title: (it) => `${D.labels[it[0].raw.c]}, ${side === "dec" ? "December" : "September"} round`,
             label: (it) => `${it.raw.k} of ${it.raw.n} officials at ${it.raw.y.toFixed(3)}%`,
@@ -146,9 +147,9 @@ function prose() {
   const A = D.analysis, R = D.release;
   $("dots-when").innerHTML = `Projections released <b>${esc(R.label)}</b>, ${esc(R.time)}. ${esc(R.decision)}. Desk read written ${esc(A.written)}.`;
   $("dots-lede").textContent = A.headline;
-  $("dots-body").innerHTML = A.sections.map((s) => `<h3 class="sub">${esc(s.h)}</h3>${s.p.map((p) => `<p>${esc(p)}</p>`).join("")}`).join("") +
-    `<p class="verdict"><b>Bottom line.</b> ${esc(A.bottom)}</p>`;
-  $("dots-watch").innerHTML = A.watch.map((w) => `<li>${esc(w)}</li>`).join("");
+  $("dots-body").innerHTML = A.sections.map((s) => `<h3 class="sub">${esc(s.h)}</h3>${s.p.map((p) => `<p>${rich(p)}</p>`).join("")}`).join("") +
+    `<p class="verdict"><b>Bottom line.</b> ${rich(A.bottom)}</p>`;
+  $("dots-watch").innerHTML = A.watch.map((w) => `<li>${rich(w)}</li>`).join("");
   $("dots-react-cap").textContent = `Before: ${D.reaction.pre}. After: ${D.reaction.post}. Release at 03:00 SGT; all figures are before the press conference.`;
   $("dots-src").innerHTML = `Sources: Federal Reserve, <a href="${esc(R.source)}">December projections</a>, <a href="${esc(R.prev_source)}">September projections</a> and <a href="${esc(R.statement)}">policy statement</a>. ` +
     `${esc(R.participants)} Market: ${esc(D.market.note)} Prices from the dashboard's delayed feeds (TradingView, CNBC).`;

@@ -114,6 +114,8 @@ jobs:
           mkdir -p _site/malaysia/data
           cp malaysia/index.html malaysia/*.js _site/malaysia/ 2>/dev/null || true
           cp malaysia/data/*.json _site/malaysia/data/ 2>/dev/null || true
+          mkdir -p _site/theme
+          cp theme/desk.css theme/desk.js _site/theme/
           mkdir -p _site/macro/data
           cp macro/index.html macro/*.js _site/macro/ 2>/dev/null || true
           cp macro/data/*.json _site/macro/data/ 2>/dev/null || true

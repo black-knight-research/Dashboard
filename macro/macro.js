@@ -59,24 +59,21 @@ function spreadSeries(s) {
 function recap() {
   const r = (k) => IT[k], last = (k) => r(k).hist.c.at(-1);
   const sp = SPREADS.map(spreadSeries), oat = sp[0];
+  // the boxes use the latest quotes, as the live panel does: the daily history can lag the newest session
+  const L = (k) => { const m = MV[k]; return m ? m : { px: last(k), d: changes(r(k)).d1 }; };
   const figs = [
-    ["Brent / WTI", `$${f(last("brent"))} / $${f(last("wti"))}`, `${sgn(changes(r("brent")).wtd, 1)}% / ${sgn(changes(r("wti")).wtd, 1)}% WTD`],
-    ["Gold", `$${f(last("gold"), 0)}`, `${sgn(changes(r("gold")).d1, 1)}% 1D · ${sgn(changes(r("gold")).mtd, 1)}% MTD`],
-    ["US 10Y / Bund 10Y", `${f(last("us10y"), 2)}% / ${f(last("de10y"), 2)}%`, `${sgn(changes(r("us10y")).d1, 1)} / ${sgn(changes(r("de10y")).d1, 1)}bp 1D`],
-    ["OAT − Bund 10Y", `${f(oat.hist.c.at(-1), 0)}bp`, `${sgn(oat.hist.c.at(-1) - at(oat.hist, lastFri(oat.hist.d.at(-1))), 0)}bp WTD`],
+    ["Brent / WTI", `$${f(L("brent").px)} / $${f(L("wti").px)}`, `${sgn(L("brent").d, 1)}% / ${sgn(L("wti").d, 1)}% day`],
+    ["Gold", `$${f(L("gold").px, 0)}`, `${sgn(L("gold").d, 1)}% day`],
+    ["US 10Y / Bund 10Y", `${f(L("us10y").px, 2)}% / ${f(L("de10y").px, 2)}%`, `${sgn(L("us10y").d, 1)} / ${sgn(L("de10y").d, 1)}bp day`],
+    ["OAT − Bund 10Y", `${f(oat.hist.c.at(-1), 0)}bp`, `${sgn(oat.hist.c.at(-1) - at(oat.hist, lastFri(oat.hist.d.at(-1))), 0)}bp week`],
   ];
   $("#recap-figs").innerHTML = figs.map(([a, b, c]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b><span>${esc(c)}</span></div>`).join("");
   const asof = D.items.map((x) => x.hist.d.at(-1)).sort().at(-1), ts = new Date(D.updated);
   $("#data-when").innerHTML = `Closes as of <b>${fmtD(asof)}</b>, refreshed ${ts.toLocaleString("en-GB", { timeZone: "Asia/Singapore", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} SGT.`;
   if (!CM) { $("#recap-when").textContent = "Commentary not available."; return; }
-  $("#recap-when").innerHTML = `<b>${esc(CM.session)}</b> · written ${esc(CM.written)}`;
-  { // repeat the timestamp right above the commentary headline (it sits far below #recap-when on phones)
-    const h = $("#recap-head"); let s = document.getElementById("recap-stamp");
-    if (h && !s) { s = document.createElement("p"); s.id = "recap-stamp"; s.className = "when"; s.style.margin = "0 0 6px"; h.parentNode.insertBefore(s, h); }
-    if (s) s.innerHTML = $("#recap-when").innerHTML;
-  }
-  $("#recap-head").textContent = CM.headline;
-  $("#recap-body").innerHTML = (CM.sections || []).map((s) => `${s.h ? `<h4>${esc(s.h)}</h4>` : ""}${(s.p || []).map((x) => `<p>${x}</p>`).join("")}${s.list ? `<ul class="trades">${s.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`).join("");
+  $("#recap-when").innerHTML = `<b>${esc(CM.session)}</b>, written ${esc(CM.written)}`;
+  Desk.headline($("#recap-head"), $("#recap-sub"), CM.headline);
+  Desk.columns($("#recap-body"), CM.sections || [], (s) => `${s.h ? `<h3>${esc(s.h)}</h3>` : ""}${(s.p || []).map((x) => `<p>${x}</p>`).join("")}${s.list ? `<ul>${s.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`);
 }
 
 // ---------------------------------------------------------------- board
@@ -141,7 +138,7 @@ async function draw() {
   const y = x.unit === "%" || x.unit === "bp", dp = x.unit === "%" ? 3 : x.unit === "bp" ? 1 : x.k === "silver" ? 3 : x.unit === "x" ? 2 : 2;
   $("#chart-h").textContent = `${x.name}${x.line ? "" : x.unit === "%" ? " yield" : ""}`;
   const t = (d) => d; // business-day strings
-  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Literata, Georgia, serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(dp) } };
+  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Archivo, Helvetica, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(dp) } };
   const main = LW.createChart($("#ch-main"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true });
   const up = C.blue, dn = C.red; // for yields, colors stay price-of-yield (up candle = yield up)
   const ps = x.line
@@ -206,39 +203,48 @@ function techRead() {
 }
 
 // ---------------------------------------------------------------- boot
-function palette() { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#b7791f", green: "#2f855a", violet: "#7b4fa8" }; }
+function palette() { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#c98a1b", green: "#1f9a7f", violet: "#8a63c9" }; }
 // ---------------------------------------------------------------- live (delayed) quotes panel
-function liveQuotes(Q) {
-  const body = $("#lq-body"); if (!body) return;
+// MV holds each instrument's latest price and its move on the previous session's close (bp for yields, % otherwise)
+let MV = {}, LQ = null;
+function readQuotes(Q) {
   let q = Q?.q, upd = Q?.updated;
   if (!q) { // fall back to the quotes stored with the hourly build
     q = {}; for (const x of D.items) if (x.live?.px != null) q[x.k] = { ...x, px: x.live.px, chg: x.live.chg, prev: x.live.chg != null ? x.live.px - x.live.chg : null, time: x.live.time ? new Date(x.live.time).toISOString() : null };
     upd = D.updated;
   }
-  const sg = (t, o) => new Date(t).toLocaleString("en-GB", { timeZone: "Asia/Singapore", ...o });
-  const rows = GROUPS.map(([g, gn]) => {
-    const xs = Object.entries(q).filter(([, x]) => x.grp === g); if (!xs.length) return "";
-    return `<tr class="g"><th colspan="3">${esc(gn)}</th></tr>` + xs.map(([k, x]) => {
-      const y = x.unit === "%";
-      // previous session close from the daily history, dated before the quote's local trading day
-      const tz = { jp: "Asia/Tokyo", de: "Europe/Berlin", fr: "Europe/Paris" }[g] || "America/New_York";
-      const day = x.time ? new Date(x.time).toLocaleDateString("en-CA", { timeZone: tz }) : null;
-      const h = IT[k]?.hist; let pc = null;
-      if (h && day) { let i = h.d.length - 1; while (i >= 0 && h.d[i] >= day) i--; if (i >= 0) pc = h.c[i]; }
-      let d = null;
-      if (y) d = pc != null ? (x.px - pc) * 100 : x.chg != null ? x.chg * 100 : null;
-      else if (x.chg != null && x.prev) d = (x.chg / x.prev) * 100;
-      else if (pc) { d = (x.px / pc - 1) * 100; x.chg = x.px - pc; }
-      const c = cls(x, d);
-      const t = x.time ? (Date.now() - new Date(x.time) > 12 * 36e5 ? sg(x.time, { day: "numeric", month: "short" }) + " " : "") + sg(x.time, { hour: "2-digit", minute: "2-digit" }) : "";
-      const sub = y ? `${t ? t + " SGT" : ""}` : `${x.chg != null ? (x.chg > 0 ? "+" : x.chg < 0 ? "−" : "") + "$" + f(Math.abs(x.chg), x.dp) : ""}${t ? " · " + t : ""}`;
-      return `<tr data-k="${k}"><td>${esc(x.name)}${x.stale ? " <small>stale</small>" : sub ? `<small>${esc(sub)}</small>` : ""}</td><td class="r">${y ? f(x.px, 3) + "%" : (x.unit.startsWith("$") ? "$" : "") + f(x.px, x.dp)}</td><td class="r ${c}">${d == null ? "–" : sgn(d, y ? 1 : 2) + (y ? "bp" : "%")}</td></tr>`;
-    }).join("");
-  }).join("");
-  body.innerHTML = rows || `<tr><td colspan="3">Quotes not available yet.</td></tr>`;
-  const ts = Object.values(q).map((x) => x.time).filter(Boolean).sort().at(-1);
-  $("#lq-when").innerHTML = `<b>As of ${ts ? sg(ts, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "–"} SGT</b> · refreshed ${upd ? sg(upd, { hour: "2-digit", minute: "2-digit" }) : "–"} SGT`;
-  body.onclick = (e) => { const r = e.target.closest("tr[data-k]"); if (!r || !IT[r.dataset.k]) return; const sel = $("#ch-sel"); if (sel) sel.value = r.dataset.k; pick(r.dataset.k); $("#chart")?.scrollIntoView({ behavior: "smooth" }); };
+  for (const [k, x] of Object.entries(q)) {
+    const y = x.unit === "%", tz = { jp: "Asia/Tokyo", de: "Europe/Berlin", fr: "Europe/Paris" }[x.grp] || "America/New_York";
+    // previous session close from the daily history, dated before the quote's local trading day
+    const day = x.time ? new Date(x.time).toLocaleDateString("en-CA", { timeZone: tz }) : null, h = IT[k]?.hist; let pc = null, d = null;
+    if (h && day) { let i = h.d.length - 1; while (i >= 0 && h.d[i] >= day) i--; if (i >= 0) pc = h.c[i]; }
+    if (y) d = pc != null ? (x.px - pc) * 100 : x.chg != null ? x.chg * 100 : null;
+    else if (x.chg != null && x.prev) d = (x.chg / x.prev) * 100;
+    else if (pc) d = (x.px / pc - 1) * 100;
+    MV[k] = { ...x, d };
+  }
+  LQ = { upd };
+}
+function strength() {
+  const block = (title, ks, unit, dp) => {
+    const rows = ks.map((k) => ({ k, n: (MV[k]?.name || "").replace(" crude", ""), v: MV[k]?.d })).filter((r) => r.v != null).sort((a, b) => b.v - a.v); if (!rows.length) return "";
+    const hi = Math.max(0, ...rows.map((r) => r.v)), lo = Math.min(0, ...rows.map((r) => r.v)), w = hi - lo || 1, z = (-lo / w) * 100;
+    return `<h3>${title}</h3>` + rows.map((r) => `<button type="button" data-k="${r.k}" class="${r.v >= 0 ? "u" : "d"}"><b>${esc(r.n)}</b><span style="--z:${z}%"><i style="left:${r.v >= 0 ? z : z + (r.v / w) * 100}%;width:${(Math.abs(r.v) / w) * 100}%"></i></span><em>${sgn(r.v, dp)}${unit}</em></button>`).join("");
+  };
+  const ts = Object.values(MV).map((x) => x.time).filter(Boolean).sort().at(-1);
+  $("#str-cap").textContent = `Against the previous close${ts ? ", at " + new Date(ts).toLocaleString("en-GB", { timeZone: "Asia/Singapore", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " SGT" : ""}. Blue rose, red fell.`;
+  $("#str").innerHTML = block("Oil and metals", ["wti", "brent", "gold", "silver"], "%", 1) + block("Bond yields", ["us2y", "us10y", "de2y", "de10y", "fr2y", "fr10y", "jp2y", "jp10y"], "bp", 1);
+  $("#str").onclick = (e) => { const b = e.target.closest("button"); if (b && IT[b.dataset.k]) { pick(b.dataset.k); $("#chart").scrollIntoView(); } };
+}
+function liveQuotes() {
+  const body = $("#lq-body"), sg = (t, o) => new Date(t).toLocaleString("en-GB", { timeZone: "Asia/Singapore", ...o });
+  body.innerHTML = GROUPS.map(([g, gn]) => {
+    const xs = Object.entries(MV).filter(([, x]) => x.grp === g); if (!xs.length) return "";
+    return `<div class="lqg"><h3>${esc(gn)}</h3>${xs.map(([k, x]) => `<button type="button" data-k="${k}" title="${x.time ? esc(sg(x.time, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) + " SGT" : ""}${x.stale ? ", stale" : ""}"><b>${esc(x.name.replace(" crude", ""))}</b><span>${x.unit === "%" ? f(x.px, 3) + "%" : (x.unit.startsWith("$") ? "$" : "") + f(x.px, Math.min(2, x.dp))}</span><span class="${cls(x, x.d)}">${x.d == null ? "–" : sgn(x.d, x.unit === "%" ? 1 : 2) + (x.unit === "%" ? "bp" : "%")}</span></button>`).join("")}</div>`;
+  }).join("") || "<p>Quotes not available yet.</p>";
+  const ts = Object.values(MV).map((x) => x.time).filter(Boolean).sort().at(-1);
+  $("#lq-when").innerHTML = `<b>As of ${ts ? sg(ts, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "–"} SGT</b>, refreshed ${LQ.upd ? sg(LQ.upd, { hour: "2-digit", minute: "2-digit" }) : "–"} SGT`;
+  body.onclick = (e) => { const r = e.target.closest("button[data-k]"); if (!r || !IT[r.dataset.k]) return; pick(r.dataset.k); $("#chart").scrollIntoView({ behavior: "smooth" }); };
 }
 
 let FUND = {}, STRATS = [], STRAT = null;
@@ -246,8 +252,8 @@ function stratBox() {
   const b = $("#st-box"); if (!STRAT) { b.hidden = true; return; }
   const last = series(STRAT.k).hist.c.at(-1);
   b.hidden = false;
-  b.innerHTML = `<b>${esc(STRAT.name)}</b> · now ${last.toFixed(1)}bp · <span class="mute">${esc(STRAT.status)}</span>
-    <table class="mini"><tbody>${STRAT.lines.map((l) => `<tr><td><i class="st-sw" style="color:${C[l.c] || l.c}"></i>${esc(l.t)}</td><td><b>${l.v.toFixed(1)}bp</b></td><td class="mut">${esc(l.why)}</td></tr>`).join("")}</tbody></table>
+  b.innerHTML = `<b>${esc(STRAT.name)}</b>, now ${last.toFixed(1)}bp. <span class="mute">${esc(STRAT.status)}</span>
+    <table><tbody>${STRAT.lines.map((l) => `<tr><td><i class="st-sw" style="color:${C[l.c] || l.c}"></i>${esc(l.t)}</td><td><b>${l.v.toFixed(1)}bp</b></td><td class="mut">${esc(l.why)}</td></tr>`).join("")}</tbody></table>
     ${STRAT.notes.map((n) => `<p>${n}</p>`).join("")}`;
 }
 // rule-based levels for curves without hand-set levels: trade with the Parabolic SAR trend, sell/buy bounces, stop beyond SAR, 2:1 target
@@ -281,10 +287,11 @@ Promise.all([get("macro.json"), get("commentary.json"), get("quotes.json"), get(
   // defensive bad-tick filter for yields (same rule as the data job)
   for (const x of d.items) if (x.unit === "%") { const h = x.hist; for (let i = 0; i < h.d.length; i++) { const top = Math.max(h.o[i], h.c[i]), bot = Math.min(h.o[i], h.c[i]); if (h.h[i] - top > 0.25) h.h[i] = top; if (bot - h.l[i] > 0.25) h.l[i] = bot; } }
   D = d; CM = c; IT = Object.fromEntries(d.items.map((x) => [x.k, x]));
-  palette(); recap(); board(); spreads();
+  palette(); try { readQuotes(lq); } catch (e) { console.error(e); }
+  recap(); board(); spreads();
   $("#st-sel").innerHTML = `<option value="">None</option>` + STRATS.filter((s) => series(s.k)).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
   $("#st-sel").onchange = (e) => pickStrat(e.target.value);
-  try { liveQuotes(lq); } catch (e) { console.error(e); }
+  try { strength(); liveQuotes(); } catch (e) { console.error(e); }
   const opts = GROUPS.map(([g, gn]) => `<optgroup label="${gn}">${d.items.filter((x) => x.grp === g).map((x) => `<option value="${x.k}">${esc(x.name)}</option>`).join("")}</optgroup>`).join("") + `<optgroup label="Spreads and ratios">${SPREADS.filter((s) => IT[s[2]] && IT[s[3]]).map((s) => `<option value="sp:${s[0]}">${esc(s[1])}</option>`).join("")}</optgroup>`;
   $("#ch-sel").innerHTML = opts; $("#ch-sel").onchange = (e) => pick(e.target.value);
   seg($("#ch-range"), Object.keys(RANGES), range, (k) => { range = k; draw.setRange && draw.setRange(); });

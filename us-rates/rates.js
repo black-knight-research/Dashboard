@@ -13,7 +13,7 @@ const fmtD = (s, y = true) => (s ? new Date(s + "T00:00:00Z").toLocaleDateString
 const money = (x) => (x == null ? "–" : (x < 0 ? "−$" : "+$") + Math.abs(Math.round(x)).toLocaleString("en-US"));
 const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
 let C = {};
-const palette = () => { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#b7791f", green: "#2f855a" }; };
+const palette = () => { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#c98a1b", green: "#1f9a7f" }; };
 const alpha = (c, a) => c.replace(/^rgb\(/, "rgba(").replace(/\)$/, `, ${a})`);
 const charts = {};
 function chart(id, cfg) {
@@ -21,10 +21,10 @@ function chart(id, cfg) {
   const el = document.getElementById(id); if (!el) return;
   const base = {
     responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Literata", size: 13 } } },
-      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Literata", weight: "600" }, bodyFont: { family: "Literata" } } },
-    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 14, maxRotation: 0, autoSkipPadding: 8, font: { family: "Literata", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
-      y: { ticks: { color: C.mute, font: { family: "Literata", size: 12 } }, grid: { color: C.rule } } },
+    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
+      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
+    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 14, maxRotation: 0, autoSkipPadding: 8, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
+      y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
     elements: { point: { radius: 0, hoverRadius: 3 }, line: { borderWidth: 1.8, tension: 0 } },
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
@@ -68,22 +68,25 @@ function recap() {
   const z26 = "SR3Z26", z27 = "SR3Z27";
   const cal = (px(z26, AS) - px(z27, AS)) * 100, cal1 = (px(z26, back("1D")) - px(z27, back("1D"))) * 100;
   $("#recap-figs").innerHTML = [
-    ["SOFR fixing", sf && f(sf[1], 2) + "%", `${fmtD(sf?.[0], false)} · EFFR ${f(ef?.[1], 2)}%`],
+    ["SOFR fixing", sf && f(sf[1], 2) + "%", `${fmtD(sf?.[0], false)}, EFFR ${f(ef?.[1], 2)}%`],
     [`${p0.label} FOMC priced`, sgn(p0.step, 1) + "bp", `${Math.round(Math.min(1, Math.abs(p0.step) / 25) * 100)}% of a 25bp ${p0.step >= 0 ? "hike" : "cut"}`],
-    ["Peak priced", f(peak.mid, 2) + "%", `${peak.label}, ${sgn(peak.cum, 0)}bp · ${sgn((peak.mid - wpeak.mid) * 100, 0)}bp WTD`],
+    ["Peak priced", f(peak.mid, 2) + "%", `${peak.label}, ${sgn(peak.cum, 0)}bp; ${sgn((peak.mid - wpeak.mid) * 100, 0)}bp week`],
     ["Z26–Z27 calendar", sgn(cal, 1) + "bp", `${sgn(cal - cal1, 1)}bp on the day`],
   ].map(([a, b, c]) => `<div><span>${esc(a)}</span><b>${esc(b || "–")}</b><span>${esc(c)}</span></div>`).join("");
   const ts = D.updated ? new Date(D.updated) : null;
   $("#data-when").innerHTML = `Prices as of the <b>${fmtD(AS)}</b> session${ts ? `, refreshed ${ts.toLocaleString("en-GB", { timeZone: "Asia/Singapore", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} SGT` : ""}.`;
   if (!CM) { $("#recap-when").textContent = "Commentary not available."; return; }
-  $("#recap-when").innerHTML = `<b>${esc(CM.session)}</b> · written ${esc(CM.written)}`;
-  { // repeat the timestamp right above the commentary headline (it sits far below #recap-when on phones)
-    const h = $("#recap-head"); let s = document.getElementById("recap-stamp");
-    if (h && !s) { s = document.createElement("p"); s.id = "recap-stamp"; s.className = "when"; s.style.margin = "0 0 6px"; h.parentNode.insertBefore(s, h); }
-    if (s) s.innerHTML = $("#recap-when").innerHTML;
-  }
-  $("#recap-head").textContent = CM.headline;
-  $("#recap-body").innerHTML = (CM.sections || []).map((s) => `${s.h ? `<h4>${esc(s.h)}</h4>` : ""}${(s.p || []).map((x) => `<p>${x}</p>`).join("")}${s.list ? `<ul class="trades">${s.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`).join("");
+  $("#recap-when").innerHTML = `<b>${esc(CM.session)}</b>, written ${esc(CM.written)}`;
+  Desk.headline($("#recap-head"), $("#recap-sub"), CM.headline);
+  Desk.columns($("#recap-body"), CM.sections || [], (s) => `${s.h ? `<h3>${esc(s.h)}</h3>` : ""}${(s.p || []).map((x) => `<p>${x}</p>`).join("")}${s.list ? `<ul>${s.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`);
+}
+// the rate priced after each of the next ten Fed meetings, as basis points from today's target midpoint
+function strength() {
+  const m = mkt("now"), rows = m.path.filter((n) => n.kind === "fomc").slice(0, 10), v = rows.map((n) => (n.mid - m.mid0) * 100);
+  const hi = Math.max(0, ...v), lo = Math.min(0, ...v), w = hi - lo || 1, z = (-lo / w) * 100;
+  $("#str-cap").textContent = `Basis points from today's ${f(m.mid0, 3)}% midpoint after each meeting. Red is higher, blue lower.`;
+  $("#str").innerHTML = rows.map((n, i) => `<button type="button" class="${v[i] >= 0 ? "d" : "u"}" title="${f(n.mid, 2)}% priced after the meeting"><b>${esc(n.label)}</b><span style="--z:${z}%"><i style="left:${v[i] >= 0 ? z : z + (v[i] / w) * 100}%;width:${(Math.abs(v[i]) / w) * 100}%"></i></span><em>${sgn(v[i], 0)}bp</em></button>`).join("");
+  $("#str").onclick = (e) => { if (e.target.closest("button")) $("#path").scrollIntoView(); };
 }
 
 // ---------------------------------------------------------------- front SOFR futures quotes (recap side column)
@@ -98,7 +101,7 @@ function fq() {
   const tm = t ? new Date(t) : null, fresh = tm && Date.now() - tm < 2.5 * 3600e3;
   const sgt = tm ? tm.toLocaleString("en-GB", { timeZone: "Asia/Singapore", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : null;
   const ct = tm ? tm.toLocaleTimeString("en-GB", { timeZone: "America/Chicago", hour: "2-digit", minute: "2-digit" }) : null;
-  $("#fq-when").innerHTML = tm ? `<b>${fresh ? "Delayed" : "Last"} · ${esc(sgt)} SGT</b> (${esc(ct)} Chicago)${fresh ? "" : ` · ${fmtD(AS)} session`}` : `<b>Last · ${fmtD(AS)} session</b>`;
+  $("#fq-when").innerHTML = tm ? `<b>${fresh ? "Delayed" : "Last"}, ${esc(sgt)} SGT</b> (${esc(ct)} Chicago)${fresh ? "" : `, ${fmtD(AS)} session`}` : `<b>Last, ${fmtD(AS)} session</b>`;
   const vmax = Math.max(...cs.map((c) => c.live?.vol ?? 0));
   let yr = null;
   $("#fq-body").innerHTML = cs.map((c) => {
@@ -106,12 +109,11 @@ function fq() {
     const prev = p != null && d.dp != null ? p - d.dp : null, vol = c.live?.vol;
     const ref = c.type === "SR3" ? `${fmtD(c.start, false)} → ${fmtD(c.end, false)}` : new Date(c.start + "T00:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
     const tip = `High ${c.live?.hi ?? "–"} · Low ${c.live?.lo ?? "–"} · Volume ${vol?.toLocaleString("en-US") ?? "–"} · WTD ${sgn(w.bp, 1)}bp · ${c.live?.src || "close"} · click for its history`;
-    const g = cy(c) !== yr ? `<tr class="g"><th colspan="4" scope="rowgroup">${(yr = cy(c))}</th></tr>` : "";
-    return g + `<tr data-s="${c.s}" tabindex="0" class="${vol && vol === vmax ? "act" : ""}" title="${esc(tip)}"><td>${code(c)}<small>${esc(ref)}${vol ? " · vol " + (vol >= 1000 ? Math.round(vol / 1000) + "k" : vol) : ""}</small></td>` +
-      `<td class="r">${f(p, 4).replace(/0$/, "")}<small>prev ${prev != null ? f(prev, 4).replace(/0$/, "") : "–"}</small></td>` +
-      `<td class="r ${pc(d.dp)}">${d.dp == null ? "–" : sgn(d.dp, 4).replace(/0$/, "")}</td>` +
-      `<td class="r">${p != null ? f(100 - p, 3) + "%" : "–"}<small class="${yc(d.bp)}">${d.bp == null ? "" : sgn(d.bp, 1) + "bp"}</small></td></tr>`;
-  }).join("") || `<tr><td colspan="4">No quotes.</td></tr>`;
+    const g = cy(c) !== yr ? `<tr class="grp"><td colspan="8">${(yr = cy(c))}</td></tr>` : "";
+    return g + `<tr data-s="${c.s}" tabindex="0" class="${vol && vol === vmax ? "act" : ""}" title="${esc(tip)}"><td>${code(c)}</td><td class="mut">${esc(ref)}</td><td class="r">${f(p, 4).replace(/0$/, "")}</td><td class="r">${prev != null ? f(prev, 4).replace(/0$/, "") : "–"}</td>` +
+      `<td class="r ${pc(d.dp)}">${d.dp == null ? "–" : sgn(d.dp, 4).replace(/0$/, "")}</td><td class="r">${p != null ? f(100 - p, 3) + "%" : "–"}</td>` +
+      `<td class="r ${yc(d.bp)}">${d.bp == null ? "–" : sgn(d.bp, 1) + "bp"}</td><td class="r mut">${vol ? vol.toLocaleString("en-US") : "–"}</td></tr>`;
+  }).join("") || `<tr><td colspan="8">No quotes.</td></tr>`;
   const nm = fqSet === "SR3" ? "3-month" : "1-month";
   const lead = extra ? `First six listed ${nm} SOFR contracts plus the rest of ${FQ_YEAR}, grouped by contract year.`
     : `First six listed ${nm} SOFR contracts.${fqSet === "SR1" && !all.some((c) => cy(c) >= FQ_YEAR) ? ` 1-month contracts list only 13 months ahead, so ${FQ_YEAR} months start trading in January.` : ""}`;
@@ -119,14 +121,6 @@ function fq() {
   const go = (e) => { const r = e.target.closest("tr[data-s]"); if (!r || (e.type === "keydown" && e.key !== "Enter")) return; $("#hist-a").value = r.dataset.s; hist(); $("#history").scrollIntoView({ behavior: "smooth", block: "start" }); };
   $("#fq-body").onclick = go; $("#fq-body").onkeydown = go;
 }
-// the side column sticks under the masthead; when the quotes make it taller than the window, stick it by its foot instead so the last rows stay in view
-function sideFit() {
-  const el = $("#recap .wrap > :first-child"); if (!el) return;
-  const fit = () => { el.style.top = Math.min(64, innerHeight - el.offsetHeight - 12) + "px"; };
-  fit(); addEventListener("resize", fit);
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
-}
-
 // ---------------------------------------------------------------- strip sheet
 let stripSet = "SR3";
 function strip() {
@@ -283,7 +277,7 @@ function lab() {
   const val = RM.valueStrip(D, m, mids);
   const sr3 = val.filter((v) => v.type === "SR3" && v.start < "2031-01-01");
   chart("c-fv", { type: "bar", data: { labels: sr3.map((v) => v.s.slice(3)), datasets: [{ label: unit === "bp" ? "Fair value − market, price bp (+ = futures should rise)" : "P&L per long contract, $", data: sr3.map((v) => (unit === "bp" ? v.dPx * 100 : v.pnl)), backgroundColor: sr3.map((v) => (v.dPx >= 0 ? C.blue : C.red)) }] },
-    options: { scales: { y: { ticks: { callback: (v) => (unit === "bp" ? v + "bp" : "$" + v) } } }, plugins: { tooltip: { callbacks: { label: (x) => { const v = sr3[x.dataIndex]; return ` fair ${f(v.fair, 3)} vs ${f(v.mkt, 3)}: ${sgn(v.dPx * 100, 1)}bp, ${money(v.pnl)}`; } } } } } });
+    options: { scales: { y: { ticks: { callback: (v) => (unit === "bp" ? v + "bp" : "$" + v) } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => { const v = sr3[x.dataIndex]; return ` fair ${f(v.fair, 3)} vs ${f(v.mkt, 3)}: ${sgn(v.dPx * 100, 1)}bp, ${money(v.pnl)}`; } } } } } });
   // best calendar spread within the first 12 quarterlies (liquid)
   const liq = sr3.slice(0, 10); let best = null; // through Z28: liquid, little term premium
   for (let i = 0; i < liq.length; i++) for (let j = i + 1; j < liq.length; j++) { const e = (liq[i].dPx - liq[j].dPx) * 100; if (!best || Math.abs(e) > Math.abs(best.e)) best = { a: liq[i], b: liq[j], e }; }
@@ -430,7 +424,7 @@ Promise.all([get("sofr.json"), get("views.json"), get("commentary.json")]).then(
   seg($("#path-cmp"), Object.keys(CMP), pathCmp, (k) => { pathCmp = k; path(); });
   seg($("#drift-range"), Object.keys(DR), dRange, (k) => { dRange = k; drift(); });
   seg($("#fq-set"), ["SR3", "SR1"], fqSet, (k) => { fqSet = k; fq(); }, { SR3: "3M SOFR", SR1: "1M SOFR" });
-  recap(); strip(); curve(); path(); drift(); labInit(); spreads(); histInit(); fq(); sideFit();
+  recap(); strip(); curve(); path(); drift(); labInit(); spreads(); histInit(); fq(); strength();
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", renderAll);
 });
 })();
