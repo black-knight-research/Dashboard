@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">CGB futures</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#futures">Futures charts</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">CGB futures</a><a href="#rangetrades">Range trades</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#futures">Futures charts</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -71,7 +71,18 @@
   <details class="more"><summary>How prices update</summary><p class="fq-note">Active = highest open interest; following = the next quarterly contract after it. Delayed quotes, refreshed every 15 minutes in the session. Change is against the previous close. Yield is a cheapest-to-deliver proxy (2Y, 4.5Y, 7.5Y, 27Y on the CCDC curve), so read it as a guide. Tap a contract for its candlestick chart.</p></details>
 </div></section>
 
-<section class="band" id="curves"><div class="wrap">
+<section class="band" id="rangetrades"><div class="wrap">
+  <div class="head"><h2>Range trades</h2><p>Government and policy bank yields, curve spreads and CGB futures that have held the same floor and ceiling for about six months and have just turned at one edge.</p></div>
+  <div class="rt-status" id="rtStatus"><b>Loading…</b></div>
+  <div class="rt-grid">
+    <div class="rt-list" id="rtList"></div>
+    <div class="rt-plate"><div class="cap" id="rtCap"></div><div id="rtChart"></div></div>
+  </div>
+  <p class="rt-rec" id="rtRec"></p>
+  <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+</div></section>
+
+<section class="band paperband" id="curves"><div class="wrap">
   <div class="head">
     <h2>CCDC yield curves</h2>
     <p id="curve-date">ChinaBond (CCDC) maturity-yield curves.</p>
@@ -94,7 +105,7 @@
   </div>
 </div></section>
 
-<section class="band paperband" id="history"><div class="wrap">
+<section class="band" id="history"><div class="wrap">
   <div class="head">
     <h2>Tenor history</h2>
     <p>Pick up to four lines: any CCDC curve and tenor, a spread, a CGB future (price or implied yield), or any bond by code, ISIN or name: tap a line and type to search. Spreads plot on a right axis in basis points, futures prices on another.</p>
@@ -115,7 +126,7 @@
   <details class="more"><summary>How to read this</summary><p>Changes are in basis points for yields and spreads and in price points for futures prices; 1D is the move since the previous print. 1Y range shows where the latest reading sits between its 1-year low (0%) and high (100%). A bond line is the bond's own CFETS traded yield, one point for each day it trades, collected since 27 Nov 2026 and growing every day; the dashed line beside it is its CCDC curve at the same remaining maturity, which gives the longer history and shows whether the bond trades rich or cheap to the curve. Futures yields are CTD-proxy implied yields, as in the futures section.</p></details>
   </div></section>
 
-<section class="band" id="bonds"><div class="wrap">
+<section class="band paperband" id="bonds"><div class="wrap">
   <div class="head">
     <h2>Bonds by code and ISIN</h2>
     <p id="bonds-when">Loading…</p>
@@ -145,7 +156,7 @@
   <div class="scroll"><table id="t-issues"><thead><tr><th>Code</th><th>ISIN</th><th>Issuer</th><th>Type</th><th>Issue date</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
-<section class="band paperband" id="futures"><div class="wrap">
+<section class="band" id="futures"><div class="wrap">
   <div class="head">
     <h2>CGB bond futures</h2>
     <p id="fut-when">Loading…</p>
@@ -180,7 +191,7 @@
   <details class="more"><summary>How the yield equivalent works</summary><p>CFFEX TS (2Y), TF (5Y), T (10Y) and TL (30Y), main continuous contracts, so the series steps at each quarterly roll. The yield equivalent treats the cheapest-to-deliver as a par bond at a fixed proxy maturity inside each delivery basket (TS 2Y, TF 4.5Y, T 7.5Y, TL 27Y), takes its conversion factor at the 3% notional coupon, and solves the yield at futures price × conversion factor. It ignores carry and the delivery option, so read the futures − cash line for changes rather than its level.</p></details>
   </div></section>
 
-<section class="band" id="fxswap"><div class="wrap">
+<section class="band paperband" id="fxswap"><div class="wrap">
   <div class="head">
     <h2>CNY FX-swap implied rates</h2>
     <p id="fx-when">Loading…</p>
@@ -202,7 +213,7 @@
   <details class="more"><summary>How implied rates are worked out</summary><p>Covered interest parity: CNY implied = ((forward ÷ spot) × (1 + USD rate × days/360) − 1) × 365/days, with spot taken from the CFETS TN value date. The USD leg uses US Treasury constant-maturity bill yields (9M interpolated between 6M and 1Y), so the implied rate is close to an onshore funding rate but not identical to Shibor or repo.</p></details>
   </div></section>
 
-<section class="band paperband" id="rotation"><div class="wrap">
+<section class="band" id="rotation"><div class="wrap">
   <div class="head">
     <h2>Bond ↔ equity rotation</h2>
     <p id="ro-when">Loading…</p>
@@ -220,7 +231,7 @@
   <details class="more"><summary>How the back-test works</summary><p>Back-test: long 10Y duration in the rally regime, short in the sell-off regime, flat otherwise, entered the day after the signal; P&amp;L in basis points of 10Y yield, no costs. Hit rates check the 10-day yield move after each signal day. Z-scores use only data available on each day (trailing 250 days).</p></details>
   </div></section>
 
-<section class="band" id="method"><div class="wrap">
+<section class="band paperband" id="method"><div class="wrap">
   <div class="head"><h2>Method and sources</h2></div>
   <div class="wt">
     <div><b>Curves</b> <em>18:45</em><span>ChinaBond (CCDC) maturity-yield curves: CGB, CDB, ADBC, EXIM, commercial-bank NCD (AAA), commercial-bank senior bonds (AAA) and MTN (AAA). Two years of daily history.</span></div>
@@ -239,5 +250,6 @@
 <script src="../theme/desk.js?v=2"></script>
 <script src="ta.js?v=1"></script>
 <script src="china.js?v=5"></script>
+<script src="../theme/range.js?v=1"></script>
 </body>
 </html>

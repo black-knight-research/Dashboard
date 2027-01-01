@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">Live yields</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#bench">Benchmarks</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">Live yields</a><a href="#rangetrades">Range trades</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#bench">Benchmarks</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -71,7 +71,18 @@
   <details class="more"><summary>How prices update</summary><p class="fq-note" id="fq-note"></p></details>
 </div></section>
 
-<section class="band" id="curves"><div class="wrap">
+<section class="band" id="rangetrades"><div class="wrap">
+  <div class="head"><h2>Range trades</h2><p>Benchmark government yields and the curve that have held the same floor and ceiling for about six months and have just turned at one edge.</p></div>
+  <div class="rt-status" id="rtStatus"><b>Loading…</b></div>
+  <div class="rt-grid">
+    <div class="rt-list" id="rtList"></div>
+    <div class="rt-plate"><div class="cap" id="rtCap"></div><div id="rtChart"></div></div>
+  </div>
+  <p class="rt-rec" id="rtRec"></p>
+  <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+</div></section>
+
+<section class="band paperband" id="curves"><div class="wrap">
   <div class="head">
     <h2>PHEI yield curves</h2>
     <p id="curve-date">PHEI (Indonesia Bond Pricing Agency) curves.</p>
@@ -95,7 +106,7 @@
   <details class="more"><summary>About the curves</summary><p>IGSYC is PHEI's fitted government curve (published once a day, with the previous day alongside). Benchmark is the Refinitiv INDOGB benchmark yield at 1, 3, 5, 10, 15, 20 and 30 years, which carries two years of daily history, so 1W and 1M changes use it. Corporate curves cover 0.1 to 10 years.</p></details>
   </div></section>
 
-<section class="band paperband" id="history"><div class="wrap">
+<section class="band" id="history"><div class="wrap">
   <div class="head">
     <h2>Tenor history</h2>
     <p>Pick up to four lines: benchmark tenors (two years of history), the PHEI IGSYC and corporate curves (building one day per session), or a spread. Spreads plot on the right axis in basis points.</p>
@@ -117,7 +128,7 @@
 
   </div></section>
 
-<section class="band" id="bonds"><div class="wrap">
+<section class="band paperband" id="bonds"><div class="wrap">
   <div class="head">
     <h2>Bonds by code and ISIN</h2>
     <p id="bonds-when">Loading…</p>
@@ -147,7 +158,7 @@
   <div class="scroll"><table id="t-issues"><thead><tr><th>Code</th><th>ISIN</th><th>Type</th><th class="r">Coupon %</th><th>Maturity</th><th>Listed</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
-<section class="band paperband" id="bench"><div class="wrap">
+<section class="band" id="bench"><div class="wrap">
   <div class="head">
     <h2>Benchmark yields</h2>
     <p id="fut-when">Loading…</p>
@@ -185,7 +196,7 @@
   </div>
 </div></section>
 
-<section class="band" id="fxswap"><div class="wrap">
+<section class="band paperband" id="fxswap"><div class="wrap">
   <div class="head">
     <h2>IDR FX-swap implied rates</h2>
     <p id="fx-when">Loading…</p>
@@ -207,7 +218,7 @@
   <details class="more"><summary>How implied rates are worked out</summary><p>Covered interest parity: IDR implied = ((forward ÷ spot) × (1 + USD rate × days/360) − 1) × 365/days. Forward points are CNBC's offshore USD/IDR quotes, which track the NDF market, so the implied rate is an offshore rupiah rate. It usually sits below onshore SPN and SRBI yields; a widening gap means offshore demand for rupiah hedges is falling or BI is tightening onshore liquidity. The USD leg uses US Treasury constant-maturity bill yields.</p></details>
   </div></section>
 
-<section class="band paperband" id="rotation"><div class="wrap">
+<section class="band" id="rotation"><div class="wrap">
   <div class="head">
     <h2>Bond rotation signal</h2>
     <p id="ro-when">Loading…</p>
@@ -225,7 +236,7 @@
   <details class="more"><summary>How the back-test works</summary><p>Back-test: long 10Y duration in the rally regime, short in the sell-off regime, flat otherwise, entered the day after the signal; P&amp;L in basis points of 10Y yield, no costs. Hit rates check the 10-day yield move after each signal day. Z-scores use only data available on each day (trailing 250 days). US beta is the 250-day regression of the daily INDOGB 10Y change on the prior US session's 10Y change.</p></details>
   </div></section>
 
-<section class="band" id="method"><div class="wrap">
+<section class="band paperband" id="method"><div class="wrap">
   <div class="head"><h2>Method and sources</h2></div>
   <div class="wt">
     <div><b>Curves</b> <em>21:00</em><span>PHEI IGSYC government curve (0.1–30 years) and corporate curves by rating (AAA to BBB, 0.1–10 years), published once a day; the dashboard stores each day from the first run. INDOGB benchmark yields at 1, 3, 5, 10, 15, 20 and 30 years from Refinitiv via Naver Finance, two years of daily history.</span></div>
@@ -245,5 +256,6 @@
 <script src="../theme/desk.js?v=2"></script>
 <script src="ta.js?v=1"></script>
 <script src="indonesia.js?v=3"></script>
+<script src="../theme/range.js?v=1"></script>
 </body>
 </html>

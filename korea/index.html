@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">KTB futures</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#futures">Futures charts</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">KTB futures</a><a href="#rangetrades">Range trades</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#futures">Futures charts</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -71,7 +71,18 @@
   <details class="more"><summary>How prices update</summary><p class="fq-note">Active = highest open interest; next = the following quarterly contract. KTB5 and KTB30 show the continuous front contract only (TradingView does not list them by month), so no open interest. Delayed quotes via TradingView, refreshed every 15 minutes in the KRX session. Change is against the previous close. Yield is exact: KRX prices each future as a 5% semi-annual coupon bond at the basket yield. Tap a contract for its candlestick chart.</p></details>
 </div></section>
 
-<section class="band" id="curves"><div class="wrap">
+<section class="band" id="rangetrades"><div class="wrap">
+  <div class="head"><h2>Range trades</h2><p>Government, central bank and corporate yields and curve spreads that have held the same floor and ceiling for about six months and have just turned at one edge.</p></div>
+  <div class="rt-status" id="rtStatus"><b>Loading…</b></div>
+  <div class="rt-grid">
+    <div class="rt-list" id="rtList"></div>
+    <div class="rt-plate"><div class="cap" id="rtCap"></div><div id="rtChart"></div></div>
+  </div>
+  <p class="rt-rec" id="rtRec"></p>
+  <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+</div></section>
+
+<section class="band paperband" id="curves"><div class="wrap">
   <div class="head">
     <h2>KOFIA yield curves</h2>
     <p id="curve-date">KOFIA final quotes via the Bank of Korea.</p>
@@ -102,7 +113,7 @@
   <details class="more"><summary>About the curves</summary><p>KOFIA (Korea Financial Investment Association) final quotes as published in the Bank of Korea's ECOS market-rate series. Spreads compare with the KTB at the same tenor (MSB 91-day and CD/CP against the 3-month MSB-implied short end are shown as quoted). Percentile is where today's spread sits in its past year.</p></details>
   </div></section>
 
-<section class="band paperband" id="history"><div class="wrap">
+<section class="band" id="history"><div class="wrap">
   <div class="head">
     <h2>Tenor history</h2>
     <p>Pick up to four lines: any KTB tenor, MSB, KDB, housing, corporate AA− and BBB−, CD, CP, KORIBOR, call and KOFR, or a spread. Spreads plot on the right axis in basis points.</p>
@@ -124,7 +135,7 @@
 
   </div></section>
 
-<section class="band" id="bonds"><div class="wrap">
+<section class="band paperband" id="bonds"><div class="wrap">
   <div class="head">
     <h2>Benchmark bonds by tenor</h2>
     <p id="bonds-when">Loading…</p>
@@ -147,7 +158,7 @@
   <details class="more"><summary>Sources and definitions</summary><p>Source: KOFIA final quotes (15:30 KST) via Bank of Korea ECOS, the same feed as the curves above, so no API key is needed. Each row is a constant-maturity benchmark, not an individual ISIN. <b>vs KTB</b> is the yield minus the KTB curve at the same tenor (credit or agency spread); it is blank for KTBs and for points shorter than 1Y. <b>1Y range</b> shows where today's yield sits between its 1-year low (0%) and high (100%). Changes are in basis points; red means yields rose.</p></details>
   </div></section>
 
-<section class="band paperband" id="futures"><div class="wrap">
+<section class="band" id="futures"><div class="wrap">
   <div class="head">
     <h2>KTB futures</h2>
     <p id="fut-when">Loading…</p>
@@ -182,7 +193,7 @@
   <details class="more"><summary>How the yield equivalent works</summary><p>KRX KTB 3Y, 5Y, 10Y and 30Y futures settle on a notional 5% semi-annual coupon bond priced at the deliverable basket's average yield: price = Σ 2.5 ÷ (1 + y/2)<sup>i</sup> + 100 ÷ (1 + y/2)<sup>2n</sup>. So the yield equivalent is exact, and the theoretical price comes from inserting the KOFIA KTB yield of the same tenor. Traded prices are TradingView's delayed front-contract quotes and build up one point a day; where no traded quote is available the tile shows the theoretical price only. The basis (traded − theoretical) reflects the basket, carry and futures positioning.</p></details>
   </div></section>
 
-<section class="band" id="fxswap"><div class="wrap">
+<section class="band paperband" id="fxswap"><div class="wrap">
   <div class="head">
     <h2>KRW FX-swap implied rates</h2>
     <p id="fx-when">Loading…</p>
@@ -204,7 +215,7 @@
   <details class="more"><summary>How implied rates are worked out</summary><p>Covered interest parity: KRW implied = ((forward ÷ spot) × (1 + USD rate × days/360) − 1) × 365/days. Forward points are CNBC's USD/KRW quotes (offshore NDF-linked, in won); the USD leg is US Treasury constant-maturity bills. <b>Implied − onshore</b> compares with the MSB at 3 months and the KTB/MSB at 1 year: a deeply negative gap is the swap basis, the premium Korean banks, exporters' hedging and the NPS pay for dollars, so it widens when dollar funding is tight.</p></details>
   </div></section>
 
-<section class="band paperband" id="rotation"><div class="wrap">
+<section class="band" id="rotation"><div class="wrap">
   <div class="head">
     <h2>KOSPI ↔ KTB rotation</h2>
     <p id="ro-when">Loading…</p>
@@ -224,7 +235,7 @@
   <div class="scroll gap"><table id="t-flows"><thead><tr><th>Date</th><th class="r">Foreign KRW bn</th><th class="r">Institutions KRW bn</th><th class="r">Retail KRW bn</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
-<section class="band" id="method"><div class="wrap">
+<section class="band paperband" id="method"><div class="wrap">
   <div class="head"><h2>Method and sources</h2></div>
   <div class="wt">
     <div><b>Curves</b> <em>16:40</em><span>KOFIA final quotes (15:30 KST) via Bank of Korea ECOS 817Y002: KTB 1–50Y, MSB 91-day/1Y/2Y, KDB 1Y, housing bonds 5Y, corporate AA− and BBB− 3Y, CD, CP, KORIBOR, call and KOFR. Same-day KTB closes from Naver Finance when ECOS has not posted yet (marked provisional). Refreshed again at 20:40 and 08:40 SGT.</span></div>
@@ -243,5 +254,6 @@
 <script src="../theme/desk.js?v=2"></script>
 <script src="ta.js?v=1"></script>
 <script src="korea.js?v=4"></script>
+<script src="../theme/range.js?v=1"></script>
 </body>
 </html>

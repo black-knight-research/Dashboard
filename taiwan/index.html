@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#view">Live and news</a><a href="#model">Model view</a><a href="#irs">Swap curve</a><a href="#tenor">Tenor chart</a><a href="#fx">USDTWD</a><a href="#flows">Foreign flows</a><a href="#regime">Flow signal</a><a href="#tsmc">TSMC futures</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#view">Live and news</a><a href="#rangetrades">Range trades</a><a href="#model">Model view</a><a href="#irs">Swap curve</a><a href="#tenor">Tenor chart</a><a href="#fx">USDTWD</a><a href="#flows">Foreign flows</a><a href="#regime">Flow signal</a><a href="#tsmc">TSMC futures</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -74,12 +74,23 @@
   </div>
 </div></section>
 
-<section class="band" id="model"><div class="wrap">
+<section class="band" id="rangetrades"><div class="wrap">
+  <div class="head"><h2>Range trades</h2><p>Taiwan dollar swap rates and curve spreads that have held the same floor and ceiling for about six months and have just turned at one edge.</p></div>
+  <div class="rt-status" id="rtStatus"><b>Loading…</b></div>
+  <div class="rt-grid">
+    <div class="rt-list" id="rtList"></div>
+    <div class="rt-plate"><div class="cap" id="rtCap"></div><div id="rtChart"></div></div>
+  </div>
+  <p class="rt-rec" id="rtRec"></p>
+  <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+</div></section>
+
+<section class="band paperband" id="model"><div class="wrap">
   <div class="head"><h2>Model view</h2><p>Written automatically from the data on every update. <span id="asof"></span></p></div>
   <div id="view-body"></div>
 </div></section>
 
-<section class="band paperband" id="irs"><div class="wrap">
+<section class="band" id="irs"><div class="wrap">
   <div class="head"><h2>TWD IRS term structure</h2><p>From the fixing end (1W–3M, anchored on 3M TAIBOR) to 15 years, from TAIFEX's end-of-day evaluation curve for centrally cleared TWD swaps, with today's intraday curve beside it once TAIFEX publishes it.</p></div>
   <div class="grid3">
     <figure class="plate sheet"><figcaption><span><b>The curve</b>: latest against an earlier date</span><span>fixed vs 3M TAIBOR, %</span></figcaption><div class="cv-pickw"><span class="seg" id="cv-pick" role="group" aria-label="Compare latest with"></span></div><div class="cv cv-top"><canvas id="c-curve" role="img" aria-label="TWD IRS curve now and in the past"></canvas></div><div class="cv-chg-h" id="cv-chg-h"></div><div class="cv cv-chg"><canvas id="c-curve-chg" role="img" aria-label="Change in each tenor since the comparison date, bp"></canvas></div></figure>
@@ -90,7 +101,7 @@
   <p class="tbl-cap" id="irs-live"></p><p class="tbl-cap" id="irs-cap"></p><p class="tbl-cap" id="pca"></p>
 </div></section>
 
-<section class="band" id="tenor"><div class="wrap">
+<section class="band paperband" id="tenor"><div class="wrap">
   <div class="head"><h2>Tenor chart</h2><p>Pick any tenor. Daily candles, 10/20/50/200-day moving averages, Parabolic SAR (0.02, 0.2) and MACD (12, 26, 9).</p></div>
   <figure class="plate sheet kc">
     <div class="kc-top"><h3>TWD IRS <small id="tk-sub"></small></h3><div class="kc-ctl"><span class="seg tk-pick" id="tk-pick" role="group" aria-label="Tenor"></span><span class="seg" id="tk-rng" role="group" aria-label="Chart range"></span></div></div>
@@ -99,7 +110,7 @@
   </figure>
 </div></section>
 
-<section class="band paperband" id="fx"><div class="wrap">
+<section class="band" id="fx"><div class="wrap">
   <div class="head"><h2>USDTWD, forwards and implied yields</h2><p>Spot with technicals, the NDF forward term structure from 1 week to 2 years, and the TWD yield those forwards imply against US rates, compared with the onshore swap curve.</p></div>
   <figure class="plate sheet kc">
     <div class="kc-top"><h3 id="fk-h">USDTWD <small>daily · TWD per USD (up = weaker TWD)</small></h3><div class="kc-ctl"><span class="seg tk-pick" id="fk-pick" role="group" aria-label="Spot or NDF tenor"></span><span class="seg" id="fk-rng" role="group" aria-label="Chart range"></span></div></div>
@@ -115,7 +126,7 @@
   </div>
 </div></section>
 
-<section class="band" id="flows"><div class="wrap">
+<section class="band paperband" id="flows"><div class="wrap">
   <div class="head"><h2>Foreign equity flows and the TWD</h2><p>Foreign investors' daily net buying of TWSE-listed stocks against USDTWD over three years: how tightly they move together, whether flows lead the currency, and whether a trading rule built on them survives out of sample.</p></div>
   <figure class="plate sheet"><figcaption><span><b>USDTWD against cumulative foreign net buying</b></span><span class="seg" id="r-flow" role="group" aria-label="Chart range"></span></figcaption><div class="cv-pickw"><span class="seg" id="flow-inv" role="group" aria-label="USDTWD axis"></span></div><div class="cv tall"><canvas id="c-flow" role="img" aria-label="USDTWD and cumulative foreign equity flows"></canvas></div><p class="foot" id="flow-foot"></p></figure>
   <div class="pair gap">
@@ -132,7 +143,7 @@
   </div>
 </div></section>
 
-<section class="band paperband" id="regime"><div class="wrap">
+<section class="band" id="regime"><div class="wrap">
   <div class="head"><h2>TWD Flow Regime Signal</h2><p id="rg-when">Loading…</p></div>
   <div class="figs4 lt" id="rg-figs"></div>
   <p class="focus-note">Above +0.5 is a TWD rally regime, below −0.5 a sell-off regime.</p>
@@ -158,7 +169,7 @@
   </div>
 </div></section>
 
-<section class="band" id="tsmc"><div class="wrap">
+<section class="band paperband" id="tsmc"><div class="wrap">
   <div class="head"><h2>2330 TSMC: futures across every bucket vs spot</h2><p>TAIFEX single-stock futures on TSMC: the standard contract (CDF, 2,000 shares) and the mini (QFF, 100 shares), every listed month, regular and after-hours sessions.</p></div>
   <p class="kc-read" id="ts-spot"></p>
   <div class="scroll"><table id="t-ts"><thead><tr><th>Contract</th><th>Month</th><th>Session</th><th class="r">Expiry</th><th class="r">Price</th><th class="r">Chg</th><th class="r">Basis</th><th class="r">Basis %</th><th class="r">Carry, ann.</th><th class="r">Fair value</th><th class="r">Rich / cheap</th><th class="r">Volume</th><th class="r">OI</th></tr></thead><tbody></tbody></table></div>
@@ -170,7 +181,7 @@
   <div class="pair gap"><figure class="plate sheet"><figcaption><span><b>CDF term structure</b></span><span>settlement vs fair value</span></figcaption><div class="cv short"><canvas id="c-ts" role="img" aria-label="TSMC futures term structure"></canvas></div></figure><div><p id="ts-read" style="font-size:16.5px"></p></div></div>
 </div></section>
 
-<section class="band paperband" id="method"><div class="wrap">
+<section class="band" id="method"><div class="wrap">
   <div class="head"><h2>Method and sources</h2></div>
   <div class="wt">
     <div><b>TWD IRS</b><span>TAIFEX OTC clearing, Evaluation Yield Curve (TWD IRS): end-of-day, pre-open and intraday curves, 1W to 15Y. Candle open = pre-open curve, close = end of day, high/low across the day's snapshots. Today's curves are picked up within 15 minutes of TAIFEX publishing them and shown with that time. No free real-time TWD swap feed exists, so intraday levels are delayed.</span></div>
@@ -193,5 +204,6 @@
 <script src="../theme/desk.js?v=2"></script>
 <script src="ta.js?v=1"></script>
 <script src="taiwan.js?v=7"></script>
+<script src="../theme/range.js?v=1"></script>
 </body>
 </html>

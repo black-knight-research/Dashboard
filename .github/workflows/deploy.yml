@@ -74,6 +74,7 @@ jobs:
           node ../fx/scripts/make-range.mjs || true
           node ../macro/scripts/range-macro.mjs || true
           node ../us-rates/scripts/range-rates.mjs || true
+          node ../scripts/range-asia.mjs || true
 
       - name: Write the technical read and key levels
         run: node scripts/make-ta.mjs

@@ -1,0 +1,50 @@
+{
+  "run": "2027-01-02",
+  "from": "2024-11-21",
+  "to": "2026-12-31",
+  "all": {
+    "n": 8,
+    "days": 8,
+    "win": 0,
+    "stop": 1,
+    "avg": -18.85,
+    "avgWin": 0,
+    "avgLoss": -18.85
+  },
+  "rates": {
+    "n": 5,
+    "days": 5,
+    "win": 0,
+    "stop": 1,
+    "avg": -19.66,
+    "avgWin": 0,
+    "avgLoss": -19.66
+  },
+  "spreads": {
+    "n": 3,
+    "days": 3,
+    "win": 0,
+    "stop": 1,
+    "avg": -17.5,
+    "avgWin": 0,
+    "avgLoss": -17.5
+  },
+  "buy": {
+    "n": 2,
+    "days": 2,
+    "win": 0,
+    "stop": 1,
+    "avg": -27.85,
+    "avgWin": 0,
+    "avgLoss": -27.85
+  },
+  "sell": {
+    "n": 3,
+    "days": 3,
+    "win": 0,
+    "stop": 1,
+    "avg": -14.2,
+    "avgWin": 0,
+    "avgLoss": -14.2
+  }
+}
