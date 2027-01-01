@@ -111,6 +111,22 @@ if (process.env.ONLY === "quotes") {
   process.exit(0);
 }
 
+// On onshore holidays CNBC repeats the last close with a placeholder open and low (0, -999401 or -9999401).
+// Drop those days; on a traded day with a missing open or low, rebuild it from the close. Also repairs stored history.
+function fixBars(m) {
+  let pc = null, dropped = 0;
+  for (const d of [...m.keys()].sort()) {
+    const [o, h, l, c] = m.get(d);
+    if (!(o > 0 && l > 0 && h > 0)) {
+      if (!(c > 0) || c === pc) { m.delete(d); dropped++; continue; }
+      const op = o > 0 ? o : pc ?? c, v = [op, h > 0 ? h : c, l > 0 ? l : c];
+      m.set(d, [op, Math.max(...v, c), Math.min(...v, c), c]);
+    }
+    pc = c;
+  }
+  return dropped;
+}
+
 // daily bars from CNBC; 5Y first for a long history (kept only if the bars are daily), then 1Y.
 // CNBC dates bars by New York calendar day, so Sunday evening (Monday morning in Asia) gets its own bar:
 // fold it into Monday's bar, as the 17:00 New York FX day does, instead of dropping it.
@@ -150,6 +166,7 @@ for (const [k, name, grp, dp, cn, tvs, base, quote] of ITEMS) {
   const m = new Map(old.d.map((d, i) => [d, [old.o[i], old.h[i], old.l[i], old.c[i]]]));
   const b = await bars(cn); if (b.size) okH++;
   for (const [d, v] of b) m.set(d, v);
+  const nFix = fixBars(m); if (nFix) log(`${k}: ${nFix} holiday placeholder days dropped`);
   // drop stray ticks: a wick more than 4% beyond the body (FX days rarely do this)
   const d = [...m.keys()].sort().slice(-1300);
   for (const x of d) { const [o, h, l, c] = m.get(x), top = Math.max(o, c), bot = Math.min(o, c); m.set(x, [o, h > top * 1.04 ? top : h, l < bot * 0.96 ? bot : l, c]); }
@@ -164,6 +181,7 @@ for (const name of CROSS) {
   const [base, quote] = name.split("/"), h0 = oldX[name]?.hist;
   const m = new Map((h0?.d || []).map((d, i) => [d, [h0.o[i], h0.h[i], h0.l[i], h0.c[i]]]));
   for (const [d, v] of await bars(`${base}${quote}=`)) m.set(d, v);
+  fixBars(m);
   const d = [...m.keys()].sort().slice(-1300), col = (i) => d.map((x) => m.get(x)[i]);
   if (d.length) crosses.push({ k: "x:" + name, name, grp: "cross", base, quote, hist: { d, o: col(0), h: col(1), l: col(2), c: col(3) } });
 }
