@@ -353,6 +353,7 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
 .rt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px 24px;align-items:start}
 .rt-list h3{font-size:16px;margin:0 0 4px}
 .rt-list h3:not(:first-child){margin-top:16px}
+.rt-lc{display:inline-block;margin-left:8px;padding:1px 6px;border:1px solid currentColor;border-radius:3px;font-style:normal;font-weight:500;font-size:11px;line-height:1.4;color:var(--red);vertical-align:1px;white-space:nowrap}
 .rt-it{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:9px 10px;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.45}
 .rt-it[aria-pressed=true]{background:color-mix(in srgb,var(--rule) 38%,transparent);box-shadow:inset 3px 0 0 var(--red)}
 .rt-it:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
@@ -534,7 +535,7 @@ table.comp td.w{white-space:normal;min-width:260px;color:var(--mute);font-size:1
 <script src="../macro/ta.js?v=1"></script>
 <script src="../us-rates/model.js?v=1"></script>
 <script src="fx.js?v=3"></script>
-<script src="range.js?v=2"></script>
+<script src="range.js?v=3"></script>
 
 <script>/* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>

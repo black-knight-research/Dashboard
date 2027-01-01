@@ -7,6 +7,8 @@ import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { P as BASE, atr14, scan, trades } from "../../equity/scripts/range-core.mjs";
 export const P = { ...BASE, minW: 0, cost: 0 };
 export const COST = { usdkrw: 6e-4, usdtwd: 6e-4, usdinr: 6e-4, usdidr: 8e-4, usdmyr: 8e-4, usdthb: 6e-4, usdmxn: 6e-4 }, COST0 = 3e-4; // round trip
+// Back-test, 2018 on: dollar pairs (G10, Asia, Mexico) lost money on average, so they carry a low-confidence label. The dollar index was not tested.
+export const conf = (k, name) => (k === "dxy" || !name.includes("/") ? "untested" : /USD/.test(name) ? "low" : null);
 const DIR = new URL("../data/", import.meta.url).pathname;
 const read = (f) => { try { return JSON.parse(readFileSync(DIR + f, "utf8")); } catch { return null; } };
 // cap stray wicks at 4x the median range of the previous 20 days
@@ -38,7 +40,7 @@ function main() {
     const b = clean(it.hist); while (b.d.length && (b.d.at(-1) > today || (b.d.at(-1) === today && !done))) for (const k of ["d", "o", "h", "l", "c"]) b[k].pop();
     const n = b.d.length; if (n < P.W + 1) { skipped.push({ sym: it.name, why: `only ${n} days of history` }); continue; }
     last[it.name] = b.d.at(-1);
-    const id = { k: it.k, sym: it.name, quote: it.quote }, bars = (from, to) => { const i0 = Math.max(0, b.d.indexOf(from) - 122), i1 = Math.min(n, to + 1); return { d: b.d.slice(i0, i1), o: b.o.slice(i0, i1).map(sig), h: b.h.slice(i0, i1).map(sig), l: b.l.slice(i0, i1).map(sig), c: b.c.slice(i0, i1).map(sig) }; };
+    const id = { k: it.k, sym: it.name, quote: it.quote, conf: conf(it.k, it.name) }, bars = (from, to) => { const i0 = Math.max(0, b.d.indexOf(from) - 122), i1 = Math.min(n, to + 1); return { d: b.d.slice(i0, i1), o: b.o.slice(i0, i1).map(sig), h: b.h.slice(i0, i1).map(sig), l: b.l.slice(i0, i1).map(sig), c: b.c.slice(i0, i1).map(sig) }; };
     for (const t of history(b, COST[it.k] ?? COST0)) log.push({ ...id, side: t.side, sig: t.sig, ent: t.ent, en: sig(t.en), out: t.out, x: sig(t.x), why: t.why, ret: +t.ret.toFixed(5), S: sig(t.S), R: sig(t.R), stop: sig(t.stop), target: sig(t.target), mk: () => bars(t.sig, Math.max(b.d.indexOf(t.out), b.d.indexOf(t.sig)) + 8) });
     const cy = yl[it.base] != null && yl[it.quote] != null ? yl[it.base] - yl[it.quote] : null, c = b.c.at(-1);
     for (const side of ["buy", "sell"]) {
@@ -61,7 +63,7 @@ function main() {
   setups.sort((a, b) => a.age - b.age || b.rr - a.rr); watch.sort((a, b) => edge(a) - edge(b)); log.sort((a, b) => (a.sig < b.sig ? 1 : -1));
   const past = log.slice(0, 12).map(({ mk, ...x }) => ({ ...x, bars: mk() }));
   writeFileSync(DIR + "range.json", JSON.stringify({ asof, generated: new Date().toISOString(), total: items.length, scanned: Object.keys(last), skipped, setups, watch, log: past, bt: read("range-backtest.json") }) + "\n");
-  const msg = `FX range trades (${asof}): ${setups.map((s) => `${s.side} ${s.sym} fired ${s.fired}`).join(", ") || "no trade found"}; waiting: ${watch.map((s) => `${s.side} ${s.sym}`).join(", ") || "none"}; scanned ${Object.keys(last).length}`;
+  const msg = `FX range trades (${asof}): ${setups.map((s) => `${s.side} ${s.sym} fired ${s.fired}${s.conf ? ` [${s.conf === "low" ? "low confidence" : "not back-tested"}]` : ""}`).join(", ") || "no trade found"}; waiting: ${watch.map((s) => `${s.side} ${s.sym}`).join(", ") || "none"}; scanned ${Object.keys(last).length}`;
   console.log(msg); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n${msg}\n`);
 }
 if (process.argv[1]?.endsWith("make-range.mjs")) main();
