@@ -120,6 +120,7 @@ def has(day, k):
     ds = day.strftime("%Y%m%d")
     if ds not in V.columns:
         extra = alfred("PAYEMS", [day.strftime("%Y-%m-%d")])
+        extra = extra[[c for c in extra.columns if c not in V.columns]]   # ALFRED answers a not-yet-published day with its latest vintage
         if len(extra.columns): V = pd.concat([V, extra], axis=1)
     return ds in V.columns and k in V.index and pd.notna(V.at[k, ds])
 rel = {}

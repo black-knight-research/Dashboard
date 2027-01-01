@@ -30,10 +30,10 @@ BLS = {
     "WPSFD4111": "ppi_consumer_food", "WPU02": "ppi_processed_food", "APU000072610": "avgprice_elec_kwh",
     "APU000074714": "avgprice_gas_gal",
 }
-ids = list(BLS)
+ids = list(BLS); THIS_YEAR = pd.Timestamp.today().year
 bls = {}
 for chunk in (ids[:25], ids[25:]):
-    for (y0, y1) in (("2017", "2026"),):
+    for (y0, y1) in [(str(y), str(min(y + 9, THIS_YEAR))) for y in range(2017, THIS_YEAR + 1, 10)]:   # keyless API: 10 years per call
         try:
             j = json.loads(get("https://api.bls.gov/publicAPI/v2/timeseries/data/",
                                json.dumps({"seriesid": chunk, "startyear": y0, "endyear": y1}).encode(), {"Content-Type": "application/json"}))
@@ -43,7 +43,7 @@ for chunk in (ids[:25], ids[25:]):
                     if d["period"].startswith("M") and d["period"] != "M13":
                         try: rows[f"{d['year']}-{d['period'][1:]}-01"] = float(d["value"])
                         except ValueError: pass  # '-' = not available (e.g. Oct 2025)
-                bls[BLS[s["seriesID"]]] = rows
+                bls.setdefault(BLS[s["seriesID"]], {}).update(rows)
             log.append(f"BLS chunk ok: {j.get('message')}")
         except Exception as e:
             log.append(f"BLS chunk failed: {e}")
@@ -55,7 +55,7 @@ log.append(f"BLS series: {len(bls)} " + ", ".join(f"{k}:{len(v)}" for k, v in bl
 ri = {}
 LABELS = {"All items less food and energy": "core", "Food": "food", "Energy": "energy", "Gasoline (all types)": "gas",
           "Electricity": "elec", "Utility (piped) gas service": "ugas", "Shelter": "shelter", "Energy commodities": "ecomm"}
-for yr in range(2016, 2026):
+for yr in range(2016, THIS_YEAR):
     try:
         t = get(f"https://www.bls.gov/cpi/tables/relative-importance/{yr}.htm")
         txt = re.sub(r"<[^>]+>", "|", t)
