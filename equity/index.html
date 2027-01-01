@@ -119,6 +119,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;b
 .brief ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .brief li{padding:10px 0;border-bottom:1px solid var(--rule);position:relative;font-size:16.5px;line-height:1.5}
 .brief li b{font-weight:600}
+/* range trades */
+.rt-status{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:14px}
+.rt-status.on{border-top-color:var(--red)}
+.rt-status b{font-size:clamp(20px,2vw,26px);font-weight:600;line-height:1.25}
+.rt-status span{color:var(--mute);font-size:14.5px}
+.rt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px 24px;align-items:start}
+.rt-list h3{font-size:16px;margin:0 0 4px}
+.rt-list h3:not(:first-child){margin-top:16px}
+.rt-it{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:9px 10px;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.45}
+.rt-it[aria-pressed=true]{background:var(--hair);box-shadow:inset 3px 0 0 var(--red)}
+.rt-it:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.rt-it .a{display:flex;justify-content:space-between;gap:12px;font-size:15.5px}
+.rt-it .a b{font-weight:600}
+.rt-it .m{color:var(--mute);font-variant-numeric:tabular-nums}
+.rt-plate{background:var(--bg);border:1px solid var(--rule);padding:12px clamp(10px,1.4vw,18px);min-width:0}
+.rt-plate .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.rt-plate .cap b{color:var(--ink);font-weight:600;font-size:15.5px}
+.rt-plate svg{display:block;width:100%;height:auto}
+.rt-plate svg text{font-size:12px;fill:var(--mute)}
+.rt-rec{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+.rt-rec b{font-weight:600}
+@media(max-width:900px){.rt-grid{grid-template-columns:minmax(0,1fr)}}
 /* fear & greed */
 .fg-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
 @media (max-width:1100px){.fg-top{grid-template-columns:minmax(0,1fr)}.gauge{grid-template-columns:minmax(0,140px) minmax(0,1fr)}}
@@ -261,6 +283,7 @@ footer .wrap{padding-top:10px}
     <a href="../macro/">Macro</a>
     <a href="../fx/">FX</a>
     <a href="#brief">Commentary</a>
+    <a href="#rangetrades">Range trades</a>
     <a href="#feargreed">Fear &amp; greed</a>
     <a href="#ranking">Ranking</a>
     <a href="#notes">Stock notes</a>
@@ -282,6 +305,20 @@ footer .wrap{padding-top:10px}
     <li><b>Where it is holding:</b> Berkshire is within 2% of its high, and Meta and Rockwell keep intact trends. Memory trades on about 3x forward earnings, which prices in a peak in the cycle rather than a bargain.</li>
     <li><b>Next tests:</b> Marvell (1 Dec) and Broadcom (9 Dec) on custom-silicon demand, then the Fed decision. A dovish surprise is the main upside risk for chips; a cut to hyperscaler capex plans is the main downside risk.</li>
   </ul>
+</div></section>
+
+<section class="band paper" id="rangetrades"><div class="wrap">
+  <div class="head">
+    <h2>Range trades</h2>
+    <p>Stocks that have bounced between the same floor and ceiling for about six months, have dropped back to the floor and have started to turn up. Checked after each US close.</p>
+  </div>
+  <div class="rt-status" id="rtStatus"><b>Loading…</b></div>
+  <div class="rt-grid">
+    <div class="rt-list" id="rtList"></div>
+    <div class="rt-plate"><div class="cap" id="rtCap"></div><div id="rtChart"></div></div>
+  </div>
+  <p class="rt-rec" id="rtRec"></p>
+  <p class="fg-note" id="rtNote"></p>
 </div></section>
 
 <section class="band" id="feargreed"><div class="wrap">
@@ -523,6 +560,53 @@ fetch('data/brief.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r
   if(b.headline)document.getElementById('heroH').textContent=b.headline;
   if(b.lede)document.getElementById('heroL').innerHTML=b.lede;
 }).catch(()=>{});
+
+/* range trades */
+{
+const $=i=>document.getElementById(i),m2=x=>x==null?'–':'$'+(x>=1000?x.toLocaleString('en-US',{maximumFractionDigits:0}):x.toFixed(x>=100?0:2)),p1=x=>pc(x,1),p0=x=>Math.round(x*100)+'%';
+const yr=s=>{const d=new Date(s+'T00:00:00Z');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
+let J=null,sel=null,H={};
+const key=x=>x.sym+(x.fired||x.sig)+(x.t||'');
+function item(x){
+ let a,m;
+ if(x.t==='log'){a=`<span>${x.why==='target'?'Reached target':x.why==='stop'?'Stopped out':x.why==='time'?'Closed after 60 sessions':'Still open'} <span class="${cls(x.ret)}">${p1(x.ret)}</span></span>`;m=`Signal ${yr(x.sig)}. Bought ${m2(x.en)}, ${x.why==='open'?'last':'sold'} ${m2(x.x)} on ${yr(x.out)}`}
+ else if(x.t==='setup'){const days=x.earn?Math.round((Date.parse(x.earn)-Date.parse(J.asof))/864e5):null;a=`<span>${m2(x.price)}</span>`;m=`Turned up ${yr(x.fired)}. Floor ${m2(x.S)}, ceiling ${m2(x.R)}<br>Target ${m2(x.target)}, stop ${m2(x.stop)}, reward/risk ${x.rr.toFixed(1)}`+(days!=null&&days>=0&&days<=21?`<br><span class="neg">Earnings in ${days} days (${fdate(x.earn)})</span>`:'')}
+ else{a=`<span>${m2(x.price)}</span>`;m=`${p0(Math.max(0,x.pos))} of the way up a ${m2(x.S)} to ${m2(x.R)} range. No turn yet`}
+ return `<button type="button" class="rt-it" data-k="${esc(key(x))}" aria-pressed="${sel&&key(sel)===key(x)}"><span class="a"><b>${esc(x.sym)}</b>${a}</span><span class="m">${m}</span></button>`}
+function list(){
+ const L=(h,a)=>a.length?`<h3>${h}</h3>`+a.map(item).join(''):'';
+ $('rtList').innerHTML=L('Setups now',J.setups)+L('Near the floor, not turned up yet',J.watch)+L('Latest past signals',J.log.slice(0,J.setups.length+J.watch.length>3?3:5))}
+async function chart(){
+ const x=sel;if(!x){$('rtCap').textContent='';$('rtChart').innerHTML='';return}
+ const past=x.t==='log',d0=x.fired||x.sig;
+ $('rtCap').innerHTML=`<b>${esc(x.name)}</b><span>Daily prices. Floor ${m2(x.S)}, ceiling ${m2(x.R)}</span>`;
+ if(!H[x.dir])H[x.dir]=await fetch(x.dir+'/data/history.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+ if(sel!==x)return;const b=H[x.dir];if(!b||!b.d||!b.d.length){$('rtChart').innerHTML='<p>Price chart not available.</p>';return}
+ const n=b.d.length,is=b.d.indexOf(d0),i1=past?Math.min(n-1,Math.max(b.d.indexOf(x.out),is)+8):n-1,i0=Math.max(0,is-122);
+ const narrow=$('rtChart').clientWidth<520,W=narrow?420:760,HH=narrow?320:340,R=58,T=14,B=24;
+ let lo=Math.min(x.stop,x.S),hi=x.R;for(let i=i0;i<=i1;i++){lo=Math.min(lo,b.l[i]);hi=Math.max(hi,b.h[i])}const pad=(hi-lo)*.04;lo-=pad;hi+=pad;
+ const st=(W-R)/(i1-i0+1),X=i=>(i-i0+.5)*st,Y=v=>T+(hi-v)/(hi-lo)*(HH-T-B);let g='';
+ g+=`<rect x="0" y="${Y(x.R)}" width="${W-R}" height="${Y(x.S)-Y(x.R)}" fill="var(--hair)" opacity=".55"/>`;
+ let pm='',lx=-99;for(let i=i0;i<=i1;i++){const mo=b.d[i].slice(0,7);if(mo!==pm){if(pm&&X(i)-lx>52&&X(i)<W-R-24){g+=`<text x="${X(i)}" y="${HH-6}">${new Date(b.d[i]+'T00:00:00Z').toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})}</text>`;lx=X(i)}pm=mo}}
+ const ls=[[x.R,'Ceiling','var(--ink)',''],[x.target,'Target','var(--blue)','5 4'],[x.S,'Floor','var(--ink)',''],[x.stop,'Stop','var(--red)','5 4']].map(l=>[...l,Y(l[0])]);
+ const ly=ls.map(l=>l[4]);for(let i=1;i<ly.length;i++)if(ly[i]-ly[i-1]<28)ly[i]=ly[i-1]+28;const over=ly[3]+14-(HH-4);if(over>0)for(let i=3;i>=0;i--){ly[i]=i===3?ly[3]-over:Math.min(ly[i],ly[i+1]-28)}
+ ls.forEach((l,i)=>{g+=`<line x1="0" x2="${W-R}" y1="${l[4]}" y2="${l[4]}" stroke="${l[2]}" stroke-width="1.2" stroke-dasharray="${l[3]}"/><text x="${W-R+5}" y="${ly[i]+1}" style="fill:${l[2]}">${l[1]}</text><text x="${W-R+5}" y="${ly[i]+14}" style="fill:${l[2]};font-weight:600">${m2(l[0])}</text>`});
+ const bw=Math.max(1.2,st*.62);for(let i=i0;i<=i1;i++){const u=b.c[i]>=b.o[i],c=u?'var(--blue)':'var(--red)',a=Y(Math.max(b.o[i],b.c[i])),z=Y(Math.min(b.o[i],b.c[i]));g+=`<path d="M${X(i).toFixed(1)} ${Y(b.h[i]).toFixed(1)}V${Y(b.l[i]).toFixed(1)}" stroke="${c}" stroke-width="1"/><rect x="${(X(i)-bw/2).toFixed(1)}" y="${a.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,z-a).toFixed(1)}" fill="${c}"/>`}
+ const mk=(i,v,t,below)=>{const y=Y(v)+(below?16:-10),right=X(i)>W-R-60;g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${X(i)+(right?-8:8)}" y="${y+(below?4:0)}" text-anchor="${right?'end':'start'}" style="fill:var(--ink);font-weight:600">${t}</text>`};
+ if(past){const ie=b.d.indexOf(x.ent),io=b.d.indexOf(x.out);if(ie>=0)mk(ie,x.en,'Buy '+m2(x.en),true);if(io>=0&&x.why!=='open')mk(io,x.x,'Sell '+m2(x.x),x.why==='stop')}
+ else if(x.t==='setup'&&is>=0)mk(is,b.c[is],'Turned up',true);
+ $('rtChart').innerHTML=`<svg viewBox="0 0 ${W} ${HH}" role="img" aria-label="${esc(x.sym)} daily prices with floor ${m2(x.S)}, ceiling ${m2(x.R)}, target ${m2(x.target)} and stop ${m2(x.stop)}">${g}</svg>`}
+fetch('data/range.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{J=j;
+ j.setups.forEach(x=>x.t='setup');j.watch.forEach(x=>x.t='watch');j.log.forEach(x=>x.t='log');
+ const n=j.setups.length;$('rtStatus').classList.toggle('on',n>0);
+ $('rtStatus').innerHTML=`<b>${n?`${n} range trade setup${n>1?'s':''} found: ${j.setups.map(x=>esc(x.sym)).join(', ')}`:'No setup found for range trade'}</b><span>US close, ${yr(j.asof)}. ${j.scanned.length} of ${j.scanned.length+new Set(j.skipped.map(x=>x.sym).filter(s=>!j.scanned.includes(s))).size} stocks checked</span>`;
+ sel=j.setups[0]||j.watch[0]||j.log[0]||null;list();chart();
+ const a=j.bt&&j.bt.late,e=j.bt&&j.bt.early;if(a)$('rtRec').innerHTML=`<b>Track record: treat a setup as a prompt to research, not a buy signal.</b> In a back-test on ${j.bt.stocks} of these stocks, ${a.n} signals since 2018 won ${p0(a.win)} of the time and ${p0(a.stop)} hit the stop. The average trade made ${p1(a.avg)} over ${a.days} sessions after costs, against ${p1(a.hold)} for simply holding the same stock for as long. Winners averaged ${p1(a.avgWin)}, losers ${p1(a.avgLoss)}. Before 2018 the same rules won ${p0(e.win)} of ${e.n}.`;
+ $('rtNote').innerHTML=`Rules: a 120-session range at least 12% wide with two or more tests of both the floor and the ceiling and no strong trend; a low in the bottom quarter in the last 5 sessions; then a close above the previous day's high. Buy is the next open, the stop sits half an average day's range (ATR) below the floor or the recent low, the target is 80% of the way up, and a trade is closed after 60 sessions. The ceiling and floor leave out the latest 10 sessions.${j.skipped.length?' Not checked: '+j.skipped.map(x=>`${esc(x.sym)} (${esc(x.why)})`).join('; ')+'.':''} Research, not investment advice.`;
+}).catch(()=>{$('rtStatus').innerHTML='<b>Range scan not available</b><span>It is rebuilt with the next price refresh.</span>'});
+$('rtList').addEventListener('click',ev=>{const k=ev.target.closest('.rt-it');if(!k)return;sel=[...J.setups,...J.watch,...J.log].find(x=>key(x)===k.dataset.k);list();chart();const f=$('rtList').querySelector('[aria-pressed=true]');if(f)f.focus({preventScroll:true})});
+let rw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-rw)>60){rw=innerWidth;if(J)chart()}});
+}
 
 /* fear & greed */
 const FGU={spx:'S&P 500',nasdaq:'Nasdaq 100',chips:'Chip stocks'};
