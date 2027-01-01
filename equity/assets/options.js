@@ -1,7 +1,7 @@
 /* Options section, shared by every stock page.
    Reads (next to the page):
-     data/options.json  option chain from Cboe's delayed quotes, refreshed with each price update
-     vol.json           daily 30-day implied volatility history (alphaquery + Cboe IV30), recorded each day
+     data/options.json  option chain from Nasdaq's delayed quotes (IV and delta worked out in scripts/options-source.mjs)
+     vol.json           daily 30-day implied volatility history (alphaquery, our own calc, and Cboe's until Nov 2026)
      data/history.json  daily closes, for realized volatility
    Draws realized vs implied volatility over the last 6 months (with the IV − RV spread),
    summary cells and an option chain with an expiry picker, in EN / 中文.
@@ -22,38 +22,38 @@
     en: {
       nav: "Options", h: "Options and volatility",
       sub: "Realized volatility is how much the stock has actually moved; implied volatility is what option prices expect over the next 30 days. When implied sits above realized, options are priced rich relative to recent moves.",
-      kIV: "Implied vol (30-day)", sIV: (c) => `Cboe IV30 · ${c} today`,
+      kIV: "Implied vol (30-day)", sIV: (c) => c ? `From option prices · ${c} today` : "From option prices", sIVold: (d) => `Last reading, ${d}`,
       kRV: "Realized vol (30-day)", sRV: (x) => `close-to-close, annualized · 10-day ${x}`,
       kRatio: "IV ÷ RV", sRich: "options priced rich vs. recent moves", sCheap: "options priced cheap vs. recent moves", sFair: "in line with recent moves",
       kRank: "IV rank", sRank: (lo, hi, from) => `range ${lo}–${hi}% since ${from}`,
       kMove: "Expected move", sMove: (d, n) => `by ${d} (${n}d) · ATM straddle`,
       kPC: "Put / call open interest", sPC: (p, c) => `${p} puts · ${c} calls`,
-      hVol: "Realized vs. implied volatility", lRV30: "Realized 30-day", lRV10: "Realized 10-day", lIV: "Implied 30-day", lIVc: "Cboe IV30", lSpr: "IV − RV30 (lower pane)",
+      hVol: "Realized vs. implied volatility", lRV30: "Realized 30-day", lRV10: "Realized 10-day", lIV: "Implied 30-day", lSpr: "IV − RV30 (lower pane)",
       ivNote: (from) => `Implied volatility history starts ${from}, the furthest back the free source goes; it is recorded every trading day from now on, so the chart fills to the full 6 months by itself. Realized volatility is computed from daily closes.`,
       hChain: "Option chain", exp: "Expiry", range: "Strikes", near: "±10%", mid: "±20%", all: "All",
       calls: "Calls", puts: "Puts", strike: "Strike", bid: "Bid", ask: "Ask", last: "Last", vol: "Vol", oi: "OI", iv: "IV", dl: "Δ",
       spot: (p) => `Share price ${p}`, dte: (n) => `${n}d`,
-      asof: (t) => `Cboe delayed quotes, 15 minutes behind · ${t} ET. IV and delta are Cboe's. Shaded cells are in the money.`,
-      none: "No listed options found for this stock yet.", loading: "Loading options…",
+      asof: (t) => `Nasdaq delayed quotes, ${t} ET. IV and delta are our own estimates from the bid-ask midpoint. Shaded cells are in the money.`,
+      none: "The option chain could not be loaded. It will be tried again at the next price update.", loading: "Loading options…",
       note: "Option data is for information only, not a recommendation. Quotes are delayed and spreads can be wide away from the money.",
       monthly: "M",
     },
     zh: {
       nav: "期权", h: "期权与波动率",
       sub: "已实现波动率是股价实际的波动幅度；隐含波动率是期权价格所反映的未来 30 天预期波动。隐含高于已实现时，期权相对近期走势偏贵。",
-      kIV: "隐含波动率（30日）", sIV: (c) => `Cboe IV30 · 今日 ${c}`,
+      kIV: "隐含波动率（30日）", sIV: (c) => c ? `由期权价格推算 · 今日 ${c}` : "由期权价格推算", sIVold: (d) => `最近读数，${d}`,
       kRV: "已实现波动率（30日）", sRV: (x) => `收盘价计算，年化 · 10日 ${x}`,
       kRatio: "IV ÷ RV", sRich: "期权相对近期波动偏贵", sCheap: "期权相对近期波动偏便宜", sFair: "与近期波动相当",
       kRank: "IV 排位", sRank: (lo, hi, from) => `自 ${from} 区间 ${lo}–${hi}%`,
       kMove: "预期波动", sMove: (d, n) => `至 ${d}（${n} 天）· 平值跨式`,
       kPC: "认沽 / 认购 未平仓", sPC: (p, c) => `认沽 ${p} · 认购 ${c}`,
-      hVol: "已实现与隐含波动率", lRV30: "30日已实现", lRV10: "10日已实现", lIV: "30日隐含", lIVc: "Cboe IV30", lSpr: "IV − RV30（下方）",
+      hVol: "已实现与隐含波动率", lRV30: "30日已实现", lRV10: "10日已实现", lIV: "30日隐含", lSpr: "IV − RV30（下方）",
       ivNote: (from) => `隐含波动率历史始于 ${from}，为免费数据源可提供的最早日期；此后每个交易日自动记录，图表会自行补满 6 个月。已实现波动率按每日收盘价计算。`,
       hChain: "期权链", exp: "到期日", range: "行权价", near: "±10%", mid: "±20%", all: "全部",
       calls: "认购", puts: "认沽", strike: "行权价", bid: "买价", ask: "卖价", last: "最新", vol: "成交", oi: "未平仓", iv: "IV", dl: "Δ",
       spot: (p) => `股价 ${p}`, dte: (n) => `${n}天`,
-      asof: (t) => `Cboe 延时报价，延迟 15 分钟 · 美东 ${t}。IV 与 Delta 由 Cboe 计算。阴影为价内。`,
-      none: "暂未找到该股票的上市期权。", loading: "正在载入期权数据…",
+      asof: (t) => `Nasdaq 延时报价，美东 ${t}。IV 与 Delta 由本站按买卖中间价估算。阴影为价内。`,
+      none: "期权数据暂时无法载入，下次价格更新时会再试。", loading: "正在载入期权数据…",
       note: "期权数据仅供参考，不构成建议。报价有延迟，价外合约买卖价差可能较大。",
       monthly: "月",
     },
@@ -150,16 +150,18 @@
 
   function cells() {
     const out = [];
-    const ivNow = O && O.iv30 || (V && V.cboe && V.cboe.length ? V.cboe.at(-1)[1] : null) || (V && V.aq && V.aq.length ? V.aq.at(-1)[1] : null);
+    // today's chain, otherwise the newest reading on file, whichever source it came from
+    const last = V ? [V.aq, V.calc, V.cboe].map((a) => a.at(-1)).filter(Boolean).sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0))[0] : null;
+    const ivNow = O && O.iv30 || (last ? last[1] : null);
     const R30 = H ? rv(H.c, 30).at(-1) : null, R10 = H ? rv(H.c, 10).at(-1) : null;
     const chg = O && O.iv30_change;
-    out.push([t("kIV"), pctS(ivNow), O && O.iv30 ? t("sIV")((chg > 0 ? "+" : "") + (chg ?? 0).toFixed(1)) : "", ""]);
+    out.push([t("kIV"), pctS(ivNow), O && O.iv30 ? t("sIV")(chg == null ? "" : (chg > 0 ? "+" : "") + chg.toFixed(1)) : last ? t("sIVold")(dshort(last[0])) : "", ""]);
     out.push([t("kRV"), pctS(R30), t("sRV")(pctS(R10)), ""]);
     if (ivNow && R30) {
       const x = ivNow / R30;
       out.push([t("kRatio"), x.toFixed(2) + "×", x > 1.1 ? t("sRich") : x < 0.9 ? t("sCheap") : t("sFair"), ""]);
     }
-    const hist = V && (V.aq.length ? V.aq : V.cboe);
+    const hist = V && (V.aq.length ? V.aq : V.calc);
     if (hist && hist.length >= 10 && ivNow) {
       const vs = hist.map((p) => p[1]), lo = Math.min(...vs, ivNow), hi = Math.max(...vs, ivNow);
       out.push([t("kRank"), Math.round((ivNow - lo) / (hi - lo || 1) * 100) + "", t("sRank")(lo.toFixed(0), hi.toFixed(0), dshort(hist[0][0])), ""]);
@@ -216,7 +218,7 @@
 
   function render() {
     navLink();
-    const ivFrom = V && (V.aq.length ? V.aq[0][0] : V.cboe.length ? V.cboe[0][0] : null);
+    const ivFrom = V && (V.aq.length ? V.aq[0][0] : V.calc.length ? V.calc[0][0] : null);
     host.innerHTML = `
       <h2>${t("h")}</h2>
       <p class="sub">${t("sub")}</p>
@@ -253,7 +255,8 @@
     const d = H.d, n = d.length, R30 = rv(H.c, 30), R10 = rv(H.c, 10);
     const ivMap = new Map(V && V.aq ? V.aq : []);
     const cbMap = new Map(V && V.cboe ? V.cboe : []);
-    const iv = d.map((x) => ivMap.get(x) ?? cbMap.get(x) ?? null);
+    const calcMap = new Map(V && V.calc ? V.calc : []);
+    const iv = d.map((x) => ivMap.get(x) ?? calcMap.get(x) ?? cbMap.get(x) ?? null);
     if (O && O.iv30 && (O.trade_date || O.asof)) { const k = String(O.trade_date || O.asof).slice(0, 10); const i = d.indexOf(k); if (i >= 0 && iv[i] == null) iv[i] = O.iv30; }
     const from = Math.max(0, n - volRange);
     const ln = (arr) => arr.map((v, i) => i < from ? null : v == null ? { time: d[i] } : { time: d[i], value: Math.round(v * 10) / 10 }).filter(Boolean);
@@ -303,8 +306,8 @@
   }
   async function load() {
     const [o, v, h] = await Promise.all([getJSON("data/options.json"), getJSON("vol.json"), getJSON("data/history.json")]);
-    if (o && o.expiries) O = o; else failed = true;
-    if (v) V = { aq: v.aq || [], cboe: v.cboe || [] };
+    if (o && o.expiries && o.expiries.length) { O = o; failed = false; } else failed = true;
+    if (v) V = { aq: v.aq || [], cboe: v.cboe || [], calc: v.calc || [] };
     if (h && h.d && h.d.length > 40) H = { d: h.d, c: h.c };
   }
 

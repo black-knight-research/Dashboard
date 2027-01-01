@@ -32,6 +32,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Berkshire's last close (the option feed has no share price for it)
+        run: node scripts/fetch-quote.mjs BRK-B brk/data 2y || true
+
       - name: Add today's 30-day IV to each stock's vol.json
         run: node scripts/fetch-options.mjs iv
 

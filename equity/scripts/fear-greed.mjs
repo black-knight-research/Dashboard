@@ -15,11 +15,12 @@
 // Days without an options reading reweight the other four components.
 //
 // Prices: Yahoo daily closes (2 years). Volatility indexes fall back to Cboe's CSV history.
-// Options: Cboe delayed chain for SPY / QQQ / SMH today, plus alphaquery's ~3 months of 30-day put/call IV
+// Options: Nasdaq delayed chain for SPY / QQQ / SMH today, plus alphaquery's ~3 months of 30-day put/call IV
 // and put/call volume history where available; each day's reading is kept in data/fg-opts.json
 // (committed) so the options history keeps growing.
 // Usage: node scripts/fear-greed.mjs            (FG_MOCK=1 uses synthetic data for local testing)
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from "node:fs";
+import { optionChain, rate as overnight } from "./options-source.mjs";
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
 const OUT = "data/feargreed.json", OPTS = "data/fg-opts.json", EVENTS = "data/fg-events.json";
@@ -79,11 +80,8 @@ async function series(sym, csv) {
   try { return await yahoo(sym); } catch (e) { log(e.message); if (!csv) throw e; return cboeIndexCsv(csv); }
 }
 
-// options: today's chain from Cboe, history from alphaquery where it answers
-async function cboeChain(t) {
-  const j = await (await get(`https://cdn.cboe.com/api/global/delayed_quotes/options/${t}.json`, { Accept: "application/json" }, 45000)).json();
-  return j.data || {};
-}
+// options: today's chain from Nasdaq (IV worked out in options-source.mjs), history from alphaquery where it answers
+const todayChain = (t, px, date) => optionChain(t, px && date ? { px, date } : null);
 const pctIV = (x) => (x == null || !isFinite(x) || x <= 0 ? null : x < 5 ? x * 100 : x);
 function optionRead(d, rate) {
   const spot = d.current_price || d.close || d.prev_day_close;
@@ -101,6 +99,13 @@ function optionRead(d, rate) {
   // expiry nearest 30 days with both sides quoted
   const exps = [...new Set(rows.map((r) => r.exp))].map((e) => ({ e, d: rows.find((r) => r.exp === e).days })).filter((x) => x.d >= 14).sort((a, b) => Math.abs(a.d - 30) - Math.abs(b.d - 30));
   let parity = null, skew = null, expUsed = null;
+  // The options' last quotes can be up to 15 minutes later than the share price (16:15 vs the 16:00 close), which shifts every
+  // expiry's parity by the same amount. The share price the nearest expiry implies is on the options' own clock, so use that.
+  const midQ = (r) => (r && r.bid > 0 && r.ask > 0 ? (r.bid + r.ask) / 2 : null);
+  const implied = (e, days) => { const R = rows.filter((r) => r.exp === e), v = [...new Set(R.map((r) => r.k))].sort((a, b) => Math.abs(a - spot) - Math.abs(b - spot)).slice(0, 5).map((k) => { const c = midQ(R.find((r) => r.k === k && r.cp === "C")), p = midQ(R.find((r) => r.k === k && r.cp === "P")); return c != null && p != null ? c - p + k * Math.exp(-rate * days / 365) : null; }).filter((x) => x != null).sort((a, b) => a - b); return v.length ? v[v.length >> 1] : null; };
+  const front = [...new Map(rows.map((r) => [r.exp, r.days]))].filter((x) => x[1] >= 1).sort((a, b) => a[1] - b[1])[0];
+  const s0 = front && implied(front[0], front[1]), sync = s0 && Math.abs(s0 / spot - 1) < 0.02 ? s0 : spot;
+  if (process.env.FG_DEBUG) console.log("  synced price", spot, sync, [...new Map(rows.map((r) => [r.exp, r.days]))].sort((a, b) => a[1] - b[1]).slice(0, 14).map(([e, n]) => `${n}d ${(implied(e, n) - spot).toFixed(2)}`).join(", "));
   for (const { e, d: days } of exps) {
     const R = rows.filter((r) => r.exp === e), T = days / 365;
     const ks = [...new Set(R.map((r) => r.k))].sort((a, b) => Math.abs(a - spot) - Math.abs(b - spot));
@@ -108,7 +113,7 @@ function optionRead(d, rate) {
     const res = [];
     for (const k of ks.slice(0, 4)) {
       const c = mid(R.find((r) => r.k === k && r.cp === "C")), p = mid(R.find((r) => r.k === k && r.cp === "P"));
-      if (c != null && p != null) res.push((c - p - (spot - k * Math.exp(-rate * T))) / spot * 1e4); // bp of spot
+      if (c != null && p != null) res.push((c - p - (sync - k * Math.exp(-rate * T))) / spot * 1e4); // bp of spot
     }
     const near = (cp, target) => R.filter((r) => r.cp === cp && r.iv).sort((a, b) => Math.abs(a.k - target) - Math.abs(b.k - target))[0];
     const pOTM = near("P", spot * 0.93), cOTM = near("C", spot * 1.07);
@@ -254,9 +259,9 @@ let OH = { spy: {}, qqq: {}, smh: {} };
 try { if (existsSync(OPTS)) OH = { ...OH, ...JSON.parse(readFileSync(OPTS, "utf8")) }; } catch (e) {}
 const msgs = [];
 if (!process.env.FG_MOCK) {
-  const rate = (tnx.at(-1) ?? 4.5) / 100;
+  const rate = overnight(); // SOFR
   for (const [key, tick] of [["spy", "SPY"], ["qqq", "QQQ"], ["smh", "SMH"]]) {
-    try { const r = optionRead(await cboeChain(tick), rate); OH[key][r.date] = { ...(OH[key][r.date] || {}), pcVol: r.pcVol, pcOI: r.pcOI, skew: r.skew, parity: r.parity, iv30: r.iv30, exp: r.exp }; msgs.push(`${tick} chain: P/C ${r.pcVol}, skew ${r.skew}, parity ${r.parity} bp`); }
+    try { const r = optionRead(await todayChain(tick, { SPY: spy, QQQ: qqq, SMH: smh }[tick].at(-1), D.at(-1)), rate); OH[key][r.date] = { ...(OH[key][r.date] || {}), pcVol: r.pcVol, pcOI: r.pcOI, skew: r.skew, parity: r.parity, iv30: r.iv30, exp: r.exp }; msgs.push(`${tick} chain: P/C ${r.pcVol}, skew ${r.skew}, parity ${r.parity} bp`); }
     catch (e) { msgs.push(`${tick} chain failed: ${e.message}`); }
     // history backfill: put IV minus call IV and put/call volume, where alphaquery serves them
     for (const [id, field, f] of [["iv-put", "_ivp", 100], ["iv-call", "_ivc", 100], ["put-call-volume-ratio", "pcVolAQ", 1]]) {
@@ -265,14 +270,16 @@ if (!process.env.FG_MOCK) {
     }
     for (const dt in OH[key]) {
       const o = OH[key][dt];
-      if (o.skew == null && o._ivp != null && o._ivc != null) o.skewAQ = r1(o._ivp - o._ivc);
+      if (o._ivp != null && o._ivc != null) o.skewAQ = r1(o._ivp - o._ivc);
     }
   }
   writeFileSync(OPTS, JSON.stringify(OH) + "\n");
 }
-// a missing day (alphaquery publishes a day late, the Cboe chain can fail) reuses the last reading from up to 3 sessions back
+// Skew in the score is always alphaquery's put IV minus call IV, the series with history. The chain's own skew (7% OTM put minus
+// 7% OTM call, normally ~10 points) is a different measure: it is recorded as `skew` but never ranked against the other.
+// a missing day (alphaquery publishes a day late, the option chain can fail) reuses the last reading from up to 3 sessions back
 const optSeries = (key) => { let last = null, age = 9; return D.map((k) => {
-  const o = OH[key]?.[k], r = o ? { pcVol: o.pcVol ?? o.pcVolAQ ?? null, skew: o.skew ?? o.skewAQ ?? null, parity: o.parity ?? null } : null;
+  const o = OH[key]?.[k], r = o ? { pcVol: o.pcVol ?? o.pcVolAQ ?? null, skew: o.skewAQ ?? null, parity: o.parity ?? null } : null;
   if (r && (r.pcVol != null || r.skew != null || r.parity != null)) { last = r; age = 0; return r; }
   age++; return age <= 3 && last ? { ...last, stale: true } : null; }); };
 const pOpt = optSeries("spy"), nOpt = optSeries("qqq"), cOpt = optSeries("smh");
@@ -311,7 +318,7 @@ const out = {
   chips: { score: idx.map((k) => C.S.score[k]), px: idx.map((k) => r2(smh[k])), comp: comp(C), latest: latest(C, "chips") },
   macro: { vix: idx.map((k) => r1(vix[k])), vxn: idx.map((k) => r1(vxn[k])), tnx: idx.map((k) => r2(tnx[k])), tlt: idx.map((k) => r2(tlt[k])) },
   notes: idx.map((k) => note(k, D, P, N, C, tnx, tlt, vxn, vix, events)),
-  sources: ["Yahoo Finance daily closes (SPY, QQQ, SMH, ^VIX, ^VXN, TLT, ^TNX)", "Cboe delayed option chains (SPY, QQQ, SMH)", "alphaquery 30-day put/call implied volatility history"],
+  sources: ["Yahoo Finance daily closes (SPY, QQQ, SMH, ^VIX, ^VXN, TLT, ^TNX)", "Nasdaq delayed option chains (SPY, QQQ, SMH)", "alphaquery 30-day put/call implied volatility history"],
 };
 // never replace a newer session with an older one, and leave the file alone when nothing but the timestamp changed
 let prev = null;
