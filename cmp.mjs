@@ -10,3 +10,4 @@ for(const s of ["MU","TSLA","GOOGL","BRK-B","ANT","SPY","QQQ","SMH"]){const h=s=
   for(const x of [...q.calls.filter(x=>x.strike>=c.current_price),...q.puts.filter(x=>x.strike<c.current_price)])if(Math.abs(x.strike/c.current_price-1)<.1&&x.bid>0){const o=M.get(x.contractSymbol);if(o){if(o.iv)df.push(o.iv-x.impliedVolatility*100);qd.push(Math.abs(o.bid-x.bid)<.011&&Math.abs(o.ask-x.ask)<.011)}}
   df.sort((a,b)=>a-b);out.push(`${new Date(e*1e3).toISOString().slice(0,10)} n${df.length} med ${df[df.length>>1]?.toFixed(1)} range ${df[0]?.toFixed(1)}..${df.at(-1)?.toFixed(1)} samequote ${qd.filter(Boolean).length}/${qd.length}`)}
  console.log("CMP",s,c.current_price,c.last_trade_time,"iv30",c.iv30?.toFixed(1),"atm",c.atm.slice(0,7).map(a=>a.t.toFixed(0)+"d:"+(a.v*100).toFixed(1)).join(" "),"|",out.join(" | "))}
+// 2

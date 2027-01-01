@@ -32,20 +32,24 @@ export function impliedVol(cp, px, F, K, T, df) {
 }
 const mid = (q) => (q && q.bid > 0 && q.ask >= q.bid && (q.ask <= 3 * q.bid || q.ask - q.bid <= 0.25) ? (q.bid + q.ask) / 2 : null);
 
+let down = 0; // symbols in a row that got no answer: after two, stop asking, so a stalled source cannot hold up a deploy
 async function nasdaq(sym) {
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(Date.now()), to = new Date(Date.now() + 1100 * DAY).toISOString().slice(0, 10);
-  const u = `https://api.nasdaq.com/api/quote/${encodeURIComponent(sym.replace("-", "."))}/option-chain?assetclass=${ETF.has(sym) ? "etf" : "stocks"}&limit=20000&fromdate=${today}&todate=${to}&excode=oprac&callput=callput&money=all&type=all`;
+  if (down >= 2) throw new Error("Nasdaq not answering, not asked again this run");
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(Date.now()), to = new Date(Date.now() + 405 * DAY).toISOString().slice(0, 10);
+  const u = `https://api.nasdaq.com/api/quote/${encodeURIComponent(sym.replace("-", "."))}/option-chain?assetclass=${ETF.has(sym) ? "etf" : "stocks"}&limit=10000&fromdate=${today}&todate=${to}&excode=oprac&callput=callput&money=all&type=all`;
   let err;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 2; i++) {
     try {
-      const r = await fetch(u, { headers: { "User-Agent": UA, Accept: "application/json, text/plain, */*" }, signal: AbortSignal.timeout(45000) });
+      const r = await fetch(u, { headers: { "User-Agent": UA, Accept: "application/json, text/plain, */*" }, signal: AbortSignal.timeout(20000) });
       if (r.status === 403 || r.status === 404 || r.status === 429) throw Object.assign(new Error(`Nasdaq HTTP ${r.status}`), { fatal: true });
       if (!r.ok) throw new Error(`Nasdaq HTTP ${r.status}`);
       const j = await r.json(), rows = j.data?.table?.rows;
-      if (!Array.isArray(rows) || !rows.length) throw new Error("Nasdaq: no chain");
+      if (!Array.isArray(rows) || !rows.length) throw Object.assign(new Error("Nasdaq: no chain"), { empty: true });
+      down = 0;
       return j.data;
     } catch (e) { err = e; if (e.fatal) break; await new Promise((s) => setTimeout(s, 2500 * (i + 1))); }
   }
+  if (!err.empty) down++;
   throw err;
 }
 
