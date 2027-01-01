@@ -1,22 +1,29 @@
+TAIFEX irs E 2026-12-24: HTTP Error 403: Forbidden
 irs E: 777 days 2023-11-01..2026-12-31 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+TAIFEX irs B 2026-12-24: HTTP Error 403: Forbidden
 irs B: 777 days 2023-11-01..2026-12-31 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+TAIFEX irs I 2026-12-24: HTTP Error 403: Forbidden
 irs I: 777 days 2023-11-01..2026-12-31 cols ['1W', '2W', '1M', '2M', '3M', '6M', '1Y', '2Y', '3Y', '4Y', '5Y', '7Y', '10Y', '12Y', '15Y']
+TAIFEX ndf E 2026-12-24: HTTP Error 403: Forbidden
 ndf E: 777 days 2023-11-01..2026-12-31 cols ['1W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y']
-  [curves took 6s]
-Yahoo TWD=X: 1299 days to 2026-12-31, last 33.128, dividends 0
-Yahoo ^TWII: 1210 days to 2026-12-30, last 39075.910, dividends 0
-Yahoo 2330.TW: 1210 days to 2026-12-30, last 2175.000, dividends 20
-TWSE taiex patch: added ['2026-12-31'] (Yahoo lagging)
-TWSE tsmc patch: added ['2026-12-31'] (Yahoo lagging)
-  [<lambda> took 4s]
-TAIFEX 2330 futures: 31 rows for 20261230
-  [tsmc_futures took 1s]
+  [curves took 77s]
+Yahoo TWD=X: 1298 days to 2026-12-31, last 33.067, dividends 0
+Yahoo ^TWII: 1211 days to 2026-12-31, last 38835.270, dividends 0
+Yahoo 2330.TW: 1211 days to 2026-12-31, last 2150.000, dividends 20
+TWSE taiex patch 2027-1: 
+TWSE tsmc patch 2027-1: 
+  [<lambda> took 10s]
+TAIFEX futures report failed: HTTP Error 403: Forbidden
+  [tsmc_futures took 19s]
 FRED DGS1MO failed: The read operation timed out
-US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-30
-  [fred took 29s]
+Treasury 2027 failed: HTTP Error 404: Not Found
+US rates ['DGS1MO', 'DGS3MO', 'DGS6MO', 'DGS1', 'DGS2'] to 2026-12-31
+  [fred took 46s]
+TAIFEX fx 2026-12-24: HTTP Error 403: Forbidden
 USD/NTD reference: 777 days to 2026-12-31
-  [fxref took 1s]
+  [fxref took 19s]
 TWSE FINI: 769 days to 2026-12-31 (units: NT$100m)
-  [fini took 0s]
+  [fini took 4s]
+TAIFEX inst 2026-12-24: HTTP Error 403: Forbidden
 TAIFEX inst raw: (2181, 15), cols ['日期', '商品名稱', '身份別', '多方交易口數', '多方交易契約金額(千元)', '空方交易口數', '空方交易契約金額(千元)', '多空交易口數淨額']
-  [fut_inst took 2s]
+  [fut_inst took 20s]
