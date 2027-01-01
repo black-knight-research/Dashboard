@@ -5,7 +5,7 @@
 //
 // Writes <dir>/analysts.json with
 //   actions    every rating or target action in the last 12 months, newest first:
-//              [date, firm, rating now, rating before, action, target now, target before, target action]
+//              [date, firm, rating now, rating before, action, target now, target before, target action, "h" if hand-added]
 //              action: up / down / init / main (maintains rating) / reit (reiterates)
 //   consensus  mean / median / high / low target, number of analysts, mean rating (1 = strong buy, 5 = sell)
 //   trend      rating counts now and 1, 2, 3 months ago
@@ -99,6 +99,18 @@ function insiders(tick, res) {
   };
 }
 
+// Yahoo's servers alternate between an older and a newer copy of the rating history, so a run can return
+// fewer actions than the last one. Keep every Yahoo action already on file that this response leaves out.
+// Hand-added rows carry "h" in column 9 and are rebuilt from analysts-extra.json instead.
+function keepSeen(dir, out) {
+  let prev; try { prev = JSON.parse(readFileSync(`${dir}/analysts.json`, "utf8")).actions || []; } catch { return 0; }
+  const cut = Date.now() - DAYS * 864e5, key = (x) => x[0] + x[1].toLowerCase(), have = new Set(out.actions.map(key));
+  const add = prev.filter((x) => x[8] !== "h" && Date.parse(x[0]) >= cut && !have.has(key(x)));
+  if (!add.length) return 0;
+  out.actions = out.actions.concat(add).sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0));
+  return add.length;
+}
+
 // Hand-added actions (<dir>/analysts-extra.json) for notes Yahoo's feed has not picked up.
 // An extra row is dropped once Yahoo carries the same firm within 3 days of it, so the file can be left in place.
 function mergeExtra(dir, out) {
@@ -108,7 +120,7 @@ function mergeExtra(dir, out) {
   const cut = Date.now() - DAYS * 864e5, near = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) <= 3 * 864e5;
   const add = extra.filter((x) => Date.parse(x[0]) >= cut && !out.actions.some((y) => y[1].toLowerCase() === x[1].toLowerCase() && near(y[0], x[0])));
   if (!add.length) return 0;
-  out.actions = out.actions.concat(add).sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0));
+  out.actions = out.actions.concat(add.map((x) => [...x.slice(0, 8), "h"])).sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0));
   out.feed_last = null;
   out.source = "Yahoo Finance, plus hand-added notes";
   return add.length;
@@ -126,10 +138,10 @@ for (const [dir, tick] of list) {
     const res = await fetchOne(S, tick);
     const out = build(tick, res);
     if (out.actions[0]?.[0] > feedNewest) feedNewest = out.actions[0][0];
-    const added = mergeExtra(dir, out);
+    const kept = keepSeen(dir, out), added = mergeExtra(dir, out);
     writeFileSync(`${dir}/analysts.json`, JSON.stringify(out) + "\n");
     try { writeFileSync(`${dir}/insiders.json`, JSON.stringify(insiders(tick, res)) + "\n"); } catch (e) { console.log(`${tick}: insiders skipped (${e.message})`); }
-    const msg = `${out.actions.length} actions${added ? ` (${added} hand-added)` : ""}, ${out.consensus.n ?? 0} analysts`;
+    const msg = `${out.actions.length} actions${added ? ` (${added} hand-added)` : ""}${kept ? ` (${kept} kept from earlier runs)` : ""}, ${out.consensus.n ?? 0} analysts`;
     console.log(`${tick}: ${msg}`); summary(`- ${tick}: ${msg}`); brief.push(`${tick} ${out.actions.length}/${out.consensus.n ?? 0}`);
   } catch (e) {
     console.log(`${tick}: skipped (${e.message})`); summary(`- ${tick}: skipped (${e.message})`); brief.push(`${tick} skipped`);
