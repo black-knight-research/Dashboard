@@ -157,6 +157,19 @@ for (const [k, name, grp, dp, cn, tvs, base, quote] of ITEMS) {
   const live = newer(cq[cn], tq[tvs]) || byK[k]?.live || null;
   items.push({ k, name, grp, dp, base, quote, cn, tv: tvs, live, hist });
 }
+// Real daily candles for the crosses the page otherwise derives from two dollar pairs; used by the range-trade scan
+const CROSS = ["AUD/NZD", "AUD/CAD", "EUR/SGD", "CHF/JPY", "GBP/JPY", "GBP/CHF", "EUR/AUD", "CAD/JPY", "SGD/JPY"];
+const oldX = Object.fromEntries((load("crosses.json", {}).items || []).map((x) => [x.name, x])), crosses = [];
+for (const name of CROSS) {
+  const [base, quote] = name.split("/"), h0 = oldX[name]?.hist;
+  const m = new Map((h0?.d || []).map((d, i) => [d, [h0.o[i], h0.h[i], h0.l[i], h0.c[i]]]));
+  for (const [d, v] of await bars(`${base}${quote}=`)) m.set(d, v);
+  const d = [...m.keys()].sort().slice(-1300), col = (i) => d.map((x) => m.get(x)[i]);
+  if (d.length) crosses.push({ k: "x:" + name, name, grp: "cross", base, quote, hist: { d, o: col(0), h: col(1), l: col(2), c: col(3) } });
+}
+if (crosses.length) writeFileSync(`${OUT}/crosses.json`, JSON.stringify({ updated: new Date().toISOString(), source: "CNBC chart service", items: crosses }));
+log(`crosses: ${crosses.map((x) => x.name + ":" + x.hist.d.length + " to " + x.hist.d.at(-1)).join(" ") || "none"}`);
+
 const yields = [];
 for (const [ccy, cn, tvs] of YLD) {
   let live = null;
