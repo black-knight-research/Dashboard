@@ -1,6 +1,16 @@
 {
   "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
   "actions": [
+    ["2026-12-24", "Monness Crespi Hardt", "Buy", "Buy", "reit", 875, 875, "Maintains"],
+    ["2026-12-22", "Keybanc", "Overweight", "Overweight", "main", 880, 905, "Lowers"],
+    ["2026-12-22", "Citigroup", "Buy", "Buy", "reit", 905, 905, "Maintains"],
+    ["2026-12-21", "Stifel", "Buy", "Buy", "reit", 765, 765, "Maintains"],
+    ["2026-12-16", "Rosenblatt", "Buy", "Buy", "reit", 900, 900, "Maintains"],
+    ["2026-12-16", "Evercore ISI Group", "Outperform", "Outperform", "reit", 870, 870, "Maintains"],
+    ["2026-12-14", "Wells Fargo", "Overweight", "Overweight", "main", 900, 995, "Lowers"],
+    ["2026-12-11", "JP Morgan", "Overweight", "Overweight", "reit", 775, 775, "Maintains"],
+    ["2026-12-10", "Jefferies", "Buy", "Buy", "reit", 875, 875, "Maintains"],
+    ["2026-12-08", "Morgan Stanley", "Overweight", "Overweight", "reit", 720, 720, "Maintains"],
     ["2026-12-03", "Barclays", "Overweight", "Overweight", "main", 880, 880, "Maintains"],
     ["2026-12-03", "Needham", "Hold", "Hold", "main", null, null, ""],
     ["2026-12-02", "Wells Fargo", "Overweight", "Overweight", "main", 995, 995, "Maintains"],

@@ -120,10 +120,12 @@ let S;
 try { S = await session(); } catch (e) { console.log("Yahoo session failed:", e.message); process.exit(0); }
 summary("### Analysts");
 const brief = [];
+let feedNewest = ""; // newest rating action Yahoo itself has, across all stocks (hand-added rows excluded)
 for (const [dir, tick] of list) {
   try {
     const res = await fetchOne(S, tick);
     const out = build(tick, res);
+    if (out.actions[0]?.[0] > feedNewest) feedNewest = out.actions[0][0];
     const added = mergeExtra(dir, out);
     writeFileSync(`${dir}/analysts.json`, JSON.stringify(out) + "\n");
     try { writeFileSync(`${dir}/insiders.json`, JSON.stringify(insiders(tick, res)) + "\n"); } catch (e) { console.log(`${tick}: insiders skipped (${e.message})`); }
@@ -135,3 +137,8 @@ for (const [dir, tick] of list) {
   await sleep(400);
 }
 if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Analysts::${brief.join(" · ")}`);
+// The job can succeed while Yahoo's firm-level feed stands still (it did from 10 Dec 2026), so say so out loud.
+const feedAge = feedNewest ? Math.floor((Date.now() - Date.parse(feedNewest)) / 864e5) : null;
+const feedMsg = feedNewest ? `Yahoo's newest rating action is ${feedNewest} (${feedAge} days old)` : "Yahoo returned no rating actions";
+console.log(feedMsg); summary(`\n${feedMsg}`);
+if (process.env.GITHUB_ACTIONS && !pick.length && (feedAge == null || feedAge > 4)) console.log(`::warning title=Analyst feed is stale::${feedMsg}. Add missing actions to <dir>/analysts-extra.json.`);

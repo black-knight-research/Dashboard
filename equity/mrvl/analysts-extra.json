@@ -1,6 +1,9 @@
 {
   "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
   "actions": [
+    ["2026-12-14", "B of A Securities", "Buy", "Neutral", "up", 200, 180, "Raises"],
+    ["2026-12-10", "Barclays", "Overweight", "Overweight", "reit", 320, 320, "Maintains"],
+    ["2026-12-02", "Summit Insights", "Hold", "Buy", "down", null, null, ""],
     ["2026-12-02", "Stifel", "Buy", "Buy", "reit", 240, 280, "Lowers"],
     ["2026-12-02", "William Blair", "Buy", "Buy", "main", null, null, ""],
     ["2026-12-02", "Raymond James", "Buy", "Buy", "main", 280, 295, "Lowers"],

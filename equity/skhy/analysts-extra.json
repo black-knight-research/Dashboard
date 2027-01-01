@@ -1,6 +1,9 @@
 {
   "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
   "actions": [
+    ["2026-12-30", "B of A Securities", "Buy", "Buy", "main", 225, 268, "Lowers"],
+    ["2026-12-20", "Stifel", "Buy", "Buy", "reit", 240, 240, "Maintains"],
+    ["2026-12-14", "JP Morgan", "Overweight", "Overweight", "main", 175, 260, "Lowers"],
     ["2026-10-30", "JP Morgan", "Overweight", "Overweight", "main", 260, 245, "Raises"]
   ]
 }

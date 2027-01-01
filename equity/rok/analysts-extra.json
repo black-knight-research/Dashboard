@@ -1,6 +1,9 @@
 {
   "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
   "actions": [
+    ["2026-12-15", "Wells Fargo", "Equal-Weight", "Equal-Weight", "main", 390, 426, "Lowers"],
+    ["2026-12-15", "Goldman Sachs", "Neutral", "Neutral", "reit", 447, 447, "Maintains"],
+    ["2026-12-10", "B of A Securities", "Buy", "Buy", "reit", 500, 500, "Maintains"],
     ["2026-11-24", "JP Morgan", "Neutral", "Neutral", "main", 400, 400, "Maintains"],
     ["2026-11-20", "TD Cowen", "Hold", "Hold", "main", 400, 400, "Maintains"],
     ["2026-11-20", "Morgan Stanley", "Overweight", "Overweight", "main", 435, 435, "Maintains"],

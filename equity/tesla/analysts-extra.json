@@ -1,6 +1,18 @@
 {
   "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
   "actions": [
+    ["2026-12-31", "GLJ Research", "Sell", "Sell", "reit", 24.86, 24.86, "Maintains"],
+    ["2026-12-22", "Piper Sandler", "Overweight", "Overweight", "main", 490, 475, "Raises"],
+    ["2026-12-22", "JP Morgan", "Neutral", "Neutral", "main", 385, 380, "Raises"],
+    ["2026-12-22", "RBC Capital", "Outperform", "Outperform", "reit", 480, 480, "Maintains"],
+    ["2026-12-22", "Barclays", "Overweight", "Overweight", "reit", 450, 450, "Maintains"],
+    ["2026-12-21", "Deutsche Bank", "Buy", "Buy", "reit", 420, 420, "Maintains"],
+    ["2026-12-18", "Seaport Global", "Buy", "Buy", "main", 483, 475, "Raises"],
+    ["2026-12-16", "Goldman Sachs", "Neutral", "Neutral", "reit", 360, 360, "Maintains"],
+    ["2026-12-16", "Morgan Stanley", "Equal-Weight", "Equal-Weight", "reit", 440, 440, "Maintains"],
+    ["2026-12-14", "Stifel", "Buy", "Buy", "main", 426, 491, "Lowers"],
+    ["2026-12-11", "Wells Fargo", "Equal-Weight", "", "init", 345, null, "Announces"],
+    ["2026-12-08", "UBS", "Neutral", "Neutral", "reit", 430, 430, "Maintains"],
     ["2026-12-07", "Baird", "Neutral", "Outperform", "down", 375, 475, "Lowers"],
     ["2026-12-04", "Morgan Stanley", "Equal-Weight", "Equal-Weight", "main", 440, 410, "Raises"],
     ["2026-12-03", "StoneX", "Buy", "Buy", "reit", 475, 475, "Maintains"],

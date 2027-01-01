@@ -1,6 +1,10 @@
 {
   "note": "Analyst actions missing from Yahoo's upgradeDowngradeHistory feed, added by hand from stockanalysis.com and news reports. scripts/fetch-analysts.mjs merges these into analysts.json on every run and drops any that Yahoo later carries itself (same firm within 3 days).",
   "actions": [
+    ["2026-12-15", "Piper Sandler", "Overweight", "", "init", 330, null, "Announces"],
+    ["2026-12-14", "B of A Securities", "Buy", "Neutral", "up", 325, 240, "Raises"],
+    ["2026-12-14", "JP Morgan", "Overweight", "Overweight", "reit", 385, 385, "Maintains"],
+    ["2026-12-10", "Barclays", "Overweight", "Overweight", "reit", 350, 350, "Maintains"],
     ["2026-11-30", "Bernstein", "Outperform", "Outperform", "main", 350, 350, "Maintains"]
   ]
 }
