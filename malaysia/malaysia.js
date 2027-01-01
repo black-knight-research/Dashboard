@@ -11,7 +11,7 @@ const fmtD = (s) => { if (!s) return "–"; const d = new Date(s + "T00:00:00Z")
 const tenLab = (t) => (t < 1 ? Math.round(t * 12) + "M" : t + "Y");
 const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
 let C = {};
-const palette = () => { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#b7791f", green: "#2f855a" }; return [C.red, C.blue, C.ink, C.gold, C.green, C.mute]; };
+const palette = () => { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: col("--gold"), green: col("--acc") }; return [C.red, C.blue, C.ink, C.gold, C.green, C.mute]; };
 let PAL = [];
 const charts = {};
 function chart(id, cfg) {
@@ -19,10 +19,10 @@ function chart(id, cfg) {
   const el = document.getElementById(id); if (!el) return;
   const base = {
     responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Literata", size: 13 } } },
-      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Literata", weight: "600" }, bodyFont: { family: "Literata" } } },
-    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Literata", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
-      y: { ticks: { color: C.mute, font: { family: "Literata", size: 12 } }, grid: { color: C.rule } } },
+    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
+      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
+    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
+      y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
     elements: { point: { radius: 0, hoverRadius: 3 }, line: { borderWidth: 1.8, tension: 0 } },
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
@@ -52,27 +52,23 @@ const NM = { mgs: "MGS", gii: "GII", cag: "Cagamas", khz: "Khazanah", aaa: "AAA"
 
 // ---------------------------------------------------------------- recap
 function recap() {
+  const days = CV.curves.mgs.hist.v; let bk = 0;
+  while (bk < 5 && days.length > bk + 2 && JSON.stringify(days.at(-1 - bk)) === JSON.stringify(days.at(-2 - bk))) bk++;
+  const chg = (k, t) => { const a = at(k, t, bk), b = at(k, t, bk + 1); return a && b ? (a.v - b.v) * 100 : null; };
   const el = $("#recap-body"); if (!el) return;
   const m10 = at("mgs", 10), g10 = at("gii", 10), m3 = at("mgs", 3), a5 = sp("aaa", "mgs", 5);
-  const s310 = m10 && m3 ? (m10.v - m3.v) * 100 : null, s310p = at("mgs", 10, 1) && at("mgs", 3, 1) ? (at("mgs", 10, 1).v - at("mgs", 3, 1).v) * 100 : null;
-  $("#recap-figs").innerHTML = [
+  const s310 = m10 && m3 ? (m10.v - m3.v) * 100 : null, s310p = at("mgs", 10, bk + 1) && at("mgs", 3, bk + 1) ? (at("mgs", 10, bk + 1).v - at("mgs", 3, bk + 1).v) * 100 : null;
+  Desk.figs($("#recap-figs"), [
     [isEst("mgs", m10?.d) ? "MGS 10Y (est.)" : "MGS 10Y", m10 && f2(m10.v, 3) + "%", chg("mgs", 10, 1)],
     [isEst("gii", g10?.d) ? "GII 10Y (est.)" : "GII 10Y", g10 && f2(g10.v, 3) + "%", chg("gii", 10, 1)],
     [isEst("mgs", m10?.d) ? "MGS 3s10s (est.)" : "MGS 3s10s", s310 != null && f2(s310, 1) + "bp", s310 != null && s310p != null ? s310 - s310p : null],
     [isEst("mgs", m10?.d) ? `AAA − MGS 5Y (${fmtD(at("aaa", 5)?.d)})` : "AAA − MGS 5Y", a5 != null && f2(a5, 1) + "bp", a5 != null && sp("aaa", "mgs", 5, 1) != null ? a5 - sp("aaa", "mgs", 5, 1) : null],
-  ].map(([l, v, c]) => `<div><b>${v || "–"}</b><span>${l}${c != null ? ` · <em class="${cls(c)}">${sgn(c)}bp 1D</em>` : ""}</span></div>`).join("");
-  if (!RC) { el.innerHTML = "<p class='mute'>Commentary not available yet.</p>"; $("#recap-when").textContent = "Commentary not available yet."; return; }
-  { const bx = $("#rc-buckets"); if (bx) { bx.innerHTML = RC.buckets?.length ? `<h3>Curve buckets: rich or cheap <small>1Y range</small></h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b><span class="tag ${b.view === "Rich" ? "neg" : b.view === "Cheap" ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p>${bucketRanges(b.bucket)}</div>`).join("")}</div><p class="fq-note">Bars show each measure's 1-year low–high from BNM curves; the dot is today. Left is rich (lower yield or tighter spread), right is cheap. Pctile is the share of the past year's closes below today.</p>` : ""; bx.hidden = !RC.buckets?.length; } }
-  $("#recap-when").innerHTML = `<b>Last updated: ${esc(RC.updatedLabel || RC.updated)}</b>`;
-  { // repeat the timestamp right above the commentary headline (it sits far below #recap-when on phones)
-    const h = $("#recap-head"); let s = document.getElementById("recap-stamp");
-    if (h && !s) { s = document.createElement("p"); s.id = "recap-stamp"; s.className = "when"; s.style.margin = "0 0 6px"; h.parentNode.insertBefore(s, h); }
-    if (s) s.innerHTML = $("#recap-when").innerHTML;
-  }
-  $("#recap-head").textContent = RC.headline || "Malaysia bond market recap";
-  el.innerHTML = (RC.paras || []).map((p) => `<p>${p}</p>`).join("") +
-    (RC.data?.length ? `<h3 class="sub">Data releases and policy</h3><div class="scroll"><table class="mini"><thead><tr><th>Date</th><th>Release</th><th>Actual</th><th>Prior / consensus</th><th>Read-across for bonds</th></tr></thead><tbody>${RC.data.map((r) => `<tr><td>${esc(r.date)}</td><td class="w">${esc(r.name)}</td><td class="w2">${esc(r.actual)}</td><td class="w2">${esc(r.prior)}</td><td class="n">${esc(r.impact)}</td></tr>`).join("")}</tbody></table></div>` : "") +
-    (RC.trades?.length ? `<h3 class="sub">Trade ideas</h3><ul class="trades">${RC.trades.map((t) => `<li><b>${esc(t.name)}</b> ${t.text} <span class="mute">Entry ${esc(t.entry)} · target ${esc(t.target)} · stop ${esc(t.stop)}</span></li>`).join("")}</ul>` : "");
+  ].map(([l, v, c]) => [l, v, c == null ? "" : `${sgn(c)}bp on the day`, cls(c)]));
+  // the curve's move on the day; a bar charts that tenor in the history section
+  $("#str-cap").textContent = `Change on ${fmtD(CV.curves.mgs.hist.d.at(-1 - bk)).replace(/ \d{4}$/, "")}, bp. Red is higher, blue lower.`;
+  Desk.bars($("#str"), [1, 3, 5, 7, 10, 15, 20, 30].map((t) => { const v = chg("mgs", t, 1), y = at("mgs", t)?.v; return { k: t, label: t + "Y", sub: y == null ? "" : f2(y, 3) + "%", v, txt: sgn(v) }; }),
+    (t) => { const id = "mgs:" + t; const s = $("#hA"); if (![...s.options].some((o) => o.value === id)) return; s.value = id; histDraw(); $("#history").scrollIntoView(); });
+  Desk.recap(RC, { title: "Malaysia bond market", ranges: bucketRanges });
 }
 
 // ---------------------------------------------------------------- 1Y ranges for rich/cheap buckets
@@ -175,14 +171,14 @@ function histInit() {
 // ---------------------------------------------------------------- bonds by stock code
 const SECT = { all: [0, 99], "<2Y": [0, 2], "2–5Y": [2, 5], "5–10Y": [5, 10], "10–20Y": [10, 20], "20–30Y": [20, 30], "30Y+": [30, 99] };
 const CATS = ["All", "MGS", "GII", "Benchmarks"];
-let bCat = "All", bSort = { k: "amt", dir: -1 }, bRows = [], bLim = 150;
+let bCat = "All", bSort = { k: "amt", dir: -1 }, bRows = [], bLim = 40;
 function bondsInit() {
   if (!BD) { $("#bonds-note").textContent = "Bond list not available yet."; return; }
   $("#bonds-when").innerHTML = `<b>Last updated: ${fmtD(BD.asOf)}</b> · ${Object.keys(BD.reg).length.toLocaleString()} government securities traded in the past year, ${BD.traded.toLocaleString()} on ${fmtD(BD.asOf)}`;
   $("#b-cats").innerHTML = CATS.map((c) => `<button type="button" aria-pressed="${c === bCat}">${c}</button>`).join("");
   $("#b-cats").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; bCat = b.textContent; $("#b-cats").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); bondsDraw(); };
   $("#b-sect").innerHTML = Object.keys(SECT).map((k) => `<option value="${k}">${k === "all" ? "All maturities" : k}</option>`).join("");
-  ["#b-sect", "#b-q", "#b-today"].forEach((s) => ($(s).oninput = () => { bLim = 150; bondsDraw(); }));
+  ["#b-sect", "#b-q", "#b-today"].forEach((s) => ($(s).oninput = () => { bLim = 40; bondsDraw(); }));
   $("#b-more").onclick = () => { bLim += 300; bondsDraw(); };
   document.querySelectorAll("#t-bonds thead button").forEach((b) => (b.onclick = () => { const k = b.dataset.k; bSort = { k, dir: bSort.k === k ? -bSort.dir : ["name", "code", "cat"].includes(k) ? 1 : -1 }; bondsDraw(); }));
   $("#b-csv").onclick = () => {
@@ -262,7 +258,7 @@ async function kcDraw() {
   $("#kc-sub").textContent = `${kcCode} benchmark · yield, % · daily · ${BE.c[kcCode].mat ? "matures " + BE.c[kcCode].mat : ""}`;
   if (n < 2) { $("#kc-main").textContent = "Not enough history yet."; return; }
   const fmt = (v) => (v == null ? "–" : v.toFixed(x.dp) + x.u);
-  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Literata, Georgia, serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(x.dp) } };
+  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Archivo, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(x.dp) } };
   const main = LW.createChart($("#kc-main"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true });
   const up = C.red, dn = C.blue; // yield up = bond price down
   const cs = main.addCandlestickSeries({ upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceLineVisible: true });
@@ -402,7 +398,7 @@ function rotDraw() {
 async function boot() {
   [CV, BD, BE, FN, RO, RC, QT] = await Promise.all(["curves.json", "bonds.json", "bench.json", "funding.json", "rotation.json", "recap.json", "quotes.json"].map(get));
   PAL = palette();
-  if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
+  if (window.Chart) { Chart.defaults.font.family = "Archivo, Arial, sans-serif"; Chart.defaults.color = C.mute; }
   const run = (f) => { try { f(); } catch (e) { console.error(f.name, e); } };
   if (CV) { run(recap); run(curveCharts); run(histInit); }
   run(bondsInit); run(fqInit); run(kcInit); if (CV) run(benchInit); if (CV) run(fxInit); run(rotInit);

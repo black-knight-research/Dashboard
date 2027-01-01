@@ -11,7 +11,7 @@ const fmtD = (s) => { if (!s) return "–"; const d = new Date(s + "T00:00:00Z")
 const tenLab = (t) => (t === 0.25 ? "3M" : t < 1 ? Math.round(t * 12) + "M" : t + "Y");
 const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
 let C = {};
-const palette = () => { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#b7791f", green: "#2f855a" }; return [C.red, C.blue, C.ink, C.gold, C.green, C.mute]; };
+const palette = () => { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: col("--gold"), green: col("--acc") }; return [C.red, C.blue, C.ink, C.gold, C.green, C.mute]; };
 let PAL = [];
 const charts = {};
 function chart(id, cfg) {
@@ -19,10 +19,10 @@ function chart(id, cfg) {
   const el = document.getElementById(id); if (!el) return;
   const base = {
     responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Literata", size: 13 } } },
-      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Literata", weight: "600" }, bodyFont: { family: "Literata" } } },
-    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Literata", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
-      y: { ticks: { color: C.mute, font: { family: "Literata", size: 12 } }, grid: { color: C.rule } } },
+    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
+      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
+    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
+      y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
     elements: { point: { radius: 0, hoverRadius: 3 }, line: { borderWidth: 1.8, tension: 0 } },
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
@@ -81,27 +81,23 @@ function bucketRanges(name) {
 
 // ---------------------------------------------------------------- recap
 function recap() {
+  const days = CV.curves.ktb.hist.v; let bk = 0;
+  while (bk < 5 && days.length > bk + 2 && JSON.stringify(days.at(-1 - bk)) === JSON.stringify(days.at(-2 - bk))) bk++;
+  const chg = (k, t) => { const a = at(k, t, bk), b = at(k, t, bk + 1); return a && b ? (a.v - b.v) * 100 : null; };
   const el = $("#recap-body"); if (!el) return;
   const t3 = at("ktb", 3), t10 = at("ktb", 10), t30 = at("ktb", 30), k1 = at("kdb", 1), g1 = at("ktb", 1);
-  const d1 = (a, b, ta, tb) => { const x = at(a, ta, 1), y = at(b, tb, 1), p = at(a, ta), q = at(b, tb); return x && y && p && q ? (p.v - q.v - (x.v - y.v)) * 100 : null; };
-  $("#recap-figs").innerHTML = [
+  const d1 = (a, b, ta, tb) => { const x = at(a, ta, bk + 1), y = at(b, tb, bk + 1), p = at(a, ta), q = at(b, tb); return x && y && p && q ? (p.v - q.v - (x.v - y.v)) * 100 : null; };
+  Desk.figs($("#recap-figs"), [
     ["KTB 3Y", t3 && f2(t3.v, 3) + "%", chg("ktb", 3, 1)],
     ["KTB 10Y", t10 && f2(t10.v, 3) + "%", chg("ktb", 10, 1)],
     ["KTB 3s10s", t10 && t3 && f2((t10.v - t3.v) * 100, 1) + "bp", d1("ktb", "ktb", 10, 3)],
     ["KDB − KTB 1Y", k1 && g1 && f2((k1.v - g1.v) * 100, 1) + "bp", d1("kdb", "ktb", 1, 1)],
-  ].map(([l, v, c]) => `<div><b>${v || "–"}</b><span>${l} · <em class="${cls(c)}">${sgn(c)}bp 1D</em></span></div>`).join("");
-  if (!RC) { el.innerHTML = "<p class='mute'>Commentary not available yet.</p>"; return; }
-  { const bx = $("#rc-buckets"); if (bx) { bx.innerHTML = RC.buckets?.length ? `<h3>Curve buckets: rich or cheap <small>1Y range</small></h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b><span class="tag ${/^(Rich|Bearish)/.test(b.view) ? "neg" : /^(Cheap|Bullish)/.test(b.view) ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p>${bucketRanges(b.bucket)}</div>`).join("")}</div><p class="fq-note">Bars show each measure's 1-year low–high from KOFIA curves; the dot is today. Left is rich (lower yield or tighter spread), right is cheap. Pctile is the share of the past year's closes below today.</p>`  : ""; bx.hidden = !RC.buckets?.length; } }
-  $("#recap-when").innerHTML = `<b>Last updated: ${esc(RC.updatedLabel || RC.updated)}</b>`;
-  { // repeat the timestamp right above the commentary headline (it sits far below #recap-when on phones)
-    const h = $("#recap-head"); let s = document.getElementById("recap-stamp");
-    if (h && !s) { s = document.createElement("p"); s.id = "recap-stamp"; s.className = "when"; s.style.margin = "0 0 6px"; h.parentNode.insertBefore(s, h); }
-    if (s) s.innerHTML = $("#recap-when").innerHTML;
-  }
-  $("#recap-head").textContent = RC.headline || "Korea bond market recap";
-  el.innerHTML = (RC.paras || []).map((p) => `<p>${p}</p>`).join("") +
-    (RC.data?.length ? `<h3 class="sub">Data releases and policy</h3><div class="scroll"><table class="mini"><thead><tr><th>Date</th><th>Release</th><th>Actual</th><th>Prior / consensus</th><th>Read-across for bonds</th></tr></thead><tbody>${RC.data.map((r) => `<tr><td>${esc(r.date)}</td><td class="w">${esc(r.name)}</td><td class="w2">${esc(r.actual)}</td><td class="w2">${esc(r.prior)}</td><td class="n">${esc(r.impact)}</td></tr>`).join("")}</tbody></table></div>` : "") +
-    (RC.trades?.length ? `<h3 class="sub">Trade ideas</h3><ul class="trades">${RC.trades.map((t) => `<li><b>${esc(t.name)}</b> ${t.text} <span class="mute">Entry ${esc(t.entry)} · target ${esc(t.target)} · stop ${esc(t.stop)}</span></li>`).join("")}</ul>` : "");
+  ].map(([l, v, c]) => [l, v, c == null ? "" : `${sgn(c)}bp on the day`, cls(c)]));
+  // the curve's move on the day; a bar charts that tenor in the history section
+  $("#str-cap").textContent = `Change on ${fmtD(CV.curves.ktb.hist.d.at(-1 - bk)).replace(/ \d{4}$/, "")}, bp. Red is higher, blue lower.`;
+  Desk.bars($("#str"), [1, 2, 3, 5, 10, 20, 30, 50].map((t) => { const v = chg("ktb", t, 1), y = at("ktb", t)?.v; return { k: t, label: t + "Y", sub: y == null ? "" : f2(y, 3) + "%", v, txt: sgn(v) }; }),
+    (t) => { const id = "ktb:" + t; const s = $("#hA"); if (![...s.options].some((o) => o.value === id)) return; s.value = id; histDraw(); $("#history").scrollIntoView(); });
+  Desk.recap(RC, { title: "Korea bond market", ranges: bucketRanges });
 }
 
 // ---------------------------------------------------------------- curves
@@ -397,7 +393,7 @@ async function kcDraw() {
   $("#kc-sub").textContent = `${x.q.code} · ${x.q.role} · ${Y ? "yield equivalent, %" : "price"} · daily`;
   if (n < 2) { $("#kc-main").textContent = "Not enough history yet."; return; }
   const fmt = (v) => (v == null ? "–" : v.toFixed(x.dp) + x.u);
-  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Literata, Georgia, serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(x.dp) } };
+  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Archivo, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(x.dp) } };
   const main = LW.createChart($("#kc-main"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true });
   const up = Y ? C.red : C.blue, dn = Y ? C.blue : C.red; // yield up = price down, so it keeps the price colours
   const cs = main.addCandlestickSeries({ upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceLineVisible: true });
@@ -443,7 +439,7 @@ function kcSetRange() { const c = kcCharts[0]; if (!c) return; const n = kcSerie
 async function boot() {
   [CV, BD, FU, FX, RO, RC, FQ] = await Promise.all(["curves.json", null, "futures.json", "fxswap.json", "rotation.json", "recap.json", "futlive.json"].map((f) => f && get(f)));
   PAL = palette();
-  if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
+  if (window.Chart) { Chart.defaults.font.family = "Archivo, Arial, sans-serif"; Chart.defaults.color = C.mute; }
   const run = (f) => { try { f(); } catch (e) { console.error(f.name, e); } };
   if (CV) { run(recap); run(curveCharts); run(histInit); }
   run(bondsInit); if (CV) run(futuresInit); run(fqInit); if (CV) run(fxInit); run(rotInit);

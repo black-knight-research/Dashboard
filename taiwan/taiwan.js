@@ -13,17 +13,17 @@ const ycls = (x) => (x > 0 ? "neg" : x < 0 ? "pos" : "");      // yields up = re
 const fmtD = (s) => (!s ? "–" : new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }));
 const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
 let C = {};
-const palette = () => (C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: "#b7791f", green: "#2f855a", violet: "#7b4fc9" });
+const palette = () => (C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: col("--gold"), green: col("--acc"), violet: "#7b4fc9" });
 const charts = {};
 function chart(id, cfg) {
   if (charts[id]) charts[id].destroy();
   const el = document.getElementById(id); if (!el || !window.Chart) return;
   const base = {
     responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Literata", size: 13 } } },
-      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Literata", weight: "600" }, bodyFont: { family: "Literata" } } },
-    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Literata", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
-      y: { ticks: { color: C.mute, font: { family: "Literata", size: 12 } }, grid: { color: C.rule } } },
+    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
+      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
+    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
+      y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
     elements: { point: { radius: 0, hoverRadius: 3 }, line: { borderWidth: 1.8, tension: 0 } },
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
@@ -138,12 +138,12 @@ function irsLive() {
 function view() {
   const t = Object.fromEntries(IRS.table.map((r) => [r.t, r])), fx = FX, fl = FL;
   const two = t["2Y"], ten = t["10Y"], s210 = IRS.spreads.find((s) => s.name === "2Y–10Y");
-  $("#figs").innerHTML = [
-    [f(two.y, 3) + "%", `2Y TWD IRS <em class="${ycls(two.d1)}">${sg(two.d1)}bp</em> on the day, ${sg(two.m1)}bp on the month`],
-    [f(ten.y, 3) + "%", `10Y TWD IRS <em class="${ycls(ten.d1)}">${sg(ten.d1)}bp</em>; 2s10s ${sg(s210.now, 0)}bp`],
-    [f(fx.spot, 3), `USDTWD (${esc(fx.spot_src)}, ${fmtD(fx.asof)}); 1Y forward ${sg(fx.term.find((r) => r.t === "1Y")?.pips, 0)} pips`],
-    [`NT$${sg(fl.fl5, 0)}bn`, `Foreign net buying of Taiwan stocks, last 5 sessions (20 sessions: NT$${sg(fl.fl20, 0)}bn)`],
-  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  Desk.figs($("#figs"), [
+    ["2Y TWD swap", f(two.y, 3) + "%", `${sg(two.d1)}bp on the day, ${sg(two.m1)}bp on the month`, ycls(two.d1)],
+    ["10Y TWD swap", f(ten.y, 3) + "%", `${sg(ten.d1)}bp on the day, 2s10s ${sg(s210.now, 0)}bp`, ycls(ten.d1)],
+    [`USDTWD, ${esc(fx.spot_src)}`, f(fx.spot, 3), `1Y forward ${sg(fx.term.find((r) => r.t === "1Y")?.pips, 0)} pips`],
+    ["Foreign stock buying, 5 sessions", `NT$${sg(fl.fl5, 0)}bn`, `20 sessions: NT$${sg(fl.fl20, 0)}bn`, fl.fl5 > 0 ? "pos" : "neg"],
+  ]);
   $("#asof").innerHTML = `IRS and NDF curves <b>${fmtD(IRS.asof)}</b> (TAIFEX end of day)<span id="asof-live"></span> · flows <b>${fmtD(fl.asof)}</b> (TWSE) · 2330 futures <b>${fmtD(TS?.asof)}</b>`;
   // the desk view, written from the numbers
   const fix = t["3M"], one = t["1Y"], five = t["5Y"], imp3 = fx.term.find((r) => r.t === "3M"), wf = fl.results[0], ff = fl.results[1], lng = fl.results[2];
@@ -166,14 +166,11 @@ function view() {
 // ---------------------------------------------------------------- daily recap (recap.json, written after the 18:00 SGT update)
 let RC = null;
 function recap() {
-  const box = $("#tw-recap"); if (!box || !RC || !RC.headline) return;
-  $("#recap-when").innerHTML = `<b>Daily recap · ${esc(RC.updatedLabel || RC.updated)}</b>`;
-  $("#recap-head").textContent = RC.headline;
-  $("#recap-body").innerHTML = (RC.paras || []).map((p) => `<p>${p}</p>`).join("") +
-    (RC.buckets?.length ? `<h3 class="sub">Curve buckets: rich or cheap</h3><div class="buckets">${RC.buckets.map((b) => `<div><b>${esc(b.bucket)}</b> <span class="tag ${b.view === "Rich" ? "neg" : b.view === "Cheap" ? "pos" : ""}">${esc(b.view)}</span><p>${b.text}</p></div>`).join("")}</div>` : "") +
-    (RC.data?.length ? `<h3 class="sub">Data releases and policy</h3><div class="scroll"><table class="mini"><thead><tr><th>Date</th><th>Release</th><th>Actual</th><th>Prior / consensus</th><th>Read-across for rates and TWD</th></tr></thead><tbody>${RC.data.map((r) => `<tr><td>${esc(r.date)}</td><td class="w">${esc(r.name)}</td><td class="w2">${esc(r.actual)}</td><td class="w2">${esc(r.prior)}</td><td class="n">${esc(r.impact)}</td></tr>`).join("")}</tbody></table></div>` : "") +
-    (RC.trades?.length ? `<h3 class="sub">Trade ideas</h3><ul class="trades">${RC.trades.map((t) => `<li><b>${esc(t.name)}</b> ${t.text} <span class="mute">Entry ${esc(t.entry)} · target ${esc(t.target)} · stop ${esc(t.stop)}</span></li>`).join("")}</ul>` : "");
-  box.hidden = false;
+  // the curve's move on the day; a bar charts that tenor below
+  if (IRS) Desk.bars($("#str"), ["3M", "1Y", "2Y", "3Y", "5Y", "7Y", "10Y", "15Y"].map((t) => { const r = IRS.table.find((x) => x.t === t) || {}; return { k: t, label: t, sub: r.y == null ? "" : f(r.y, 3) + "%", v: r.d1, txt: sg(r.d1, 1) }; }),
+    (t) => { const b = [...document.querySelectorAll("#tk-pick button")].find((x) => x.textContent.trim() === t); if (b) b.click(); $("#tenor").scrollIntoView(); });
+  Desk.recap(RC && RC.headline ? RC : null, { title: "Taiwan rates and the TWD" });
+  if (!RC || !RC.headline) { $("#tw-recap").hidden = true; }
 }
 
 // ---------------------------------------------------------------- IRS: curve and table
@@ -248,7 +245,7 @@ function candle(key, get, opts) {
     let LW; try { LW = await ensureLW(); } catch { P("main").textContent = "Chart library could not load."; return; }
     st.charts.forEach((c) => c.remove()); st.charts = [];
     const x = get(), n = (st.n = x.d.length), dp = opts.dp, u = opts.unit || "", fmt = (v) => (v == null ? "–" : v.toFixed(dp) + u);
-    const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Literata, Georgia, serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(dp) } };
+    const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Archivo, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(dp) } };
     const main = LW.createChart(P("main"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true });
     const up = opts.upRed ? C.red : C.blue, dn = opts.upRed ? C.blue : C.red;
     main.addCandlestickSeries({ upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn }).setData(x.d.map((d, i) => ({ time: d, open: x.o[i], high: x.h[i], low: x.l[i], close: x.c[i] })));
@@ -449,7 +446,7 @@ async function boot() {
   fresh("news.json").then(newsBox);
   [IRS, FX, FL, TS, SM, LV, RC] = await Promise.all([...["irs.json", "fx.json", "flows.json", "tsmc.json", "summary.json"].map(get), fresh("live.json"), fresh("recap.json")]);
   palette();
-  if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
+  if (window.Chart) { Chart.defaults.font.family = "Archivo, Arial, sans-serif"; Chart.defaults.color = C.mute; }
   const run = (fn) => { try { fn(); } catch (e) { console.error(fn.name, e); } };
   if (IRS && FX && FL) run(view);
   run(recap);

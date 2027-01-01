@@ -1,8 +1,33 @@
-/* Shared desk behaviour for the FX, Macro and US Rates tabs. Load it after the page markup and before the page script. */
+/* Shared desk behaviour for every dashboard tab. Load it after the page markup and before the page script. */
 /* A long headline is split: its first statement is the title, the rest reads as a standfirst. */
-window.Desk={headline:function(title,sub,text){text=String(text||"").trim();var h=text,r="";if(text.length>210){var m=text.match(/^(.{18,150}?)(?:([.!?])|:)\s+(.+)$/);if(m){h=m[1]+(m[2]||"");r=m[3].charAt(0).toUpperCase()+m[3].slice(1)}}title.textContent=h;if(sub){sub.textContent=r;sub.hidden=!r}},
+window.Desk={headline:function(title,sub,text){text=String(text||"").trim();var h=text,r="";if(text.length>210){var m=text.match(/^(.{18,150}?)(?:([.!?])|:)\s+(.+)$/);if(m){h=m[1]+(m[2]||"");r=m[3].charAt(0).toUpperCase()+m[3].slice(1)}else{m=text.match(/^(.{18,120}?) \(([^)]*)\)[,:]? (.+)$/);if(m){h=m[1]+".";r=m[2].charAt(0).toUpperCase()+m[2].slice(1)+" "+m[3]}}}title.classList.toggle("long",h.length>170);title.textContent=h;if(sub){sub.textContent=r;sub.hidden=!r}},
 /* long sections in two reading columns of similar length; the trades section is highlighted */
 columns:function(el,secs,html){var w=secs.map(function(s){return (s.p||[]).concat(s.list||[]).join(" ").length}),tot=w.reduce(function(a,b){return a+b},0),a=0,best=1,gap=1/0;for(var k=1;k<secs.length;k++){a+=w[k-1];var d=Math.abs(tot-2*a);if(d<gap){gap=d;best=k}}var f=function(s){return '<section'+(/position|trade/i.test(s.h||"")?' class="view"':"")+'>'+html(s)+"</section>"};el.className="cols";el.innerHTML="<div>"+secs.slice(0,best).map(f).join("")+"</div><div>"+secs.slice(best).map(f).join("")+"</div>"}};
+/* Country desks: figures, day-change bars and the written recap (recap.json: headline, paras, trades, buckets, data) */
+(function(){var D=window.Desk,$=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+/* rows: [label, value, note, class] */
+D.figs=function(el,rows){el.innerHTML=rows.map(function(r){return "<div><span>"+r[0]+"</span><b>"+(r[1]||"\u2013")+"</b>"+(r[2]?'<span><em class="'+(r[3]||"")+'">'+r[2]+"</em></span>":"")+"</div>"}).join("")};
+/* rows: {k, label, sub, v, txt}; up = red (yields) unless flip */
+D.bars=function(el,rows,pick,flip){rows=rows.filter(function(r){return r.v!=null&&isFinite(r.v)});if(!rows.length){el.parentElement.hidden=true;return}var v=rows.map(function(r){return r.v}),hi=Math.max.apply(0,v.concat(0)),lo=Math.min.apply(0,v.concat(0)),w=hi-lo||1,z=-lo/w*100;
+el.innerHTML=rows.map(function(r){var a=Math.abs(r.v)/w*100,up=r.v>0;return '<button type="button" data-k="'+esc(r.k)+'" class="'+((up!==!!flip)?"d":"u")+'"><b>'+esc(r.label)+(r.sub?"<small>"+esc(r.sub)+"</small>":"")+'</b><span style="--z:'+z.toFixed(2)+'%"><i style="left:'+(up?z:z-a).toFixed(2)+"%;width:"+Math.max(a,.6).toFixed(2)+'%"></i></span><em>'+esc(r.txt)+"</em></button>"}).join("");
+el.onclick=function(e){var b=e.target.closest("button");if(b&&pick)pick(b.dataset.k)}};
+/* one paragraph of commentary: its bold or short opening statement becomes the heading, a long body is split in two */
+D.para=function(p){p=String(p).trim();var h="",m=p.match(/^<b>(.+?)<\/b>\s*(.*)$/);if(m){h=m[1];p=m[2]}else if((m=p.match(/^([^.:<]{4,40}):\s+(.+)$/))||(m=p.match(/^([^<]{15,110}?)\.\s+(?=[A-Z])(.+)$/))){h=m[1];p=m[2].charAt(0).toUpperCase()+m[2].slice(1)}
+var out=[p];if(p.length>620){var mid=p.length/2,best=-1,re=/[a-z0-9%)\u2019"][.!?]\s+(?=[A-Z])/g,x;while(x=re.exec(p)){if(/\b(vs|approx|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|St|Gov|Mr|Ms|Dr)\.$/.test(p.slice(0,x.index+2)))continue;var c=x.index+x[0].length;if(best<0||Math.abs(c-mid)<Math.abs(best-mid))best=c}if(best>150&&p.length-best>150&&(p.slice(0,best).match(/<b>/g)||[]).length===(p.slice(0,best).match(/<\/b>/g)||[]).length)out=[p.slice(0,best),p.slice(best)]}
+return{h:h.replace(/[.:]\s*$/,""),p:out}};
+var off=function(id){var s=$(id);if(s)s.hidden=true;var a=document.querySelector('.jump a[href="#'+id+'"]');if(a)a.hidden=true};
+var lev=function(v){var m=String(v==null?"\u2013":v).match(/^([^(]+?)\s*\((.+)\)\s*$/);var a=m?m[1]:String(v==null?"\u2013":v);return "<dd"+(a.length>13?' class="lg"':"")+">"+esc(a)+(m?"<small>"+esc(m[2])+"</small>":"")+"</dd>"};
+var day=function(d){return /^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}):d};
+D.recap=function(RC,o){o=o||{};
+if(!RC){$("recap-when").textContent="Commentary not available yet.";$("recap-head").textContent=o.title||"";$("recap-body").innerHTML="";off("trades");off("value");off("data");return}
+$("recap-when").innerHTML="<b>Updated "+esc(RC.updatedLabel||RC.updated)+"</b>";D.headline($("recap-head"),$("recap-sub"),RC.headline||o.title);
+D.columns($("recap-body"),(RC.paras||[]).map(D.para),function(s){return(s.h?"<h3>"+s.h+"</h3>":"")+s.p.map(function(x){return"<p>"+x+"</p>"}).join("")});
+var T=RC.trades||[];if(!T.length)off("trades");else $("trades-body").innerHTML=T.map(function(t){return '<li><div class="bd"><h4>'+esc(String(t.name).replace(/\.$/,""))+"</h4><dl><dt>Entry</dt>"+lev(t.entry)+"<dt>Target</dt>"+lev(t.target)+"<dt>Stop</dt>"+lev(t.stop)+"</dl><p>"+t.text+"</p></div></li>"}).join("");
+var B=RC.buckets||[];if(!B.length)off("value");else $("rc-buckets").innerHTML=B.map(function(b){return "<div><h3>"+esc(b.bucket)+'<span class="tag '+(/^(Rich|Bearish)/.test(b.view)?"neg":/^(Cheap|Bullish)/.test(b.view)?"pos":"")+'">'+esc(b.view)+"</span></h3>"+(o.ranges?o.ranges(b.bucket):"")+"<p>"+b.text+"</p></div>"}).join("");
+var R=(RC.data||[]).slice();if(!R.length)off("data");else{var iso=R.every(function(r){return/^\d{4}-/.test(r.date)}),todo=R.filter(function(r){return/^[\u2013\u2014-]?$/.test(String(r.actual||"").trim())}),done=R.filter(function(r){return todo.indexOf(r)<0});if(iso)done.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+var row=function(r,i){return "<tr"+(i>=10?' class="old" hidden':"")+"><td>"+esc(day(r.date))+'</td><td class="w"><b>'+esc(r.name)+'</b></td><td class="w2">'+esc(r.actual)+'</td><td class="w2">'+esc(r.prior)+'</td><td class="n">'+esc(r.impact)+"</td></tr>"},grp=function(t){return'<tr class="grp"><td colspan="5">'+t+"</td></tr>"};
+$("data-body").innerHTML=(todo.length?grp("Coming up")+todo.map(function(r){return row(r,0)}).join("")+grp("Already out"):"")+done.map(row).join("");var b=$("data-more"),n=done.length-10;if(n>0){b.hidden=false;b.textContent="Show "+n+" more";b.onclick=function(){$("data-body").querySelectorAll(".old").forEach(function(x){x.hidden=false});b.hidden=true}}}};
+})();
 /* keep the current tab visible in the scrolling phone nav */
 (function(){var a=document.querySelector('.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();
 /* engraved line work, as on a banknote: families of phase-shifted waves under a slow envelope */
