@@ -6,12 +6,28 @@
 <title>Marvell MRVL Dashboard</title>
 <meta name="description" content="Marvell (NASDAQ: MRVL) investor dashboard: price, quarterly revenue and margins, free cash flow, watch list, news and calendar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap">
+<meta name="theme-color" content="#073a36">
 <link rel="stylesheet" href="../assets/stock.css?v=2">
 <style>.chart.rev{height:320px} tr.guide td{color:var(--muted);font-style:italic}</style>
-<link rel="stylesheet" href="../assets/theme.css?v=3">
+<link rel="stylesheet" href="../assets/theme.css?v=4">
 </head>
 <body>
+<div class="site"><div class="in">
+  <a class="brand" href="../../">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Dashboard tabs">
+    <a href="../../">Overview</a>
+    <a href="../" aria-current="page">Equity research</a>
+    <a href="../../china/">China</a>
+    <a href="../../korea/">Korea</a>
+    <a href="../../taiwan/">Taiwan</a>
+    <a href="../../indonesia/">Indonesia</a>
+    <a href="../../malaysia/">Malaysia</a>
+    <a href="../../us-rates/">US Rates</a>
+    <a href="../../macro/">Macro</a>
+    <a href="../../fx/">FX</a>
+  </nav>
+</div></div>
 <header class="bar"><div class="bar-in">
   <span class="tick">NASDAQ: MRVL</span>
   <span class="bar-px" id="barPx">$153.92</span>
@@ -145,7 +161,7 @@ window.CUR_SYM = "$";
 let P = {d:[],c:[]};
 const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "FY27 第三季", "sc0": "同比 +52% · 创纪录", "kc1": "数据中心", "sc1": "同比 +75% · 占 84%", "kc2": "通信及其他", "sc2": "占 16%", "kc3": "非GAAP每股收益", "sc3": "GAAP $0.75 · 毛利率 58.4%", "kc4": "第四季指引", "sc4": "±5% · 数据中心同比翻倍以上", "kc5": "FY31 每股收益目标", "sc5": "合并 Lumentum 后 · 独立 >$30", "w0h": "增长加速", "w0p": "第三季数据中心营收增长 75%，预计第四季翻倍以上。AI 订单“异常强劲”，FY28 营收展望由 200 亿美元上调至超过 220 亿美元，增长约 80%。", "w1h": "利润率回升", "w1p": "第四季非GAAP毛利率指引由 58.4% 升至 59–60%，GAAP 每股收益 $0.89。", "w2h": "Lumentum 交易", "w2p": "迈威尔将按每股 Lumentum 发行 4.5 股，Lumentum 股东合并后持股约 33%。管理层目标 2031 财年合并非GAAP每股收益超过 $35。目前目标在 2027 年底前完成，早于最初给出的 2028 年上半年。", "w3h": "第三季仅符合预期", "w3p": "营收 31.55 亿美元略低于 31.57 亿的一致预期，每股收益仅高出 1–2 美分；尽管第四季指引强劲，盘后仍跌约 4%；12 月 2 日收涨 0.2%，美银、Needham、富国银行等下调目标价。", "w4h": "稀释与交易风险", "w4p": "以约三分之一合并公司股权支付会稀释现有股东，且 1,150 亿美元交易将面临包括中国在内的漫长监管审查。", "w5h": "客户集中", "w5p": "定制芯片依赖少数超大规模云厂商；谷歌大型项目主要自 2029 财年起贡献收入。", "c0h": "FY27 第四季财报", "c0p": "指引：营收 39 亿美元 ±5%，非GAAP每股收益 $1.38–1.56。首次披露上调后的 FY28 计划。", "c1h": "股东投票", "c1p": "迈威尔与 Lumentum 股东就合并投票。", "c2h": "Lumentum 交易完成", "c2p": "须获监管批准。", "eyebrow": "迈威尔科技 · 普通股 · 加州圣克拉拉", "title": "为云巨头打造定制 AI 芯片与光通信，<em>股价却写满怀疑</em>。", "lede": "迈威尔设计定制 AI 加速器以及连接 AI 集群的光与交换芯片，并于 11 月 2 日同意以 1,150 亿美元全股票交易收购 Lumentum。FY27 第三季营收增长 52% 至创纪录的 31.6 亿美元，数据中心 +75%；第四季指引 39 亿美元，数据中心将翻倍以上。12 月 1 日盘后股价下跌约 4%，但 12 月 2 日收复跌幅，收涨 0.2% 至 $153.92，同时分析师因 Lumentum 交易下调目标价。", "k_val": "市盈率", "s_val": "第四季指引每股收益 $1.47 × 4（非GAAP）", "k_an": "FY27 第四季指引", "s_an": "±5% · 非GAAP毛利率 59–60% · 每股收益 $1.38–1.56", "s_er": "FY27 第四季 · 日期未公布", "sub_price": "每日收盘价与50日均线。第三季财报次日，尽管多家机构下调目标价，股价仍收涨 0.2%，目前较 52 周高点低约 53%。", "sub_rev": "营收单位为百万美元，右轴为 GAAP 毛利率。迈威尔财年约在1月31日结束。最后一根柱为公司指引中值。", "foot": "基本面数据截至 2026年12月2日。仅供研究与学习，不构成投资建议。与 Marvell Technology, Inc. 无关联。"}};
 </script>
-<script src="../assets/stock-page.js?v=1"></script>
+<script src="../assets/stock-page.js?v=2"></script>
 <script src="fcf-data.js?v=1"></script>
 <script src="../assets/fcf.js?v=4"></script>
 <script src="../assets/news.js?v=2"></script>
@@ -153,7 +169,7 @@ const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价"
 <script src="../assets/holders.js?v=3"></script>
 <script src="../assets/insiders.js?v=1"></script>
 <script src="../assets/options.js?v=1"></script>
-<script src="../assets/analysts.js?v=1"></script>
+<script src="../assets/analysts.js?v=2"></script>
 <script src="../assets/mgmt.js?v=1"></script>
 </body>
 </html>

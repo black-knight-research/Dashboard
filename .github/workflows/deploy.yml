@@ -89,7 +89,7 @@ jobs:
           cp index.html .nojekyll _site/
           cp equity/index.html _site/equity/
           cp equity/data/*.json _site/equity/data/ 2>/dev/null || true
-          cp equity/assets/*.js equity/assets/*.css _site/equity/assets/
+          cp equity/assets/*.js equity/assets/*.css equity/assets/*.svg _site/equity/assets/
           for d in arm tesla sndk spcx mu lite cohr googl meta skhy tsm avgo pltr mrvl rok be crwd ant zs brk; do
             [ -d equity/$d ] || continue
             mkdir -p _site/equity/$d
@@ -115,7 +115,7 @@ jobs:
           cp malaysia/index.html malaysia/*.js _site/malaysia/ 2>/dev/null || true
           cp malaysia/data/*.json _site/malaysia/data/ 2>/dev/null || true
           mkdir -p _site/theme
-          cp theme/desk.css theme/desk.js _site/theme/
+          cp theme/*.css theme/*.js _site/theme/
           mkdir -p _site/macro/data
           cp macro/index.html macro/*.js _site/macro/ 2>/dev/null || true
           cp macro/data/*.json _site/macro/data/ 2>/dev/null || true
@@ -133,6 +133,8 @@ jobs:
           cp payrolls/data/*.json _site/payrolls/data/ 2>/dev/null || true
           mkdir -p _site/grok-messages
           cp grok-messages/index.html grok-messages/messages.json _site/grok-messages/
+          # the Grok page is rewritten by its own bot, so the dashboard theme is added here rather than in the file
+          sed -i 's#</head>#<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700\&family=Literata:opsz,wght@7..72,400..600\&display=swap"><link rel="stylesheet" href="../theme/grok.css?v=1"></head>#' _site/grok-messages/index.html
 
       - uses: actions/configure-pages@v5
 

@@ -1,0 +1,37 @@
+/* Overview page, on top of desk.css. */
+/* overnight commentary: markup (oc, oc-h, oc-t, oc-l, oc-src, oc-scroll, oc-grid, oc-main, oc-side, oc-scen, .up/.dn, .p) is rewritten each morning; keep the class names */
+#tape .oc-h{display:none} /* shown as the page title by overview.js */
+#top .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.oc-t{font-size:15px}.oc-t th,.oc-t td{padding:8px 10px}.oc-t .up{color:var(--blue)}.oc-t .dn{color:var(--red)}.oc-t .lv{background:var(--tint)!important}
+.oc-t tr.g td{border-top:1px solid var(--rule)}.oc-t td:first-child{font-weight:500}
+.oc-t tr.xr td:first-child small.gl{text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:650;color:var(--acc)!important;margin:8px 0 6px!important}
+.oc-scroll{overflow-x:auto}.oc-src{font-size:14px;color:var(--mute);margin-top:12px}
+.oc-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4.5vw,72px);align-items:start}
+.oc h4{font-size:21px;font-stretch:106%;color:var(--acc);margin:26px 0 10px}.oc-main>h4:first-child,.oc-side>h4:first-child{margin-top:0}
+.oc-main p{font:17px/1.62 var(--read);color:var(--text);margin-bottom:14px}.oc b{color:var(--ink);font-weight:600}
+.oc-side{background:var(--tint);padding:22px clamp(16px,2vw,28px) 24px}.oc-side p{font:16px/1.6 var(--read);color:var(--text)}
+.oc-l{list-style:none;margin:0;padding:0}.oc-l li{padding:10px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5;color:var(--text)}.oc-l li:first-child{border-top:0;padding-top:0}
+.oc-scen{margin-top:clamp(28px,3vw,44px)}.oc-scen h4{margin:0 0 12px;text-wrap:pretty}
+.oc-t.sc td{white-space:normal;vertical-align:top;line-height:1.55;padding:14px 12px;color:var(--text)}.oc-t.sc td:first-child{white-space:nowrap;font-size:17px;color:var(--ink)}.oc-t .p{display:block;color:var(--acc);font-size:26px;font-weight:600;font-stretch:108%;font-variant-numeric:tabular-nums}.oc-t.sc td:nth-child(2){width:32%}
+#stk-t .lv{background:var(--tint)}#stk-t td:first-child a{color:var(--acc)!important;font-weight:650}#stk-t td small{font-size:13px!important}
+/* model sections */
+.lede{font:18px/1.6 var(--read);color:var(--text);max-width:88ch;margin:0 0 var(--gap)}
+.inf-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule);padding:14px 0 16px;margin-bottom:20px}.inf-figs div+div{border-left:1px solid var(--rule);padding-left:clamp(12px,1.8vw,26px)}
+.inf-figs b{display:block;font-size:clamp(24px,2.7vw,38px);font-weight:600;font-stretch:108%;line-height:1.2;color:var(--acc);font-variant-numeric:tabular-nums}.inf-figs span{font-size:14px;color:var(--mute);display:block;padding-right:10px}
+.inf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}.inf-cv{position:relative;height:360px}.inf-cv.s{height:300px}
+.inf-t{margin-top:14px}.inf-t th,.inf-t td{padding:8px 9px}.inf-t tr.tot td{border-top:2px solid var(--acc)}.inf-scroll{overflow-x:auto}.inf-note{font-size:14px;color:var(--mute);margin-top:12px}
+details.more ul{margin:6px 0 0;padding-left:18px}details.more li{margin-bottom:8px}.plate+.plate{margin-top:var(--gap)}.inf-grid .plate+.plate,.pair .plate+.plate{margin-top:0}
+#nfp-rev thead th{position:sticky;top:0;background:var(--bg);z-index:1;white-space:normal}
+.nfp-mapwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(18px,3vw,44px);align-items:start}.nfp-map{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(8,auto);gap:4px}
+.nfp-tile{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--rule);font-variant-numeric:tabular-nums;min-width:0}.nfp-tile b{font-size:clamp(10px,1.1vw,14px);font-weight:650;line-height:1.1}.nfp-tile span{font-size:clamp(8.5px,.9vw,12px)}.nfp-tile:hover,.nfp-tile:focus-visible{outline:2px solid var(--ink);outline-offset:-1px}
+.nfp-info{font-size:15px;min-height:3em;border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+/* coverage and schedule */
+.desks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}.desk{background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--acc);padding:18px 20px 20px}.desk h3{font-size:21px;font-stretch:106%}.desk h3 a{text-decoration:none;color:var(--ink)}.desk h3 a:hover{color:var(--acc)}.desk .it{display:block;font-size:14.5px;color:var(--mute);margin:4px 0 10px}.desk ul{list-style:none;margin:0;padding:0}.desk li{padding:8px 0;border-top:1px solid var(--hair);font-size:15px;line-height:1.5;color:var(--text)}
+.sched{list-style:none;margin:0;padding:0;border-top:2px solid var(--acc)}.sched li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,15em) minmax(0,1fr);gap:4px 24px;padding:11px 10px;border-bottom:1px solid var(--hair);align-items:baseline;font-size:15px}.sched time{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}.sched time small{display:block;font-size:13.5px;font-weight:400;color:var(--mute)}.sched .s{font-weight:600}.sched .w{color:var(--text)}
+@media(max-width:1100px){.desks{grid-template-columns:repeat(2,minmax(0,1fr))}#top .pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.oc-grid,.inf-grid,.nfp-mapwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.desks{grid-template-columns:minmax(0,1fr)}.inf-figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.inf-figs div:nth-child(3){border-left:0;padding-left:0}.sched li{grid-template-columns:minmax(0,1fr);padding-inline:0}.inf-cv{height:290px}.inf-cv.s{height:260px}.oc-t th,.oc-t td{padding:7px 6px}
+ .oc-t.sc,.oc-t.sc tbody,.oc-t.sc tr,.oc-t.sc td{display:block;width:auto!important}.oc-t.sc thead{display:none}.oc-t.sc td{border:0;padding:4px 0}.oc-t.sc tr{padding:14px 0;border-top:1px solid var(--rule)}.oc-t.sc td:first-child{display:flex;align-items:baseline;gap:12px}}
+@media(max-width:620px){.inf-t th,.inf-t td{padding:7px 5px;white-space:normal}}
+.inf-grid+.plate{margin-top:var(--gap)}#tape tr.xr td{padding-block:5px}
+@media(max-width:620px){#tape td,#stk-t td{white-space:normal}#tape td.r>b,#stk-t td.r>b{white-space:nowrap}#tape .oc-t,#stk-t{font-size:14px}#tape td:first-child{min-width:5.5em}#tape td small,#stk-t td small{font-size:12px!important}}

@@ -79,12 +79,28 @@ def build(spec_path):
 <title>{esc(S['name'])} {S['ticker']} Dashboard</title>
 <meta name="description" content="{esc(S['name'])} ({S['exchange']}: {S['ticker']}) investor dashboard: price, quarterly revenue and margins, free cash flow, watch list, news and calendar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap">
+<meta name="theme-color" content="#073a36">
 <link rel="stylesheet" href="../assets/stock.css?v=2">
 <style>.chart.rev{{height:320px}} tr.guide td{{color:var(--muted);font-style:italic}}</style>
-<link rel="stylesheet" href="../assets/theme.css?v=3">
+<link rel="stylesheet" href="../assets/theme.css?v=4">
 </head>
 <body>
+<div class="site"><div class="in">
+  <a class="brand" href="../../">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Dashboard tabs">
+    <a href="../../">Overview</a>
+    <a href="../" aria-current="page">Equity research</a>
+    <a href="../../china/">China</a>
+    <a href="../../korea/">Korea</a>
+    <a href="../../taiwan/">Taiwan</a>
+    <a href="../../indonesia/">Indonesia</a>
+    <a href="../../malaysia/">Malaysia</a>
+    <a href="../../us-rates/">US Rates</a>
+    <a href="../../macro/">Macro</a>
+    <a href="../../fx/">FX</a>
+  </nav>
+</div></div>
 <header class="bar"><div class="bar-in">
   <span class="tick">{S['exchange']}: {S['ticker']}</span>
   <span class="bar-px" id="barPx">{esc(S['snapshot']['price'])}</span>
@@ -218,7 +234,7 @@ window.CUR_SYM = {json.dumps(S.get('cur_sym', '$'))};
 let P = {{d:[],c:[]}};
 const T = {{zh:{json.dumps({**ui_keys, **zh}, ensure_ascii=False)}}};
 </script>
-<script src="../assets/stock-page.js?v=1"></script>
+<script src="../assets/stock-page.js?v=2"></script>
 <script src="fcf-data.js?v=1"></script>
 <script src="../assets/fcf.js?v=4"></script>
 <script src="../assets/news.js?v=2"></script>
@@ -226,7 +242,7 @@ const T = {{zh:{json.dumps({**ui_keys, **zh}, ensure_ascii=False)}}};
 <script src="../assets/holders.js?v=3"></script>
 <script src="../assets/insiders.js?v=1"></script>
 <script src="../assets/options.js?v=1"></script>
-<script src="../assets/analysts.js?v=1"></script>
+<script src="../assets/analysts.js?v=2"></script>
 <script src="../assets/mgmt.js?v=1"></script>
 </body>
 </html>

@@ -17,11 +17,11 @@
     const el = document.getElementById(id); if (!el || !window.Chart) return;
     const base = {
       responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-      plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Literata", size: 13 } } },
+      plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
         tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10,
-          titleFont: { family: "Literata", weight: "600" }, bodyFont: { family: "Literata" } } },
-      scales: { x: { ticks: { color: C.mute, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 600 ? 5 : 9, font: { family: "Literata", size: 12 } }, grid: { display: false } },
-        y: { ticks: { color: C.mute, font: { family: "Literata", size: 12 } }, grid: { color: C.rule } } },
+          titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
+      scales: { x: { ticks: { color: C.mute, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 600 ? 5 : 9, font: { family: "Archivo", size: 12 } }, grid: { display: false } },
+        y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
       elements: { point: { radius: 0, hoverRadius: 4 }, line: { borderWidth: 1.8 } },
     };
     const merge = (a, b) => { for (const x in b) a[x] = b[x] && typeof b[x] === "object" && !Array.isArray(b[x]) && a[x] ? merge({ ...a[x] }, b[x]) : b[x]; return a; };
@@ -117,7 +117,7 @@
     const S = D.states.rows, key = mapMode === "claims" ? "claims_yoy" : "pay3_pct";
     const vals = S.map((r) => r[key]).filter((v) => v != null && isFinite(v)), lim = Math.max(...vals.map(Math.abs)) || 1;
     const good = (v) => (mapMode === "claims" ? -v : v);   // fewer claims or more jobs = good
-    const fill = (v) => { if (v == null) return "var(--hair)"; const g = good(v) / lim, a = Math.min(1, Math.abs(g)) * 0.85 + 0.1;
+    const fill = (v) => { if (v == null) return "var(--hair)"; const g = good(v) / lim, a = Math.min(1, Math.abs(g)) * 0.5 + 0.08;
       return `color-mix(in srgb, ${g >= 0 ? "var(--blue)" : "var(--red)"} ${Math.round(a * 100)}%, var(--bg))`; };
     const by = Object.fromEntries(S.map((r) => [r.st, r]));
     $("#nfp-map").innerHTML = Object.entries(TILE).map(([st, [r, c]]) => { const x = by[st] || {}, v = x[key];

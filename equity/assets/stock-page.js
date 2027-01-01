@@ -62,7 +62,7 @@ function buildCharts() {
   if (!window.Chart) return;
   charts.forEach(c => c.destroy()); charts = [];
   const mut = css("--muted"), line = css("--line"), acc = css("--accent"), cop = css("--copper");
-  Chart.defaults.font.family = css("--f-mono"); Chart.defaults.font.size = 11; Chart.defaults.color = mut;
+  Chart.defaults.font.family = css("--f-mono"); Chart.defaults.font.size = 12; Chart.defaults.color = mut;
   const grid = { color: line, drawTicks: false }, nobox = { border: { display: false } };
   if (P.c.length) {
     const n = range ? range : WIN, d = P.d.slice(-n), c = P.c.slice(-n), s = sma(P.c, 50).slice(-n);
@@ -172,5 +172,5 @@ loadLive(); setInterval(loadLive, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadLive(); });
 
 (function () { const s = document.createElement("script"); s.src = "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js"; s.async = true;
-  s.text = JSON.stringify({ symbol: TV, width: "100%", isTransparent: true, colorTheme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light", locale: "en" });
+  s.text = JSON.stringify({ symbol: TV, width: "100%", isTransparent: true, colorTheme: "dark", locale: "en" });
   document.querySelector("#tv .tradingview-widget-container").appendChild(s); })();

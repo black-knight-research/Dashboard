@@ -6,7 +6,8 @@
 <title>Sandisk SNDK Dashboard</title>
 <meta name="description" content="Sandisk (Nasdaq: SNDK) investor dashboard: price, datacenter, edge and consumer revenue, margins, guidance, valuation, risks and catalysts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap">
+<meta name="theme-color" content="#073a36">
 <style>
 /* Same system as the ARM dashboard: sticky ticker bar, one wide panel per section with stat cells beside it. */
 :root{
@@ -97,9 +98,24 @@ footer{font-size:12px;color:var(--muted);padding-top:20px;border-top:1px solid v
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
-<link rel="stylesheet" href="../assets/theme.css?v=3">
+<link rel="stylesheet" href="../assets/theme.css?v=4">
 </head>
 <body>
+<div class="site"><div class="in">
+  <a class="brand" href="../../">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Dashboard tabs">
+    <a href="../../">Overview</a>
+    <a href="../" aria-current="page">Equity research</a>
+    <a href="../../china/">China</a>
+    <a href="../../korea/">Korea</a>
+    <a href="../../taiwan/">Taiwan</a>
+    <a href="../../indonesia/">Indonesia</a>
+    <a href="../../malaysia/">Malaysia</a>
+    <a href="../../us-rates/">US Rates</a>
+    <a href="../../macro/">Macro</a>
+    <a href="../../fx/">FX</a>
+  </nav>
+</div></div>
 <header class="bar"><div class="bar-in">
   <span class="tick">NASDAQ: SNDK</span>
   <span class="bar-px" id="barPx">$1,609.46</span>
@@ -443,7 +459,7 @@ setLang(sl0);
 </script>
 <script>
 (function(){var s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";s.async=true;
-s.text=JSON.stringify({symbol:"NASDAQ:SNDK",width:"100%",isTransparent:true,colorTheme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",locale:"en"});
+s.text=JSON.stringify({symbol:"NASDAQ:SNDK",width:"100%",isTransparent:true,colorTheme:"dark",locale:"en"});
 document.querySelector("#tv .tradingview-widget-container").appendChild(s);})();
 </script>
 
@@ -454,7 +470,7 @@ document.querySelector("#tv .tradingview-widget-container").appendChild(s);})();
 <script src="../assets/holders.js?v=3"></script>
 <script src="../assets/insiders.js?v=1"></script>
 <script src="../assets/options.js?v=1"></script>
-<script src="../assets/analysts.js?v=1"></script>
+<script src="../assets/analysts.js?v=2"></script>
 <script src="../assets/mgmt.js?v=1"></script>
 </body>
 </html>

@@ -15,11 +15,11 @@
     const el = document.getElementById(id); if (!el || !window.Chart) return;
     const base = {
       responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-      plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Literata", size: 13 } } },
+      plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
         tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10,
-          titleFont: { family: "Literata", weight: "600" }, bodyFont: { family: "Literata" } } },
-      scales: { x: { ticks: { color: C.mute, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 600 ? 5 : 9, font: { family: "Literata", size: 12 } }, grid: { display: false } },
-        y: { ticks: { color: C.mute, font: { family: "Literata", size: 12 } }, grid: { color: C.rule } } },
+          titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
+      scales: { x: { ticks: { color: C.mute, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 600 ? 5 : 9, font: { family: "Archivo", size: 12 } }, grid: { display: false } },
+        y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
       elements: { point: { radius: 0, hoverRadius: 4 }, line: { borderWidth: 1.8 } },
     };
     const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
@@ -115,7 +115,7 @@
     (await Promise.all(names.map(get))).forEach((d, i) => (D[names[i]] = d));
     if (!D.backtest) { $("#inf-lede").textContent = "The inflation model data could not be loaded."; return; }
     pal();
-    if (window.Chart) { Chart.defaults.font.family = "Literata, Georgia, serif"; Chart.defaults.color = C.mute; }
+    if (window.Chart) { Chart.defaults.font.family = "Archivo, Arial, sans-serif"; Chart.defaults.color = C.mute; }
     const run = (f) => { try { f(); } catch (e) { console.error(e); } };
     [figs, main, progress, components, fuel, december].forEach(run);
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { pal(); [main, progress, components, fuel].forEach(run); });

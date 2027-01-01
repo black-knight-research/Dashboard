@@ -124,7 +124,7 @@
   @media (max-width:640px){#analysts table{min-width:0}#analysts .xm,#analysts .dt{display:none}#analysts .sd{display:block}#analysts .ch .pill{margin-right:0}#analysts th,#analysts td{padding:6px 5px}#analysts td.fm{white-space:normal;min-width:96px}}
   `;
   document.head.appendChild(st);
-  const COL = { sb: "#0f7a43", b: "#3aa76d", hd: "#9aa3ad", s: "#e07a5f", ss: "#c2362b" };
+  const COL = { sb: "#1459b8", b: "#4f8edb", hd: "#9aa3ad", s: "#e0707c", ss: "#c42338" };
 
   function navLink() {
     const nav = document.querySelector("nav.sec"); if (!nav) return;

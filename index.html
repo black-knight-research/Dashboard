@@ -7,250 +7,18 @@
 <meta name="description" content="Independent research across equities, rates, FX, Asian bond markets and AI infrastructure, refreshed on a daily schedule.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-<style>
-/* VOICE: quiet, assured private-research house; facts stated plainly, generous air, fine rules
-   IDEA: the cover plate of an institutional research note, an engraved figure with lettered callouts
-   PICTURE: a large drawn curve across the hero, markers A to F keyed to each research desk
-   COLOUR and TYPE: white paper, ink #10131a, carmine for the one accent, prussian for secondary marks; Literata throughout
-   LAYOUT: masthead rule, figure-led hero with key, desk index in two ruled columns, hanging-time schedule, method, disclosure */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#f7f6f3,#151920);--ink:light-dark(#10131a,#e9e7e2);
---mute:light-dark(#5c6170,#9aa0ad);--rule:light-dark(#dcdad4,#2a2f38);--hair:light-dark(#ebe9e4,#1e232b);
---red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fa8e0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
-a:hover{color:var(--red)}
-a:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
-.band{padding:clamp(40px,6vw,96px) max(5vw,18px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(36px,5.2vw,52px);letter-spacing:-.015em;font-variation-settings:"opsz" 72}
-h2{font-size:clamp(30px,3.6vw,40px);letter-spacing:-.01em;font-variation-settings:"opsz" 60}
-h3{font-size:21px;font-weight:600}
-p{margin:0 0 16px;max-width:64ch}
-.sub{color:var(--mute);font-size:15px}
-.it{font-style:italic;color:var(--blue)}
-/* masthead */
-header.mast{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-header.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;padding:16px max(5vw,18px)}
-.brand{font-size:19px;font-weight:600;text-decoration:none;margin-right:auto;letter-spacing:-.005em}
-.brand i{color:var(--red);font-style:normal}
-header.mast nav{display:flex;flex-wrap:wrap;gap:4px 24px}
-header.mast nav a{text-decoration:none;font-size:15.5px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
-header.mast nav a:hover{color:var(--ink)}
-/* hero */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:end}
-.hero .lede{font-size:19px;margin-top:24px;color:light-dark(#2b2f3a,#c9ccd3)}
-.dateline{font-size:15px;color:var(--mute);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:4px 18px}
-.links{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px}
-.links a{font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;min-height:44px;display:inline-flex;align-items:flex-end}
-.links a:hover{border-color:var(--red)}
-.plate{background:var(--paper);border:1px solid var(--rule);padding:clamp(16px,2vw,26px)}
-.plate figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:6px}
-.fig{position:relative;min-height:360px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);list-style:none;font-size:14.5px}
-.key li{display:flex;gap:10px;align-items:baseline}
-.key b{font-weight:600;color:var(--red);width:1.1em;flex:none}
-.curve{fill:none;stroke:var(--ink);stroke-width:1.6}
-@media (prefers-reduced-motion:no-preference){.curve{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s cubic-bezier(.3,.7,.2,1) .25s forwards}}
-@keyframes draw{to{stroke-dashoffset:0}}
-/* overnight commentary */
-.hero .wrap{align-items:start}
-.oc h3.oc-h{font-size:clamp(20px,2vw,24px);line-height:1.25;margin:14px 0 16px}
-.oc h4{font-size:17px;font-weight:600;margin:26px 0 10px;padding-top:12px;border-top:1px solid var(--rule);color:var(--red)}
-.oc p{font-size:15.5px;max-width:none}
-.oc p b{font-weight:600}
-.oc-t{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
-.oc-t th,.oc-t td{padding:6px 8px;border-bottom:1px solid var(--hair);text-align:left;white-space:nowrap}
-.oc-t th{color:var(--mute);font-weight:500;border-bottom:1px solid var(--ink)}
-.oc-t .r{text-align:right}.oc-t tr.g td{border-top:1px solid var(--rule)}
-.oc-t .up{color:var(--blue)}.oc-t .dn{color:var(--red)}
-.oc-t.sc td{white-space:normal;vertical-align:top;font-size:14.5px;line-height:1.5}
-.oc-t.sc td:first-child{white-space:nowrap}
-.oc-t .p{display:block;color:var(--mute);font-size:13px}
-.oc-scroll{overflow-x:auto}
-.oc-src{font-size:13.5px!important;color:var(--mute);margin-top:10px}
-.head .when{font-size:13.5px;color:var(--mute);margin:4px 0 8px}
-.oc-l{margin:0;padding:0;list-style:none}
-.oc-l li{font-size:15.5px;padding:8px 0 8px 18px;position:relative;border-top:1px solid var(--hair)}
-.oc-l li:first-child{border-top:0}
-.oc-l li::before{content:"";position:absolute;left:0;top:1.2em;width:8px;height:1px;background:var(--mute)}
-.oc-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);border-top:1px solid var(--ink)}
-.oc-grid h4:first-child{border-top:0;margin-top:18px}
-.oc-side>h4:first-child{margin-top:18px}
-.oc-main p{font-size:16.5px}
-.oc-scen{margin-top:clamp(20px,3vw,36px)}
-.oc-scen h4{border-top:1px solid var(--ink)}
-.oc-scen .oc-t.sc td{font-size:15.5px}
-@media(max-width:900px){.oc-grid{grid-template-columns:minmax(0,1fr);gap:0}.oc-side h4:first-child{margin-top:26px;border-top:1px solid var(--rule)}}
-/* desks */
-.paper{background:var(--paper);border-block:1px solid var(--rule)}
-.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);margin-bottom:clamp(28px,4vw,52px);align-items:end}
-.head p{margin:0;color:var(--mute)}
-.desks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,80px);border-top:1px solid var(--ink)}
-.desk{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:26px 0 22px;border-bottom:1px solid var(--rule)}
-.desk>b{font-weight:600;color:var(--red);font-size:21px;line-height:1.05}
-.desk .it{font-size:15px;margin:4px 0 12px;display:block}
-.desk ul{margin:0;padding:0;list-style:none}
-.desk li{padding:6px 0 6px 18px;position:relative;font-size:16px;border-top:1px solid var(--hair)}
-.desk li:first-child{border-top:0}
-.desk li::before{content:"";position:absolute;left:0;top:.95em;width:8px;height:1px;background:var(--mute)}
-/* schedule */
-.sched{border-top:1px solid var(--ink);list-style:none;margin:0;padding:0}
-.sched li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,5fr);gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.sched time{font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.1}
-.sched time small{display:block;font-size:14px;color:var(--mute);font-weight:400;letter-spacing:0;margin-top:4px}
-.sched .s{font-weight:600}
-.sched .w{color:var(--mute)}
-/* method */
-.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,5vw,80px)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--ink)}
-.facts div{padding:18px 0;border-bottom:1px solid var(--rule)}
-.facts b{display:block;font-weight:600;font-size:18px;margin-bottom:4px}
-.facts span{color:var(--mute);font-size:15.5px}
-/* disclosure */
-.disc{border-top:3px double var(--ink)}
-.disc .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,80px)}
-.disc h2{font-size:clamp(24px,2.6vw,30px)}
-.disc p{color:var(--mute);font-size:16px}
-footer{padding:22px max(5vw,18px) 40px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--mute)}
-/* inflation */
-.inf-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-bottom:clamp(24px,3vw,40px)}
-.inf-figs div{padding:16px 18px 16px 0;border-bottom:1px solid var(--rule)}
-.inf-figs div+div{padding-left:18px;border-left:1px solid var(--rule)}
-.inf-figs b{display:block;font-size:clamp(26px,3vw,36px);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.inf-figs span{font-size:14.5px;color:var(--mute)}
-.inf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.5vw,32px);margin-top:clamp(18px,2.5vw,32px)}
-.inf-cv{position:relative;height:340px}.inf-cv.s{height:300px}
-.inf-t{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin-top:14px}
-.inf-t th,.inf-t td{padding:8px 8px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
-.inf-t th{color:var(--mute);font-weight:500}
-.inf-t .r{text-align:right}.inf-t tr.tot td{border-top:1px solid var(--ink)}
-.inf-scroll{overflow-x:auto}
-.inf-note{font-size:14px;color:var(--mute);margin-top:12px;max-width:none}
-.inf-method{margin-top:clamp(20px,3vw,36px);border-top:1px solid var(--rule);padding-top:14px}
-.inf-method summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-.inf-method li{font-size:15px;color:var(--mute);margin-bottom:6px;max-width:90ch}
-@media(max-width:900px){.inf-grid{grid-template-columns:minmax(0,1fr)}.inf-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.inf-figs div:nth-child(3){border-left:0;padding-left:0}}
-/* payrolls */
-.nfp-mapwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(16px,2vw,28px);align-items:start}
-.nfp-map{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(8,auto);gap:4px;margin-top:10px}
-.nfp-tile{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--rule);font-variant-numeric:tabular-nums;min-width:0}
-.nfp-tile b{font-size:clamp(10px,1.1vw,13px);font-weight:600;line-height:1.1}.nfp-tile span{font-size:clamp(8.5px,.9vw,11px);color:var(--ink);opacity:.8}
-.nfp-tile:hover,.nfp-tile:focus-visible{outline:2px solid var(--ink);outline-offset:-1px}
-.nfp-seg{display:inline-flex;gap:4px}.nfp-seg button{font:inherit;font-size:14px;min-height:36px;padding:0 12px;background:transparent;border:1px solid var(--rule);color:var(--mute);cursor:pointer}
-.nfp-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.nfp-info{font-size:14.5px;min-height:3em;border-top:1px solid var(--rule);margin-top:10px;padding-top:8px}
-@media(max-width:900px){.nfp-mapwrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.inf-t{font-size:13px}.inf-t th,.inf-t td{padding:7px 5px;white-space:normal}.inf-cv{height:290px}.inf-cv.s{height:260px}}
-@media(max-width:900px){.hero .wrap,.head,.two,.disc .wrap{grid-template-columns:minmax(0,1fr);align-items:start}.desks{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){
- body{font-size:16.5px}
- header.mast nav{gap:4px 18px}
- .fig{min-height:260px}
- .key{grid-template-columns:repeat(2,minmax(0,1fr))}
- .sched li{grid-template-columns:minmax(0,1fr);gap:4px}
- .facts{grid-template-columns:minmax(0,1fr)}}
-
-/* ── Spacing pass v2 (30 Nov 2026): dense layout — wider container, full-width text, tight vertical rhythm, one-row phone nav ── */
-:root{--sp-band:clamp(22px,2.6vw,38px);--sp-head:clamp(12px,1.4vw,20px);--sp-x:max(2.5vw,14px)}
-body{line-height:1.55}
-.wrap{max-width:1440px}
-p{margin-bottom:10px;max-width:none}
-p:last-child{margin-bottom:0}
-/* masthead */
-header.mast .wrap{padding:4px var(--sp-x);row-gap:0;column-gap:24px;align-items:center}
-header.mast nav{gap:0 18px}
-header.mast nav a{min-height:34px;white-space:nowrap}
-/* bands and heads */
-.band{padding:var(--sp-band) var(--sp-x)}
-.band.disc{padding-block:clamp(18px,2vw,28px)}
-.head{margin-bottom:var(--sp-head);gap:8px clamp(16px,3vw,48px);align-items:end}
-.head p{max-width:none}
-h2{font-size:clamp(24px,2.6vw,32px)}
-.dateline{margin-bottom:12px;padding-top:8px}
-.hero .wrap{gap:clamp(20px,3vw,44px)}
-.hero .lede,.lede{margin-top:12px}
-.links{gap:4px 22px;margin-top:14px}
-.figs,.figs4,.inf-figs{margin-top:14px;margin-bottom:14px}
-.figs div,.figs4 div,.inf-figs div,.kpis div{padding-block:8px}
-/* commentary / recap: text uses the full column; side column stays in view */
-.recap .wrap,.brief .wrap{gap:clamp(16px,2.4vw,36px);grid-template-columns:minmax(200px,2.4fr) minmax(0,9.6fr)}
-.recap .wrap>:first-child,.brief .wrap>:first-child{position:sticky;top:64px}
-#recap-body p,.oc p,.oc-main p,.brief li{max-width:none}
-#recap-body h4,.oc h4{margin:14px 0 6px;padding-top:8px}
-h3.sub{margin:16px 0 8px;padding-top:8px}
-.oc h3.oc-h{margin:8px 0 10px}
-.oc-grid h4:first-child,.oc-side>h4:first-child{margin-top:10px}
-.oc-scen{margin-top:16px}
-.oc-l li,.brief li,.trades li{padding-block:6px}
-/* tables */
-table td,table th{line-height:1.4}
-td{padding-block:7px}
-thead th button{padding-block:8px;min-height:36px}
-.oc-t th,.oc-t td,.inf-t th,.inf-t td{padding-block:5px}
-/* plates, charts, grids */
-.plate,.fg-plate{padding:clamp(10px,1.3vw,16px)}
-.plate figcaption{padding-bottom:6px}
-.inf-grid,.pair,.tread,.lab{gap:clamp(12px,1.6vw,20px)}
-.inf-grid{margin-top:12px}
-.inf-method{margin-top:14px;padding-top:8px}
-.tiles{gap:8px;margin-bottom:10px}.tile{padding:10px 12px}
-.bar,.fg-bar{padding-bottom:6px;margin-bottom:6px}
-.filters,.lines{margin-bottom:8px}
-.gap{margin-top:14px}
-.fg-top{gap:12px;margin-bottom:12px}
-/* lists of desks, notes, schedule, method */
-.desk{padding:14px 0 12px}
-.desk .it{margin:2px 0 6px}
-.desk li{padding-block:4px}
-.note{padding:14px 0 12px}
-.note .line{margin:4px 0 8px}
-.note p{margin-bottom:8px}
-.sched li{padding:10px 0;gap:4px 24px}
-.facts div,.wt div{padding:10px 0}
-.buckets div{padding:6px 0}
-.ctl fieldset{padding:8px 0}
-#overnight .head{grid-template-areas:"h p" "w p";row-gap:4px}
-#overnight .head h2{grid-area:h;align-self:end}
-#overnight .head .when{grid-area:w;align-self:start;margin:0}
-#overnight .head p:not(.when){grid-area:p;align-self:end}
-@media(max-width:900px){#overnight .head{grid-template-areas:"h" "w" "p"}}
-/* footer */
-footer{padding:10px var(--sp-x) 20px}
-footer .wrap{padding-top:10px}
-@media(max-width:900px){
- .head,.two,.disc .wrap,.recap .wrap,.brief .wrap{row-gap:8px!important;grid-template-columns:minmax(0,1fr)}
- .recap .wrap>:first-child,.brief .wrap>:first-child{position:static}
- .hero .wrap{row-gap:18px}}
-@media(max-width:600px){
- html{scroll-padding-top:84px}
- body{line-height:1.5}
- header.mast .wrap{padding:4px 0 0;column-gap:0}
- header.mast .brand{padding-inline:14px;line-height:28px}
- header.mast nav{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:0 16px;padding:0 14px;
-  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
- header.mast nav::-webkit-scrollbar{display:none}
- header.mast nav a{min-height:36px;flex:none}
- .band{padding:20px 14px}
- .band.disc{padding-block:18px}
- .links{gap:0 18px;margin-top:10px}.links a{min-height:36px}
- td{padding-block:6px}
- footer{padding-inline:14px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#073a36">
+<link rel="stylesheet" href="theme/desk.css?v=2">
+<link rel="stylesheet" href="theme/overview.css?v=1">
 </head>
 <body>
-
+<div class="note">
+<svg class="eng" id="eng" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="#top">Markets Research Dashboard<i>.</i></a>
-  <nav aria-label="Sections">
-    <a href="#overnight">Overnight</a>
+  <a class="brand" href="./">Markets Research Dashboard<i>.</i></a>
+  <nav aria-label="Dashboard tabs">
+    <a href="./" aria-current="page">Overview</a>
     <a href="equity/">Equity research</a>
     <a href="china/">China</a>
     <a href="korea/">Korea</a>
@@ -260,54 +28,24 @@ footer .wrap{padding-top:10px}
     <a href="us-rates/">US Rates</a>
     <a href="macro/">Macro</a>
     <a href="fx/">FX</a>
-    <a href="#inflation">Inflation</a>
-    <a href="#payrolls">Payrolls</a>
     <a href="grok-messages/">Grok Messages</a>
-    <a href="#coverage">Coverage</a>
-    <a href="#schedule">Schedule</a>
-    <a href="#method">Method</a>
-    <a href="#disclosure">Disclosure</a>
   </nav>
 </div></header>
-
-<section class="band hero" id="top"><div class="wrap">
-  <div>
-    <div class="dateline"><span>Independent research</span><span>Singapore time</span><span>Refreshed daily</span></div>
-    <h1>Equities, rates, FX and AI infrastructure in one research dashboard.</h1>
-    <p class="lede">A multi-tab research site that brings stock analysis, macro and Asian bond markets, and AI data-centre research into one place. It refreshes on a schedule, so each day's view is ready before the market opens.</p>
-    <figure class="plate" style="margin:clamp(16px,2.2vw,28px) 0 0" id="stocks">
-      <figcaption><span>Plate 2. The 20 research stocks: 24-hour prices</span><span id="stk-when"></span></figcaption>
-      <div class="oc-scroll"><table class="oc-t" id="stk-t">
-        <thead><tr><th>Stock</th><th class="r">Last close</th><th class="r lv">Now</th></tr></thead>
-        <tbody><tr><td colspan="3">Loading delayed quotes…</td></tr></tbody></table></div>
-      <p class="oc-src" id="stk-note"></p>
-    </figure>
+<div class="wrap">
+  <div class="open">
+    <div><p class="stamp" id="recap-when">Overnight markets</p><h1 id="recap-head"></h1><p class="sub" id="recap-sub" hidden></p></div>
+    <div class="str wide"><h2>Biggest moves in our 20 stocks</h2><p id="str-cap"></p><div id="str"></div></div>
   </div>
-  <figure class="plate oc" style="margin:0" id="tape">
-    <figcaption><span>Plate 1. Overnight: US rates, FX and equities</span><span>Thu 31 Dec session · written Fri 1 Jan 2027, 06:00 SGT</span></figcaption>
-    <h3 class="oc-h">An oil-and-copper inflation scare lifted the 10-year 15 bp to 5.21% and the S&amp;P traded through our 7,250 target: we bank the equity underweight and the euro short, take the stop on the bond long, and sell rallies into 7,364&ndash;7,400 while waiting for 5.30% to buy duration again.</h3>
-    <div class="oc-scroll"><table class="oc-t">
-      <thead><tr><th>Market</th><th class="r">Close</th><th class="r">Day</th><th class="r">Week</th></tr></thead>
-      <tbody>
-        <tr><td>S&amp;P 500</td><td class="r">7,267.37</td><td class="r dn">&minus;0.87%</td><td class="r dn">&minus;2.20%</td></tr>
-        <tr><td>Nasdaq Composite</td><td class="r">24,493.17</td><td class="r dn">&minus;0.96%</td><td class="r dn">&minus;2.76%</td></tr>
-        <tr><td>Dow Jones</td><td class="r">49,520.78</td><td class="r dn">&minus;0.88%</td><td class="r dn">&minus;2.02%</td></tr>
-        <tr><td>VIX</td><td class="r">17.69</td><td class="r up">+0.87</td><td class="r up">+2.87</td></tr>
-        <tr class="g"><td>UST 2-year</td><td class="r">4.98%</td><td class="r dn">+15 bp</td><td class="r dn">+13 bp</td></tr>
-        <tr><td>UST 10-year</td><td class="r">5.21%</td><td class="r dn">+15 bp</td><td class="r dn">+17 bp</td></tr>
-        <tr><td>UST 30-year</td><td class="r">5.59%</td><td class="r dn">+12 bp</td><td class="r dn">+16 bp</td></tr>
-        <tr><td>2s10s curve</td><td class="r">+23 bp</td><td class="r">0 bp</td><td class="r up">+4 bp</td></tr>
-        <tr class="g"><td>Dollar index (DXY)</td><td class="r">~107.10</td><td class="r up">~+0.1%</td><td class="r up">~+1.0%</td></tr>
-        <tr><td>USD/JPY</td><td class="r">162.95</td><td class="r up">+0.33%</td><td class="r up">+0.65%</td></tr>
-        <tr><td>EUR/USD</td><td class="r">1.0546</td><td class="r dn">&minus;0.48%</td><td class="r dn">&minus;1.48%</td></tr>
-        <tr class="g"><td>Gold (spot)</td><td class="r">$3,576.69</td><td class="r up">+1.58%</td><td class="r dn">&minus;1.73%</td></tr>
-        <tr><td>Copper</td><td class="r">~$6.02</td><td class="r up">~+9.9%</td><td class="r up">~+9%</td></tr>
-      </tbody></table></div>
-    <p class="oc-src">Fri 25 Dec was a US holiday, so for US-traded markets the week is against the Thu 24 Dec close. US markets are shut on Fri 1 Jan and reopen Mon 4 Jan. Index closes are FMP&rsquo;s final prints (Yahoo Finance shows 7,265.61 for the S&amp;P); changes are our calculations from FMP closes. Treasury yields are the official par-curve closes for 31 Dec, when the bond market shut at 2 pm New York time, against 30 Dec for the day and 24 Dec for the week; VIX is the FMP close and its changes are in points. DXY is approximate: the reported mid-session New York level (107.10), with the day change as reported and the week change measured against a 24 Dec level implied by earlier reported closes. FX and spot gold are Twelve Data daily closes: day is against the 30 Dec close and week against Fri 25 Dec, when those markets traded. Copper is approximate: the late-session Comex level reported by Global View and The Company Chronicle, as no settlement was available; its week change is measured against an approximate 24 Dec level.</p>
-  </figure>
-</div></section>
+  <div class="figs4" id="recap-figs"></div>
+</div>
+</div>
 
-<section class="band paper" id="overnight"><div class="wrap">
+<nav class="jump" aria-label="On this page"><div class="wrap">
+  <a href="#overnight">Overnight</a><a href="#top">Market prices</a><a href="#inflation">Inflation model</a><a href="#payrolls">Payrolls model</a><a href="#coverage">Coverage</a><a href="#schedule">Update schedule</a><a href="#method">Method</a>
+</div></nav>
+
+<main>
+<section class="band paper paperband" id="overnight"><div class="wrap">
   <div class="head">
     <h2>Overnight commentary</h2>
     <p class="when"><b>Written Fri 1 Jan 2027, 06:00 SGT</b> · covers the Thu 31 Dec US session</p>
@@ -351,45 +89,78 @@ footer .wrap{padding-top:10px}
   </div>
 </div></section>
 
-<section class="band" id="inflation" style="border-bottom:1px solid var(--rule)"><div class="wrap">
-  <div class="head">
-    <h2>Inflation</h2>
-    <p>A bottom-up US CPI model. Gasoline, food, electricity, piped gas, shelter and the rest of core are each forecast from external prices, weekly where they exist, then added up with the BLS weights. Every month is forecast using only data available before that CPI release.</p>
+<section class="band" id="top"><div class="wrap">
+  <div class="head"><h2>Market prices</h2><p>Last close beside the latest delayed quote.</p></div>
+  <div class="pair">
+  <figure class="plate sheet oc" id="tape">
+    <figcaption><span><b>US rates, FX and equities</b></span><span>Thu 31 Dec session · written Fri 1 Jan 2027, 06:00 SGT</span></figcaption>
+    <h3 class="oc-h">An oil-and-copper inflation scare lifted the 10-year 15 bp to 5.21% and the S&amp;P traded through our 7,250 target: we bank the equity underweight and the euro short, take the stop on the bond long, and sell rallies into 7,364&ndash;7,400 while waiting for 5.30% to buy duration again.</h3>
+    <div class="oc-scroll"><table class="oc-t">
+      <thead><tr><th>Market</th><th class="r">Close</th><th class="r">Day</th><th class="r">Week</th></tr></thead>
+      <tbody>
+        <tr><td>S&amp;P 500</td><td class="r">7,267.37</td><td class="r dn">&minus;0.87%</td><td class="r dn">&minus;2.20%</td></tr>
+        <tr><td>Nasdaq Composite</td><td class="r">24,493.17</td><td class="r dn">&minus;0.96%</td><td class="r dn">&minus;2.76%</td></tr>
+        <tr><td>Dow Jones</td><td class="r">49,520.78</td><td class="r dn">&minus;0.88%</td><td class="r dn">&minus;2.02%</td></tr>
+        <tr><td>VIX</td><td class="r">17.69</td><td class="r up">+0.87</td><td class="r up">+2.87</td></tr>
+        <tr class="g"><td>UST 2-year</td><td class="r">4.98%</td><td class="r dn">+15 bp</td><td class="r dn">+13 bp</td></tr>
+        <tr><td>UST 10-year</td><td class="r">5.21%</td><td class="r dn">+15 bp</td><td class="r dn">+17 bp</td></tr>
+        <tr><td>UST 30-year</td><td class="r">5.59%</td><td class="r dn">+12 bp</td><td class="r dn">+16 bp</td></tr>
+        <tr><td>2s10s curve</td><td class="r">+23 bp</td><td class="r">0 bp</td><td class="r up">+4 bp</td></tr>
+        <tr class="g"><td>Dollar index (DXY)</td><td class="r">~107.10</td><td class="r up">~+0.1%</td><td class="r up">~+1.0%</td></tr>
+        <tr><td>USD/JPY</td><td class="r">162.95</td><td class="r up">+0.33%</td><td class="r up">+0.65%</td></tr>
+        <tr><td>EUR/USD</td><td class="r">1.0546</td><td class="r dn">&minus;0.48%</td><td class="r dn">&minus;1.48%</td></tr>
+        <tr class="g"><td>Gold (spot)</td><td class="r">$3,576.69</td><td class="r up">+1.58%</td><td class="r dn">&minus;1.73%</td></tr>
+        <tr><td>Copper</td><td class="r">~$6.02</td><td class="r up">~+9.9%</td><td class="r up">~+9%</td></tr>
+      </tbody></table></div>
+    <p class="oc-src">Fri 25 Dec was a US holiday, so for US-traded markets the week is against the Thu 24 Dec close. US markets are shut on Fri 1 Jan and reopen Mon 4 Jan. Index closes are FMP&rsquo;s final prints (Yahoo Finance shows 7,265.61 for the S&amp;P); changes are our calculations from FMP closes. Treasury yields are the official par-curve closes for 31 Dec, when the bond market shut at 2 pm New York time, against 30 Dec for the day and 24 Dec for the week; VIX is the FMP close and its changes are in points. DXY is approximate: the reported mid-session New York level (107.10), with the day change as reported and the week change measured against a 24 Dec level implied by earlier reported closes. FX and spot gold are Twelve Data daily closes: day is against the 30 Dec close and week against Fri 25 Dec, when those markets traded. Copper is approximate: the late-session Comex level reported by Global View and The Company Chronicle, as no settlement was available; its week change is measured against an approximate 24 Dec level.</p>
+  </figure>
+  <figure class="plate sheet" id="stocks">
+      <figcaption><span><b>Our 20 stocks, 24 hours a day</b></span><span id="stk-when"></span></figcaption>
+      <div class="oc-scroll"><table class="oc-t" id="stk-t">
+        <thead><tr><th>Stock</th><th class="r">Last close</th><th class="r lv">Now</th></tr></thead>
+        <tbody><tr><td colspan="3">Loading delayed quotes…</td></tr></tbody></table></div>
+      <p class="oc-src" id="stk-note"></p>
+    </figure>
+  </div>
+</div></section>
+
+<section class="band paperband" id="inflation"><div class="wrap">
+  <div class="head"><h2>US inflation model</h2><p>A bottom-up forecast of US CPI, built only from data available before each release.</p>
   </div>
   <div class="inf-figs" id="inf-figs"></div>
-  <p class="lede" id="inf-lede" style="font-size:18px;max-width:80ch">Loading the inflation model…</p>
+  <p class="lede" id="inf-lede">Loading the inflation model…</p>
 
-  <figure class="plate" style="margin:clamp(18px,2.5vw,32px) 0 0">
+  <figure class="plate sheet">
     <figcaption><span><b>Model vs actual CPI</b>, headline m/m, seasonally adjusted</span><span id="inf-range">Sep 2024 to Nov 2026</span></figcaption>
     <div class="inf-cv"><canvas id="inf-main" role="img" aria-label="Actual monthly CPI with three model forecasts"></canvas></div>
     <p class="inf-note">Bars are the published print; lines are each model version's real-time forecast. October and November 2025 have no print because of the government shutdown.</p>
   </figure>
 
   <div class="inf-grid">
-    <figure class="plate" style="margin:0">
+    <figure class="plate sheet">
       <figcaption><span><b>How the model improved</b></span><span>average miss over the past 6 prints</span></figcaption>
       <div class="inf-cv s"><canvas id="inf-progress" role="img" aria-label="Rolling forecast error by model version"></canvas></div>
       <div class="inf-scroll"><table class="inf-t" id="inf-acc"><thead><tr><th>Version</th><th class="r">Avg miss</th><th class="r">RMSE</th><th class="r">Bias</th><th class="r">Core miss</th><th class="r">Exact 0.1</th></tr></thead><tbody></tbody></table></div>
     </figure>
-    <figure class="plate" style="margin:0">
+    <figure class="plate sheet">
       <figcaption><span><b id="inf-comp-h">November 2026 nowcast by component</b></span><span>contribution, pp</span></figcaption>
       <div class="inf-cv s"><canvas id="inf-comp" role="img" aria-label="Each component's contribution to the November CPI nowcast"></canvas></div>
       <div class="inf-scroll"><table class="inf-t" id="inf-comp-t"><thead><tr><th>Component</th><th class="r">Weight %</th><th class="r">m/m %</th><th class="r">Contribution</th></tr></thead><tbody></tbody></table></div>
     </figure>
-    <figure class="plate" style="margin:0">
+    <figure class="plate sheet">
       <figcaption><span><b>Weekly pump prices</b> feeding the model</span><span>EIA, $/gal</span></figcaption>
       <div class="inf-cv s"><canvas id="inf-fuel" role="img" aria-label="Weekly US gasoline and diesel prices"></canvas></div>
     </figure>
-    <figure class="plate" style="margin:0">
+    <figure class="plate sheet">
       <figcaption><span><b id="inf-dec-h">December 2026 scenarios</b></span><span>by average pump price</span></figcaption>
       <div class="inf-scroll"><table class="inf-t" id="inf-dec"><thead><tr><th>Dec gasoline avg</th><th class="r">Gasoline CPI m/m %</th><th class="r">Headline m/m %</th><th class="r">Core m/m %</th></tr></thead><tbody></tbody></table></div>
       <p class="inf-note" id="inf-dec-note">Assumes diesel, crude and natural gas flat at November levels, and November CPI at the model's nowcast.</p>
     </figure>
   </div>
 
-  <details class="inf-method">
+  <details class="more" style="margin-top:20px">
     <summary>How the model works</summary>
-    <ul>
+    <p>A bottom-up US CPI model. Gasoline, food, electricity, piped gas, shelter and the rest of core are each forecast from external prices, weekly where they exist, then added up with the BLS weights. Every month is forecast using only data available before that CPI release.</p><ul>
       <li><b>Gasoline:</b> monthly average of EIA's weekly retail price, a fitted pass-through to the CPI gasoline index, then the seasonal factor implied by the previous three years for the same month.</li>
       <li><b>Electricity and piped gas:</b> Henry Hub natural gas changes over the previous one to four months plus each index's own trend.</li>
       <li><b>Food:</b> producer prices for consumer foods, weekly diesel and food CPI's own trend.</li>
@@ -401,21 +172,19 @@ footer .wrap{padding-top:10px}
   </details>
 </div></section>
 
-<section class="band" id="payrolls" style="border-bottom:1px solid var(--rule)"><div class="wrap">
-  <div class="head">
-    <h2>Payrolls</h2>
-    <p>A nowcast of the US nonfarm payrolls headline, built from every hiring and firing signal published before the report: jobless claims in all 50 states and DC, ADP, JOLTS hires and layoffs, job postings, temp-help and federal jobs, and state payroll breadth. Every month is forecast using only data available the day before that report, with payroll history and ADP taken as they stood then.</p>
+<section class="band" id="payrolls"><div class="wrap">
+  <div class="head"><h2>US payrolls model</h2><p>A nowcast of the first payrolls headline, built only from data available the day before each report.</p>
   </div>
   <div class="inf-figs" id="nfp-figs"></div>
-  <p class="lede" id="nfp-lede" style="font-size:18px;max-width:80ch">Loading the payrolls model…</p>
+  <p class="lede" id="nfp-lede">Loading the payrolls model…</p>
 
-  <figure class="plate" style="margin:clamp(18px,2.5vw,32px) 0 0">
+  <figure class="plate sheet">
     <figcaption><span><b>Model vs actual payrolls</b>, first print, monthly change</span><span>last 2 years plus the next report</span></figcaption>
     <div class="inf-cv"><canvas id="nfp-main" role="img" aria-label="First-print payroll changes with three model forecasts"></canvas></div>
     <p class="inf-note">Bars are the change first reported on release day, the number markets trade; crosses show where it stands after revisions. Lines are each model's real-time forecast. September 2025 and October–November 2025 came late because of the government shutdown.</p>
   </figure>
 
-  <figure class="plate" id="payroll-revisions" style="margin:clamp(18px,2.5vw,32px) 0 0">
+  <figure class="plate sheet" id="payroll-revisions">
     <figcaption><span><b>Payroll revisions</b>, first print vs every later estimate, thousands</span><span>newest first</span></figcaption>
     <p class="inf-note" id="nfp-rev-sum" style="font-size:15px;max-width:80ch"></p>
     <div class="inf-scroll" style="max-height:560px;overflow-y:auto"><table class="inf-t" id="nfp-rev"><thead><tr><th>Month</th><th>First released</th><th class="r">First print</th><th class="r">2nd estimate</th><th class="r">3rd estimate</th><th class="r">Latest</th><th class="r">First → latest</th><th class="r">Net revision to prior 2 months (that report)</th><th class="r">Model forecast (v3)</th></tr></thead><tbody></tbody></table></div>
@@ -423,39 +192,39 @@ footer .wrap{padding-top:10px}
   </figure>
 
   <div class="inf-grid">
-    <figure class="plate" style="margin:0">
+    <figure class="plate sheet">
       <figcaption><span><b>How the model improved</b></span><span>average miss over the past 6 prints</span></figcaption>
       <div class="inf-cv s"><canvas id="nfp-progress" role="img" aria-label="Rolling forecast error by model version"></canvas></div>
       <p class="inf-note" id="nfp-dm"></p>
       <div class="inf-scroll"><table class="inf-t" id="nfp-acc"><thead><tr><th>Version</th><th class="r">Avg miss</th><th class="r">RMSE</th><th class="r">Bias</th><th class="r">Within ±50k</th><th class="r">Direction</th></tr></thead><tbody></tbody></table></div>
     </figure>
-    <figure class="plate" style="margin:0">
+    <figure class="plate sheet">
       <figcaption><span><b>What drives the next print</b></span><span>push on the nowcast, thousands</span></figcaption>
       <div class="inf-cv s"><canvas id="nfp-drv" role="img" aria-label="Each driver's push on the payroll nowcast"></canvas></div>
       <p class="inf-note" id="nfp-drv-note"></p>
     </figure>
-    <figure class="plate" style="margin:0">
+    <figure class="plate sheet">
       <figcaption><span><b>Inside the ensemble</b></span><span>weight by recent accuracy</span></figcaption>
       <div class="inf-scroll"><table class="inf-t" id="nfp-w"><thead><tr><th>Candidate model</th><th class="r">Weight now</th><th class="r">Its forecast</th><th class="r">Avg miss, 2 yrs</th></tr></thead><tbody></tbody></table></div>
       <p class="inf-note">Each candidate is refitted every month. Weights are 1 / squared error over the past 12 releases, so models that have been right lately count for more. Models that use ADP join the blend once December's ADP is out, two days before the report.</p>
     </figure>
-    <figure class="plate" style="margin:0">
+    <figure class="plate sheet">
       <figcaption><span><b>Strongest and weakest states</b></span><span id="nfp-st-mode">ranked by the map's measure</span></figcaption>
       <div class="inf-scroll"><table class="inf-t" id="nfp-st-t"><thead><tr><th>State</th><th class="r">Claims vs yr ago</th><th class="r">Jobs, 3 mo</th><th class="r">Last month</th></tr></thead><tbody></tbody></table></div>
     </figure>
   </div>
 
-  <figure class="plate" style="margin:clamp(18px,2.5vw,32px) 0 0">
-    <figcaption><span><b>All 50 states and DC</b></span><span class="nfp-seg" id="nfp-mapmode" role="group" aria-label="Map measure"><button type="button" data-m="claims" aria-pressed="true">Jobless claims vs a year ago</button><button type="button" data-m="pay" aria-pressed="false">Payroll growth, 3 months</button></span></figcaption>
+  <figure class="plate sheet">
+    <figcaption><span><b>All 50 states and DC</b></span><span class="seg" id="nfp-mapmode" role="group" aria-label="Map measure"><button type="button" data-m="claims" aria-pressed="true">Jobless claims vs a year ago</button><button type="button" data-m="pay" aria-pressed="false">Payroll growth, 3 months</button></span></figcaption>
     <div class="nfp-mapwrap">
       <div><div class="nfp-map" id="nfp-map"></div><div class="nfp-info" id="nfp-st-info">Hover or tap a state.</div></div>
       <div><p class="inf-note" id="nfp-st-sum" style="margin-top:10px;font-size:15px"></p><p class="inf-note">Blue is healthier (fewer claims, more jobs), red is weaker. Each state's pull on the national figure is set by its share of US payrolls, so California and Texas count for about 17 times Vermont.</p></div>
     </div>
   </figure>
 
-  <details class="inf-method">
+  <details class="more" style="margin-top:20px">
     <summary>How the model works</summary>
-    <ul>
+    <p>A nowcast of the US nonfarm payrolls headline, built from every hiring and firing signal published before the report: jobless claims in all 50 states and DC, ADP, JOLTS hires and layoffs, job postings, temp-help and federal jobs, and state payroll breadth. Every month is forecast using only data available the day before that report, with payroll history and ADP taken as they stood then.</p><ul>
       <li><b>Target:</b> the first-print monthly change in total nonfarm payrolls, rebuilt from ALFRED vintages for every report since 2011, including the delayed 2025 shutdown releases. Revised values are shown but not used for scoring.</li>
       <li><b>Firing:</b> initial and continuing jobless claims in the survey week (the week containing the 12th) against the prior survey week and the past year, plus each state's claims against a year earlier, weighted by its share of US payrolls.</li>
       <li><b>Hiring:</b> ADP private payrolls for the month as published two days before the report; JOLTS hires, layoffs and quits relative to trend; Indeed job postings; temporary-help hiring, a leading indicator.</li>
@@ -472,13 +241,13 @@ footer .wrap{padding-top:10px}
   </details>
 </div></section>
 
-<section class="band" id="coverage"><div class="wrap">
+<section class="band paperband" id="coverage"><div class="wrap">
   <div class="head">
     <h2>What's covered</h2>
     <p>Six desks, each a tab on the dashboard. Every one carries its own charts, data tables and written commentary.</p>
   </div>
   <div class="desks">
-    <article class="desk"><b>A</b><div>
+    <article class="desk"><div>
       <h3><a href="equity/">Equity research</a></h3><span class="it">Stocks tab and per-stock pages · <a href="equity/">Open the research</a></span>
       <ul>
         <li>Financials, ratios and quarterly free cash flow, updated after each earnings report</li>
@@ -487,7 +256,7 @@ footer .wrap{padding-top:10px}
         <li>Analyst ratings, top shareholders and management's review of the quarter</li>
         <li>Quantitative ranking from most to least bullish, plus daily top gainers and losers</li>
       </ul></div></article>
-    <article class="desk"><b>B</b><div>
+    <article class="desk"><div>
       <h3><a href="us-rates/">Rates and currencies</a></h3><span class="it"><a href="us-rates/">US Rates</a> · <a href="macro/">Macro</a> · <a href="fx/">FX</a></span>
       <ul>
         <li>Interactive macro charts with 1W to 1Y time frames and reversal indicators</li>
@@ -495,7 +264,7 @@ footer .wrap{padding-top:10px}
         <li>US, German and French government bond yields</li>
         <li>Asian FX with forward rates and equity-flow signals, plus a daily FX summary</li>
       </ul></div></article>
-    <article class="desk"><b>C</b><div>
+    <article class="desk"><div>
       <h3><a href="china/">Asian bond markets</a></h3><span class="it"><a href="china/">China</a> · <a href="korea/">Korea</a> · <a href="taiwan/">Taiwan</a> · <a href="indonesia/">Indonesia</a> · <a href="malaysia/">Malaysia</a></span>
       <ul>
         <li>Government and policy-bank yield curves, with bonds listed by code and ISIN</li>
@@ -503,7 +272,7 @@ footer .wrap{padding-top:10px}
         <li>Daily stock vs bond rotation signals with back-tests</li>
         <li>Daily market recap with views on relative value</li>
       </ul></div></article>
-    <article class="desk"><b>D</b><div>
+    <article class="desk"><div>
       <h3>AI infrastructure</h3><span class="it">Datacenter tab</span>
       <ul>
         <li>Hyperscalers and data-centre operators: chips, capacity in GW, capex, backlog and clients</li>
@@ -511,13 +280,13 @@ footer .wrap{padding-top:10px}
         <li>An interactive US data-centre map with project risk by state</li>
         <li>Second-order impact on suppliers across GPUs, CPUs, memory, optics and power</li>
       </ul></div></article>
-    <article class="desk"><b>E</b><div>
+    <article class="desk"><div>
       <h3>Sector rotation</h3><span class="it">S&amp;P sectors tab</span>
       <ul>
         <li>Performance, charts and money flows for each S&amp;P 500 sector</li>
         <li>Commentary on what is driving each sector</li>
       </ul></div></article>
-    <article class="desk"><b>F</b><div>
+    <article class="desk"><div>
       <h3>Model portfolios</h3><span class="it">Portfolio and Options tabs</span>
       <ul>
         <li>A model portfolio of a semiconductor stock and defensive sector winners, with daily commentary</li>
@@ -552,35 +321,25 @@ footer .wrap{padding-top:10px}
   </ol>
 </div></section>
 
-<section class="band paper" id="method"><div class="wrap two">
-  <div>
-    <h2>How it's built</h2>
-    <p style="margin-top:22px">The dashboard is a static website. Data is collected and charts are rebuilt by scheduled jobs, then published as plain HTML, CSS and JavaScript, so it loads fast and needs no server.</p>
-    <p>Numbers are cross-checked against a second source, and anything flagged is verified and corrected before the next update.</p>
-  </div>
-  <div class="facts">
+<section class="band paperband" id="method"><div class="wrap">
+  <div class="head"><h2>How it's built</h2><p>The dashboard is a static website. Data is collected and charts are rebuilt by scheduled jobs, then published as plain HTML, CSS and JavaScript, so it loads fast and needs no server. Numbers are cross-checked against a second source, and anything flagged is verified and corrected before the next update.</p></div>
+  <div class="wt">
     <div><b>Static site</b><span>HTML, CSS and JavaScript with interactive charts</span></div>
     <div><b>Scheduled refreshes</b><span>Daily updates in time for the US and Asian sessions</span></div>
     <div><b>Quantitative signals</b><span>Rankings and rotation signals tested on historical data</span></div>
     <div><b>Independent checks</b><span>Figures cross-checked against a second source</span></div>
   </div>
 </div></section>
+</main>
 
-<section class="band disc" id="disclosure"><div class="wrap">
-  <h2>For research and education only</h2>
-  <div>
-    <p>Nothing on this dashboard is investment advice or a recommendation to buy or sell any security. Data may be delayed or contain errors, and past or back-tested performance does not predict future results.</p>
-  </div>
-</div></section>
-
-<footer><div class="wrap"><span>© 2026 Markets Research Dashboard</span><span>Research and education only</span></div></footer>
+<footer id="disclosure"><div class="wrap"><p><b>For research and education only.</b> Nothing on this dashboard is investment advice or a recommendation to buy or sell any security. Data may be delayed or contain errors, and past or back-tested performance does not predict future results.</p><p>© 2026 Markets Research Dashboard</p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="inflation/inflation.js"></script>
-<script src="payrolls/payrolls.js"></script>
-<script src="macro/tape.js"></script>
-<script src="macro/stocks.js"></script>
-<script>/* keep the current tab visible in the scrolling phone nav */
-(function(){var a=document.querySelector('header.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
+<script src="theme/desk.js?v=2"></script>
+<script src="theme/overview.js?v=1"></script>
+<script src="inflation/inflation.js?v=2"></script>
+<script src="payrolls/payrolls.js?v=2"></script>
+<script src="macro/tape.js?v=2"></script>
+<script src="macro/stocks.js?v=2"></script>
 </body>
 </html>

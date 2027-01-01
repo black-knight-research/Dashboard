@@ -1,0 +1,10 @@
+/* Grok Messages: dashboard theme added at deploy time over the page's own styles */
+:root{--bg:light-dark(#eff5f3,#0a1716);--paper:light-dark(#ffffff,#10211f);--ink:light-dark(#0c2422,#e6f0ee);--mute:light-dark(#54706c,#93aeaa);--rule:light-dark(#d3e0dd,#27403d);--hair:light-dark(#e5eeec,#1c3330);--red:light-dark(#0a5f56,#6fd0c0);--blue:light-dark(#1459b8,#7db8ff)}
+body{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:16px}
+header.mast{background:#073a36;border:0;backdrop-filter:none;color:#eef7f5}header.mast .brand{color:#fff;font-weight:650;font-stretch:108%}header.mast .brand i{color:#f2c45e}header.mast nav a{color:#b4d3cd;font-size:15px}header.mast nav a:hover{color:#fff}header.mast nav a[aria-current]{color:#fff;font-weight:600;box-shadow:inset 0 -3px 0 #f2c45e}
+.mast-sub{border-color:rgb(255 255 255/.2)}.updated{color:#b4d3cd;font-size:14px}
+.intro{background:#073a36;color:#eef7f5;padding-block:18px 24px}.intro h1{font-stretch:112%;font-weight:640;font-variation-settings:normal;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.02em}.intro .lede{color:#d3e6e2;font:16px/1.6 Literata,Georgia,serif}
+.board{padding-top:18px}.bot-card{border-top:3px solid var(--red)}.bot-head{border-color:var(--rule);padding-block:10px 8px}.bot-head h2{font-size:18px;font-weight:650;font-variation-settings:normal}.ltr{display:none}.bot-meta,.msg time{font-size:13.5px}
+.md{font:15.5px/1.55 Literata,Georgia,serif}.md table{font:14px Archivo,Arial,sans-serif}.md h1,.md h2,.md h3,.md h4{font:650 15px Archivo,Arial,sans-serif}details.more summary{font-size:14px}
+.disc{border-top:0;background:#073a36;color:#fff;padding-block:22px 10px}.disc h2{font-size:17px;font-weight:650}.disc p{color:#b4d3cd;font-size:14.5px}footer{background:#073a36}footer .wrap{border-color:rgb(255 255 255/.2);color:#b4d3cd}
+@media(min-width:901px){.shelf{height:auto;min-height:100vh}.bot-grid{grid-template-rows:none;grid-auto-rows:460px;gap:16px}}
