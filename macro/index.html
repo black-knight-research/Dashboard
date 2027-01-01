@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#prices">Live prices</a><a href="#board">Market board</a><a href="#chart">Chart</a><a href="#spreads">Spreads</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#prices">Live prices</a><a href="#rangetrades">Range trades</a><a href="#board">Market board</a><a href="#chart">Chart</a><a href="#spreads">Spreads</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -52,13 +52,24 @@
   <p class="foot" id="data-when"></p>
 </div></section>
 
-<section class="band paperband" id="board"><div class="wrap">
+<section class="band paperband" id="rangetrades"><div class="wrap">
+  <div class="head"><h2>Range trades</h2><p>Oil, metals and yields that have held the same floor and ceiling for about six months and have just turned at one edge. For yields, buy means buy the bond.</p></div>
+  <div class="rt-status" id="rtStatus"><b>Loading…</b></div>
+  <div class="rt-grid">
+    <div class="rt-list" id="rtList"></div>
+    <div class="rt-plate"><div class="cap" id="rtCap"></div><div id="rtChart"></div></div>
+  </div>
+  <p class="rt-rec" id="rtRec"></p>
+  <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+</div></section>
+
+<section class="band" id="board"><div class="wrap">
   <div class="head"><h2>Market board</h2><p>Yields move in basis points, oil and metals in percent. For bonds, a falling yield is a rally. Pick a row to chart it.</p></div>
   <div class="scroll"><table id="t-board"><thead></thead><tbody></tbody></table></div>
   <details class="more"><summary>How to read the signals</summary><p>Five daily checks: price against its 50 and 200-day averages, MACD, Parabolic SAR and RSI.</p><p id="board-cap"></p></details>
 </div></section>
 
-<section class="band" id="chart"><div class="wrap">
+<section class="band paperband" id="chart"><div class="wrap">
   <div class="bar"><h2 id="chart-h">Chart</h2><span class="bar" style="margin:0"><label class="mute">Instrument <select id="ch-sel" style="margin-left:6px"></select></label><label class="mute">Curve strategy <select id="st-sel" style="margin-left:6px"><option value="">None</option></select></label><span class="seg" id="ch-range"></span></span></div>
   <p class="focus-note" id="ch-focus"></p>
   <div id="st-box" class="st-box" hidden></div>
@@ -71,12 +82,12 @@
   <div class="tread"><div><h3>Technical read</h3><div id="ch-read"></div><div id="ch-fund" hidden><h3>Fundamental read</h3><p id="ch-fund-txt"></p></div></div><div><h3>Signals now</h3><table id="sigtab"><tbody></tbody></table></div></div>
 </div></section>
 
-<section class="band paperband" id="spreads"><div class="wrap">
+<section class="band" id="spreads"><div class="wrap">
   <div class="head"><h2>Spreads, curves and ratios</h2><p>The gaps that carry the macro story. z-scores compare today with the past year. Pick a row to chart it.</p></div>
   <div class="scroll"><table id="t-spr"><thead></thead><tbody></tbody></table></div>
 </div></section>
 
-<section class="band" id="method"><div class="wrap">
+<section class="band paperband" id="method"><div class="wrap">
   <div class="head"><h2>Method and sources</h2></div>
   <div class="wt">
     <div><b>Prices and yields</b><span>CNBC's chart and quote services, with TradingView as a fallback. Crude and metals are front-month futures (NYMEX WTI, ICE Brent, COMEX gold and silver). Yields are generic benchmarks. Yield wicks more than 25bp beyond the open and close are removed as stray ticks.</span></div>
@@ -93,5 +104,6 @@
 <script src="../theme/desk.js?v=2"></script>
 <script src="ta.js?v=1"></script>
 <script src="macro.js?v=2"></script>
+<script src="range.js?v=1"></script>
 </body>
 </html>

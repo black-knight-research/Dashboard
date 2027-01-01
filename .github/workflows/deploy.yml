@@ -72,6 +72,7 @@ jobs:
         run: |
           node scripts/make-range.mjs || true
           node ../fx/scripts/make-range.mjs || true
+          node ../macro/scripts/range-macro.mjs || true
 
       - name: Write the technical read and key levels
         run: node scripts/make-ta.mjs
