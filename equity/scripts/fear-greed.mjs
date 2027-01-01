@@ -318,7 +318,7 @@ const out = {
   chips: { score: idx.map((k) => C.S.score[k]), px: idx.map((k) => r2(smh[k])), comp: comp(C), latest: latest(C, "chips") },
   macro: { vix: idx.map((k) => r1(vix[k])), vxn: idx.map((k) => r1(vxn[k])), tnx: idx.map((k) => r2(tnx[k])), tlt: idx.map((k) => r2(tlt[k])) },
   notes: idx.map((k) => note(k, D, P, N, C, tnx, tlt, vxn, vix, events)),
-  sources: ["Yahoo Finance daily closes (SPY, QQQ, SMH, ^VIX, ^VXN, TLT, ^TNX)", "Nasdaq delayed option chains (SPY, QQQ, SMH)", "alphaquery 30-day put/call implied volatility history"],
+  sources: ["Yahoo Finance daily closes (SPY, QQQ, SMH, ^VIX, ^VXN, TLT, ^TNX)", "Nasdaq or Yahoo delayed option chains (SPY, QQQ, SMH)", "alphaquery 30-day put/call implied volatility history"],
 };
 // never replace a newer session with an older one, and leave the file alone when nothing but the timestamp changed
 let prev = null;
