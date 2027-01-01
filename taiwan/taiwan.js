@@ -170,7 +170,7 @@ function recap() {
   if (IRS) Desk.bars($("#str"), ["3M", "1Y", "2Y", "3Y", "5Y", "7Y", "10Y", "15Y"].map((t) => { const r = IRS.table.find((x) => x.t === t) || {}; return { k: t, label: t, sub: r.y == null ? "" : f(r.y, 3) + "%", v: r.d1, txt: sg(r.d1, 1) }; }),
     (t) => { const b = [...document.querySelectorAll("#tk-pick button")].find((x) => x.textContent.trim() === t); if (b) b.click(); $("#tenor").scrollIntoView(); });
   Desk.recap(RC && RC.headline ? RC : null, { title: "Taiwan rates and the TWD" });
-  if (!RC || !RC.headline) { $("#tw-recap").hidden = true; }
+  if (!RC || !RC.headline) { $("#recap").hidden = true; }
 }
 
 // ---------------------------------------------------------------- IRS: curve and table

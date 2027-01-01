@@ -7,6 +7,7 @@
   var h = tape.querySelector(".oc-h"), cap = tape.querySelectorAll("figcaption span");
   Desk.headline($("recap-head"), $("recap-sub"), h ? h.textContent.replace(/\s+/g, " ") : "Overnight markets");
   if (cap[1]) $("recap-when").textContent = cap[1].textContent.replace(/\s*·\s*/g, ", ");
+  if (cap[0]) { var b = document.createElement("b"); b.textContent = cap[0].textContent.replace(/^\s*Plate \d+\.\s*(Overnight:\s*)?/i, ""); cap[0].replaceChildren(b); }
   // key figures, read from the table by market name
   var want = [["S&P 500", /^s&p 500/i], ["US 10-year yield", /^(ust|us|treasury)\b.*\b10/i], ["Dollar index", /dollar index|dxy/i], ["Gold", /^gold/i]];
   var rows = [].slice.call(tape.querySelectorAll("tbody tr"));
