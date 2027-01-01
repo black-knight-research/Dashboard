@@ -7,11 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          cd equity && node scripts/fetch-quote.mjs BRK-B brk/data 2y; node scripts/fetch-quote.mjs MU mu/data 2y
-          time OPT_FORCE=1 node scripts/fetch-options.mjs chain
-          node scripts/fetch-options.mjs iv
-          cp data/feargreed.json data/feargreed-old.json; node scripts/fear-greed.mjs | tail -40
-          cd .. && node cmp.mjs
+          cd equity && FG_DEBUG=1 node scripts/fear-greed.mjs | tail -40
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
           git add -A; git commit -qm result; git push -q

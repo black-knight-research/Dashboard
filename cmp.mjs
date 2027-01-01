@@ -11,3 +11,4 @@ for(const s of ["MU","TSLA","GOOGL","BRK-B","ANT","SPY","QQQ","SMH"]){const h=s=
   df.sort((a,b)=>a-b);out.push(`${new Date(e*1e3).toISOString().slice(0,10)} n${df.length} med ${df[df.length>>1]?.toFixed(1)} range ${df[0]?.toFixed(1)}..${df.at(-1)?.toFixed(1)} samequote ${qd.filter(Boolean).length}/${qd.length}`)}
  console.log("CMP",s,c.current_price,c.last_trade_time,"iv30",c.iv30?.toFixed(1),"atm",c.atm.slice(0,7).map(a=>a.t.toFixed(0)+"d:"+(a.v*100).toFixed(1)).join(" "),"|",out.join(" | "))}
 // 2
+// 3
