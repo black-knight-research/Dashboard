@@ -83,7 +83,7 @@ def build(spec_path):
 <meta name="theme-color" content="#073a36">
 <link rel="stylesheet" href="../assets/stock.css?v=2">
 <style>.chart.rev{{height:320px}} tr.guide td{{color:var(--muted);font-style:italic}}</style>
-<link rel="stylesheet" href="../assets/theme.css?v=4">
+<link rel="stylesheet" href="../assets/theme.css?v=5">
 </head>
 <body>
 <div class="site"><div class="in">
