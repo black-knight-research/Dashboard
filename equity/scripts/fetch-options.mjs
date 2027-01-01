@@ -1,19 +1,21 @@
-// Option data for every stock page.
+// Option data for every stock page. Chains come from scripts/options-source.mjs (Nasdaq delayed quotes; IV and delta worked out there).
 //
 //   node scripts/fetch-options.mjs chain [dir ...]
-//     Option chain from Cboe's delayed quotes (15-minute delay, IV and greeks by Cboe), trimmed to
-//     the nearest 6 expiries plus the monthlies out to ~13 months (18 at most) and strikes from 60% to 160% of the share price.
-//     Writes <dir>/data/options.json. Run by the deploy workflow on every price refresh (no commit).
+//     Nearest 6 expiries plus the monthlies out to ~13 months (18 at most), strikes from 60% to 160% of the share price.
+//     Writes <dir>/data/options.json. Run by the deploy workflow on every price refresh (no commit). Deploys run every few
+//     minutes, so the copy already on the live site is reused for 30 minutes (until the next session when the market is shut)
+//     and also when the source fails.
 //
 //   node scripts/fetch-options.mjs iv [dir ...]
-//     Daily 30-day implied volatility. Merges two series into <dir>/vol.json, which is committed so
-//     the history keeps growing:
+//     Daily 30-day implied volatility, merged into <dir>/vol.json, which is committed so the history keeps growing:
 //       aq   = 30-day IV (mean of calls and puts) from alphaquery, which serves the last ~3 months
-//       cboe = Cboe's 30-day IV index for the stock, one reading per trading day from now on
+//       calc = our own 30-day IV from the option chain, one reading per trading day from Jan 2027
+//       cboe = Cboe's 30-day IV index, recorded until 18 Nov 2026
 //     Run once a day after the close by .github/workflows/vol.yml.
 //
 // Failures for one stock never stop the others, and existing files are left alone on failure.
 import { writeFileSync, readFileSync, existsSync, appendFileSync } from "node:fs";
+import { optionChain, nyTime } from "./options-source.mjs";
 
 const STOCKS = [
   ["arm", "ARM"], ["tesla", "TSLA"], ["sndk", "SNDK"], ["spcx", "SPCX"], ["mu", "MU"], ["lite", "LITE"], ["cohr", "COHR"], ["googl", "GOOGL"], ["meta", "META"], ["skhy", "SKHY"], ["tsm", "TSM"], ["avgo", "AVGO"], ["pltr", "PLTR"], ["mrvl", "MRVL"], ["rok", "ROK"], ["be", "BE"], ["crwd", "CRWD"], ["ant", "ANT"], ["zs", "ZS"], ["brk", "BRK-B"],
@@ -22,30 +24,32 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const MAX_EXP = 18, MAX_DAYS = 400, LO = 0.6, HI = 1.6;
 const summary = (s) => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
 const r4 = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 1e4) / 1e4);
+const r1 = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 10) / 10);
 const r2 = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 100) / 100);
 
-async function getJSON(url, tries = 3) {
-  let err;
-  for (let i = 0; i < tries; i++) {
-    try {
-      const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(45000) });
-      if (r.status === 403 || r.status === 404) throw Object.assign(new Error(`HTTP ${r.status}`), { fatal: true });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return await r.json();
-    } catch (e) { err = e; if (e.fatal) break; await new Promise((s) => setTimeout(s, 2000 * (i + 1))); }
-  }
-  throw err;
+const LIVE = "https://black-knight-research.github.io/Dashboard/equity/";
+const sleep = (ms) => new Promise((s) => setTimeout(s, ms));
+// last daily close already fetched by this deploy, for replies that carry no share price
+function lastClose(dir) { try { const h = JSON.parse(readFileSync(`${dir}/data/history.json`, "utf8")); return h.c?.length ? { px: h.c.at(-1), date: h.d.at(-1) } : null; } catch (e) { return null; } }
+async function published(dir) { try { const r = await fetch(`${LIVE}${dir}/data/options.json?t=${Date.now()}`, { signal: AbortSignal.timeout(15000) }); const j = r.ok ? await r.json() : null; return j?.v === 2 && j.expiries?.length ? j : null; } catch (e) { return null; } }
+function fresh(j) {
+  const now = Date.now(), at = Date.parse(j.fetched), ny = (t) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(t);
+  const day = ny(now), wd = new Date(day + "T12:00:00Z").getUTCDay(), open = wd > 0 && wd < 6 && now >= nyTime(day, "09:30") && now < nyTime(day, "16:30");
+  if (open) return now - at < 30 * 6e4;
+  let t = now, c; do { const d = ny(t); c = nyTime(d, "16:30"); const w = new Date(d + "T12:00:00Z").getUTCDay(); if (w > 0 && w < 6 && c <= now) break; t -= 864e5; } while (true);
+  return at >= c; // fetched after the latest close
 }
 
-const cboe = (t) => getJSON(`https://cdn.cboe.com/api/global/delayed_quotes/options/${encodeURIComponent(t)}.json`);
-// Cboe quotes IV either as a fraction or in percent depending on the field; return percent
-const pctIV = (x) => (x == null || !isFinite(x) || x <= 0 ? null : x < 5 ? x * 100 : x);
+// move in our own 30-day IV since the previous trading day recorded in vol.json
+function change(dir, d) { try { const p = (JSON.parse(readFileSync(`${dir}/vol.json`, "utf8")).calc || []).filter((x) => x[0] < d.last_trade_time.slice(0, 10)).at(-1); return p && d.iv30 && Date.parse(d.last_trade_time.slice(0, 10)) - Date.parse(p[0]) < 5 * 864e5 ? r1(d.iv30 - p[1]) : null; } catch (e) { return null; } }
 
 async function chain(dir, tick) {
-  const j = await cboe(tick);
-  const d = j.data || {};
-  const spot = d.current_price || d.close || d.prev_day_close;
-  if (!spot || !Array.isArray(d.options)) throw new Error("no chain");
+  const old = process.env.OPT_FORCE ? null : await published(dir);
+  const keep = (why) => { writeFileSync(`${dir}/data/options.json`, JSON.stringify(old)); return `${why} (${old.asof})`; };
+  if (old && fresh(old)) return keep("live copy still fresh");
+  let d;
+  try { d = await optionChain(tick, lastClose(dir)); } catch (e) { if (old && Date.now() - Date.parse(old.fetched) < 5 * 864e5) return keep(`${e.message}: kept the last copy`); throw e; } finally { await sleep(400); }
+  const spot = d.current_price;
   const today = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
   today.setHours(0, 0, 0, 0);
   const by = new Map();
@@ -59,7 +63,7 @@ async function chain(dir, tick) {
     if (k < spot * LO || k > spot * HI) continue;
     if (!by.has(exp)) by.set(exp, new Map());
     const row = by.get(exp).get(k) || { k };
-    row[m[3]] = [r2(o.bid), r2(o.ask), r2(o.last_trade_price), o.volume || 0, o.open_interest || 0, r2(pctIV(o.iv)), r4(o.delta)];
+    row[m[3]] = [r2(o.bid), r2(o.ask), r2(o.last_trade_price), o.volume || 0, o.open_interest || 0, r1(o.iv), r4(o.delta)];
     by.get(exp).set(k, row);
   }
   // nearest 6 expiries (dailies and weeklies), then the monthly (3rd Friday) ones further out
@@ -68,8 +72,8 @@ async function chain(dir, tick) {
   const exps = [...new Set([...all.slice(0, 6), ...all.filter(isMonthly)])].sort().slice(0, MAX_EXP);
   const E = [null, null, null, 0, 0, null, null];
   const out = {
-    symbol: tick, spot: r2(spot), asof: d.last_trade_time || j.timestamp || null, trade_date: String(d.last_trade_time || "").slice(0, 10) || null, fetched: new Date().toISOString(),
-    iv30: r2(pctIV(d.iv30)), iv30_change: r2(d.iv30_change), source: "Cboe delayed quotes (15 min)",
+    v: 2, symbol: tick, spot: r2(spot), asof: d.last_trade_time, trade_date: d.last_trade_time.slice(0, 10), fetched: new Date().toISOString(),
+    iv30: r1(d.iv30), iv30_change: change(dir, d), source: "Nasdaq delayed quotes",
     // rows: [strike, call: bid, ask, last, volume, OI, IV %, delta, put: same 7]
     expiries: exps.map((e) => ({ d: e, rows: [...by.get(e).values()].sort((a, b) => a.k - b.k).map((r) => [r.k, ...(r.C || E), ...(r.P || E)]) })),
   };
@@ -80,7 +84,7 @@ async function chain(dir, tick) {
 
 async function iv(dir, tick) {
   const f = `${dir}/vol.json`;
-  let V = { symbol: tick, aq: [], cboe: [] };
+  let V = { symbol: tick, aq: [], cboe: [], calc: [] };
   try { if (existsSync(f)) V = { ...V, ...JSON.parse(readFileSync(f, "utf8")) }; } catch (e) {}
   const merge = (arr, pts) => {
     const m = new Map(arr);
@@ -97,16 +101,12 @@ async function iv(dir, tick) {
     notes.push(`aq ${pts.length}`);
   } catch (e) { notes.push("aq failed: " + e.message); }
   try {
-    const j = await cboe(tick);
-    const d = j.data || {};
-    // the quote's own trading day (the fetch timestamp can fall on a weekend)
-    const date = String(d.last_trade_time || j.timestamp || "").slice(0, 10) || new Date().toISOString().slice(0, 10);
-    const v = pctIV(d.iv30);
-    if (v) V.cboe = merge(V.cboe, [[date, v]]);
-    notes.push(`cboe ${v ? v.toFixed(1) : "n/a"}`);
-  } catch (e) { notes.push("cboe failed: " + e.message); }
+    const d = await optionChain(tick, lastClose(dir)); await sleep(400);
+    if (d.iv30) V.calc = merge(V.calc, [[d.last_trade_time.slice(0, 10), d.iv30]]);
+    notes.push(`calc ${d.iv30 ? d.iv30.toFixed(1) : "n/a"}`);
+  } catch (e) { notes.push("calc failed: " + e.message); }
   V.updated = new Date().toISOString().slice(0, 10);
-  if (V.aq.length || V.cboe.length) writeFileSync(f, JSON.stringify(V) + "\n");
+  if (V.aq.length || V.cboe.length || V.calc.length) writeFileSync(f, JSON.stringify(V) + "\n");
   return notes.join(", ");
 }
 

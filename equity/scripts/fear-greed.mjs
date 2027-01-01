@@ -15,11 +15,12 @@
 // Days without an options reading reweight the other four components.
 //
 // Prices: Yahoo daily closes (2 years). Volatility indexes fall back to Cboe's CSV history.
-// Options: Cboe delayed chain for SPY / QQQ / SMH today, plus alphaquery's ~3 months of 30-day put/call IV
+// Options: Nasdaq delayed chain for SPY / QQQ / SMH today, plus alphaquery's ~3 months of 30-day put/call IV
 // and put/call volume history where available; each day's reading is kept in data/fg-opts.json
 // (committed) so the options history keeps growing.
 // Usage: node scripts/fear-greed.mjs            (FG_MOCK=1 uses synthetic data for local testing)
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from "node:fs";
+import { optionChain } from "./options-source.mjs";
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
 const OUT = "data/feargreed.json", OPTS = "data/fg-opts.json", EVENTS = "data/fg-events.json";
@@ -79,11 +80,8 @@ async function series(sym, csv) {
   try { return await yahoo(sym); } catch (e) { log(e.message); if (!csv) throw e; return cboeIndexCsv(csv); }
 }
 
-// options: today's chain from Cboe, history from alphaquery where it answers
-async function cboeChain(t) {
-  const j = await (await get(`https://cdn.cboe.com/api/global/delayed_quotes/options/${t}.json`, { Accept: "application/json" }, 45000)).json();
-  return j.data || {};
-}
+// options: today's chain from Nasdaq (IV worked out in options-source.mjs), history from alphaquery where it answers
+const todayChain = (t, px, date) => optionChain(t, px && date ? { px, date } : null);
 const pctIV = (x) => (x == null || !isFinite(x) || x <= 0 ? null : x < 5 ? x * 100 : x);
 function optionRead(d, rate) {
   const spot = d.current_price || d.close || d.prev_day_close;
@@ -256,7 +254,7 @@ const msgs = [];
 if (!process.env.FG_MOCK) {
   const rate = (tnx.at(-1) ?? 4.5) / 100;
   for (const [key, tick] of [["spy", "SPY"], ["qqq", "QQQ"], ["smh", "SMH"]]) {
-    try { const r = optionRead(await cboeChain(tick), rate); OH[key][r.date] = { ...(OH[key][r.date] || {}), pcVol: r.pcVol, pcOI: r.pcOI, skew: r.skew, parity: r.parity, iv30: r.iv30, exp: r.exp }; msgs.push(`${tick} chain: P/C ${r.pcVol}, skew ${r.skew}, parity ${r.parity} bp`); }
+    try { const r = optionRead(await todayChain(tick, { SPY: spy, QQQ: qqq, SMH: smh }[tick].at(-1), D.at(-1)), rate); OH[key][r.date] = { ...(OH[key][r.date] || {}), pcVol: r.pcVol, pcOI: r.pcOI, skew: r.skew, parity: r.parity, iv30: r.iv30, exp: r.exp }; msgs.push(`${tick} chain: P/C ${r.pcVol}, skew ${r.skew}, parity ${r.parity} bp`); }
     catch (e) { msgs.push(`${tick} chain failed: ${e.message}`); }
     // history backfill: put IV minus call IV and put/call volume, where alphaquery serves them
     for (const [id, field, f] of [["iv-put", "_ivp", 100], ["iv-call", "_ivc", 100], ["put-call-volume-ratio", "pcVolAQ", 1]]) {
@@ -270,7 +268,7 @@ if (!process.env.FG_MOCK) {
   }
   writeFileSync(OPTS, JSON.stringify(OH) + "\n");
 }
-// a missing day (alphaquery publishes a day late, the Cboe chain can fail) reuses the last reading from up to 3 sessions back
+// a missing day (alphaquery publishes a day late, the option chain can fail) reuses the last reading from up to 3 sessions back
 const optSeries = (key) => { let last = null, age = 9; return D.map((k) => {
   const o = OH[key]?.[k], r = o ? { pcVol: o.pcVol ?? o.pcVolAQ ?? null, skew: o.skew ?? o.skewAQ ?? null, parity: o.parity ?? null } : null;
   if (r && (r.pcVol != null || r.skew != null || r.parity != null)) { last = r; age = 0; return r; }
@@ -311,7 +309,7 @@ const out = {
   chips: { score: idx.map((k) => C.S.score[k]), px: idx.map((k) => r2(smh[k])), comp: comp(C), latest: latest(C, "chips") },
   macro: { vix: idx.map((k) => r1(vix[k])), vxn: idx.map((k) => r1(vxn[k])), tnx: idx.map((k) => r2(tnx[k])), tlt: idx.map((k) => r2(tlt[k])) },
   notes: idx.map((k) => note(k, D, P, N, C, tnx, tlt, vxn, vix, events)),
-  sources: ["Yahoo Finance daily closes (SPY, QQQ, SMH, ^VIX, ^VXN, TLT, ^TNX)", "Cboe delayed option chains (SPY, QQQ, SMH)", "alphaquery 30-day put/call implied volatility history"],
+  sources: ["Yahoo Finance daily closes (SPY, QQQ, SMH, ^VIX, ^VXN, TLT, ^TNX)", "Nasdaq delayed option chains (SPY, QQQ, SMH)", "alphaquery 30-day put/call implied volatility history"],
 };
 // never replace a newer session with an older one, and leave the file alone when nothing but the timestamp changed
 let prev = null;
