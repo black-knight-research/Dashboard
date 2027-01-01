@@ -1,4 +1,4 @@
-// Option data for every stock page. Chains come from scripts/options-source.mjs (Nasdaq delayed quotes; IV and delta worked out there).
+// Option data for every stock page. Chains come from scripts/options-source.mjs (Nasdaq or Yahoo delayed quotes; IV and delta worked out there).
 //
 //   node scripts/fetch-options.mjs chain [dir ...]
 //     Nearest 6 expiries plus the monthlies out to ~13 months (18 at most), strikes from 60% to 160% of the share price.
@@ -73,7 +73,7 @@ async function chain(dir, tick) {
   const E = [null, null, null, 0, 0, null, null];
   const out = {
     v: 2, symbol: tick, spot: r2(spot), asof: d.last_trade_time, trade_date: d.last_trade_time.slice(0, 10), fetched: new Date().toISOString(),
-    iv30: r1(d.iv30), iv30_change: change(dir, d), source: "Nasdaq delayed quotes",
+    iv30: r1(d.iv30), iv30_change: change(dir, d), source: `${d.source} delayed quotes`,
     // rows: [strike, call: bid, ask, last, volume, OI, IV %, delta, put: same 7]
     expiries: exps.map((e) => ({ d: e, rows: [...by.get(e).values()].sort((a, b) => a.k - b.k).map((r) => [r.k, ...(r.C || E), ...(r.P || E)]) })),
   };

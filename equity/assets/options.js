@@ -1,6 +1,6 @@
 /* Options section, shared by every stock page.
    Reads (next to the page):
-     data/options.json  option chain from Nasdaq's delayed quotes (IV and delta worked out in scripts/options-source.mjs)
+     data/options.json  option chain from Nasdaq's or Yahoo's delayed quotes (IV and delta worked out in scripts/options-source.mjs)
      vol.json           daily 30-day implied volatility history (alphaquery, our own calc, and Cboe's until Nov 2026)
      data/history.json  daily closes, for realized volatility
    Draws realized vs implied volatility over the last 6 months (with the IV − RV spread),
@@ -33,7 +33,7 @@
       hChain: "Option chain", exp: "Expiry", range: "Strikes", near: "±10%", mid: "±20%", all: "All",
       calls: "Calls", puts: "Puts", strike: "Strike", bid: "Bid", ask: "Ask", last: "Last", vol: "Vol", oi: "OI", iv: "IV", dl: "Δ",
       spot: (p) => `Share price ${p}`, dte: (n) => `${n}d`,
-      asof: (t) => `Nasdaq delayed quotes, ${t} ET. IV and delta are our own estimates from the bid-ask midpoint. Shaded cells are in the money.`,
+      asof: (t, s) => `${s} delayed quotes, ${t} ET. IV and delta are our own estimates from the bid-ask midpoint. Shaded cells are in the money.`,
       none: "The option chain could not be loaded. It will be tried again at the next price update.", loading: "Loading options…",
       note: "Option data is for information only, not a recommendation. Quotes are delayed and spreads can be wide away from the money.",
       monthly: "M",
@@ -52,7 +52,7 @@
       hChain: "期权链", exp: "到期日", range: "行权价", near: "±10%", mid: "±20%", all: "全部",
       calls: "认购", puts: "认沽", strike: "行权价", bid: "买价", ask: "卖价", last: "最新", vol: "成交", oi: "未平仓", iv: "IV", dl: "Δ",
       spot: (p) => `股价 ${p}`, dte: (n) => `${n}天`,
-      asof: (t) => `Nasdaq 延时报价，美东 ${t}。IV 与 Delta 由本站按买卖中间价估算。阴影为价内。`,
+      asof: (t, s) => `${s} 延时报价，美东 ${t}。IV 与 Delta 由本站按买卖中间价估算。阴影为价内。`,
       none: "期权数据暂时无法载入，下次价格更新时会再试。", loading: "正在载入期权数据…",
       note: "期权数据仅供参考，不构成建议。报价有延迟，价外合约买卖价差可能较大。",
       monthly: "月",
@@ -213,7 +213,7 @@
           <tbody>${body}</tbody>
         </table>
       </div>
-      <p class="op-note">${esc(t("asof")(asof))} ${esc(t("note"))}</p>`;
+      <p class="op-note">${esc(t("asof")(asof, String(O.source || "Nasdaq").split(" ")[0]))} ${esc(t("note"))}</p>`;
   }
 
   function render() {

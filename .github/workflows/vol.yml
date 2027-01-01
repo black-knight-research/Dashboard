@@ -48,6 +48,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Record 30-day implied volatility"
+          git checkout -q -- .   # the price files fetched above are not committed
           for i in 1 2 3 4 5; do
             git pull -q --rebase origin main && git push && break
             [ $i = 5 ] && exit 1; sleep $((i * 7))
