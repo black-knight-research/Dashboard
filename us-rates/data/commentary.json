@@ -6,38 +6,38 @@
     {
       "h": "What moved",
       "p": [
-        "<b>The strip bear-steepened out to the reds, in a holiday-thin session with an early bond close.</b> Z26 rose 0.5bp in yield to 4.31%, Z27 18bp to 4.905%, H28 19.5bp to 4.84% and Z28 19.5bp to 4.695%. By pack: whites +8.4bp, reds +19.4bp, greens +18.5bp and blues +17.1bp. These are late-session trades at about 13:41 CT, measured against Wednesday's settlements. The reds end the month 28.4bp higher in yield, against 12.7bp for the whites.",
-        "<b>The driver was oil.</b> The New York Times reported that President Trump is seriously weighing a return to major strikes on Iran, though he has not made a final decision. Brent rose 6.05% to $89.42 by 10:15 GMT. The data did not move rates: initial claims were 188,000 against 190,000 expected, and continuing claims fell to 1.637 million, the lowest since 2023. Treasury's par yields ended at 4.98% for the 2-year and 5.21% for the 10-year, both 15bp higher."
+        "<b>The strip bear-steepened out to the reds, in a holiday-thin session with an early bond close.</b> Z26 rose 0.5bp in yield to 4.31%, Z27 18bp to 4.905% and H28 19.5bp to 4.84%. By pack: whites +8.4bp, reds +19.4bp, greens +18.5bp and blues +17.1bp. Levels are late-session trades, measured against Wednesday's settlements.",
+        "<b>The driver was oil.</b> The New York Times reported that President Trump is seriously weighing a return to major strikes on Iran, though he has not made a final decision. Brent rose 6.05% to $89.42 by 10:15 GMT. The data did not move rates: initial claims were 188,000 against 190,000 expected. Treasury's par yields ended at 4.98% for the 2-year and 5.21% for the 10-year, both 15bp higher."
       ]
     },
     {
       "h": "What is priced",
       "p": [
-        "<b>January is 79% priced: +19.8bp, from +19.0bp on Wednesday.</b> Fed funds futures say 88%, in line with the 85% CME FedWatch showed through late December. March takes the total to 40.4bp and June to 64.9bp, up from 54.3bp. June is where the oil headline landed: the first two meetings moved only 3.2bp.",
+        "<b>January is 79% priced: +19.8bp, from +19.0bp on Wednesday.</b> Fed funds futures say 88%. March takes the total to 40.4bp and June to 64.9bp, up from 54.3bp.",
         "<b>The peak is 4.864% after September 2027 (+73.9bp), up 15.3bp.</b> That is about halfway between our base case (+50bp) and our hawkish case (+100bp). The end-2027 level, 4.844%, is 21.9bp above the Fed's 4.625% median dot.",
-        "<b>The easing priced from the peak to end-2028 shrank 4.0bp to 26.9bp.</b> It ends at 4.595%, 47.0bp above the median dot. Z26/Z27 widened 17.5bp to +59.5bp, H27/H28 14.0bp to +16.0bp and U27/U28 4.5bp to −21.5bp. The Z26/Z27/Z28 fly rose 16.0bp to +80.5bp."
+        "<b>The easing priced from the peak to end-2028 shrank 4.0bp to 26.9bp.</b> It ends at 4.595%, 47.0bp above the median dot. Z26/Z27 widened 17.5bp to +59.5bp and H27/H28 14.0bp to +16.0bp."
       ]
     },
     {
       "h": "Our read",
       "p": [
-        "<b>We keep the weights at 50/25/25 (base/hawkish/dovish).</b> A report that a strike is being weighed is not a policy shock, yet the curve has already priced half of the extra tightening in our hawkish case. Our base case stays 25bp in January and March to 4.50–4.75%, then a long hold and cuts from June 2028. Oil feeds headline inflation first, while the committee hikes on core, and the minutes tie any move beyond March to core progress, not energy. Claims at 188,000 say the labour market is tight, not accelerating.",
-        "<b>We agree with the market on January and March, and differ after that.</b> Our weighted path is 27.4bp below the market at June 2027, 36.4bp at September 2027 and 59.5bp at December 2028. Z26 is fair, Z27 is 35.3bp cheap and Z28 60.2bp cheap; on the base case alone, Z27 is 19.3bp cheap and Z28 72.8bp. The hawkish case puts Z28 53.6bp below the market, so we take the view in spread form. Z26/Z27 is the cleanest: it is 35.6bp above weighted fair value and carries none of the January and March risk."
+        "<b>We keep the weights at 50/25/25 (base/hawkish/dovish).</b> A report that a strike is being weighed is not a policy shock, yet the curve has already priced half of the extra tightening in our hawkish case. Our base case stays 25bp in January and March to 4.50–4.75%, then a long hold and cuts from June 2028. Oil feeds headline inflation first, while the committee hikes on core, and the minutes tie any move beyond March to core progress, not energy.",
+        "<b>We agree with the market on January and March, and differ after that.</b> Our weighted path is 27.4bp below the market at June 2027, 36.4bp at September 2027 and 59.5bp at December 2028. Z26 is fair, Z27 is 35.3bp cheap and Z28 60.2bp cheap. The hawkish case would hurt outright longs, so we take the view as a spread. Z26/Z27 is the cleanest: it is 35.6bp above weighted fair value and carries none of the January and March risk."
       ]
     },
     {
       "h": "Trades",
       "list": [
-        "<b>New: sell Z26/Z27 (SR3, short Z26, long Z27) at +59.5bp. Target +45bp, stop +67bp.</b> This is the part of the strip that holds the third and fourth 2027 hikes. Weighted fair value is +23.9bp, base case +36.6bp and dovish −64.5bp. We enter at the late-session mark, not the settlement.<span class=\"mute\">Risk: the hawkish case, where fair value is +87.2bp, 27.7bp above entry. Strikes on Iran and another leg up in oil would push it toward the stop, 7.5bp away, before payrolls on 8 January.</span>",
-        "<b>Stopped: sell U27/U28 (SR3, short U27, long U28), entered −27.0bp, stopped at −22bp for −5.0bp.</b> Both legs at their lows put the spread at the stop, so we book it. We do not re-enter: Z26/Z27 carries the same view with more distance to fair value.<span class=\"mute\">What we leave: 16.0bp to weighted fair value of −37.5bp if the oil premium fades.</span>",
-        "<b>Cancelled: the resting bid for the Z26/Z27/Z28 fly (+1/−2/+1) at +62bp, never filled.</b> The fly rose 16.0bp to +80.5bp, 10.7bp above weighted fair value, so the reason to own it, cheapness, is gone. Base-case fair value is +111.1bp, so we do not sell it either.<span class=\"mute\">What we give up: up to 30.6bp if the base case plays out.</span>",
+        "<b>New: sell Z26/Z27 (SR3, short Z26, long Z27) at +59.5bp. Target +45bp, stop +67bp.</b> This is the part of the strip that holds the third and fourth 2027 hikes. Weighted fair value is +23.9bp, base case +36.6bp and dovish −64.5bp.<span class=\"mute\">Risk: the hawkish case, where fair value is +87.2bp, 27.7bp above entry. Strikes on Iran and another leg up in oil would push it toward the stop, 7.5bp away, before payrolls on 8 January.</span>",
+        "<b>Stopped: sell U27/U28 (SR3, short U27, long U28), entered −27.0bp, stopped at −22bp for −5.0bp.</b> We do not re-enter: Z26/Z27 carries the same view with more distance to fair value.",
+        "<b>Cancelled: the resting bid for the Z26/Z27/Z28 fly (+1/−2/+1) at +62bp, never filled.</b> The fly rose 16.0bp to +80.5bp, 10.7bp above weighted fair value, so the reason to own it, cheapness, is gone.",
         "<b>Closed earlier, and we stay out of both:</b> buy H27/H28, target hit on 17 Dec for +8bp, now 22.4bp above weighted fair value; and sell SR1 G27, closed on 11 Dec for +3bp, now within 1.8bp of it."
       ]
     },
     {
       "h": "Watch this week",
       "p": [
-        "<b>Iran comes first:</b> whether the strikes happen, and whether oil holds near $90. Then the ISM surveys, payrolls on 8 January and CPI on 13 January, before the 26–27 January FOMC. January at 79–88% is fair and we would not fight it; the trade is the hikes after March. A soft core CPI or a de-escalation headline narrows Z26/Z27; actual strikes and a firm payroll are the main risk to it.",
+        "<b>Iran comes first:</b> whether the strikes happen, and whether oil holds near $90. Then the ISM surveys, payrolls on 8 January and CPI on 13 January, before the 26–27 January FOMC. A soft core CPI or a de-escalation headline narrows Z26/Z27; actual strikes and a firm payroll are the main risk to it.",
         "<b>Funding stayed orderly into the turn.</b> SOFR fixed at 4.20% on 30 December, 5bp above IORB, and EFFR held at 4.14%. The year-end fixing is published on Monday 4 January; a print well above 4.30% would be a balance-sheet story, not a policy one."
       ]
     }
