@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">CGB futures</a><a href="#rangetrades">Range trades</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#futures">Futures charts</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">CGB futures</a><a href="#rangetrades">Range trades</a><a href="#meanrev">Mean reversion</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#futures">Futures charts</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -80,6 +80,30 @@
   </div>
   <p class="rt-rec" id="rtRec"></p>
   <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+  <div id="meanrev" style="margin-top:36px;padding-top:26px;border-top:1px solid var(--rule)">
+    <div class="head"><h2>Mean reversion trades</h2><p>Government and policy bank yields, curve spreads and CGB futures that move unusually far from their 20-day average, traded back towards it.</p></div>
+    <div class="rt-status"><b>No trades listed: nothing passed the back-test</b><span>Tested on 2002 to 2026. Six groups checked, all six hidden</span></div>
+    <p class="rt-rec" style="margin-top:0;padding-top:0;border-top:0"><b>Track record: trading against sharp moves has lost money in Chinese bonds.</b> On government yields since 2018, the rules won 52% of the time but returned −3.45bp on average after costs, because losers (−11.4bp) were almost three times the size of winners (+4.0bp). Only one of the nine years since 2018 made money.</p>
+    <details class="more" style="max-width:none"><summary>Statistics, rationale and rules</summary><div class="scroll" style="margin-bottom:14px"><table>
+      <thead><tr><th>Test</th><th class="r">Trades</th><th class="r">Won</th><th class="r">Average trade</th><th class="r">Profit factor</th><th class="r">t-stat</th><th>What it shows</th></tr></thead><tbody>
+      <tr><td class="w"><b>CGB yields, to 2017</b></td><td class="r">459</td><td class="r">45%</td><td class="r neg">−3.76bp</td><td class="r">0.64</td><td class="r">−1.9</td><td class="w">2Y, 5Y, 10Y and 30Y from 2002: a loss</td></tr>
+      <tr><td class="w"><b>CGB yields, 2018 to 2026</b></td><td class="r">279</td><td class="r">52%</td><td class="r neg">−3.45bp</td><td class="r">0.38</td><td class="r">−3.2</td><td class="w">Still a clear loss</td></tr>
+      <tr><td class="w"><b>CGB yields, one day later</b></td><td class="r">279</td><td class="r">50%</td><td class="r neg">−3.39bp</td><td class="r">0.36</td><td class="r">−3.2</td><td class="w">Since 2018, entering a day late: the same loss</td></tr>
+      <tr><td class="w"><b>CGB yields, all tenors</b></td><td class="r">133</td><td class="r">50%</td><td class="r neg">−1.90bp</td><td class="r">0.39</td><td class="r">−2.2</td><td class="w">This page's eight tenors since November 2024: a loss</td></tr>
+      <tr><td class="w"><b>CGB curve, to 2017</b></td><td class="r">398</td><td class="r">62%</td><td class="r pos">+3.62bp</td><td class="r">1.92</td><td class="r">2.3</td><td class="w">2s10s, 5s10s and 10s30s: looked good, but early closes were noisy</td></tr>
+      <tr><td class="w"><b>CGB curve, 2018 to 2026</b></td><td class="r">219</td><td class="r">56%</td><td class="r neg">−0.75bp</td><td class="r">0.69</td><td class="r">−1.3</td><td class="w">The gain has gone: a small loss</td></tr>
+      <tr><td class="w"><b>Policy bank yields</b></td><td class="r">50</td><td class="r">56%</td><td class="r neg">−1.38bp</td><td class="r">0.53</td><td class="r">−1.3</td><td class="w">3Y, 5Y and 10Y since November 2024: a loss</td></tr>
+      <tr><td class="w"><b>CDB minus CGB spreads</b></td><td class="r">37</td><td class="r">38%</td><td class="r neg">−0.65bp</td><td class="r">0.48</td><td class="r">−1.6</td><td class="w">5Y and 10Y since November 2024: a loss</td></tr>
+      <tr><td class="w"><b>Bank CDs, 1Y</b></td><td class="r">16</td><td class="r">56%</td><td class="r neg">−2.56bp</td><td class="r">0.26</td><td class="r">−1.3</td><td class="w">Since November 2024: a loss, on few trades</td></tr>
+      <tr><td class="w"><b>CGB futures</b></td><td class="r">263</td><td class="r">62%</td><td class="r neg">−0.05%</td><td class="r">0.79</td><td class="r">−0.9</td><td class="w">2Y, 5Y, 10Y and 30Y main contracts, from 2017 at the earliest: a small loss</td></tr>
+      </tbody></table></div><div style="max-width:100ch">
+      <p><b>The idea.</b> Chinese bond yields often jump on central bank operations, tax dates and fund flows, so a sharp move might partly reverse once the cash squeeze passes.</p>
+      <p><b>Why it fails.</b> Yields here trend. The variance ratio shows it: 1.0 is a random walk and more means moves tend to continue. Over 60 days the 10-year measures 1.08 before 2018 and 1.35 since. All six combinations of lookback and trigger tried on government yields lost money, both before and after 2018.</p>
+      <p><b>Why the curve is hidden too.</b> Curve trades made 3.62bp each before 2018, but lost 0.75bp since. The early gain is doubtful, because small errors in the older closes reverse the next day and look like mean reversion.</p>
+      <p><b>Rules tested.</b> The same as on the FX tab. When a close is two or more standard deviations from its 20-day average, trade against the move at the next close. Leave at the close after it is back through the average, or after 60 sessions. There is no stop-loss. A group is hidden if it lost money after costs since 2018 or over its full test.</p>
+      <p><b>Data and limits.</b> Long government yield history is from Eastmoney and this page's closes are ChinaBond curves; the 10-year matches on every shared day. Policy bank yields, credit spreads and bank CDs have only about two years of history, so those results are weak evidence by themselves. Cost is 1bp a round trip for yields and spreads, and 0.02% for futures, whose prices jump when the main contract changes. The t-stats count trades entered in the same month as one group, because yields in one market move together. Results leave out the income from holding the position. Research, not investment advice.</p>
+    </div></details>
+  </div>
 </div></section>
 
 <section class="band paperband" id="curves"><div class="wrap">
