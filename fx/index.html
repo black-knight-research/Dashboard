@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#prices">Live prices</a><a href="#rangetrades">Range trades</a><a href="#top">Top call</a><a href="#chart">Chart</a><a href="#overlay">Rates and payrolls</a><a href="#board">Carry</a><a href="#ideas">Trade ideas</a><a href="#pricer">Option pricer</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#prices">Live prices</a><a href="#rangetrades">Range trades</a><a href="#meanrev">Mean reversion</a><a href="#top">Top call</a><a href="#chart">Chart</a><a href="#overlay">Rates and payrolls</a><a href="#board">Carry</a><a href="#ideas">Trade ideas</a><a href="#pricer">Option pricer</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -61,6 +61,16 @@
   </div>
   <p class="rt-rec" id="rtRec"></p>
   <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+  <div id="meanrev" style="margin-top:36px;padding-top:26px;border-top:1px solid var(--rule)">
+    <div class="head"><h3 style="font-size:22px">Mean reversion on crosses</h3><p>Crosses that have moved unusually far from their 20-day average, traded back towards it.</p></div>
+    <div class="rt-status" id="mrStatus"><b>Loading…</b></div>
+    <div class="rt-grid">
+      <div class="rt-list" id="mrList"></div>
+      <div class="rt-plate"><div class="cap" id="mrCap"></div><div id="mrChart"></div></div>
+    </div>
+    <p class="rt-rec" id="mrRec"></p>
+    <details class="more" style="max-width:none"><summary>Statistics, rationale and rules</summary><div class="scroll" style="margin-bottom:14px"><table id="mrTab"></table></div><div id="mrWhy" style="max-width:100ch"></div></details>
+  </div>
 </div></section>
 
 <section class="band" id="top"><div class="wrap">
@@ -136,5 +146,6 @@
 <script src="../us-rates/model.js?v=1"></script>
 <script src="fx.js?v=4"></script>
 <script src="range.js?v=3"></script>
+<script src="meanrev.js?v=1"></script>
 </body>
 </html>
