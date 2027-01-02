@@ -7,17 +7,16 @@
 <meta name="description" content="Independent research across equities, rates, FX, Asian bond markets and AI infrastructure, refreshed on a daily schedule.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#073a36">
-<link rel="stylesheet" href="theme/desk.css?v=2">
-<link rel="stylesheet" href="theme/overview.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111c2e" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="theme/dashboard.css?v=1">
 </head>
 <body>
-<div class="note">
-<svg class="eng" id="eng" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
-<header class="mast"><div class="wrap">
-  <a class="brand" href="./">Markets Research Dashboard<i>.</i></a>
-  <nav aria-label="Dashboard tabs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="side">
+  <div class="brandrow"><a class="brand" href="./">Markets Research Dashboard</a><button type="button" id="menu" aria-expanded="false" aria-controls="desks">Menu</button></div>
+  <nav id="desks" aria-label="Dashboard tabs">
     <a href="./" aria-current="page">Overview</a>
     <a href="equity/">Equity research</a>
     <a href="china/">China</a>
@@ -30,22 +29,20 @@
     <a href="fx/">FX</a>
     <a href="grok-messages/">Grok Messages</a>
   </nav>
-</div></header>
-<div class="wrap">
-  <div class="open">
-    <div><p class="stamp" id="recap-when">Overnight markets</p><h1 id="recap-head"></h1><p class="sub" id="recap-sub" hidden></p></div>
-    <div class="str wide"><h2>Biggest moves in our 20 stocks</h2><p id="str-cap"></p><div id="str"></div></div>
-  </div>
+</header>
+<div class="page">
+<nav class="jump" aria-label="On this page"><a href="#overnight">Overnight</a><a href="#top">Market prices</a><a href="#inflation">Inflation model</a><a href="#payrolls">Payrolls model</a><a href="#coverage">Coverage</a><a href="#schedule">Update schedule</a><a href="#method">Method</a></nav>
+<main id="main" tabindex="-1">
+<section class="band" id="overnight"><div class="wrap">
   <div class="figs4" id="recap-figs"></div>
-</div>
-</div>
-
-<nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#overnight">Overnight</a><a href="#top">Market prices</a><a href="#inflation">Inflation model</a><a href="#payrolls">Payrolls model</a><a href="#coverage">Coverage</a><a href="#schedule">Update schedule</a><a href="#method">Method</a>
-</div></nav>
-
-<main>
-<section class="band paper paperband" id="overnight"><div class="wrap">
+  <div class="lead">
+    <div class="card call"><h1 id="recap-head"></h1><p class="sub" id="recap-sub" hidden></p><p class="stamp" id="recap-when">Overnight markets</p></div>
+    <div class="card" id="brief" hidden><div class="cardhead"><h2>Market prices</h2><a href="#top">See all prices</a></div><table class="oc-t"><thead><tr><th>Market</th><th class="r">Close</th><th class="r">Day</th><th class="r">Week</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="lead even">
+    <div class="card"><h2>Biggest moves in our 20 stocks</h2><p class="mutep" id="str-cap"></p><div id="str"></div></div>
+    <div class="card" id="record" hidden><h2>How our models have done</h2><p class="mutep">Average miss, our latest model against the naive one. Shorter is better.</p><div id="record-body"></div></div>
+  </div>
   <div class="head">
     <h2>Overnight commentary</h2>
     <p class="when"><b>Written Fri 1 Jan 2027, 06:00 SGT</b> · covers the Thu 31 Dec US session</p>
@@ -90,9 +87,9 @@
 </div></section>
 
 <section class="band" id="top"><div class="wrap">
-  <div class="head"><h2>Market prices</h2><p>Last close beside the latest delayed quote.</p></div>
+  <div class="head"><h1>Market prices</h1><p>Last close beside the latest delayed quote.</p></div>
   <div class="pair">
-  <figure class="plate sheet oc" id="tape">
+  <figure class="plate card oc" id="tape">
     <figcaption><span><b>US rates, FX and equities</b></span><span>Thu 31 Dec session · written Fri 1 Jan 2027, 06:00 SGT</span></figcaption>
     <h3 class="oc-h">An oil-and-copper inflation scare lifted the 10-year 15 bp to 5.21% and the S&amp;P traded through our 7,250 target: we bank the equity underweight and the euro short, take the stop on the bond long, and sell rallies into 7,364&ndash;7,400 while waiting for 5.30% to buy duration again.</h3>
     <div class="oc-scroll"><table class="oc-t">
@@ -114,7 +111,7 @@
       </tbody></table></div>
     <p class="oc-src">Fri 25 Dec was a US holiday, so for US-traded markets the week is against the Thu 24 Dec close. US markets are shut on Fri 1 Jan and reopen Mon 4 Jan. Index closes are FMP&rsquo;s final prints (Yahoo Finance shows 7,265.61 for the S&amp;P); changes are our calculations from FMP closes. Treasury yields are the official par-curve closes for 31 Dec, when the bond market shut at 2 pm New York time, against 30 Dec for the day and 24 Dec for the week; VIX is the FMP close and its changes are in points. DXY is approximate: the reported mid-session New York level (107.10), with the day change as reported and the week change measured against a 24 Dec level implied by earlier reported closes. FX and spot gold are Twelve Data daily closes: day is against the 30 Dec close and week against Fri 25 Dec, when those markets traded. Copper is approximate: the late-session Comex level reported by Global View and The Company Chronicle, as no settlement was available; its week change is measured against an approximate 24 Dec level.</p>
   </figure>
-  <figure class="plate sheet" id="stocks">
+  <figure class="plate card" id="stocks">
       <figcaption><span><b>Our 20 stocks, 24 hours a day</b></span><span id="stk-when"></span></figcaption>
       <div class="oc-scroll"><table class="oc-t" id="stk-t">
         <thead><tr><th>Stock</th><th class="r">Last close</th><th class="r lv">Now</th></tr></thead>
@@ -125,33 +122,33 @@
 </div></section>
 
 <section class="band paperband" id="inflation"><div class="wrap">
-  <div class="head"><h2>US inflation model</h2><p>A bottom-up forecast of US CPI, built only from data available before each release.</p>
+  <div class="head"><h1>US inflation model</h1><p>A bottom-up forecast of US CPI, built only from data available before each release.</p>
   </div>
   <div class="inf-figs" id="inf-figs"></div>
   <p class="lede" id="inf-lede">Loading the inflation model…</p>
 
-  <figure class="plate sheet">
+  <figure class="plate card">
     <figcaption><span><b>Model vs actual CPI</b>, headline m/m, seasonally adjusted</span><span id="inf-range">Sep 2024 to Nov 2026</span></figcaption>
     <div class="inf-cv"><canvas id="inf-main" role="img" aria-label="Actual monthly CPI with three model forecasts"></canvas></div>
     <p class="inf-note">Bars are the published print; lines are each model version's real-time forecast. October and November 2025 have no print because of the government shutdown.</p>
   </figure>
 
   <div class="inf-grid">
-    <figure class="plate sheet">
+    <figure class="plate card">
       <figcaption><span><b>How the model improved</b></span><span>average miss over the past 6 prints</span></figcaption>
       <div class="inf-cv s"><canvas id="inf-progress" role="img" aria-label="Rolling forecast error by model version"></canvas></div>
       <div class="inf-scroll"><table class="inf-t" id="inf-acc"><thead><tr><th>Version</th><th class="r">Avg miss</th><th class="r">RMSE</th><th class="r">Bias</th><th class="r">Core miss</th><th class="r">Exact 0.1</th></tr></thead><tbody></tbody></table></div>
     </figure>
-    <figure class="plate sheet">
+    <figure class="plate card">
       <figcaption><span><b id="inf-comp-h">November 2026 nowcast by component</b></span><span>contribution, pp</span></figcaption>
       <div class="inf-cv s"><canvas id="inf-comp" role="img" aria-label="Each component's contribution to the November CPI nowcast"></canvas></div>
       <div class="inf-scroll"><table class="inf-t" id="inf-comp-t"><thead><tr><th>Component</th><th class="r">Weight %</th><th class="r">m/m %</th><th class="r">Contribution</th></tr></thead><tbody></tbody></table></div>
     </figure>
-    <figure class="plate sheet">
+    <figure class="plate card">
       <figcaption><span><b>Weekly pump prices</b> feeding the model</span><span>EIA, $/gal</span></figcaption>
       <div class="inf-cv s"><canvas id="inf-fuel" role="img" aria-label="Weekly US gasoline and diesel prices"></canvas></div>
     </figure>
-    <figure class="plate sheet">
+    <figure class="plate card">
       <figcaption><span><b id="inf-dec-h">December 2026 scenarios</b></span><span>by average pump price</span></figcaption>
       <div class="inf-scroll"><table class="inf-t" id="inf-dec"><thead><tr><th>Dec gasoline avg</th><th class="r">Gasoline CPI m/m %</th><th class="r">Headline m/m %</th><th class="r">Core m/m %</th></tr></thead><tbody></tbody></table></div>
       <p class="inf-note" id="inf-dec-note">Assumes diesel, crude and natural gas flat at November levels, and November CPI at the model's nowcast.</p>
@@ -173,55 +170,45 @@
 </div></section>
 
 <section class="band" id="payrolls"><div class="wrap">
-  <div class="head"><h2>US payrolls model</h2><p>A nowcast of the first payrolls headline, built only from data available the day before each report.</p>
+  <div class="head"><h1>US payrolls model</h1><p>A nowcast of the first payrolls headline, built only from data available the day before each report.</p>
   </div>
   <div class="inf-figs" id="nfp-figs"></div>
   <p class="lede" id="nfp-lede">Loading the payrolls model…</p>
 
-  <figure class="plate sheet">
+  <figure class="plate card">
     <figcaption><span><b>Model vs actual payrolls</b>, first print, monthly change</span><span>last 2 years plus the next report</span></figcaption>
     <div class="inf-cv"><canvas id="nfp-main" role="img" aria-label="First-print payroll changes with three model forecasts"></canvas></div>
     <p class="inf-note">Bars are the change first reported on release day, the number markets trade; crosses show where it stands after revisions. Lines are each model's real-time forecast. September 2025 and October–November 2025 came late because of the government shutdown.</p>
   </figure>
 
-  <figure class="plate sheet" id="payroll-revisions">
-    <figcaption><span><b>Payroll revisions</b>, first print vs every later estimate, thousands</span><span>newest first</span></figcaption>
-    <p class="inf-note" id="nfp-rev-sum" style="font-size:15px;max-width:80ch"></p>
-    <div class="inf-scroll" style="max-height:560px;overflow-y:auto"><table class="inf-t" id="nfp-rev"><thead><tr><th>Month</th><th>First released</th><th class="r">First print</th><th class="r">2nd estimate</th><th class="r">3rd estimate</th><th class="r">Latest</th><th class="r">First → latest</th><th class="r">Net revision to prior 2 months (that report)</th><th class="r">Model forecast (v3)</th></tr></thead><tbody></tbody></table></div>
-    <p class="inf-note">BLS revises each month in the next two reports (2nd and 3rd estimates), then again in the annual benchmark released each February, which is included in "Latest". All figures are taken from the archived versions of the payroll series as they stood on each release day (ALFRED). October and November 2025 were first published together on 16 December 2025 after the shutdown. Model forecasts are today's v3 model re-run for each month using only data published before that report, so they can differ slightly from the figure shown at the time.</p>
-  </figure>
-
-  <div class="inf-grid">
-    <figure class="plate sheet">
+<div class="panels" aria-label="Payrolls detail"><div class="panel" data-label="Drivers and ensemble"><div class="inf-grid"><figure class="plate card">
+      <figcaption><span><b>What drives the next print</b></span><span>push on the nowcast, thousands</span></figcaption>
+      <div class="inf-cv s"><canvas id="nfp-drv" role="img" aria-label="Each driver's push on the payroll nowcast"></canvas></div>
+      <p class="inf-note" id="nfp-drv-note"></p>
+    </figure><figure class="plate card">
+      <figcaption><span><b>Inside the ensemble</b></span><span>weight by recent accuracy</span></figcaption>
+      <div class="inf-scroll"><table class="inf-t" id="nfp-w"><thead><tr><th>Candidate model</th><th class="r">Weight now</th><th class="r">Its forecast</th><th class="r">Avg miss, 2 yrs</th></tr></thead><tbody></tbody></table></div>
+      <p class="inf-note">Each candidate is refitted every month. Weights are 1 / squared error over the past 12 releases, so models that have been right lately count for more. Models that use ADP join the blend once December's ADP is out, two days before the report.</p>
+    </figure></div></div><div class="panel" data-label="Accuracy"><figure class="plate card">
       <figcaption><span><b>How the model improved</b></span><span>average miss over the past 6 prints</span></figcaption>
       <div class="inf-cv s"><canvas id="nfp-progress" role="img" aria-label="Rolling forecast error by model version"></canvas></div>
       <p class="inf-note" id="nfp-dm"></p>
       <div class="inf-scroll"><table class="inf-t" id="nfp-acc"><thead><tr><th>Version</th><th class="r">Avg miss</th><th class="r">RMSE</th><th class="r">Bias</th><th class="r">Within ±50k</th><th class="r">Direction</th></tr></thead><tbody></tbody></table></div>
-    </figure>
-    <figure class="plate sheet">
-      <figcaption><span><b>What drives the next print</b></span><span>push on the nowcast, thousands</span></figcaption>
-      <div class="inf-cv s"><canvas id="nfp-drv" role="img" aria-label="Each driver's push on the payroll nowcast"></canvas></div>
-      <p class="inf-note" id="nfp-drv-note"></p>
-    </figure>
-    <figure class="plate sheet">
-      <figcaption><span><b>Inside the ensemble</b></span><span>weight by recent accuracy</span></figcaption>
-      <div class="inf-scroll"><table class="inf-t" id="nfp-w"><thead><tr><th>Candidate model</th><th class="r">Weight now</th><th class="r">Its forecast</th><th class="r">Avg miss, 2 yrs</th></tr></thead><tbody></tbody></table></div>
-      <p class="inf-note">Each candidate is refitted every month. Weights are 1 / squared error over the past 12 releases, so models that have been right lately count for more. Models that use ADP join the blend once December's ADP is out, two days before the report.</p>
-    </figure>
-    <figure class="plate sheet">
-      <figcaption><span><b>Strongest and weakest states</b></span><span id="nfp-st-mode">ranked by the map's measure</span></figcaption>
-      <div class="inf-scroll"><table class="inf-t" id="nfp-st-t"><thead><tr><th>State</th><th class="r">Claims vs yr ago</th><th class="r">Jobs, 3 mo</th><th class="r">Last month</th></tr></thead><tbody></tbody></table></div>
-    </figure>
-  </div>
-
-  <figure class="plate sheet">
+    </figure></div><div class="panel" data-label="Revisions"><figure class="plate card" id="payroll-revisions">
+    <figcaption><span><b>Payroll revisions</b>, first print vs every later estimate, thousands</span><span>newest first</span></figcaption>
+    <p class="inf-note" id="nfp-rev-sum" style="font-size:15px;max-width:80ch"></p>
+    <div class="inf-scroll"><table class="inf-t" id="nfp-rev"><thead><tr><th>Month</th><th>First released</th><th class="r">First print</th><th class="r">2nd estimate</th><th class="r">3rd estimate</th><th class="r">Latest</th><th class="r">First → latest</th><th class="r">Net revision to prior 2 months (that report)</th><th class="r">Model forecast (v3)</th></tr></thead><tbody></tbody></table></div>
+    <p class="inf-note">BLS revises each month in the next two reports (2nd and 3rd estimates), then again in the annual benchmark released each February, which is included in "Latest". All figures are taken from the archived versions of the payroll series as they stood on each release day (ALFRED). October and November 2025 were first published together on 16 December 2025 after the shutdown. Model forecasts are today's v3 model re-run for each month using only data published before that report, so they can differ slightly from the figure shown at the time.</p>
+  </figure></div><div class="panel" data-label="States"><figure class="plate card">
     <figcaption><span><b>All 50 states and DC</b></span><span class="seg" id="nfp-mapmode" role="group" aria-label="Map measure"><button type="button" data-m="claims" aria-pressed="true">Jobless claims vs a year ago</button><button type="button" data-m="pay" aria-pressed="false">Payroll growth, 3 months</button></span></figcaption>
     <div class="nfp-mapwrap">
       <div><div class="nfp-map" id="nfp-map"></div><div class="nfp-info" id="nfp-st-info">Hover or tap a state.</div></div>
       <div><p class="inf-note" id="nfp-st-sum" style="margin-top:10px;font-size:15px"></p><p class="inf-note">Blue is healthier (fewer claims, more jobs), red is weaker. Each state's pull on the national figure is set by its share of US payrolls, so California and Texas count for about 17 times Vermont.</p></div>
     </div>
-  </figure>
-
+  </figure><figure class="plate card">
+      <figcaption><span><b>Strongest and weakest states</b></span><span id="nfp-st-mode">ranked by the map's measure</span></figcaption>
+      <div class="inf-scroll"><table class="inf-t" id="nfp-st-t"><thead><tr><th>State</th><th class="r">Claims vs yr ago</th><th class="r">Jobs, 3 mo</th><th class="r">Last month</th></tr></thead><tbody></tbody></table></div>
+    </figure></div></div>
   <details class="more" style="margin-top:20px">
     <summary>How the model works</summary>
     <p>A nowcast of the US nonfarm payrolls headline, built from every hiring and firing signal published before the report: jobless claims in all 50 states and DC, ADP, JOLTS hires and layoffs, job postings, temp-help and federal jobs, and state payroll breadth. Every month is forecast using only data available the day before that report, with payroll history and ADP taken as they stood then.</p><ul>
@@ -243,7 +230,7 @@
 
 <section class="band paperband" id="coverage"><div class="wrap">
   <div class="head">
-    <h2>What's covered</h2>
+    <h1>What's covered</h1>
     <p>Six desks, each a tab on the dashboard. Every one carries its own charts, data tables and written commentary.</p>
   </div>
   <div class="desks">
@@ -298,7 +285,7 @@
 
 <section class="band" id="schedule"><div class="wrap">
   <div class="head">
-    <h2>Update schedule</h2>
+    <h1>Update schedule</h1>
     <p>All times are Singapore time. Each section refreshes on its own clock, timed to the US and Asian sessions.</p>
   </div>
   <ol class="sched">
@@ -322,7 +309,7 @@
 </div></section>
 
 <section class="band paperband" id="method"><div class="wrap">
-  <div class="head"><h2>How it's built</h2><p>The dashboard is a static website. Data is collected and charts are rebuilt by scheduled jobs, then published as plain HTML, CSS and JavaScript, so it loads fast and needs no server. Numbers are cross-checked against a second source, and anything flagged is verified and corrected before the next update.</p></div>
+  <div class="head"><h1>How it's built</h1><p>The dashboard is a static website. Data is collected and charts are rebuilt by scheduled jobs, then published as plain HTML, CSS and JavaScript, so it loads fast and needs no server. Numbers are cross-checked against a second source, and anything flagged is verified and corrected before the next update.</p></div>
   <div class="wt">
     <div><b>Static site</b><span>HTML, CSS and JavaScript with interactive charts</span></div>
     <div><b>Scheduled refreshes</b><span>Daily updates in time for the US and Asian sessions</span></div>
@@ -334,11 +321,12 @@
 
 <footer id="disclosure"><div class="wrap"><p><b>For research and education only.</b> Nothing on this dashboard is investment advice or a recommendation to buy or sell any security. Data may be delayed or contain errors, and past or back-tested performance does not predict future results.</p><p>© 2026 Markets Research Dashboard</p></div></footer>
 
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="theme/desk.js?v=2"></script>
+<script src="theme/dashboard.js?v=1"></script>
 <script src="theme/overview.js?v=2"></script>
-<script src="inflation/inflation.js?v=2"></script>
-<script src="payrolls/payrolls.js?v=2"></script>
+<script src="inflation/inflation.js?v=3"></script>
+<script src="payrolls/payrolls.js?v=3"></script>
 <script src="macro/tape.js?v=2"></script>
 <script src="macro/stocks.js?v=2"></script>
 </body>

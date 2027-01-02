@@ -8,18 +8,18 @@
   const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   let C = {}, charts = {}, D = {};
-  const pal = () => (C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), bar: col("--rule") });
+  const pal = () => (C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), bar: col("--bar"), alt: col("--alt") });
 
   function chart(id, cfg) {
     if (charts[id]) charts[id].destroy();
     const el = document.getElementById(id); if (!el || !window.Chart) return;
     const base = {
       responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-      plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
+      plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Inter", size: 13 } } },
         tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10,
-          titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
-      scales: { x: { ticks: { color: C.mute, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 600 ? 5 : 9, font: { family: "Archivo", size: 12 } }, grid: { display: false } },
-        y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
+          titleFont: { family: "Inter", weight: "600" }, bodyFont: { family: "Inter" } } },
+      scales: { x: { ticks: { color: C.mute, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 600 ? 5 : 9, font: { family: "Inter", size: 12 } }, grid: { display: false } },
+        y: { ticks: { color: C.mute, font: { family: "Inter", size: 12 } }, grid: { color: C.rule } } },
       elements: { point: { radius: 0, hoverRadius: 4 }, line: { borderWidth: 1.8 } },
     };
     const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
@@ -62,8 +62,8 @@
     chart("inf-main", { data: { labels: L, datasets: [
       { type: "bar", label: "Actual CPI", data: B.map((r) => r.actual), backgroundColor: C.bar, borderWidth: 0, order: 4 },
       { type: "line", label: "v1 Naive", data: B.map((r) => r.v1), borderColor: C.mute, borderDash: [4, 3], borderWidth: 1.4, order: 3, spanGaps: true },
-      { type: "line", label: "v2 Fitted drivers", data: B.map((r) => r.v2), borderColor: C.blue, order: 2, spanGaps: true, pointRadius: 2 },
-      { type: "line", label: "v3 Fine-tuned", data: B.map((r) => r.v3), borderColor: C.red, borderWidth: 2.4, order: 1, spanGaps: true, pointRadius: 2.5 }] },
+      { type: "line", label: "v2 Fitted drivers", data: B.map((r) => r.v2), borderColor: C.alt, order: 2, spanGaps: true, pointRadius: 2 },
+      { type: "line", label: "v3 Fine-tuned", data: B.map((r) => r.v3), borderColor: C.blue, borderWidth: 2.4, order: 1, spanGaps: true, pointRadius: 2.5 }] },
       options: { scales: { y: { ticks: { callback: (v) => v.toFixed(1) + "%" } } },
         plugins: { tooltip: { callbacks: { title: (it) => mon(B[it[0].dataIndex].month, true),
           label: (it) => { const r = B[it.dataIndex]; if (it.dataset.label === "Actual CPI" && r.actual == null) return "Actual CPI: " + (D.meta && r.month === D.meta.now_month ? "not yet released" : "no print (shutdown)"); return `${it.dataset.label}: ${sg(it.raw)}%`; } } } } } });
@@ -78,8 +78,8 @@
     });
     chart("inf-progress", { type: "line", data: { labels: out.map((r) => mon(r.month)), datasets: [
       { label: "v1 Naive", data: out.map((r) => +r.v1.toFixed(3)), borderColor: C.mute, borderDash: [4, 3], borderWidth: 1.4, pointRadius: 2 },
-      { label: "v2 Fitted drivers", data: out.map((r) => +r.v2.toFixed(3)), borderColor: C.blue, pointRadius: 2 },
-      { label: "v3 Fine-tuned", data: out.map((r) => +r.v3.toFixed(3)), borderColor: C.red, borderWidth: 2.4, pointRadius: 2.5 }] },
+      { label: "v2 Fitted drivers", data: out.map((r) => +r.v2.toFixed(3)), borderColor: C.alt, pointRadius: 2 },
+      { label: "v3 Fine-tuned", data: out.map((r) => +r.v3.toFixed(3)), borderColor: C.blue, borderWidth: 2.4, pointRadius: 2.5 }] },
       options: { scales: { y: { min: 0, title: { display: true, text: "avg miss, pp", color: C.mute } } },
         plugins: { tooltip: { callbacks: { title: (it) => "6 prints to " + mon(out[it[0].dataIndex].month, true), label: (it) => `${it.dataset.label}: ${it.raw.toFixed(3)}pp` } } } } });
     $("#inf-acc tbody").innerHTML = D.accuracy.map((r) => `<tr><td>${esc(r.label.replace(/\s*\(.*$/, ""))}</td><td class="r">${r.mae.toFixed(3)}</td><td class="r">${r.rmse.toFixed(3)}</td><td class="r">${sg(r.bias, 3)}</td><td class="r">${r.mae_core.toFixed(3)}</td><td class="r">${r.exact} / ${r.months}</td></tr>`).join("");
@@ -99,7 +99,7 @@
   function fuel() {
     const W = D.weekly_fuel;
     chart("inf-fuel", { type: "line", data: { labels: W.map((r) => r.week), datasets: [
-      { label: "Regular gasoline", data: W.map((r) => r.gasoline), borderColor: C.red },
+      { label: "Regular gasoline", data: W.map((r) => r.gasoline), borderColor: C.alt },
       { label: "Diesel", data: W.map((r) => r.diesel), borderColor: C.blue, spanGaps: true }] },
       options: { scales: { x: { ticks: { callback: function (v) { return mon(this.getLabelForValue(v)); } } }, y: { ticks: { callback: (v) => "$" + v.toFixed(2) } } },
         plugins: { tooltip: { callbacks: { title: (it) => "Week of " + new Date(W[it[0].dataIndex].week + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
@@ -115,7 +115,7 @@
     (await Promise.all(names.map(get))).forEach((d, i) => (D[names[i]] = d));
     if (!D.backtest) { $("#inf-lede").textContent = "The inflation model data could not be loaded."; return; }
     pal();
-    if (window.Chart) { Chart.defaults.font.family = "Archivo, Arial, sans-serif"; Chart.defaults.color = C.mute; }
+    if (window.Chart) { Chart.defaults.font.family = "Inter, Arial, sans-serif"; Chart.defaults.color = C.mute; }
     const run = (f) => { try { f(); } catch (e) { console.error(e); } };
     [figs, main, progress, components, fuel, december].forEach(run);
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { pal(); [main, progress, components, fuel].forEach(run); });

@@ -10,18 +10,18 @@
   const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   let C = {}, charts = {}, D = {}, mapMode = "claims";
-  const pal = () => (C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule") });
+  const pal = () => (C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), bar: col("--bar"), alt: col("--alt") });
 
   function chart(id, cfg) {
     if (charts[id]) charts[id].destroy();
     const el = document.getElementById(id); if (!el || !window.Chart) return;
     const base = {
       responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-      plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
+      plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Inter", size: 13 } } },
         tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10,
-          titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
-      scales: { x: { ticks: { color: C.mute, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 600 ? 5 : 9, font: { family: "Archivo", size: 12 } }, grid: { display: false } },
-        y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
+          titleFont: { family: "Inter", weight: "600" }, bodyFont: { family: "Inter" } } },
+      scales: { x: { ticks: { color: C.mute, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 600 ? 5 : 9, font: { family: "Inter", size: 12 } }, grid: { display: false } },
+        y: { ticks: { color: C.mute, font: { family: "Inter", size: 12 } }, grid: { color: C.rule } } },
       elements: { point: { radius: 0, hoverRadius: 4 }, line: { borderWidth: 1.8 } },
     };
     const merge = (a, b) => { for (const x in b) a[x] = b[x] && typeof b[x] === "object" && !Array.isArray(b[x]) && a[x] ? merge({ ...a[x] }, b[x]) : b[x]; return a; };
@@ -64,11 +64,11 @@
   function main() {
     const B = D.backtest, L = B.map((r) => mon(r.month));
     chart("nfp-main", { data: { labels: L, datasets: [
-      { type: "bar", label: "First print (actual)", data: B.map((r) => r.actual), backgroundColor: C.rule, borderWidth: 0, order: 5 },
+      { type: "bar", label: "First print (actual)", data: B.map((r) => r.actual), backgroundColor: C.bar, borderWidth: 0, order: 5 },
       { type: "line", label: "Revised since", data: B.map((r) => r.revised), borderColor: C.ink, backgroundColor: C.ink, borderWidth: 1.5, showLine: false, pointRadius: 4, pointHoverRadius: 5, pointStyle: "crossRot", pointBorderColor: C.ink, pointBorderWidth: 1.5, order: 0 },
       { type: "line", label: "v1 Naive", data: B.map((r) => r.v1), borderColor: C.mute, borderDash: [4, 3], borderWidth: 1.4, order: 3, spanGaps: true },
-      { type: "line", label: "v2 One regression", data: B.map((r) => r.v2), borderColor: C.blue, order: 2, spanGaps: true, pointRadius: 2 },
-      { type: "line", label: "v3 Fine-tuned ensemble", data: B.map((r) => r.v3), borderColor: C.red, borderWidth: 2.4, order: 1, spanGaps: true, pointRadius: 2.5 }] },
+      { type: "line", label: "v2 One regression", data: B.map((r) => r.v2), borderColor: C.alt, order: 2, spanGaps: true, pointRadius: 2 },
+      { type: "line", label: "v3 Fine-tuned ensemble", data: B.map((r) => r.v3), borderColor: C.blue, borderWidth: 2.4, order: 1, spanGaps: true, pointRadius: 2.5 }] },
       options: { scales: { y: { ticks: { callback: (v) => v + "k" } } },
         plugins: { tooltip: { callbacks: { title: (it) => mon(B[it[0].dataIndex].month, true) + " · released " + day(B[it[0].dataIndex].release),
           label: (it) => { const r = B[it.dataIndex]; if (it.raw == null) return it.datasetIndex === 0 ? "First print: not yet released" : null; return `${it.dataset.label}: ${k(it.raw)}`; },
@@ -84,8 +84,8 @@
     });
     chart("nfp-progress", { type: "line", data: { labels: out.map((r) => mon(r.month)), datasets: [
       { label: "v1 Naive", data: out.map((r) => +r.v1.toFixed(1)), borderColor: C.mute, borderDash: [4, 3], borderWidth: 1.4, pointRadius: 2 },
-      { label: "v2 One regression", data: out.map((r) => +r.v2.toFixed(1)), borderColor: C.blue, pointRadius: 2 },
-      { label: "v3 Fine-tuned", data: out.map((r) => +r.v3.toFixed(1)), borderColor: C.red, borderWidth: 2.4, pointRadius: 2.5 }] },
+      { label: "v2 One regression", data: out.map((r) => +r.v2.toFixed(1)), borderColor: C.alt, pointRadius: 2 },
+      { label: "v3 Fine-tuned", data: out.map((r) => +r.v3.toFixed(1)), borderColor: C.blue, borderWidth: 2.4, pointRadius: 2.5 }] },
       options: { scales: { y: { min: 0, title: { display: true, text: "avg miss, thousands", color: C.mute } } },
         plugins: { tooltip: { callbacks: { title: (it) => "6 prints to " + mon(out[it[0].dataIndex].month, true), label: (it) => `${it.dataset.label}: ${it.raw.toFixed(0)}k` } } } } });
     const dm = D.meta.dm;
