@@ -11,7 +11,7 @@ const fmtD = (s) => { if (!s) return "–"; const d = new Date(s + "T00:00:00Z")
 const tenLab = (t) => (t < 1 ? Math.round(t * 12) + "M" : t + "Y");
 const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
 let C = {};
-const palette = () => { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: col("--gold"), green: col("--acc") }; return [C.red, C.blue, C.ink, C.gold, C.green, C.mute]; };
+const palette = () => { C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: col("--gold"), green: col("--teal") }; return [C.red, C.blue, C.ink, C.gold, C.green, C.mute]; };
 let PAL = [];
 const charts = {};
 function chart(id, cfg) {
@@ -19,10 +19,10 @@ function chart(id, cfg) {
   const el = document.getElementById(id); if (!el) return;
   const base = {
     responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
-      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
-    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
-      y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
+    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Inter", size: 13 } } },
+      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Inter", weight: "600" }, bodyFont: { family: "Inter" } } },
+    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Inter", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
+      y: { ticks: { color: C.mute, font: { family: "Inter", size: 12 } }, grid: { color: C.rule } } },
     elements: { point: { radius: 0, hoverRadius: 3 }, line: { borderWidth: 1.8, tension: 0 } },
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
@@ -258,7 +258,7 @@ async function kcDraw() {
   $("#kc-sub").textContent = `${kcCode} benchmark · yield, % · daily · ${BE.c[kcCode].mat ? "matures " + BE.c[kcCode].mat : ""}`;
   if (n < 2) { $("#kc-main").textContent = "Not enough history yet."; return; }
   const fmt = (v) => (v == null ? "–" : v.toFixed(x.dp) + x.u);
-  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Archivo, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(x.dp) } };
+  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Inter, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(x.dp) } };
   const main = LW.createChart($("#kc-main"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true });
   const up = C.red, dn = C.blue; // yield up = bond price down
   const cs = main.addCandlestickSeries({ upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceLineVisible: true });
@@ -398,7 +398,7 @@ function rotDraw() {
 async function boot() {
   [CV, BD, BE, FN, RO, RC, QT] = await Promise.all(["curves.json", "bonds.json", "bench.json", "funding.json", "rotation.json", "recap.json", "quotes.json"].map(get));
   PAL = palette();
-  if (window.Chart) { Chart.defaults.font.family = "Archivo, Arial, sans-serif"; Chart.defaults.color = C.mute; }
+  if (window.Chart) { Chart.defaults.font.family = "Inter, Arial, sans-serif"; Chart.defaults.color = C.mute; }
   const run = (f) => { try { f(); } catch (e) { console.error(f.name, e); } };
   if (CV) { run(recap); run(curveCharts); run(histInit); }
   run(bondsInit); run(fqInit); run(kcInit); if (CV) run(benchInit); if (CV) run(fxInit); run(rotInit);

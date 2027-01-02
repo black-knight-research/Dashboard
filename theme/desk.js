@@ -15,7 +15,7 @@ el.onclick=function(e){var b=e.target.closest("button");if(b&&pick)pick(b.datase
 D.para=function(p){p=String(p).trim();var h="",m=p.match(/^<b>(.+?)<\/b>\s*(.*)$/);if(m){h=m[1];p=m[2]}else if((m=p.match(/^([^.:<]{4,40}):\s+(.+)$/))||(m=p.match(/^([^<]{15,110}?)\.\s+(?=[A-Z])(.+)$/))){h=m[1];p=m[2].charAt(0).toUpperCase()+m[2].slice(1)}
 var out=[p];if(p.length>620){var mid=p.length/2,best=-1,re=/[a-z0-9%)\u2019"][.!?]\s+(?=[A-Z])/g,x;while(x=re.exec(p)){if(/\b(vs|approx|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|St|Gov|Mr|Ms|Dr)\.$/.test(p.slice(0,x.index+2)))continue;var c=x.index+x[0].length;if(best<0||Math.abs(c-mid)<Math.abs(best-mid))best=c}if(best>150&&p.length-best>150&&(p.slice(0,best).match(/<b>/g)||[]).length===(p.slice(0,best).match(/<\/b>/g)||[]).length)out=[p.slice(0,best),p.slice(best)]}
 return{h:h.replace(/[.:]\s*$/,""),p:out}};
-var off=function(id){var s=$(id);if(s)s.hidden=true;var a=document.querySelector('.jump a[href="#'+id+'"]');if(a)a.hidden=true};
+var off=function(id){var s=$(id);if(s)s.hidden=true;if(window.Shell)Shell.refresh()};
 var lev=function(v){var m=String(v==null?"\u2013":v).match(/^([^(]+?)\s*\((.+)\)\s*$/);var a=m?m[1]:String(v==null?"\u2013":v);return "<dd"+(a.length>13?' class="lg"':"")+">"+esc(a)+(m?"<small>"+esc(m[2])+"</small>":"")+"</dd>"};
 var day=function(d){return /^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}):d};
 D.recap=function(RC,o){o=o||{};
@@ -28,13 +28,3 @@ var R=(RC.data||[]).slice();if(!R.length)off("data");else{var iso=R.every(functi
 var row=function(r,i){return "<tr"+(i>=10?' class="old" hidden':"")+"><td>"+esc(day(r.date))+'</td><td class="w"><b>'+esc(r.name)+'</b></td><td class="w2">'+esc(r.actual)+'</td><td class="w2">'+esc(r.prior)+'</td><td class="n">'+esc(r.impact)+"</td></tr>"},grp=function(t){return'<tr class="grp"><td colspan="5">'+t+"</td></tr>"};
 $("data-body").innerHTML=(todo.length?grp("Coming up")+todo.map(function(r){return row(r,0)}).join("")+grp("Already out"):"")+done.map(row).join("");var b=$("data-more"),n=done.length-10;if(n>0){b.hidden=false;b.textContent="Show "+n+" more";b.onclick=function(){$("data-body").querySelectorAll(".old").forEach(function(x){x.hidden=false});b.hidden=true}}}};
 })();
-/* keep the current tab visible in the scrolling phone nav */
-(function(){var a=document.querySelector('.mast nav a[aria-current]');if(!a)return;var n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();
-/* engraved line work, as on a banknote: families of phase-shifted waves under a slow envelope */
-(function(){var s=document.getElementById('eng'),W=1400,H=640,o='<defs><linearGradient id="iris" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1400" y2="0"><stop offset="0" stop-color="#3fae9d"/><stop offset=".45" stop-color="#e3b75a"/><stop offset=".75" stop-color="#e58a9b"/><stop offset="1" stop-color="#7fb6e8"/></linearGradient></defs>';
-function fam(n,cy,amp,f,g,op){for(var k=0;k<n;k++){var d='',p=k/n*Math.PI*2;for(var x=-10;x<=W+10;x+=10){var e=Math.sin(x/W*Math.PI*g+.4),y=cy+amp*e*Math.sin(x/W*Math.PI*f+p)+amp*.28*Math.cos(x/W*Math.PI*(f*.5)+p*2);d+=(d?'L':'M')+x+' '+y.toFixed(1)}o+='<path d="'+d+'" fill="none" stroke="url(#iris)" stroke-width=".8" vector-effect="non-scaling-stroke" opacity="'+op+'"/>'}}
-fam(34,400,210,5,2.5,.17);fam(16,120,80,7,3.5,.13);s.setAttribute('viewBox','0 0 '+W+' '+H);s.innerHTML=o})();
-/* mark the section in view */
-(function(){var L=[].slice.call(document.querySelectorAll('.jump a')),box=L[0].parentElement,cur=null;if(!window.IntersectionObserver)return;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=L.find(function(x){return x.hash==='#'+e.target.id});if(!a||a===cur)return;if(cur)cur.removeAttribute('aria-current');a.setAttribute('aria-current','true');cur=a;box.scrollLeft=a.offsetLeft-(box.clientWidth-a.offsetWidth)/2})},{rootMargin:'-20% 0px -75% 0px'});
-L.forEach(function(a){var t=document.querySelector(a.hash);if(t)io.observe(t)})})();

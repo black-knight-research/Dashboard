@@ -6,15 +6,17 @@
 <title>SK hynix SKHY Dashboard</title>
 <meta name="description" content="SK hynix (NASDAQ: SKHY) investor dashboard: price, quarterly revenue and margins, free cash flow, watch list, news and calendar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap">
-<meta name="theme-color" content="#073a36">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111c2e" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="../assets/stock.css?v=2">
 <style>.chart.rev{height:320px} tr.guide td{color:var(--muted);font-style:italic}</style>
-<link rel="stylesheet" href="../assets/theme.css?v=5">
+<link rel="stylesheet" href="../assets/theme.css?v=6">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="site"><div class="in">
-  <a class="brand" href="../../">Markets Research Dashboard<i>.</i></a>
+  <a class="brand" href="../../">Markets Research Dashboard</a>
   <nav aria-label="Dashboard tabs">
     <a href="../../">Overview</a>
     <a href="../" aria-current="page">Equity research</a>
@@ -26,6 +28,7 @@
     <a href="../../us-rates/">US Rates</a>
     <a href="../../macro/">Macro</a>
     <a href="../../fx/">FX</a>
+    <a href="../../grok-messages/">Grok Messages</a>
   </nav>
 </div></div>
 <header class="bar"><div class="bar-in">
@@ -49,7 +52,7 @@
   </div>
 </div></header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <div class="hero" id="overview">
     <div>
       <div data-i="eyebrow" class="eyebrow">SK hynix Inc. · Nasdaq ADS (10 ADS = 1 Seoul share) · Icheon, South Korea</div>
@@ -149,6 +152,7 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../../theme/shell.js?v=1"></script>
 <script>
 const KEY = "skhy", SHARES = 7083000000.0, TV = "NASDAQ:SKHY";
 // [quarter, ended, revenue US$M, gross margin %, operating margin %, GAAP EPS]  oldest first
@@ -161,7 +165,7 @@ window.CUR_SYM = "$";
 let P = {d:[],c:[]};
 const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "2026 第三季", "sc0": "≈ 736 亿美元 · 同比 +328% · 环比 +32%", "kc1": "营业利润", "sc1": "利润率 80% · 创纪录", "kc2": "毛利率", "sc2": "第二季为 83.2%", "kc3": "净现金", "sc3": "现金 114.5 万亿 · 债务 15.8 万亿", "kc4": "DRAM 价格", "sc4": "环比 · 位元 +10% · NAND 价格 +25% 左右", "kc5": "2026 股东回报", "sc5": "股息 ≥30 万亿 · 回购 ≥60 万亿", "w0h": "HBM4 接棒", "w0p": "HBM4 于第三季全面量产，良率高于计划，预计第四季出货量与营收均超过 HBM3E。", "w1h": "合约锁定需求", "w1p": "长期协议已覆盖 2027–2028 年逾半产能，涉及 14 家主要客户。第四季 DRAM 位元出货指引增长约 25%。", "w2h": "股东回报", "w2p": "2026 年约 100 万亿韩元：第三季每股 20,000 韩元股息（14 万亿，其中一半为 Kioxia 收益特别股息），以及第四季 20 万亿回购（一半注销）。", "w3h": "营业外损失", "w3p": "尽管营业利润创新高，第三季净利润由 93.9 万亿降至 39.8 万亿韩元，原因是韩元走强导致 11.6 万亿汇兑损失及 22.9 万亿投资估值损失。", "w4h": "内存周期与资本开支", "w4p": "2027 年资本开支将因先进制程与龙仁厂大幅增加。SK 海力士在 2022–23 年曾连续五季亏损，价格一旦反转，80% 的利润率将大受冲击。", "w5h": "ADS 溢价与汇率", "w5p": "ADS 相对首尔股票存在溢价，业绩以韩元计。自 6 月以来韩元由约 1,550 升至 1,335 兑 1 美元，抬高美元数据，但也造成第三季汇兑损失。", "c0h": "20 万亿回购", "c0p": "一半注销，一半用于员工薪酬。", "c1h": "2026 第四季财报", "c1p": "DRAM 位元指引增长约 25%；HBM4 成为主力产品。", "c2h": "资本开支上升", "c2p": "先进制程与龙仁厂爬坡带动资本开支显著增加。", "eyebrow": "SK 海力士 · 纳斯达克 ADS（10 ADS = 1 股首尔股票）· 韩国利川", "title": "HBM 龙头，<em>如今在纽约交易</em>。", "lede": "SK 海力士生产了 NVIDIA AI 芯片旁的大部分高带宽内存。第三季营收首次突破 100 万亿韩元（104.6 万亿，约 740 亿美元，+328%），营业利润率 80%；HBM4 已全面量产，公司计划 2026 年股东回报约 100 万亿韩元。尽管如此，ADS 在 AI 抛售中较 10 月高点下跌约 20%。", "k_val": "市盈率（历史）", "s_val": "按 ADS · 第二季含 63 万亿投资收益，第三季含 34.5 万亿汇兑与估值损失", "k_an": "分析师目标价", "s_an": "14 位分析师一致预期 · 区间 $164–400", "s_er": "2026 第四季 · 日期未公布", "sub_price": "纳斯达克 ADS 每日收盘价与50日均线。ADS 于 2026年7月10日开始交易，历史较短；下方技术分析部分可切换至首尔上市股票。", "sub_rev": "营收单位为百万美元，按各季平均汇率由韩元换算，右轴为毛利率（数据源无数据处留空）。每股收益按每份 ADS（十分之一股）计算。", "foot": "基本面数据截至 2026年12月1日。韩元数字按季度平均汇率换算；估算按 1 美元 = 1,360 韩元。仅供参考，不构成投资建议。与 SK hynix Inc. 无关联。"}};
 </script>
-<script src="../assets/stock-page.js?v=2"></script>
+<script src="../assets/stock-page.js?v=3"></script>
 <script src="fcf-data.js?v=1"></script>
 <script src="../assets/fcf.js?v=4"></script>
 <script src="../assets/news.js?v=2"></script>

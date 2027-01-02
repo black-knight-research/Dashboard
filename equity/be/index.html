@@ -6,15 +6,17 @@
 <title>Bloom Energy BE Dashboard</title>
 <meta name="description" content="Bloom Energy (NYSE: BE) investor dashboard: price, quarterly revenue and margins, free cash flow, watch list, news and calendar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap">
-<meta name="theme-color" content="#073a36">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111c2e" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="../assets/stock.css?v=2">
 <style>.chart.rev{height:320px} tr.guide td{color:var(--muted);font-style:italic}</style>
-<link rel="stylesheet" href="../assets/theme.css?v=5">
+<link rel="stylesheet" href="../assets/theme.css?v=6">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="site"><div class="in">
-  <a class="brand" href="../../">Markets Research Dashboard<i>.</i></a>
+  <a class="brand" href="../../">Markets Research Dashboard</a>
   <nav aria-label="Dashboard tabs">
     <a href="../../">Overview</a>
     <a href="../" aria-current="page">Equity research</a>
@@ -26,6 +28,7 @@
     <a href="../../us-rates/">US Rates</a>
     <a href="../../macro/">Macro</a>
     <a href="../../fx/">FX</a>
+    <a href="../../grok-messages/">Grok Messages</a>
   </nav>
 </div></div>
 <header class="bar"><div class="bar-in">
@@ -49,7 +52,7 @@
   </div>
 </div></header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <div class="hero" id="overview">
     <div>
       <div data-i="eyebrow" class="eyebrow">Bloom Energy Corporation · Class A common stock · San Jose, California</div>
@@ -149,6 +152,7 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../../theme/shell.js?v=1"></script>
 <script>
 const KEY = "be", SHARES = 280200000, TV = "NYSE:BE";
 // [quarter, ended, revenue US$M, gross margin %, operating margin %, GAAP EPS]  oldest first
@@ -161,7 +165,7 @@ window.CUR_SYM = "$";
 let P = {d:[],c:[]};
 const T = {zh:{"n_home": "全部股票", "n_over": "概览", "n_price": "股价", "n_rev": "营收", "n_fcf": "现金流", "n_watch": "关注点", "n_news": "新闻", "n_src": "来源", "k_mcap": "市值", "s_mcap": "按当前股价", "k_52": "52周区间", "s_52": "收盘低 / 高", "k_ttm": "近12月营收", "k_er": "下次财报", "h_price": "近12个月股价", "k_hi": "一年收盘最高", "k_lo": "一年收盘最低", "k_move": "日均波幅", "s_move": "近20个交易日", "s_beta": "相对标普500", "k_dd": "距高点", "h_rev": "季度营收与利润率", "l_rev": "营收", "l_gm": "毛利率（右轴）", "l_g": "指引", "t_q": "季度", "t_end": "截至", "t_rev": "营收（百万美元）", "t_yoy": "同比", "t_gm": "毛利率", "t_om": "营业利润率", "t_eps": "每股收益（GAAP）", "h_watch": "关注点", "sub_watch": "影响投资逻辑的因素，按方向分类。", "pl_plus": "利好", "pl_watch": "留意", "pl_risk": "风险", "h_cal": "日程", "h_src": "来源", "kc0": "2026 Q3 营收", "sc0": "同比 +138% · 创纪录", "kc1": "产品营收", "sc1": "同比 +179%", "kc2": "毛利率", "sc2": "同比 +453 基点 · 非 GAAP 34.5%", "kc3": "营业利润", "sc3": "利润率 18.2% · 去年同期 800 万", "kc4": "非 GAAP 每股收益", "sc4": "预期约 $0.68", "kc5": "自由现金流", "sc5": "资本开支 1.53 亿 · 营运资金占用", "w0h": "数据中心需求", "w0p": "新 AI 园区接入电网可能需数年，现场燃料电池数月即可运行，这推动了产品销售激增。", "w1h": "利润率提升", "w1p": "营业利润率一年内由 1.5% 升至 18.2%，服务毛利率连续两季高于 20%。", "w2h": "现金转换", "w2p": "第三季库存、应收与资本开支齐升，经营现金流转负，需靠第四季回款扭转。", "w3h": "估值与波动", "w3p": "预期市盈率约 33 倍、贝塔约 3.6，AI 资本开支一旦放缓，股价将受重挫。", "c0h": "2026 年第四季财报（估）", "c0p": "指引隐含第四季营收约 14.5 亿美元；2026 年营收 44–46 亿，非 GAAP 每股 $3.10–3.40。", "eyebrow": "Bloom Energy · A 类普通股 · 加州圣何塞", "title": "为 AI 数据中心提供现场燃料电池供电，<em>营收增长 138%，股价较高点低 47%</em>。", "lede": "Bloom 生产固体氧化物燃料电池，可在现场把天然气、沼气或氢气转化为电力，让数据中心无需等待数年的电网接入即可获得供电。2026 年第三季营收增长 138% 至创纪录的 12.4 亿美元，产品营收增长 179%，GAAP 营业利润率达 18%。管理层第三度上调 2026 年营收指引至 44–46 亿美元。股票今年纳入标普 500，但随 AI 硬件板块一同下跌。", "k_val": "市盈率（预期）", "s_val": "一致预期下年每股收益 · GAAP 历史约 110 倍", "k_an": "2026 营收指引", "s_an": "中值同比 +122% · 非 GAAP 每股 $3.10–3.40", "s_er": "2026 年第四季 · 日期为估计", "sub_price": "每日收盘价与50日均线。股价较 52 周高点低 47%，且低于 50 日与 200 日均线；贝塔约 3.6，波动远大于大盘。", "sub_rev": "GAAP 营收单位为百万美元，右轴为 GAAP 毛利率。Bloom 财年即日历年。最后一根柱为全年指引中值推算的第四季营收。", "foot": "基本面数据截至 2026年12月14日。仅供研究与学习，不构成投资建议。与 Bloom Energy Corporation 无关联。"}};
 </script>
-<script src="../assets/stock-page.js?v=2"></script>
+<script src="../assets/stock-page.js?v=3"></script>
 <script src="fcf-data.js?v=1"></script>
 <script src="../assets/fcf.js?v=4"></script>
 <script src="../assets/news.js?v=2"></script>

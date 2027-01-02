@@ -21,10 +21,10 @@ function chart(id, cfg) {
   const el = document.getElementById(id); if (!el) return;
   const base = {
     responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
-      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
-    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 14, maxRotation: 0, autoSkipPadding: 8, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
-      y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
+    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Inter", size: 13 } } },
+      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Inter", weight: "600" }, bodyFont: { family: "Inter" } } },
+    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 14, maxRotation: 0, autoSkipPadding: 8, font: { family: "Inter", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
+      y: { ticks: { color: C.mute, font: { family: "Inter", size: 12 } }, grid: { color: C.rule } } },
     elements: { point: { radius: 0, hoverRadius: 3 }, line: { borderWidth: 1.8, tension: 0 } },
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };

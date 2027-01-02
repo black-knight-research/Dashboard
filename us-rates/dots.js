@@ -58,7 +58,7 @@ function annotations(side) {
           ctx.beginPath(); ctx.moveTo(ax, y0); ctx.lineTo(ax, y1 - s * h); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(ax, y1); ctx.lineTo(ax - 4, y1 - s * h); ctx.lineTo(ax + 4, y1 - s * h); ctx.closePath(); ctx.fill();
         }
-        ctx.setLineDash([]); ctx.font = "600 12.5px Archivo, Helvetica, Arial, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+        ctx.setLineDash([]); ctx.font = "600 12.5px Inter, Arial, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
         ctx.fillStyle = d >= 0.5 ? C.red : d <= -0.5 ? C.blue : C.mute;
         ctx.fillText(bpTxt(d), x.getPixelForValue(i), a.bottom - 7);
       });
@@ -70,7 +70,7 @@ function annotations(side) {
 function dotChart(id, side) {
   const el = $(id); if (!el || !window.Chart) return;
   if (charts[id]) charts[id].destroy();
-  const R = D[side], font = { family: "Archivo", size: 12 };
+  const R = D[side], font = { family: "Inter", size: 12 };
   charts[id] = new Chart(el, {
     type: "scatter",
     data: { datasets: [{ data: points(R.dots), backgroundColor: side === "dec" ? C.ink : alpha(C.ink, 0.72), borderColor: C.bg, borderWidth: 1,
@@ -82,7 +82,7 @@ function dotChart(id, side) {
       plugins: {
         legend: { display: false },
         tooltip: { backgroundColor: C.bg, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, displayColors: false,
-          titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" },
+          titleFont: { family: "Inter", weight: "600" }, bodyFont: { family: "Inter" },
           callbacks: {
             title: (it) => `${D.labels[it[0].raw.c]}, ${side === "dec" ? "December" : "September"} round`,
             label: (it) => `${it.raw.k} of ${it.raw.n} officials at ${it.raw.y.toFixed(3)}%`,

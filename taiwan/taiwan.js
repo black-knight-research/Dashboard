@@ -13,17 +13,17 @@ const ycls = (x) => (x > 0 ? "neg" : x < 0 ? "pos" : "");      // yields up = re
 const fmtD = (s) => (!s ? "–" : new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }));
 const col = (v) => { const e = document.createElement("i"); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
 let C = {};
-const palette = () => (C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: col("--gold"), green: col("--acc"), violet: "#7b4fc9" });
+const palette = () => (C = { ink: col("--ink"), red: col("--red"), blue: col("--blue"), mute: col("--mute"), rule: col("--rule"), gold: col("--gold"), green: col("--teal"), violet: "#7b4fc9" });
 const charts = {};
 function chart(id, cfg) {
   if (charts[id]) charts[id].destroy();
   const el = document.getElementById(id); if (!el || !window.Chart) return;
   const base = {
     responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Archivo", size: 13 } } },
-      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Archivo", weight: "600" }, bodyFont: { family: "Archivo" } } },
-    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
-      y: { ticks: { color: C.mute, font: { family: "Archivo", size: 12 } }, grid: { color: C.rule } } },
+    plugins: { legend: { labels: { color: C.mute, boxWidth: 18, boxHeight: 2, font: { family: "Inter", size: 13 } } },
+      tooltip: { backgroundColor: getComputedStyle(document.body).backgroundColor, titleColor: C.ink, bodyColor: C.ink, borderColor: C.ink, borderWidth: 1, padding: 10, titleFont: { family: "Inter", weight: "600" }, bodyFont: { family: "Inter" } } },
+    scales: { x: { ticks: { color: C.mute, maxTicksLimit: 8, maxRotation: 0, font: { family: "Inter", size: 12 } }, grid: { color: C.rule, drawTicks: false } },
+      y: { ticks: { color: C.mute, font: { family: "Inter", size: 12 } }, grid: { color: C.rule } } },
     elements: { point: { radius: 0, hoverRadius: 3 }, line: { borderWidth: 1.8, tension: 0 } },
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
@@ -245,7 +245,7 @@ function candle(key, get, opts) {
     let LW; try { LW = await ensureLW(); } catch { P("main").textContent = "Chart library could not load."; return; }
     st.charts.forEach((c) => c.remove()); st.charts = [];
     const x = get(), n = (st.n = x.d.length), dp = opts.dp, u = opts.unit || "", fmt = (v) => (v == null ? "–" : v.toFixed(dp) + u);
-    const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Archivo, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(dp) } };
+    const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Inter, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(dp) } };
     const main = LW.createChart(P("main"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true });
     const up = opts.upRed ? C.red : C.blue, dn = opts.upRed ? C.blue : C.red;
     main.addCandlestickSeries({ upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn }).setData(x.d.map((d, i) => ({ time: d, open: x.o[i], high: x.h[i], low: x.l[i], close: x.c[i] })));
@@ -446,7 +446,7 @@ async function boot() {
   fresh("news.json").then(newsBox);
   [IRS, FX, FL, TS, SM, LV, RC] = await Promise.all([...["irs.json", "fx.json", "flows.json", "tsmc.json", "summary.json"].map(get), fresh("live.json"), fresh("recap.json")]);
   palette();
-  if (window.Chart) { Chart.defaults.font.family = "Archivo, Arial, sans-serif"; Chart.defaults.color = C.mute; }
+  if (window.Chart) { Chart.defaults.font.family = "Inter, Arial, sans-serif"; Chart.defaults.color = C.mute; }
   const run = (fn) => { try { fn(); } catch (e) { console.error(fn.name, e); } };
   if (IRS && FX && FL) run(view);
   run(recap);

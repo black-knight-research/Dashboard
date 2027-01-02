@@ -7,15 +7,16 @@
 <meta name="description" content="China rates: CCDC government and policy bank curves, bonds by code and ISIN, CGB futures, CNY FX-swap implied rates and a bond vs equity rotation signal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#073a36">
-<link rel="stylesheet" href="../theme/desk.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111c2e" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../theme/desk.css?v=3">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="note">
-<svg class="eng" id="eng" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="../">Markets Research Dashboard<i>.</i></a>
+  <a class="brand" href="../">Markets Research Dashboard</a>
   <nav aria-label="Dashboard tabs">
     <a href="../">Overview</a>
     <a href="../equity/">Equity research</a>
@@ -27,6 +28,7 @@
     <a href="../us-rates/">US Rates</a>
     <a href="../macro/">Macro</a>
     <a href="../fx/">FX</a>
+    <a href="../grok-messages/">Grok Messages</a>
   </nav>
 </div></header>
 <div class="wrap">
@@ -42,7 +44,7 @@
   <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">CGB futures</a><a href="#rangetrades">Range trades</a><a href="#meanrev">Mean reversion</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#futures">Futures charts</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
 </div></nav>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="band paperband" id="recap"><div class="wrap">
   <div id="recap-body"></div>
   <details class="more"><summary>What this covers</summary><p>CGB, CDB, ADBC and EXIM moves, China data and policy, and where the curve looks rich or cheap. Written after the CCDC close, every China trading day.</p></details>
@@ -271,9 +273,10 @@
 <footer id="disclosure"><div class="wrap"><p><b>For research and education only.</b> Nothing on this page is investment advice. Times are Singapore time (same as Beijing). Data come from public pages and may be delayed, revised or contain errors.</p><p>© 2026 Markets Research Dashboard</p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="../theme/desk.js?v=2"></script>
+<script src="../theme/shell.js?v=1"></script>
+<script src="../theme/desk.js?v=3"></script>
 <script src="ta.js?v=1"></script>
-<script src="china.js?v=5"></script>
+<script src="china.js?v=6"></script>
 <script src="../theme/range.js?v=1"></script>
 </body>
 </html>

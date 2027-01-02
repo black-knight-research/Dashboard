@@ -172,5 +172,5 @@ loadLive(); setInterval(loadLive, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadLive(); });
 
 (function () { const s = document.createElement("script"); s.src = "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js"; s.async = true;
-  s.text = JSON.stringify({ symbol: TV, width: "100%", isTransparent: true, colorTheme: "dark", locale: "en" });
+  s.text = JSON.stringify({ symbol: TV, width: "100%", isTransparent: true, colorTheme: (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")), locale: "en" });
   document.querySelector("#tv .tradingview-widget-container").appendChild(s); })();

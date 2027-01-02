@@ -138,7 +138,7 @@ async function draw() {
   const y = x.unit === "%" || x.unit === "bp", dp = x.unit === "%" ? 3 : x.unit === "bp" ? 1 : x.k === "silver" ? 3 : x.unit === "x" ? 2 : 2;
   $("#chart-h").textContent = `${x.name}${x.line ? "" : x.unit === "%" ? " yield" : ""}`;
   const t = (d) => d; // business-day strings
-  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Archivo, Helvetica, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(dp) } };
+  const base = { layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Inter, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 }, localization: { priceFormatter: (p) => p.toFixed(dp) } };
   const main = LW.createChart($("#ch-main"), { ...base, timeScale: { ...base.timeScale, visible: false }, autoSize: true });
   const up = C.blue, dn = C.red; // for yields, colors stay price-of-yield (up candle = yield up)
   const ps = x.line

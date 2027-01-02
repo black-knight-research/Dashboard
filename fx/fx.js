@@ -167,7 +167,7 @@ let LW = null, charts = [], cur = null, range = "6M";
 const RANGES = { "1M": 22, "3M": 66, "6M": 130, "1Y": 252, "2Y": 9999 };
 const ensureLW = () => new Promise((res, rej) => { if (window.LightweightCharts) return res(window.LightweightCharts); const s = document.createElement("script"); s.src = LW_SRC; s.onload = () => res(window.LightweightCharts); s.onerror = rej; document.head.appendChild(s); });
 const series = (k) => (k.startsWith("x:") ? crossSeries(CROSSES.find((c) => c[0] === k.slice(2))) : IT[k]);
-const base = () => ({ layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Archivo, Helvetica, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 } });
+const base = () => ({ layout: { background: { color: "transparent" }, textColor: C.mute, fontFamily: "Inter, Arial, sans-serif", fontSize: 12 }, grid: { vertLines: { color: alpha(C.rule, 0.6) }, horzLines: { color: alpha(C.rule, 0.6) } }, rightPriceScale: { borderColor: C.rule, minimumWidth: 78 }, timeScale: { borderColor: C.rule, rightOffset: 3 }, crosshair: { mode: 0 } });
 function pick(k) { if (k.startsWith("x:")) k = realX(k.slice(2))?.k ?? k; cur = k; const sel = $("#ch-sel"); if ([...sel.options].some((o) => o.value === k)) sel.value = k; document.querySelectorAll("#t-board tr[data-k], #t-rv tr[data-k]").forEach((t) => t.classList.toggle("on", t.dataset.k === k)); draw(); techRead(); }
 async function draw() {
   try { LW = await ensureLW(); } catch (e) { $("#ch-main").textContent = "Chart library could not load."; return; }

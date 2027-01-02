@@ -7,15 +7,16 @@
 <meta name="description" content="US rates: every listed SOFR future with DTD, WTD and MTD changes, the market-implied Fed path, scenario repricing, calendar spreads and commentary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#073a36">
-<link rel="stylesheet" href="../theme/desk.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111c2e" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../theme/desk.css?v=3">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="note">
-<svg class="eng" id="eng" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="../">Markets Research Dashboard<i>.</i></a>
+  <a class="brand" href="../">Markets Research Dashboard</a>
   <nav aria-label="Dashboard tabs">
     <a href="../">Overview</a>
     <a href="../equity/">Equity research</a>
@@ -27,6 +28,7 @@
     <a href="./" aria-current="page">US Rates</a>
     <a href="../macro/">Macro</a>
     <a href="../fx/">FX</a>
+    <a href="../grok-messages/">Grok Messages</a>
   </nav>
 </div></header>
 <div class="wrap">
@@ -42,7 +44,7 @@
   <a href="#recap">Commentary</a><a href="#dots">Dot plot</a><a href="#prices">Live futures</a><a href="#rangetrades">Range trades</a><a href="#meanrev">Mean reversion</a><a href="#strip">SOFR strip</a><a href="#curve">Strip curve</a><a href="#path">Fed path</a><a href="#lab">Forecast lab</a><a href="#spreads">Spreads</a><a href="#history">History</a><a href="#method">Method</a>
 </div></nav>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="band paperband" id="recap"><div class="wrap"><div id="recap-body"></div></div></section>
 
 <section class="band" id="dots"><div class="wrap">
@@ -231,10 +233,11 @@
 <footer id="disclosure"><div class="wrap"><p><b>For research and education only.</b> Nothing here is investment advice or a recommendation to trade any futures contract. Futures are leveraged. Data are delayed and may contain errors.</p><p>© 2026 Markets Research Dashboard</p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="../theme/desk.js?v=2"></script>
+<script src="../theme/shell.js?v=1"></script>
+<script src="../theme/desk.js?v=3"></script>
 <script src="model.js?v=2"></script>
-<script src="rates.js?v=3"></script>
-<script src="dots.js?v=2"></script>
+<script src="rates.js?v=4"></script>
+<script src="dots.js?v=3"></script>
 <script src="range.js?v=1"></script>
 </body>
 </html>

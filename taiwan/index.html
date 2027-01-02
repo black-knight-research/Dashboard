@@ -7,15 +7,16 @@
 <meta name="description" content="Taiwan: TWD IRS term structure and tenor candles, USDTWD NDF forwards and implied yields, foreign equity flows vs the dollar with a walk-forward backtest, a TWD rally/sell-off regime signal from foreign equity flows, and TSMC (2330) futures vs spot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#073a36">
-<link rel="stylesheet" href="../theme/desk.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111c2e" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../theme/desk.css?v=3">
 </head>
-<body id="tw-recap"><!-- the daily recap task checks #tw-recap for the headline, buckets, data table and trades -->
+<body id="tw-recap">
+<a class="skip" href="#main">Skip to content</a><!-- the daily recap task checks #tw-recap for the headline, buckets, data table and trades -->
 <div class="note">
-<svg class="eng" id="eng" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="../">Markets Research Dashboard<i>.</i></a>
+  <a class="brand" href="../">Markets Research Dashboard</a>
   <nav aria-label="Dashboard tabs">
     <a href="../">Overview</a>
     <a href="../equity/">Equity research</a>
@@ -27,6 +28,7 @@
     <a href="../us-rates/">US Rates</a>
     <a href="../macro/">Macro</a>
     <a href="../fx/">FX</a>
+    <a href="../grok-messages/">Grok Messages</a>
   </nav>
 </div></header>
 <div class="wrap">
@@ -42,7 +44,7 @@
   <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#view">Live and news</a><a href="#rangetrades">Range trades</a><a href="#meanrev">Mean reversion</a><a href="#model">Model view</a><a href="#irs">Swap curve</a><a href="#tenor">Tenor chart</a><a href="#fx">USDTWD</a><a href="#flows">Foreign flows</a><a href="#regime">Flow signal</a><a href="#tsmc">TSMC futures</a><a href="#method">Method</a>
 </div></nav>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="band paperband" id="recap"><div class="wrap"><div id="recap-body"></div></div></section>
 
 <section class="band" id="trades"><div class="wrap">
@@ -220,9 +222,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-zoom/2.0.1/chartjs-plugin-zoom.min.js"></script>
-<script src="../theme/desk.js?v=2"></script>
+<script src="../theme/shell.js?v=1"></script>
+<script src="../theme/desk.js?v=3"></script>
 <script src="ta.js?v=1"></script>
-<script src="taiwan.js?v=7"></script>
+<script src="taiwan.js?v=8"></script>
 <script src="../theme/range.js?v=1"></script>
 </body>
 </html>

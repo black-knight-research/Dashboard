@@ -79,15 +79,17 @@ def build(spec_path):
 <title>{esc(S['name'])} {S['ticker']} Dashboard</title>
 <meta name="description" content="{esc(S['name'])} ({S['exchange']}: {S['ticker']}) investor dashboard: price, quarterly revenue and margins, free cash flow, watch list, news and calendar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Literata:opsz,wght@7..72,400..600&display=swap">
-<meta name="theme-color" content="#073a36">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111c2e" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="../assets/stock.css?v=2">
 <style>.chart.rev{{height:320px}} tr.guide td{{color:var(--muted);font-style:italic}}</style>
-<link rel="stylesheet" href="../assets/theme.css?v=5">
+<link rel="stylesheet" href="../assets/theme.css?v=6">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="site"><div class="in">
-  <a class="brand" href="../../">Markets Research Dashboard<i>.</i></a>
+  <a class="brand" href="../../">Markets Research Dashboard</a>
   <nav aria-label="Dashboard tabs">
     <a href="../../">Overview</a>
     <a href="../" aria-current="page">Equity research</a>
@@ -99,6 +101,7 @@ def build(spec_path):
     <a href="../../us-rates/">US Rates</a>
     <a href="../../macro/">Macro</a>
     <a href="../../fx/">FX</a>
+    <a href="../../grok-messages/">Grok Messages</a>
   </nav>
 </div></div>
 <header class="bar"><div class="bar-in">
@@ -122,7 +125,7 @@ def build(spec_path):
   </div>
 </div></header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <div class="hero" id="overview">
     <div>
       {tx("eyebrow", S["eyebrow"], "div", ' class="eyebrow"')}
@@ -222,6 +225,7 @@ def build(spec_path):
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../../theme/shell.js?v=1"></script>
 <script>
 const KEY = {json.dumps(S['dir'])}, SHARES = {S['shares']}, TV = {json.dumps(S['exchange'] + ':' + S['ticker'])};
 // [quarter, ended, revenue US$M, gross margin %, operating margin %, GAAP EPS]  oldest first
@@ -234,7 +238,7 @@ window.CUR_SYM = {json.dumps(S.get('cur_sym', '$'))};
 let P = {{d:[],c:[]}};
 const T = {{zh:{json.dumps({**ui_keys, **zh}, ensure_ascii=False)}}};
 </script>
-<script src="../assets/stock-page.js?v=2"></script>
+<script src="../assets/stock-page.js?v=3"></script>
 <script src="fcf-data.js?v=1"></script>
 <script src="../assets/fcf.js?v=4"></script>
 <script src="../assets/news.js?v=2"></script>
