@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#dots">Dot plot</a><a href="#prices">Live futures</a><a href="#rangetrades">Range trades</a><a href="#strip">SOFR strip</a><a href="#curve">Strip curve</a><a href="#path">Fed path</a><a href="#lab">Forecast lab</a><a href="#spreads">Spreads</a><a href="#history">History</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#dots">Dot plot</a><a href="#prices">Live futures</a><a href="#rangetrades">Range trades</a><a href="#meanrev">Mean reversion</a><a href="#strip">SOFR strip</a><a href="#curve">Strip curve</a><a href="#path">Fed path</a><a href="#lab">Forecast lab</a><a href="#spreads">Spreads</a><a href="#history">History</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -97,6 +97,39 @@
   </div>
   <p class="rt-rec" id="rtRec"></p>
   <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+  <div id="meanrev" style="margin-top:36px;padding-top:26px;border-top:1px solid var(--rule)">
+    <div class="head"><h2>Mean reversion trades</h2><p>SOFR futures, spreads, packs and butterflies that move unusually far from their 20-day average, traded back towards it.</p></div>
+    <div class="rt-status"><b>No trades listed: nothing passed the back-test</b><span>Tested on 1990 to 2026. Six types of SOFR trade checked, all six hidden</span></div>
+    <p class="rt-rec" style="margin-top:0;padding-top:0;border-top:0"><b>Track record: trading against sharp moves has lost money in US rates.</b> On single futures, the rules won 60% of the time since 2018 but returned −0.35bp on average after costs, because losers (−20.9bp) were larger than winners (+13.3bp). From 1990 to 2017 they lost 3.18bp a trade. Butterflies looked best, at +0.73bp since 2018, but lost money at realistic costs and on the actual contracts.</p>
+    <details class="more" style="max-width:none"><summary>Statistics, rationale and rules</summary><div class="scroll" style="margin-bottom:14px"><table>
+      <thead><tr><th>Test</th><th class="r">Trades</th><th class="r">Won</th><th class="r">Average trade</th><th class="r">Profit factor</th><th class="r">t-stat</th><th>What it shows</th></tr></thead><tbody>
+      <tr><td class="w"><b>Single futures, to 2017</b></td><td class="r">3,373</td><td class="r">59%</td><td class="r neg">−3.18bp</td><td class="r">0.70</td><td class="r">−2.1</td><td class="w">A clear loss</td></tr>
+      <tr><td class="w"><b>Single futures, 2018 to 2026</b></td><td class="r">1,126</td><td class="r">60%</td><td class="r neg">−0.35bp</td><td class="r">0.96</td><td class="r">−0.2</td><td class="w">A small loss</td></tr>
+      <tr><td class="w"><b>Packs, to 2017</b></td><td class="r">2,740</td><td class="r">60%</td><td class="r neg">−3.28bp</td><td class="r">0.70</td><td class="r">−2.0</td><td class="w">A clear loss</td></tr>
+      <tr><td class="w"><b>Packs, 2018 to 2026</b></td><td class="r">915</td><td class="r">62%</td><td class="r pos">+0.14bp</td><td class="r">1.02</td><td class="r">0.1</td><td class="w">Break-even, not enough to offset the earlier loss</td></tr>
+      <tr><td class="w"><b>3-month spreads, to 2017</b></td><td class="r">1,236</td><td class="r">47%</td><td class="r neg">−0.57bp</td><td class="r">0.67</td><td class="r">−2.7</td><td class="w">A clear loss</td></tr>
+      <tr><td class="w"><b>3-month spreads, 2018 to 2026</b></td><td class="r">456</td><td class="r">45%</td><td class="r pos">0.00bp</td><td class="r">1.00</td><td class="r">0.0</td><td class="w">Nothing after costs</td></tr>
+      <tr><td class="w"><b>12-month spreads, to 2017</b></td><td class="r">2,894</td><td class="r">58%</td><td class="r neg">−0.71bp</td><td class="r">0.79</td><td class="r">−1.9</td><td class="w">A loss</td></tr>
+      <tr><td class="w"><b>12-month spreads, 2018 to 2026</b></td><td class="r">1,005</td><td class="r">58%</td><td class="r pos">+0.50bp</td><td class="r">1.21</td><td class="r">0.9</td><td class="w">A small gain that turns into a loss at 2bp cost</td></tr>
+      <tr><td class="w"><b>Butterflies, to 2017</b></td><td class="r">2,046</td><td class="r">56%</td><td class="r pos">+0.15bp</td><td class="r">1.06</td><td class="r">0.4</td><td class="w">About break-even</td></tr>
+      <tr><td class="w"><b>Butterflies, 2018 to 2026</b></td><td class="r">689</td><td class="r">54%</td><td class="r pos">+0.73bp</td><td class="r">1.33</td><td class="r">1.3</td><td class="w">The best result, but see the next three rows</td></tr>
+      <tr><td class="w"><b>Butterflies at 2bp cost</b></td><td class="r">689</td><td class="r">41%</td><td class="r neg">−0.27bp</td><td class="r">0.90</td><td class="r">−0.5</td><td class="w">More realistic for a three-contract trade: a loss</td></tr>
+      <tr><td class="w"><b>Butterflies, one day later</b></td><td class="r">637</td><td class="r">53%</td><td class="r pos">+0.21bp</td><td class="r">1.08</td><td class="r">0.3</td><td class="w">Entering a day late loses most of the gain</td></tr>
+      <tr><td class="w"><b>Butterflies, actual contracts</b></td><td class="r">39</td><td class="r">33%</td><td class="r neg">−3.01bp</td><td class="r">0.35</td><td class="r">−1.2</td><td class="w">This page's three flies since June 2025: a loss</td></tr>
+      <tr><td class="w"><b>Pack spreads, to 2017</b></td><td class="r">1,996</td><td class="r">59%</td><td class="r neg">−0.65bp</td><td class="r">0.79</td><td class="r">−1.7</td><td class="w">A loss</td></tr>
+      <tr><td class="w"><b>Pack spreads, 2018 to 2026</b></td><td class="r">656</td><td class="r">53%</td><td class="r pos">+0.01bp</td><td class="r">1.01</td><td class="r">0.0</td><td class="w">Nothing after costs</td></tr>
+      <tr><td class="w"><b>Actual futures and packs</b></td><td class="r">359</td><td class="r">62%</td><td class="r neg">−0.27bp</td><td class="r">0.96</td><td class="r">−0.1</td><td class="w">This page's contracts since June 2025: a small loss</td></tr>
+      <tr><td class="w"><b>Actual calendar spreads</b></td><td class="r">144</td><td class="r">44%</td><td class="r neg">−1.97bp</td><td class="r">0.35</td><td class="r">−1.8</td><td class="w">Since June 2025: a loss</td></tr>
+      <tr><td class="w"><b>Treasury yields, to 2017</b></td><td class="r">897</td><td class="r">61%</td><td class="r neg">−1.94bp</td><td class="r">0.78</td><td class="r">−1.5</td><td class="w">2Y to 30Y from 1990, as a cross-check: a loss</td></tr>
+      <tr><td class="w"><b>Treasury yields, 2018 to 2026</b></td><td class="r">298</td><td class="r">58%</td><td class="r neg">−2.99bp</td><td class="r">0.68</td><td class="r">−1.3</td><td class="w">A larger loss</td></tr>
+      </tbody></table></div><div style="max-width:100ch">
+      <p><b>The idea.</b> Positioning and data surprises can push a contract too far, so a sharp move might partly reverse. Spreads and butterflies should suit this best, because they remove most of the overall direction of rates.</p>
+      <p><b>Why it fails.</b> SOFR futures follow the expected path of the Fed, and that path changes in long runs. The variance ratio shows it: 1.0 is a random walk and more means moves tend to continue. Over 60 days, the 3-month rate one year ahead measures 1.27 before 2018 and 1.06 since. Many small wins are then outweighed by a few large losses.</p>
+      <p><b>Why butterflies are hidden too.</b> They made a little money in both periods at a 1bp cost, but the test prices come from a fitted curve. Small fitting errors reverse the next day and look like mean reversion. Entering one day later removes most of the gain, 2bp of cost removes all of it, and leaving out 2023 removes it as well.</p>
+      <p><b>Rules tested.</b> The same as on the FX tab. When a close is two or more standard deviations from its 20-day average, trade against the move at the next close. Leave at the close after it is back through the average, or after 60 sessions. There is no stop-loss. Six combinations of lookback and trigger were tried. For single futures and packs, all six lost before 2018 and the 60-day versions lost about 10bp a trade since.</p>
+      <p><b>Data and limits.</b> SOFR futures began in 2018 and this page holds at most about 400 days of each, too short for a test. The long test therefore rebuilds fixed-expiry 3-month contracts out to four years from the Federal Reserve's daily Treasury curve. That is a stand-in, not SOFR itself, so the same rules were also run on this page's actual contracts. Cost is 1bp a round trip for the whole trade. The t-stats count trades entered in the same month as one group, because neighbouring contracts move together. Research, not investment advice.</p>
+    </div></details>
+  </div>
 </div></section>
 
 <section class="band paperband" id="strip"><div class="wrap">
