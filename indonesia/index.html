@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">Live yields</a><a href="#rangetrades">Range trades</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#bench">Benchmarks</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">Live yields</a><a href="#rangetrades">Range trades</a><a href="#meanrev">Mean reversion</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#bench">Benchmarks</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -80,6 +80,34 @@
   </div>
   <p class="rt-rec" id="rtRec"></p>
   <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+  <div id="meanrev" style="margin-top:36px;padding-top:26px;border-top:1px solid var(--rule)">
+    <div class="head"><h2>Mean reversion trades</h2><p>The gap between the 10-year and 5-year government yields when it moves unusually far from its 20-day average, traded back towards it.</p></div>
+    <div class="rt-status" id="mrStatus"><b>Loading…</b></div>
+    <div class="rt-grid">
+      <div class="rt-list" id="mrList"></div>
+      <div class="rt-plate"><div class="cap" id="mrCap"></div><div id="mrChart"></div></div>
+    </div>
+    <p class="rt-rec"><b>Track record: promising on the curve but far too short to trust, so use this as a prompt to research, not a signal to act on.</b> Since June 2024, 27 trades on the 5s10s curve won 78% of the time and returned +3.66bp on average after 3bp of cost. Winners averaged +7.4bp, losers −9.5bp, and the worst lost 30bp. Trading single yields lost money, so they are not listed.</p>
+    <details class="more" style="max-width:none"><summary>Statistics, rationale and rules</summary><div class="scroll" style="margin-bottom:14px"><table>
+      <thead><tr><th>Test</th><th class="r">Trades</th><th class="r">Won</th><th class="r">Average trade</th><th class="r">Profit factor</th><th class="r">t-stat</th><th>What it shows</th></tr></thead><tbody>
+      <tr><td class="w"><b>5s10s curve</b></td><td class="r">27</td><td class="r">78%</td><td class="r pos">+3.66bp</td><td class="r">2.73</td><td class="r">2.1</td><td class="w">Since June 2024: positive, but only 27 trades</td></tr>
+      <tr><td class="w"><b>5s10s curve, 6bp cost</b></td><td class="r">27</td><td class="r">52%</td><td class="r pos">+0.66bp</td><td class="r">1.20</td><td class="r">0.4</td><td class="w">Double the cost: most of the gain goes</td></tr>
+      <tr><td class="w"><b>5s10s curve, one day later</b></td><td class="r">25</td><td class="r">76%</td><td class="r pos">+3.29bp</td><td class="r">2.26</td><td class="r">1.3</td><td class="w">Entering a day late: most of the gain stays</td></tr>
+      <tr><td class="w"><b>5s10s curve, without the best three</b></td><td class="r">24</td><td class="r">75%</td><td class="r pos">+1.44bp</td><td class="r">1.61</td><td class="r">0.8</td><td class="w">Three trades made more than half the profit</td></tr>
+      <tr><td class="w"><b>5s10s curve, with a stop-loss</b></td><td class="r">28</td><td class="r">68%</td><td class="r pos">+2.61bp</td><td class="r">1.94</td><td class="r">1.1</td><td class="w">Two standard deviations against: a smaller gain</td></tr>
+      <tr><td class="w"><b>10s15s curve, as a cross-check</b></td><td class="r">29</td><td class="r">62%</td><td class="r pos">+4.77bp</td><td class="r">2.96</td><td class="r">2.8</td><td class="w">Not listed: a neighbouring pair that also made money</td></tr>
+      <tr><td class="w"><b>5s15s curve, as a cross-check</b></td><td class="r">20</td><td class="r">60%</td><td class="r pos">+0.98bp</td><td class="r">1.20</td><td class="r">0.3</td><td class="w">Not listed: a weaker result</td></tr>
+      <tr><td class="w"><b>INDOGB 10Y, to 2017</b></td><td class="r">33</td><td class="r">45%</td><td class="r neg">−10.29bp</td><td class="r">0.51</td><td class="r">−1.3</td><td class="w">From 2011: a loss</td></tr>
+      <tr><td class="w"><b>INDOGB 10Y, 2018 to 2026</b></td><td class="r">62</td><td class="r">45%</td><td class="r neg">−7.64bp</td><td class="r">0.40</td><td class="r">−2.4</td><td class="w">Still a clear loss</td></tr>
+      <tr><td class="w"><b>INDOGB 5Y, 10Y and 15Y</b></td><td class="r">54</td><td class="r">44%</td><td class="r neg">−4.34bp</td><td class="r">0.58</td><td class="r">−1.1</td><td class="w">Since June 2024: a loss</td></tr>
+      </tbody></table></div><div style="max-width:100ch">
+      <p><b>Why it might work.</b> Individual Indonesian yields trend with the rupiah and Bank Indonesia, but the gap between two tenors removes most of that. What is left is often one bond being bought or sold in size, and that tends to even out. The variance ratio supports this: 1.0 is a random walk and less means moves reverse. Over 60 days the 5s10s curve measures 0.29, against 1.21 for the 10-year yield since 2018.</p>
+      <p><b>Why it is not proven.</b> The t-stat of 2.1 just passes the usual 2.0 hurdle, but it rests on 27 trades in two and a half years, and the 95% range for the average trade runs from +0.3bp to +7.1bp. None of 2,000 tries with random entry dates did as well. Even so, benchmark closes can be stale, which makes a spread look as if it reverses more than it really does, and a real two-bond trade may cost more than 3bp.</p>
+      <p><b>Why single yields are hidden.</b> Trading against moves in the 10-year lost money before and after 2018, in all six combinations of lookback and trigger tried. In 2020 and 2026 yields kept going and the average trade lost 21bp and 16bp.</p>
+      <p><b>Rules tested.</b> The same as on the FX tab. When a close is two or more standard deviations from its 20-day average, trade against the move at the next close. Leave at the close after it is back through the average, or after 60 sessions. There is no stop-loss. A group is hidden if it lost money after costs since 2018 or over its full test.</p>
+      <p><b>Data and limits.</b> Closes are benchmark yields from Refinitiv, and the long 10-year history is from CNBC, which matches them closely. A steepener gains when the 10-year yield rises against the 5-year; a flattener is the opposite. Cost is 3bp a round trip for the whole trade. The list updates with this page's closes, and the back-test figures run to 31 December 2026. The t-stats count trades entered in the same month as one group, because yields in one market move together. Results leave out the income from holding the position. Research, not investment advice.</p>
+    </div></details>
+  </div>
 </div></section>
 
 <section class="band paperband" id="curves"><div class="wrap">
@@ -257,5 +285,6 @@
 <script src="ta.js?v=1"></script>
 <script src="indonesia.js?v=3"></script>
 <script src="../theme/range.js?v=1"></script>
+<script src="meanrev.js?v=1"></script>
 </body>
 </html>
