@@ -57,7 +57,7 @@ async function yahoo() {
         else { d.push(day); o.push(row[0]); h.push(row[1]); l.push(row[2]); c.push(row[3]); v.push(vol); }
       });
       const m = res.meta;
-      return { hist: { d, c, o, h, l, v }, quote: { price: m.regularMarketPrice, time: m.regularMarketTime, date: nyDate(m.regularMarketTime * 1000) } };
+      return { hist: { d, c, o, h, l, v }, listed: m.firstTradeDate ? nyDate(m.firstTradeDate * 1000) : null, quote: { price: m.regularMarketPrice, time: m.regularMarketTime, date: nyDate(m.regularMarketTime * 1000) } };
     } catch (e) { lastErr = e; }
   }
   throw lastErr;
@@ -115,7 +115,8 @@ async function stooqHist() {
 
 // ---------- run ----------
 let hist = null, quote = null, qSrc = "", hSrc = "";
-try { const y = await yahoo(); if (y.hist.d.length >= 50) { hist = y.hist; hSrc = "Yahoo"; } if (y.quote.price) { quote = y.quote; qSrc = "Yahoo"; } }
+// under 50 sessions is a cut-off reply, unless it starts on the listing day (a new stock such as ANT)
+try { const y = await yahoo(); if (y.hist.d.length >= 50 || (y.hist.d.length && y.hist.d[0] === y.listed)) { hist = y.hist; hSrc = "Yahoo"; } if (y.quote.price) { quote = y.quote; qSrc = "Yahoo"; } }
 catch (e) { log("yahoo failed:", e.message); }
 if (!quote) for (const [name, fn] of [["Nasdaq", nasdaqQuote], ["Stooq", stooqQuote]]) {
   try { quote = await fn(); qSrc = name; break; } catch (e) { log(name, "quote failed:", e.message); }

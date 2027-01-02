@@ -308,7 +308,7 @@
     const [o, v, h] = await Promise.all([getJSON("data/options.json"), getJSON("vol.json"), getJSON("data/history.json")]);
     if (o && o.expiries && o.expiries.length) { O = o; failed = false; } else failed = true;
     if (v) V = { aq: v.aq || [], cboe: v.cboe || [], calc: v.calc || [] };
-    if (h && h.d && h.d.length > 40) H = { d: h.d, c: h.c };
+    if (h && h.d && h.d.length > 10) H = { d: h.d, c: h.c };
   }
 
   (async () => {

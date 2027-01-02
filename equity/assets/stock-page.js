@@ -73,7 +73,7 @@ function buildCharts() {
       { label: "SMA 50", data: s, borderColor: cop, borderWidth: 1.2, borderDash: [4, 3], pointRadius: 0, fill: false }] },
       options: { maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
         plugins: { legend: { labels: { boxWidth: 10, color: mut } }, tooltip: { callbacks: { label: t => `${t.dataset.label}: $${t.parsed.y?.toFixed(2)}` } } },
-        scales: { x: { ...nobox, grid: { display: false }, ticks: { maxTicksLimit: 7, callback: function (v) { const s = this.getLabelForValue(v); return s.slice(5, 7) + "/" + s.slice(2, 4); } } },
+        scales: { x: { ...nobox, grid: { display: false }, ticks: { maxTicksLimit: 7, callback: function (v) { const s = this.getLabelForValue(v); return d.length <= 45 ? +s.slice(5, 7) + "/" + +s.slice(8) : s.slice(5, 7) + "/" + s.slice(2, 4); } } },
           y: { ...nobox, grid, ticks: { callback: v => "$" + v.toLocaleString("en-US") } } } } }));
   }
   const QQ = Q.slice(-12), labels = QQ.map(q => q[0]).concat(G ? [G[0]] : []);

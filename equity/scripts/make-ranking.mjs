@@ -77,7 +77,7 @@ const rows = base.stocks.map((b) => {
     r.s50 = sma(c, 50); r.s200 = sma(c, 200);
     r.vs50 = r.s50 ? r.price / r.s50 - 1 : null;
     r.vs200 = r.s200 ? r.price / r.s200 - 1 : null;
-    r.rsi = c.length > 30 ? rsi(c) : null;
+    r.rsi = c.length > 30 ? rsi(c) : b.rsi0 ?? null; // a new listing keeps the research value until it has enough sessions
     const mh = macdHist(c); r.macd = ok(mh) ? mh / r.price : null;
     const d = q?.date || h.d?.[n - 1]; r._date = d; if (!k && d && (!asof || d > asof)) asof = d;
   } else if (k) r.stale = true;
