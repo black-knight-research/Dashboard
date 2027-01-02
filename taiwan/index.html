@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#view">Live and news</a><a href="#rangetrades">Range trades</a><a href="#model">Model view</a><a href="#irs">Swap curve</a><a href="#tenor">Tenor chart</a><a href="#fx">USDTWD</a><a href="#flows">Foreign flows</a><a href="#regime">Flow signal</a><a href="#tsmc">TSMC futures</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#view">Live and news</a><a href="#rangetrades">Range trades</a><a href="#meanrev">Mean reversion</a><a href="#model">Model view</a><a href="#irs">Swap curve</a><a href="#tenor">Tenor chart</a><a href="#fx">USDTWD</a><a href="#flows">Foreign flows</a><a href="#regime">Flow signal</a><a href="#tsmc">TSMC futures</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -83,6 +83,25 @@
   </div>
   <p class="rt-rec" id="rtRec"></p>
   <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+  <div id="meanrev" style="margin-top:36px;padding-top:26px;border-top:1px solid var(--rule)">
+    <div class="head"><h2>Mean reversion trades</h2><p>Taiwan dollar swap rates and curve spreads that move unusually far from their 20-day average, traded back towards it.</p></div>
+    <div class="rt-status"><b>No trades listed: nothing passed the back-test</b><span>Tested on November 2023 to December 2026. Two groups checked, both hidden</span></div>
+    <p class="rt-rec" style="margin-top:0;padding-top:0;border-top:0"><b>Track record: trading against sharp moves has lost money in Taiwan dollar swaps.</b> On swap rates the rules won 49% of the time and returned −3.59bp on average after costs, because losers (−11.5bp) were more than twice the size of winners (+4.5bp). Curve spreads lost 2.58bp a trade. The test covers only about three years.</p>
+    <details class="more" style="max-width:none"><summary>Statistics, rationale and rules</summary><div class="scroll" style="margin-bottom:14px"><table>
+      <thead><tr><th>Test</th><th class="r">Trades</th><th class="r">Won</th><th class="r">Average trade</th><th class="r">Profit factor</th><th class="r">t-stat</th><th>What it shows</th></tr></thead><tbody>
+      <tr><td class="w"><b>Swap rates</b></td><td class="r">158</td><td class="r">49%</td><td class="r neg">−3.59bp</td><td class="r">0.38</td><td class="r">−1.6</td><td class="w">1Y to 15Y, seven tenors: a loss</td></tr>
+      <tr><td class="w"><b>Swap rates, one day later</b></td><td class="r">157</td><td class="r">48%</td><td class="r neg">−4.02bp</td><td class="r">0.32</td><td class="r">−1.9</td><td class="w">Entering a day late: a slightly larger loss</td></tr>
+      <tr><td class="w"><b>Swap rates, no costs</b></td><td class="r">158</td><td class="r">55%</td><td class="r neg">−2.59bp</td><td class="r">0.51</td><td class="r">−1.2</td><td class="w">Still a loss before any cost</td></tr>
+      <tr><td class="w"><b>Swap rates, with a stop-loss</b></td><td class="r">201</td><td class="r">44%</td><td class="r neg">−1.48bp</td><td class="r">0.62</td><td class="r">−1.4</td><td class="w">Two standard deviations against: a smaller loss</td></tr>
+      <tr><td class="w"><b>Curve spreads</b></td><td class="r">65</td><td class="r">35%</td><td class="r neg">−2.58bp</td><td class="r">0.30</td><td class="r">−3.3</td><td class="w">1s5s, 2s10s and 5s10s: a clear loss</td></tr>
+      <tr><td class="w"><b>Curve spreads, no costs</b></td><td class="r">65</td><td class="r">49%</td><td class="r neg">−1.58bp</td><td class="r">0.49</td><td class="r">−2.0</td><td class="w">Still a loss before any cost</td></tr>
+      </tbody></table></div><div style="max-width:100ch">
+      <p><b>The idea.</b> Taiwan dollar swaps are thinly traded, so a large order can move the rate further than the news deserves, and part of that might reverse.</p>
+      <p><b>Why it fails.</b> In a thin market, moves tend to arrive in stages and carry on instead of reversing. The rules lost money even before costs, and all six combinations of lookback and trigger tried lost money on both swap rates and curve spreads.</p>
+      <p><b>Rules tested.</b> The same as on the FX tab. When a close is two or more standard deviations from its 20-day average, trade against the move at the next close. Leave at the close after it is back through the average, or after 60 sessions. There is no stop-loss. A group is hidden if it lost money after costs since 2018 or over its full test.</p>
+      <p><b>Data and limits.</b> Swap rates are TAIFEX end-of-day closes. They start in November 2023 and no longer daily history was found, so this covers one stretch of the rate cycle and a different period could turn out differently. Cost is 1bp a round trip. USD/TWD is tested on the FX tab, where it is hidden as well. The t-stats count trades entered in the same month as one group, because yields in one market move together. Results leave out the income from holding the position. Research, not investment advice.</p>
+    </div></details>
+  </div>
 </div></section>
 
 <section class="band paperband" id="model"><div class="wrap">
