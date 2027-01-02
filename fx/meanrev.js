@@ -86,9 +86,9 @@
 <p><b>Rules.</b> When a close is two or more standard deviations from its 20-day average, trade against the move at the next close. Leave at the close after price is back through the average, or after 60 sessions. After a trade, price must come back inside the band before a new signal counts. There is no stop-loss, so size for a loss of 10% or more: the yen crosses fell up to 13% against a trade since 2018, and up to 26% before; USD/MXN moved 24% against one in 2020.</p>
 <p><b>Settings and data.</b> Twelve settings were compared on 1999 to 2017 only. All three 20-day versions made money on the crosses, and the middle one was kept. Prices are European Central Bank daily reference rates; USD/TWD is from Yahoo. Carry uses 3-month interbank rates; for SGD, INR, MYR, THB and HKD it uses today's 2-year yield throughout, which is rough, and USD/TWD leaves carry out. Without carry the Asian loss is slightly larger. Cost is 0.03% a round trip, or 0.06% to 0.08% for most Asian pairs and USD/MXN. The list above uses this page's New York closes and leaves out carry. Research, not investment advice.</p>`;
   }
-  const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject()));
+  const get = (u, o) => fetch(u, o).then((r) => (r.ok ? r.json() : Promise.reject()));
   get("data/meanrev-backtest.json?v=2").then(record).catch(() => { $("mrRec").textContent = "Back-test not available."; });
-  get("data/fx.json").then((fx) => {
+  get("data/fx.json?t=" + Math.floor(Date.now() / 6e5), { cache: "no-store" }).then((fx) => {
     const ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })), p2 = (v) => String(v).padStart(2, "0"), today = `${ny.getFullYear()}-${p2(ny.getMonth() + 1)}-${p2(ny.getDate())}`, done = ny.getHours() * 60 + ny.getMinutes() >= 1025;
     let asof = "", n = 0;
     const pairs = fx.items.filter((v) => v.k !== "dxy"), all = pairs.filter((v) => label(v) !== "Lost in back-test"), hid = pairs.length - all.length;
@@ -100,6 +100,8 @@
       T.forEach((t) => { if (t.why !== "new" && t.why !== "open") R.push({ ...base, ...t, kind: "log" }); });
       const zn = b.z.at(-1); if (live) R.push({ ...base, ...last, kind: "now" }); else if (Math.abs(zn) >= 1.5 && Math.abs(zn) < Z) R.push({ ...base, s: zn > 0 ? -1 : 1, t: c.length - 1, kind: "watch" });
     }
+    // leave out any pair whose prices stopped more than four days before the rest
+    const old = new Set(R.filter((x) => Date.parse(asof) - Date.parse(x.d.at(-1)) > 4 * 864e5).map((x) => x.k)); R = R.filter((x) => !old.has(x.k)); n -= old.size;
     const end = (x) => (x.kind === "log" ? x.d[x.j] : x.d[x.t]), az = (x) => Math.abs(x.z.at(-1));
     R.sort((a, b) => (a.kind === "watch" && b.kind === "watch" ? az(b) - az(a) : end(a) < end(b) ? 1 : -1));
     const now = R.filter((x) => x.kind === "now"), nw = now.filter((x) => x.why === "new"), f = nw.filter((x) => x.g === "cross"), weak = nw.length - f.length;
