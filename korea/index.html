@@ -39,7 +39,7 @@
 </div>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">KTB futures</a><a href="#rangetrades">Range trades</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#futures">Futures charts</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
+  <a href="#recap">Commentary</a><a href="#trades">Trades</a><a href="#value">Rich or cheap</a><a href="#data">Data</a><a href="#prices">KTB futures</a><a href="#rangetrades">Range trades</a><a href="#meanrev">Mean reversion</a><a href="#curves">Curves</a><a href="#history">Tenor history</a><a href="#bonds">Bonds</a><a href="#futures">Futures charts</a><a href="#fxswap">FX swap</a><a href="#rotation">Rotation</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -80,6 +80,30 @@
   </div>
   <p class="rt-rec" id="rtRec"></p>
   <details class="more"><summary>Rules and limits</summary><p id="rtNote"></p></details>
+  <div id="meanrev" style="margin-top:36px;padding-top:26px;border-top:1px solid var(--rule)">
+    <div class="head"><h2>Mean reversion trades</h2><p>Government, central bank and corporate yields and curve spreads that move unusually far from their 20-day average, traded back towards it.</p></div>
+    <div class="rt-status"><b>No trades listed: nothing passed the back-test</b><span>Tested on 2006 to 2026. Four groups checked, all four hidden</span></div>
+    <p class="rt-rec" style="margin-top:0;padding-top:0;border-top:0"><b>Track record: trading against sharp moves has lost money in Korean bonds.</b> On the 5-year and 10-year government yields since 2018, the rules won 51% of the time but returned −5.54bp on average after costs, because losers (−19.5bp) were more than twice the size of winners (+7.6bp). Only one of the nine years since 2018 made money.</p>
+    <details class="more" style="max-width:none"><summary>Statistics, rationale and rules</summary><div class="scroll" style="margin-bottom:14px"><table>
+      <thead><tr><th>Test</th><th class="r">Trades</th><th class="r">Won</th><th class="r">Average trade</th><th class="r">Profit factor</th><th class="r">t-stat</th><th>What it shows</th></tr></thead><tbody>
+      <tr><td class="w"><b>KTB yields, to 2017</b></td><td class="r">191</td><td class="r">55%</td><td class="r neg">−2.39bp</td><td class="r">0.68</td><td class="r">−1.4</td><td class="w">5Y and 10Y from 2006: a loss</td></tr>
+      <tr><td class="w"><b>KTB yields, 2018 to 2026</b></td><td class="r">144</td><td class="r">51%</td><td class="r neg">−5.54bp</td><td class="r">0.41</td><td class="r">−2.4</td><td class="w">A larger loss</td></tr>
+      <tr><td class="w"><b>KTB yields, one day later</b></td><td class="r">144</td><td class="r">47%</td><td class="r neg">−5.58bp</td><td class="r">0.40</td><td class="r">−2.5</td><td class="w">Since 2018, entering a day late: the same loss</td></tr>
+      <tr><td class="w"><b>KTB yields, all tenors</b></td><td class="r">111</td><td class="r">43%</td><td class="r neg">−7.32bp</td><td class="r">0.21</td><td class="r">−3.0</td><td class="w">This page's eight tenors since December 2024: a clear loss</td></tr>
+      <tr><td class="w"><b>Central bank bond yields</b></td><td class="r">29</td><td class="r">34%</td><td class="r neg">−6.45bp</td><td class="r">0.17</td><td class="r">−2.1</td><td class="w">MSB 1Y and 2Y since December 2024: a loss</td></tr>
+      <tr><td class="w"><b>AA− minus KTB 3Y</b></td><td class="r">16</td><td class="r">25%</td><td class="r neg">−2.61bp</td><td class="r">0.05</td><td class="r">−3.0</td><td class="w">Since December 2024: a loss, on few trades</td></tr>
+      <tr><td class="w"><b>Curve, 3s10s and 10s30s</b></td><td class="r">32</td><td class="r">56%</td><td class="r neg">−0.95bp</td><td class="r">0.61</td><td class="r">−0.6</td><td class="w">Since December 2024: a small loss</td></tr>
+      <tr><td class="w"><b>Curve, 5s10s, market quotes</b></td><td class="r">77</td><td class="r">62%</td><td class="r pos">+0.40bp</td><td class="r">1.33</td><td class="r">0.9</td><td class="w">CNBC prices since 2018: looked positive, but see the next two rows</td></tr>
+      <tr><td class="w"><b>Curve, 5s10s, 2bp cost</b></td><td class="r">77</td><td class="r">45%</td><td class="r neg">−0.60bp</td><td class="r">0.64</td><td class="r">−1.4</td><td class="w">The same trades at a higher cost: a loss</td></tr>
+      <tr><td class="w"><b>Curve, 5s10s, official closes</b></td><td class="r">15</td><td class="r">40%</td><td class="r neg">−0.40bp</td><td class="r">0.62</td><td class="r">−0.7</td><td class="w">Since December 2024 on the closes this page uses: a loss</td></tr>
+      </tbody></table></div><div style="max-width:100ch">
+      <p><b>The idea.</b> Foreign investors trade Korean bond futures heavily, and their buying and selling can push yields too far in a few days, so part of the move might reverse.</p>
+      <p><b>Why it fails.</b> Yields follow the Bank of Korea and US rates, which move in long runs. The worst year was 2022, when yields kept rising and the average trade lost 20bp. All six combinations of lookback and trigger tried on the 5-year and 10-year lost money, both before and after 2018.</p>
+      <p><b>Why the 5s10s curve is hidden too.</b> It made a little money on CNBC quotes. Those quotes are noisier than the official closes: the spread moves about 2.8bp a day against 1.6bp, and that noise reverses by itself. On the official closes the trade lost money.</p>
+      <p><b>Rules tested.</b> The same as on the FX tab. When a close is two or more standard deviations from its 20-day average, trade against the move at the next close. Leave at the close after it is back through the average, or after 60 sessions. There is no stop-loss. A group is hidden if it lost money after costs since 2018 or over its full test.</p>
+      <p><b>Data and limits.</b> Long history for the 5-year and 10-year is from CNBC and is within about 1bp of this page's official closes on average. The other tenors and spreads use this page's own data, which starts in December 2024, so those results are weak evidence by themselves. KTB futures are not tested, because the page holds only a few weeks of prices. Cost is 1bp a round trip. The t-stats count trades entered in the same month as one group, because yields in one market move together. Results leave out the income from holding the position. Research, not investment advice.</p>
+    </div></details>
+  </div>
 </div></section>
 
 <section class="band paperband" id="curves"><div class="wrap">
