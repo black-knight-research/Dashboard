@@ -94,7 +94,7 @@
 <p><b>Data and limits.</b> Oil and metals use Yahoo front-month futures. They jump when the contract changes each month, and those jumps count as profit or loss. WTI's one negative close, on 20 April 2020, is left out. Yields are from the Federal Reserve, the Bundesbank and Japan's finance ministry, and their results leave out the income from holding the bond. Cost is 0.05% a round trip for oil and metals and 1bp for yields. The t-stats count trades entered in the same month as one group. The list uses this page's New York closes. Research, not investment advice.</p>`;
   }
   record();
-  fetch("data/macro.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((mac) => {
+  fetch("data/macro.json?t=" + Math.floor(Date.now() / 6e5), { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject())).then((mac) => {
     const ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })), p2 = (v) => String(v).padStart(2, "0"), today = `${ny.getFullYear()}-${p2(ny.getMonth() + 1)}-${p2(ny.getDate())}`, done = ny.getHours() * 60 + ny.getMinutes() >= 1025;
     let asof = "";
     for (const it of mac.items.filter((v) => SHOW.includes(v.k))) {
@@ -106,10 +106,12 @@
       const zn = b.z.at(-1); if (live) R.push({ ...base, ...last, kind: "now" }); else if (Math.abs(zn) >= 1.5 && Math.abs(zn) < Z) R.push({ ...base, s: zn > 0 ? -1 : 1, t: c.length - 1, kind: "watch" });
     }
     if (!asof) throw 0;
+    // leave out a contract whose prices stopped more than four days before the other
+    const old = new Set(R.filter((x) => Date.parse(asof) - Date.parse(x.d.at(-1)) > 4 * 864e5).map((x) => x.name)); R = R.filter((x) => !old.has(x.name));
     const end = (x) => (x.kind === "log" ? x.d[x.j] : x.d[x.t]); R.sort((a, b) => (end(a) < end(b) ? 1 : -1));
     const nw = of("now").filter((x) => x.why === "new"), hid = mac.items.length - SHOW.length;
     $("mrStatus").classList.toggle("on", nw.length > 0);
-    $("mrStatus").innerHTML = `<b>${nw.length ? `New signal${nw.length > 1 ? "s" : ""}: ${nw.map((x) => side(x).toLowerCase() + " " + x.name).join(", ")}` : "No new signal in oil"}</b><span>New York close, ${day(asof)}. WTI and Brent checked; the other ${hid} instruments are hidden because they lost money in the back-test</span>`;
+    $("mrStatus").innerHTML = `<b>${nw.length ? `New signal${nw.length > 1 ? "s" : ""}: ${nw.map((x) => side(x).toLowerCase() + " " + x.name).join(", ")}` : "No new signal in oil"}</b><span>New York close, ${day(asof)}. ${old.size ? `${[...old].join(" and ")} left out because prices are out of date` : "WTI and Brent checked"}; the other ${hid} instruments are hidden because they lost money in the back-test</span>`;
     sel = of("now")[0] || of("watch")[0] || of("log")[0] || null; list(); chart();
   }).catch(() => { $("mrStatus").innerHTML = "<b>Scan not available</b><span>Prices did not load. Try again after the next refresh.</span>"; });
   $("mrList").addEventListener("click", (e) => { const t = e.target.closest(".rt-it"); if (!t) return; sel = R.find((x) => key(x) === t.dataset.k); list(); chart(); $("mrList").querySelector("[aria-pressed=true]")?.focus({ preventScroll: true }); });
